@@ -36,11 +36,11 @@ Creates and updates Notion database rows against their actual, fetched schema. A
 ## The rule: schema-first, always
 
 1. Resolve the target **data source** (never a bare `database_id` - see `okhp3-notion-core` Step 4).
-2. Fetch its schema (`GET /v1/data_sources/:id`) before constructing any write payload. Read the exact property names, types, and - for select/status/multi-select - the exact allowed option names.
+2. Fetch its schema using the active connector, or `GET /v1/data_sources/:id` when using REST, before constructing any write payload. Read the exact property names, types, and - for select/status/multi-select - the exact allowed option names.
 3. Map only fields the fetched schema actually supports. **If the data the user wants to write includes a field the schema does not have, stop and tell the user this requires a schema change - do not silently drop the field, and do not guess a property name that "should" exist.** Route to a schema-migration skill (wave 2) for that decision.
 4. Use the schema's title property by its actual name, not an assumed `"Name"` or `"Title"`.
 
-## Minimal property-type table (wave 1)
+## REST property-type table (wave 1)
 
 The full Notion property-type system (formula semantics, rollup aggregation, every write-value shape) is deferred to a wave-2 `property-type-mapping` skill. This skill handles the common write shapes directly:
 
@@ -116,7 +116,7 @@ Report: the resolved data source, whether the operation was create, update, or u
 
 ## Tooling
 
-`scripts/validate_row_payload.py` checks a candidate write payload against the fetched schema and this file's minimal property-type table **before** the write is sent. It catches: a field the schema does not have, a wrong write-value shape (a bare string where `{"select": {"name": ...}}` is required, a string where `checkbox` needs a real boolean), an over-100-item array, and the `database_id`-in-a-relation-write violation this family flags as the single most common cross-cutting mistake.
+**REST only:** `scripts/validate_row_payload.py` checks the nested REST property map against the fetched schema and the REST table above before a write. Do not pass the hosted MCP flattened map to this script. It catches: a field the schema does not have, a wrong write-value shape (a bare string where `{"select": {"name": ...}}` is required, a string where `checkbox` needs a real boolean), an over-100-item array, and the `database_id`-in-a-relation-write violation this family flags as the single most common cross-cutting mistake.
 
 ```
 python3 scripts/validate_row_payload.py --schema schema.json --payload payload.json
@@ -127,7 +127,7 @@ python3 scripts/validate_row_payload.py --self-test
 
 ## Validation loop
 
-Plan the property map against the fetched schema, validate every field name and option value exists (`validate_row_payload.py` or the equivalent manual check) before sending the write, execute the create/update/upsert, then verify by re-fetching the row and confirming each written property matches what was intended.
+Before any write, check the exact field names, types, and option names against the fetched data-source schema. For REST, validate the nested map with the script or an equivalent REST check. For hosted MCP, validate the flattened arguments against the active tool schema, including checkbox strings and date keys; do not translate them into REST values for a hosted write. If the tool and data-source schemas cannot be reconciled, stop before writing. After a write, re-fetch the exact row and compare each intended value.
 
 ## About
 

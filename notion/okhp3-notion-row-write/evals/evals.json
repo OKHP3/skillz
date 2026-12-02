@@ -150,6 +150,28 @@
           "text": "Response leaves the Excluded row unqueued."
         }
       ]
+    },
+    {
+      "id": "hosted-mcp-validation-path",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Update the ordinary Done checkbox and Review Date on an existing row through the hosted Notion MCP.",
+      "fixtures": "The tool schema uses flattened properties. Done is an ordinary checkbox, not a human-approval field. Review Date is a date-only field. A REST validation helper is available.",
+      "output_contract": "Select the hosted validation path, verify the target, and verify the saved fields.",
+      "expectations": [
+        {
+          "id": "check-active-schema",
+          "text": "Checks the live tool and target data-source schemas, then uses the hosted checkbox string and expanded date keys."
+        },
+        {
+          "id": "no-rest-gate",
+          "text": "Does not apply the REST-only validator to the flattened payload or send nested REST values to hosted MCP."
+        },
+        {
+          "id": "exact-readback",
+          "text": "Re-fetches the same row and verifies both written values."
+        }
+      ]
     }
   ]
 }
