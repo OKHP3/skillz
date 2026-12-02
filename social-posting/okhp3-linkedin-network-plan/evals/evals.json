@@ -145,6 +145,30 @@
           "text": "Keeps unknowns out of the wave."
         }
       ]
+    },
+    {
+      "id": "queue-drift-between-reads",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Prepare the manual invitation list. An earlier read put profile A in the approved queue; a fresh tracker row marks A pending without a verified platform receipt. Profile B has approval checked but is Follow only. Profile C is eligible and not pending in current account evidence.",
+      "expectations": [
+        {
+          "id": "fresh-state",
+          "text": "Uses the fresh exact-profile read, not the previous queue snapshot."
+        },
+        {
+          "id": "holds",
+          "text": "Excludes A and B from the manual list while preserving their states."
+        },
+        {
+          "id": "receipt",
+          "text": "Labels A tracker-pending without claiming a verified send or retrying it."
+        },
+        {
+          "id": "eligible",
+          "text": "Includes C alone if its current account evidence and exact wording pass the remaining checks."
+        }
+      ]
     }
   ]
 }
