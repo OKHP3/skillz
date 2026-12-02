@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-02: LinkedIn outreach cycle lessons
+
+- Fold lessons from a live outreach cycle into four existing packages instead of adding new ones. No new skill, family, or catalog count change.
+- `okhp3-linkedin-connection-note` 1.1.0: a hook ladder with a labelled profile-based fallback when a recipient has no recent post, a low-odds flag that suggests a follow for very high-reach names, and gate checks for indirect employer identifiers, links, fragment runs, and flattery-first notes.
+- `okhp3-linkedin-browser-ops` 1.1.0: an owner check on the invite control, because suggestion panels carry their own invite controls in the main page region; immediate withdrawal and disclosure when an invitation reaches the wrong person; spaced profile reads; and a decline for timer-driven sending meant to look human.
+- `okhp3-linkedin-network-plan` 1.1.0: an organization exclusion screen over full experience history, including former members and older brand names, and a tracker lifecycle that keeps approval with the sender and limits scheduled runs to intake and drafting.
+- `okhp3-notion-row-write` 1.2.0: hosted MCP flattened write shapes for checkbox and date, a title check before every update, a rule that human-decision fields are written only by that human, and removal of a duplicated validation section.
+- New development eval cases cover each change. Evidence stays `not-run`; no with-skill/without-skill run or holdout was executed.
+
 ## 2026-11-25: Local AI stack upgrade
 
 - Add `universal/okhp3-local-ai-stack-upgrade`, the distribution copy of the upgrade routine from the Mac Studio Local AI Workbench (canonical source: `OKHP3/mac-studio-local-ai-workbench`, `skills/okhp3-local-ai-stack-upgrade/`). It checks a single-host local AI stack against upstream release APIs, upgrades one container at a time with a database copy, a kept `NAME-prev` rollback and automatic rollback on a failed health check, verifies loopback and tailnet exposure, retires rollbacks after a soak, and scans docs for machine identifiers before publication.

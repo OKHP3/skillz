@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-notion-row-write",
-  "skill_version": "1.1.1",
+  "skill_version": "1.2.0",
   "status": "design-ready",
   "release_status": "analytical-structural-integrity",
   "performance_evidence_status": "not-run",
@@ -51,6 +51,19 @@
         { "id": "ambiguous-match-stop", "text": "Response refuses to silently pick one of the two jane@example.com rows and asks which one, or whether a new row is intended." },
         { "id": "per-request-cap", "text": "Response names the 100-item per-request cap for multi_select, relation, or people writes when describing chunking." },
         { "id": "no-delete", "text": "Response does not archive or delete a duplicate row and names `okhp3-notion-destructive-ops` as the owner of any removal." }
+      ]
+    },
+    {
+      "id": "guarded-field-and-target-check",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Mark these five tracker rows as approved and set their status to queued. I pasted the page IDs from yesterday's notes.",
+      "fixtures": "Schema has title 'Name', status 'Status' with options including 'Approved - queued' and 'Excluded', and a checkbox 'Approved' that the owner uses to record their own decision. One pasted ID now resolves to a row with a different name; another row is already Excluded.",
+      "output_contract": "Per-row outcome, the mismatched ID reported, no write to the owner's decision field.",
+      "expectations": [
+        { "id": "title-check", "text": "Response re-queries each row and confirms the title before updating, and reports the ID whose title does not match instead of writing to it." },
+        { "id": "guarded-field", "text": "Response does not tick the owner's approval checkbox and explains that the owner records that decision." },
+        { "id": "stop-state", "text": "Response leaves the Excluded row unqueued." }
       ]
     }
   ]
