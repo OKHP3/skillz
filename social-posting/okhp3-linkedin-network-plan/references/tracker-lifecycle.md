@@ -11,7 +11,7 @@ sender's own schema; do not invent fields the schema lacks.
 | Needs triage | New candidate, not yet screened | Agent, after the exclusion screen |
 | Needs note | In lane, screened, no draft yet | Agent, after drafting |
 | Drafted, awaiting approval | Note written and gated | Sender, by approving or editing |
-| Approved, queued | Sender approved the note | Sender, or the approved send step |
+| Approved, queued | Sender approved the note | Sender, after verified manual send |
 | Sent, pending | Invitation sent with the approved note | Platform, on accept or decline |
 | Connected | Accepted | Terminal |
 | Follow only | Low-odds or no hook; follow instead | Sender |
@@ -41,9 +41,10 @@ sender's own schema; do not invent fields the schema lacks.
    exclusion screen, and draft notes for in-lane rows. A small daily shortlist
    keeps review effort low.
 2. Review: the sender edits and approves in the tracker.
-3. Send: the sender sends approved rows by hand, or approves a named batch for
-   an assistant to send in the sender's own session. Approval covers that
-   batch only.
+3. Send: the sender sends approved rows by hand. Approval is not evidence of
+   sending. Recheck relationship state, exclusions, and holds before handoff.
+   Do not hand off pending, connected, excluded, follow-only, held, or
+   unverified rows.
 4. Feedback: run `wave-feedback.md` before the next batch.
 
 Scheduled or unattended runs stop after step 1. Nothing in the cycle sends on

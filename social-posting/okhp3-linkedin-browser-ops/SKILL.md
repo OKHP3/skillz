@@ -16,7 +16,7 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.0.1"
+  version: "1.1.1"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Approval-gated execution and verification of LinkedIn messaging, comment, and field-edit actions in a browser pane."
@@ -93,20 +93,16 @@ with the time, plus anything notable such as a new inbound reply, quoted.
 ## Known failure modes
 
 - Typing into the wrong thread. Locate text with a DOM query before retyping.
-- Inviting the wrong person. Suggestion panels such as "People you may know"
-  carry their own invite controls inside the main page region, so the first
-  matching control can belong to someone else. Match the control's accessible
-  name against the profile heading, using a substring match because names can
-  carry decorative characters. If a stray invitation goes out, withdraw it at
-  once, verify it is gone, and tell the user. A withdrawn person may not be
-  re-invitable for up to three weeks.
+- Suggestion cards may target a different person. Do not use their invite
+  controls. If an invitation may have reached the wrong person, stop, report
+  the affected profile, and give the sender the manual correction steps.
+  Never claim a withdrawal without evidence.
 - Reading too fast. Loading many profiles in a short span can restrict the
   account even when nothing is sent. Space profile loads and stop on any
   warning.
 - A request to send on a timer so the activity looks human. Decline it. A
   cadence designed to disguise automated sending is still automated sending.
-  Send only an explicitly approved batch in the user's session, or hand over
-  the manual checklist from `okhp3-linkedin-network-plan`.
+  Hand over the manual checklist from `okhp3-linkedin-network-plan`.
 - Over-limit editor: a red border and a disabled submit button. Shorten with
   disclosure; do not force the click.
 - Share and activity identifiers differ. If a post page says not found, try the

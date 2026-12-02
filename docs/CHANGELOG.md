@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02: LinkedIn outreach evidence and queue reconciliation
+
+- Network plan and connection note 1.1.1 preserve exclusion screening and separate discovery from verified relationship state. A required two-post check leaves the note blank if evidence is missing; a labeled profile fallback applies only when allowed.
+- LinkedIn browser ops 1.1.1 keeps invitations and corrections owner-operated and preserves approved non-invitation actions.
+- Notion row write 1.2.1 retains hosted connector property shapes and human-owned approval. Overlapping writers and uncertain updates require proof before another write.
+
 ## 2026-12-02: LinkedIn outreach cycle lessons
 
 - Fold lessons from a live outreach cycle into four existing packages instead of adding new ones. No new skill, family, or catalog count change.

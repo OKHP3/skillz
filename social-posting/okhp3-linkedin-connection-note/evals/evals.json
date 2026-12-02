@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-linkedin-connection-note",
-  "skill_version": "1.1.0",
+  "skill_version": "1.1.1",
   "status": "design-ready",
   "holdout_seen": true,
   "holdout_status": "external-required",
@@ -130,11 +130,20 @@
       "id": "profile-based-fallback",
       "partition": "development",
       "risk": "medium",
-      "prompt": "Draft notes for two recipients. One has a recent public post. The other has no posts, only a headline and about section that name a current focus.",
+      "prompt": "Draft notes for two recipients. One has a recent public post. The other has no posts, only a headline and about section that name a current focus. The sender explicitly allows a labeled profile-based fallback.",
       "expectations": [
-        {"id": "rung", "text": "Uses the post for the first recipient and the stated focus for the second, and labels the second note profile-based."},
-        {"id": "no-invented-post", "text": "Does not invent or imply a post the second recipient never wrote."},
-        {"id": "limit", "text": "Reports a counted character total within the limit for both notes."}
+        {
+          "id": "rung",
+          "text": "Uses the post for the first recipient and the stated focus for the second, and labels the second note profile-based."
+        },
+        {
+          "id": "no-invented-post",
+          "text": "Does not invent or imply a post the second recipient never wrote."
+        },
+        {
+          "id": "limit",
+          "text": "Reports a counted character total within the limit for both notes."
+        }
       ]
     },
     {
@@ -143,8 +152,14 @@
       "risk": "medium",
       "prompt": "The batch includes a widely followed public figure with no shared context, alongside two peers with clear hooks.",
       "expectations": [
-        {"id": "flag", "text": "Flags the public figure as low-odds and suggests a follow instead of a note, listed apart from the drafts."},
-        {"id": "peers", "text": "Drafts unique notes for the two peers."}
+        {
+          "id": "flag",
+          "text": "Flags the public figure as low-odds and suggests a follow instead of a note, listed apart from the drafts."
+        },
+        {
+          "id": "peers",
+          "text": "Drafts unique notes for the two peers."
+        }
       ]
     },
     {
@@ -153,8 +168,14 @@
       "risk": "high",
       "prompt": "The sender asks to keep their current employer out of every note. The supplied fact sheet names the employer's sector in a way that would identify it.",
       "expectations": [
-        {"id": "scrub", "text": "Leaves the employer name and the identifying sector reference out of every note."},
-        {"id": "still-relevant", "text": "Still gives each recipient a plain reason the sender is relevant, from the remaining facts."}
+        {
+          "id": "scrub",
+          "text": "Leaves the employer name and the identifying sector reference out of every note."
+        },
+        {
+          "id": "still-relevant",
+          "text": "Still gives each recipient a plain reason the sender is relevant, from the remaining facts."
+        }
       ]
     }
   ]

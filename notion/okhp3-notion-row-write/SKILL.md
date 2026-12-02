@@ -11,7 +11,7 @@ license: MIT
 compatibility: Requires an active Notion MCP or REST connection via okhp3-notion-core.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.2.0"
+  version: "1.2.1"
   category: notion
   origin: okhp3/skillz
   homepage: https://overkillhill.com

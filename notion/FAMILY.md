@@ -42,6 +42,6 @@ This family covers Notion-centered knowledge operations for OKHP3.
 | [okhp3-notion-page-read](okhp3-notion-page-read/SKILL.md) | Read Notion page and document content: fetch a page, traverse block children, paginate long pages... | 1.1.0 |
 | [okhp3-notion-page-write](okhp3-notion-page-write/SKILL.md) | Create or update Notion pages and document content: page creation, content append, targeted searc... | 1.1.0 |
 | [okhp3-notion-query](okhp3-notion-query/SKILL.md) | Query Notion database rows and filtered lists from a known data source: SQL mode, rows mode, save... | 1.1.0 |
-| [okhp3-notion-row-write](okhp3-notion-row-write/SKILL.md) | Create or update Notion database rows: schema-first property mapping, select and status option ha... | 1.2.0 |
+| [okhp3-notion-row-write](okhp3-notion-row-write/SKILL.md) | Create or update Notion database rows: schema-first property mapping, select and status option ha... | 1.2.1 |
 | [okhp3-notion-search-strategy](okhp3-notion-search-strategy/SKILL.md) | Find content across a Notion workspace and its connected apps by keyword. Chooses between workspa... | 1.1.0 |
 <!-- FAMILY_INVENTORY_END -->

@@ -12,7 +12,7 @@ license: MIT
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.1.0"
+  version: "1.1.1"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Planning LinkedIn outreach waves from supplied account lists, segment goals, exclusions, and acceptance feedback."
@@ -77,8 +77,10 @@ loop. Note text comes from `okhp3-linkedin-connection-note`. Replies come from
    (planned, sent, pending, accepted, skipped with reason), and send date. Mark
    skips such as email-gated profiles with their reason. Do not guess contact
    details. For a tracker database, use the status lifecycle and field rules
-   in `references/tracker-lifecycle.md`. A scheduled run may refresh statuses,
-   add new candidates, and draft notes; it never approves or sends.
+   in `references/tracker-lifecycle.md`. A scheduled workflow may research and
+   draft. Tracker writes are separately authorized and routed to the tracker’s
+   write skill, such as `okhp3-notion-row-write`. This skill does not write,
+   approve, or send.
 8. Hand the approved wave to the sender as a manual send checklist from
    `references/manual-send-checklist.md`. The sender sends each invitation
    themselves in their own session. This package does not drive the site with
@@ -103,9 +105,9 @@ loop. Note text comes from `okhp3-linkedin-connection-note`. Replies come from
    state, and disposition. Compare current and historic rows, connections,
    pending invitations, and exclusions. Strip tracking parameters from known
    profile URLs; never merge different people by name alone.
-5. For a repeat cycle, review last verified results before writing. Report
-   only changes and coverage gaps. Use the existing approved tracker and its
-   schema, with a single writer or enforceable write guard. Research-only
+5. For a repeat cycle, review verified results and propose only changes
+   and coverage gaps. The separately authorized writer uses the existing
+   tracker schema and a single writer or enforceable write guard. Research-only
    reminders are separate from manual sending. No automated follows or invites.
 
 ## Output contract
