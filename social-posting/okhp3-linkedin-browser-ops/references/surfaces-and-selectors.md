@@ -36,10 +36,22 @@ credentials after a comma break mentions; trim the mention back to the first nam
 ## Connection requests
 
 - Profiles with Follow as the primary action put Connect under the More menu.
+  Other profiles show Connect directly on the top card. Check both.
+- The invite control's accessible name reads like "Invite <Name> to connect".
+  Suggestion cards on the same page use the same pattern, so require the
+  profile heading's name inside that label before clicking. Match with a
+  substring test, because names can start with emoji or other symbols.
+- When a page tool reports a zero-size viewport, coordinate clicks fail.
+  Dispatch the click on the element itself and verify the result in the DOM.
 - The Add a note dialog shows a live counter. One account showed 0/200. Trust the
   counter over any documented number.
+- Note editor: a contenteditable element inside the dialog. Insert the approved
+  text as one operation, then read it back and compare it character for
+  character with the approved text before clicking Send.
 - Confirmation: a toast reading "Invitation sent," and the profile button changing
   to Pending. A dialog still present after clicking Send means it did not send.
+- Withdraw: the Pending control's label offers to withdraw the invitation, then a
+  confirm dialog. Use it only to undo a mistake or on the sender's approval.
 
 ## Reply popups
 

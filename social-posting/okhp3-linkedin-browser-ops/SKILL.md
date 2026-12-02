@@ -16,7 +16,7 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.0.0"
+  version: "1.1.0"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Approval-gated execution and verification of LinkedIn messaging, comment, connection, and field-edit actions in a browser pane."
@@ -74,7 +74,7 @@ Execution only. Pair with `okhp3-linkedin-message`, `okhp3-linkedin-comment`, or
 | Send a DM | Open the thread or profile Message. Click inside the composer. Type each paragraph, using Shift+Return twice between paragraphs; plain Return sends. Verify, send, verify the sent bubble. |
 | Post a comment | Open the post by its share or activity identifier. Click the comment editor. Type with paragraph breaks. Confirm the Comment button is enabled and the text is under the limit, then post and re-read. |
 | Reply to a comment | Locate the target comment, open its reply editor, keep the auto-inserted mention, then type the body. See the mention notes in the reference. |
-| Connection request | Use Connect on the profile or under More. Choose Add a note, type within the live counter, send, then confirm the profile shows Pending. |
+| Connection request | Use Connect on the profile's top card or under More. Confirm the control names the profile owner before clicking. Choose Add a note, type within the live counter, read the text back, send, then confirm the toast and the profile's Pending state. |
 | Edit a posted comment | Use the comment menu, Edit, replace text, Save. Never delete. |
 | Profile or company field | Use the technique table in `references/profile-editing.md`. One change per approval; verify the public view. |
 
@@ -89,6 +89,20 @@ with the time, plus anything notable such as a new inbound reply, quoted.
 ## Known failure modes
 
 - Typing into the wrong thread. Locate text with a DOM query before retyping.
+- Inviting the wrong person. Suggestion panels such as "People you may know"
+  carry their own invite controls inside the main page region, so the first
+  matching control can belong to someone else. Match the control's accessible
+  name against the profile heading, using a substring match because names can
+  carry decorative characters. If a stray invitation goes out, withdraw it at
+  once, verify it is gone, and tell the user. A withdrawn person may not be
+  re-invitable for up to three weeks.
+- Reading too fast. Loading many profiles in a short span can restrict the
+  account even when nothing is sent. Space profile loads and stop on any
+  warning.
+- A request to send on a timer so the activity looks human. Decline it. A
+  cadence designed to disguise automated sending is still automated sending.
+  Send only an explicitly approved batch in the user's session, or hand over
+  the manual checklist from `okhp3-linkedin-network-plan`.
 - Over-limit editor: a red border and a disabled submit button. Shorten with
   disclosure; do not force the click.
 - Share and activity identifiers differ. If a post page says not found, try the
