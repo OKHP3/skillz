@@ -60,6 +60,23 @@ The full Notion property-type system (formula semantics, rollup aggregation, eve
 
 For `formula`, `rollup`, or any other type not listed above, these are computed or read-mostly properties in most schemas - confirm with the fetched schema whether direct writes are even accepted before attempting one, and if the type is genuinely unfamiliar, say so rather than guessing the payload shape.
 
+## Hosted MCP write shapes
+
+The hosted Notion MCP page tools take a flattened property map instead of the REST shapes above. Read the tool's own schema first; observed 2026-12:
+
+| Property type | Flattened value |
+|---|---|
+| `checkbox` | `"__YES__"` or `"__NO__"`, not a boolean |
+| `date` | Expanded keys: `"date:<Prop>:start"`, optional `"date:<Prop>:end"`, and `"date:<Prop>:is_datetime"` (`1` for a timestamp, `0` for a date) |
+| `select`, `status` | The exact option name as a string |
+| `number` | A number |
+
+## Target and guarded-field checks
+
+- **Confirm the row before every update.** Match the page ID to the row's title (or stable key) from a fresh query, not from a list position or an earlier session's notes. An ID copied into the wrong call updates the wrong person silently.
+- **Leave human-decision fields alone.** A field that records a person's decision, such as an approval checkbox, is written only by that person. Do not set it on their behalf, even in bulk, and report rows where an automated change would have needed it.
+- **Respect a stop state over a go flag.** When a row carries both an approval and a status that means do not act (for example Excluded), the stop state wins.
+
 ## Idempotent upsert
 
 Default to upsert unless the user explicitly wants a guaranteed new row:
@@ -111,10 +128,6 @@ python3 scripts/validate_row_payload.py --self-test
 ## Validation loop
 
 Plan the property map against the fetched schema, validate every field name and option value exists (`validate_row_payload.py` or the equivalent manual check) before sending the write, execute the create/update/upsert, then verify by re-fetching the row and confirming each written property matches what was intended.
-
-## Validation loop
-
-Plan the property map against the fetched schema, validate every field name and option value exists before sending the write, execute the create/update/upsert, then verify by re-fetching the row and confirming each written property matches what was intended.
 
 ## About
 

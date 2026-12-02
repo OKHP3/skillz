@@ -56,7 +56,10 @@ loop. Note text comes from `okhp3-linkedin-connection-note`. Replies come from
    whether a specific hook exists. Prefer relevance with a real hook over raw
    follower count. Remove duplicates, pending invitations, existing
    connections, excluded categories, and anyone flagged by a restriction the
-   sender supplied.
+   sender supplied. When the sender excludes people by organization, run
+   `references/exclusion-screen.md` against each candidate's full experience
+   history, not the headline. Flag very high-reach names with no shared
+   context as `low-odds` and suggest a follow instead of an invitation.
 5. Order the waves. Put the highest-relevance, strongest-hook targets in the
    earliest waves. Spread high-reach names across waves instead of stacking
    them. Hold recruiters and cold-sales profiles for a separate, deliberate
@@ -64,11 +67,18 @@ loop. Note text comes from `okhp3-linkedin-connection-note`. Replies come from
 6. Build the pacing plan: wave size, business-day gap, and a check before each
    wave. The check reads acceptances and declines from the last wave and adjusts
    lanes. A lane with a poor acceptance rate gets fewer slots or a revised hook
-   approach. Use `references/wave-feedback.md`.
+   approach. Use `references/wave-feedback.md`. Set the pace from the
+   sender's sustainable volume and the acceptance results, never from a goal
+   of looking human. Decline a timer-driven drip designed to disguise
+   automated sending, and say why. Research reads count too: loading many
+   profiles in a short span can restrict an account even when nothing is
+   sent, so cap and space them.
 7. Keep a record the sender can reuse: wave number, name or label, lane, status
    (planned, sent, pending, accepted, skipped with reason), and send date. Mark
    skips such as email-gated profiles with their reason. Do not guess contact
-   details.
+   details. For a tracker database, use the status lifecycle and field rules
+   in `references/tracker-lifecycle.md`. A scheduled run may refresh statuses,
+   add new candidates, and draft notes; it never approves or sends.
 8. Hand the approved wave to the sender as a manual send checklist from
    `references/manual-send-checklist.md`. The sender sends each invitation
    themselves in their own session. This package does not drive the site with
