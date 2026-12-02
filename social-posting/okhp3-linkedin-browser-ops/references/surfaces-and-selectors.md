@@ -33,14 +33,6 @@ A comma directly after a mention can render as "Name , text"; type the body
 first, then place the comma, and verify with `innerText`. Names carrying
 credentials after a comma break mentions; trim the mention back to the first name.
 
-## Connection requests
-
-- Profiles with Follow as the primary action put Connect under the More menu.
-- The Add a note dialog shows a live counter. One account showed 0/200. Trust the
-  counter over any documented number.
-- Confirmation: a toast reading "Invitation sent," and the profile button changing
-  to Pending. A dialog still present after clicking Send means it did not send.
-
 ## Reply popups
 
 New message popups can arrive during typing. Close them before typing, and read

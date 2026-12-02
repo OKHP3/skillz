@@ -2,6 +2,7 @@
 name: okhp3-linkedin-network-plan
 description: >
   Plan a LinkedIn network expansion: audit followed-but-unconnected accounts,
+  research new prospects separately from existing relationships, then
   segment and tier targets toward the sender's chosen audience, dedupe against
   pending and excluded lists, pace outreach in waves, and adjust from
   acceptance results. Use when the user wants to rebalance or grow a network on
@@ -11,7 +12,7 @@ license: MIT
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.0.0"
+  version: "1.1.0"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Planning LinkedIn outreach waves from supplied account lists, segment goals, exclusions, and acceptance feedback."
@@ -76,6 +77,27 @@ loop. Note text comes from `okhp3-linkedin-connection-note`. Replies come from
 9. Return the audit, the wave plan, the feedback checkpoints, and the risks.
    Do not send anything.
 
+## Recurring prospect research
+
+1. Keep separate worklists for new prospects, existing followed accounts that
+   need notes, and candidates the owner can review for manual outreach.
+2. Screen up to the requested discovery count; never pad it or convert it into
+   an invitation target. Rank by a plausible relationship path (peer,
+   community, or hiring), relevant shared work, and a specific public hook.
+3. Use accessible public sources and authorized owner-supplied exports. Inspect
+   the tools actually exposed: profile search is evidence of identity, not who
+   the owner follows, whether they are connected, or whether an invitation is
+   pending. Record `unknown` without account-scoped evidence. Keep unknowns out
+   of the send wave.
+4. Record canonical profile identity, lane, source URLs and dates, relation
+   state, and disposition. Compare current and historic rows, connections,
+   pending invitations, and exclusions. Strip tracking parameters from known
+   profile URLs; never merge different people by name alone.
+5. For a repeat cycle, review last verified results before writing. Report
+   only changes and coverage gaps. Use the existing approved tracker and its
+   schema, with a single writer or enforceable write guard. Research-only
+   reminders are separate from manual sending. No automated follows or invites.
+
 ## Output contract
 
 Return `Audit`, `Segments and tiers`, `Wave plan`, `Feedback checkpoints`,
@@ -88,7 +110,7 @@ an acceptance rate, or a reach number.
 Before return, verify the plan serves the stated goal, every excluded or
 pending person is removed, waves are within the sender's stated size and pace,
 a feedback check precedes each later wave, and nothing in the plan evades a
-platform limit or automates sending without human approval.
+platform limit or automates sending.
 
 ## Platform boundary
 

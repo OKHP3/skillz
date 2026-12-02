@@ -11,7 +11,7 @@ license: MIT
 compatibility: Requires an active Notion MCP or REST connection via okhp3-notion-core.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.1.1"
+  version: "1.2.0"
   category: notion
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -68,6 +68,22 @@ Default to upsert unless the user explicitly wants a guaranteed new row:
 2. If exactly one match: update it.
 3. If no match: create.
 4. If multiple matches: stop and ask which one, or whether a new row is actually intended. Never silently pick one.
+
+## Approval fields and recurring writers
+
+- Read the exact row again just before updating. Treat authorization fields
+  and workflow state separately. A checked approval and a draft-only status
+  can coexist: flag the mismatch rather than queuing the row, changing approved
+  text, or inferring that anything happened externally. Preserve holds and
+  receipt-backed states outside explicit scope.
+- Query stable keys across the data source, not only the current filtered
+  view. Use a verified single writer or enforceable conditional-write guard
+  for overlapping cycles; lookup-then-create is not atomic. If neither is
+  available, stage the changes instead of writing.
+- After a timeout or uncertain result, never replay a whole batch. Re-read
+  each exact key and compare intended fields. Mark confirmed rows complete;
+  leave ambiguous items pending. Retry only a proven non-write after
+  re-establishing the write guard.
 
 ## Chunking and limits
 
