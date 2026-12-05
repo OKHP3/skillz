@@ -2,7 +2,7 @@
 name: okhp3-linkedin-browser-ops
 description: >
   Carry out already-approved LinkedIn actions through a browser pane: send a
-  direct message, post a comment or reply, send a connection request with a note,
+  direct message, post a comment or reply,
   edit a posted comment, or update a profile or company-page field, then verify
   the result on the page. Use after a draft has explicit approval, when the
   action must land correctly with the right recipient, text, and paragraph
@@ -16,11 +16,11 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.1.0"
+  version: "1.1.1"
   category: social-posting
   origin: portable-agent-skills
-  in_scope: "Approval-gated execution and verification of LinkedIn messaging, comment, connection, and field-edit actions in a browser pane."
-  out_of_scope: "Drafting text, entering credentials, bulk or automated engagement, account or notification settings, file-picker uploads, and deleting content."
+  in_scope: "Approval-gated execution and verification of LinkedIn messaging, comment, and field-edit actions in a browser pane."
+  out_of_scope: "Connection invitations, drafting text, entering credentials, bulk or automated engagement, account or notification settings, file-picker uploads, and deleting content."
 ---
 
 # okhp3-linkedin-browser-ops
@@ -40,9 +40,14 @@ Execution only. Pair with `okhp3-linkedin-message`, `okhp3-linkedin-comment`, or
 
 | In scope | Out of scope |
 |---|---|
-| Sending approved DMs, comments, replies, and connection requests | Drafting text or deciding what to say |
+| Sending approved DMs, comments, and replies | Drafting text or deciding what to say |
 | Editing a posted comment or an approved profile field | Credentials, account or notification settings, deleting content, uploads through a file picker |
 | Verifying the result on the page | Automated or bulk engagement |
+
+Connection invitations are owner-operated even when a note is approved. Route to
+the manual checklist in `okhp3-linkedin-network-plan`. Do not click, paste, or
+submit invitations on the owner's behalf. A scheduled task, tracker checkbox,
+or connector name does not change this boundary.
 
 ## Approval gate
 
@@ -74,7 +79,6 @@ Execution only. Pair with `okhp3-linkedin-message`, `okhp3-linkedin-comment`, or
 | Send a DM | Open the thread or profile Message. Click inside the composer. Type each paragraph, using Shift+Return twice between paragraphs; plain Return sends. Verify, send, verify the sent bubble. |
 | Post a comment | Open the post by its share or activity identifier. Click the comment editor. Type with paragraph breaks. Confirm the Comment button is enabled and the text is under the limit, then post and re-read. |
 | Reply to a comment | Locate the target comment, open its reply editor, keep the auto-inserted mention, then type the body. See the mention notes in the reference. |
-| Connection request | Use Connect on the profile's top card or under More. Confirm the control names the profile owner before clicking. Choose Add a note, type within the live counter, read the text back, send, then confirm the toast and the profile's Pending state. |
 | Edit a posted comment | Use the comment menu, Edit, replace text, Save. Never delete. |
 | Profile or company field | Use the technique table in `references/profile-editing.md`. One change per approval; verify the public view. |
 
@@ -89,20 +93,16 @@ with the time, plus anything notable such as a new inbound reply, quoted.
 ## Known failure modes
 
 - Typing into the wrong thread. Locate text with a DOM query before retyping.
-- Inviting the wrong person. Suggestion panels such as "People you may know"
-  carry their own invite controls inside the main page region, so the first
-  matching control can belong to someone else. Match the control's accessible
-  name against the profile heading, using a substring match because names can
-  carry decorative characters. If a stray invitation goes out, withdraw it at
-  once, verify it is gone, and tell the user. A withdrawn person may not be
-  re-invitable for up to three weeks.
+- Suggestion cards may target a different person. Do not use their invite
+  controls. If an invitation may have reached the wrong person, stop, report
+  the affected profile, and give the sender the manual correction steps.
+  Never claim a withdrawal without evidence.
 - Reading too fast. Loading many profiles in a short span can restrict the
   account even when nothing is sent. Space profile loads and stop on any
   warning.
 - A request to send on a timer so the activity looks human. Decline it. A
   cadence designed to disguise automated sending is still automated sending.
-  Send only an explicitly approved batch in the user's session, or hand over
-  the manual checklist from `okhp3-linkedin-network-plan`.
+  Hand over the manual checklist from `okhp3-linkedin-network-plan`.
 - Over-limit editor: a red border and a disabled submit button. Shorten with
   disclosure; do not force the click.
 - Share and activity identifiers differ. If a post page says not found, try the
@@ -117,7 +117,7 @@ with the time, plus anything notable such as a new inbound reply, quoted.
 ## Resource routing
 
 - Read `references/surfaces-and-selectors.md` for observed selectors, mention
-  handling, and limits before a DM, comment, reply, or connection request.
+  handling, and limits before a DM, comment or reply.
 - Read `references/profile-editing.md` before any profile, project, or
   company-page edit.
 

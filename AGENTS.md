@@ -94,7 +94,7 @@ Mermaid cross-cutting rules: preserve style during updates, repair syntax minima
 | `okhp3-linkedin-comment` | Draft a context-aware LinkedIn comment or reply. Load after reading the target post or parent comment. The author's own first comment belongs to `okhp3-linkedin-post`. |
 | `okhp3-linkedin-message` | Draft a LinkedIn DM or counter reply, or several related messages with a send order, calibrated by role tier and relationship temperature. Not for connection notes, comments, or posts. |
 | `okhp3-linkedin-dm-reconcile` | Reconcile email alerts with both directions of a LinkedIn DM, per person, opportunity and request. Read-only; use before deciding whether a response remains due. |
-| `okhp3-linkedin-browser-ops` | Execute an already-approved LinkedIn send, comment, reply, connection request, or field edit in a browser pane and verify it. Mechanics only; never drafts. |
+| `okhp3-linkedin-browser-ops` | Handle scoped approved LinkedIn browser actions and verify results. Connection invitations are owner-operated via the network-plan checklist. Mechanics only; never drafts. |
 | `okhp3-linkedin-carousel` | Plan and locally render a companion LinkedIn document carousel (PDF) from a JSON spec after the post exists. It never uploads. |
 | `okhp3-linkedin-publish-ops` | Schedule, reschedule, attach a document to, or post the first comment for an already-approved LinkedIn post. The family's only acting package: handoff by default, per-action approval, page-level verification. |
 | `okhp3-facebook-post` | Draft a Facebook profile, Page, group, or event post after the destination and audience are explicit. |
