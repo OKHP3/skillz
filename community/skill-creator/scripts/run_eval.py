@@ -8,6 +8,7 @@ for a set of queries. Outputs results as JSON.
 import argparse
 import json
 import os
+import re
 import select
 import subprocess
 import sys
@@ -32,6 +33,15 @@ def find_project_root() -> Path:
     return current
 
 
+def _validate_skill_name(skill_name: str) -> None:
+    if (
+        not isinstance(skill_name, str)
+        or len(skill_name) > 64
+        or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", skill_name)
+    ):
+        raise ValueError("Skill name must use 1 to 64 lowercase letters or digits with single hyphens between segments.")
+
+
 def run_single_query(
     query: str,
     skill_name: str,
@@ -48,6 +58,7 @@ def run_single_query(
     stream events (content_block_start) rather than waiting for the
     full assistant message, which only arrives after tool execution.
     """
+    _validate_skill_name(skill_name)
     unique_id = uuid.uuid4().hex[:8]
     clean_name = f"{skill_name}-skill-{unique_id}"
     project_commands_dir = Path(project_root) / ".claude" / "commands"
@@ -199,6 +210,7 @@ def run_eval(
     model: str | None = None,
 ) -> dict:
     """Run the full eval set and return results."""
+    _validate_skill_name(skill_name)
     results = []
 
     with ProcessPoolExecutor(max_workers=num_workers) as executor:

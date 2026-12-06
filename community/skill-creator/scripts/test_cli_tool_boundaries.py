@@ -1,6 +1,7 @@
 """Check that the optimization subprocesses expose only the tools they need."""
 
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,8 +14,8 @@ from scripts import improve_description, run_eval
 class ClaudeToolBoundaryTests(unittest.TestCase):
     def test_trigger_eval_keeps_skill_invocation_without_other_tools(self):
         with tempfile.TemporaryDirectory() as project_root:
-            skill_name = "sample"
-            command_name = "sample-skill-cafefeed"
+            skill_name = "sample-2"
+            command_name = "sample-2-skill-cafefeed"
             events = [
                 {"type": "stream_event", "event": {"type": "content_block_start",
                  "content_block": {"type": "tool_use", "name": "Skill"}}},
@@ -49,6 +50,28 @@ class ClaudeToolBoundaryTests(unittest.TestCase):
             self.assertFalse((Path(project_root) / ".claude" / "commands" / f"{command_name}.md").exists())
             process.kill.assert_called_once()
             process.wait.assert_called_once()
+
+    def test_trigger_rejects_invalid_name_before_creating_command(self):
+        with tempfile.TemporaryDirectory() as project_root:
+            with patch.object(run_eval.subprocess, "Popen") as launch:
+                with self.assertRaisesRegex(ValueError, "Skill name must use"):
+                    run_eval.run_single_query("Example query", "Example Skill", "Description", 5, project_root)
+
+            self.assertFalse((Path(project_root) / ".claude").exists())
+            launch.assert_not_called()
+
+    def test_eval_cli_rejects_invalid_name_before_starting_workers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            fixture = Path(temp_dir)
+            (fixture / "SKILL.md").write_text("---\nname: Example Skill\ndescription: Example\n---\n")
+            eval_set = fixture / "evals.json"
+            eval_set.write_text(json.dumps([{"query": "Example query", "should_trigger": True}]))
+            args = ["run_eval", "--eval-set", str(eval_set), "--skill-path", str(fixture)]
+            with patch.object(sys, "argv", args), patch.object(run_eval, "ProcessPoolExecutor") as workers:
+                with self.assertRaisesRegex(ValueError, "Skill name must use"):
+                    run_eval.main()
+
+            workers.assert_not_called()
 
     def test_description_improvement_has_no_tools_or_prompts(self):
         response = SimpleNamespace(returncode=0, stdout="Improved description", stderr="")
