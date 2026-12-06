@@ -30,7 +30,7 @@ _CLAUDE_EVAL_ENV = frozenset({
     "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
     "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "SSL_CERT_DIR", "DO_NOT_TRACK",
     "DISABLE_TELEMETRY", "DISABLE_ERROR_REPORTING",
-    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB",
 })
 
 _AWS_AUTH_ENV = {"AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"}
@@ -43,10 +43,13 @@ def claude_eval_environment() -> dict[str, str]:
         os.environ.get("CLAUDE_CODE_USE_BEDROCK") == "1"
         or os.environ.get("CLAUDE_CODE_USE_MANTLE") == "1"
     )
-    if uses_bedrock or os.environ.get("CLAUDE_CODE_USE_ANTHROPIC_AWS") == "1":
+    uses_claude_aws = os.environ.get("CLAUDE_CODE_USE_ANTHROPIC_AWS") == "1"
+    if uses_bedrock or uses_claude_aws:
         allowed_names = allowed_names | _AWS_AUTH_ENV
     if uses_bedrock:
         allowed_names = allowed_names | {"AWS_BEARER_TOKEN_BEDROCK"}
+    elif uses_claude_aws:
+        allowed_names = allowed_names | {"ANTHROPIC_AWS_API_KEY"}
 
     return {
         name: os.environ[name]
