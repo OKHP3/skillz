@@ -33,13 +33,25 @@ _CLAUDE_EVAL_ENV = frozenset({
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
 })
 
+_AWS_AUTH_ENV = {"AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"}
+
 
 def claude_eval_environment() -> dict[str, str]:
     """Pass only settings relevant to an evaluation subprocess."""
+    allowed_names = _CLAUDE_EVAL_ENV
+    uses_bedrock = (
+        os.environ.get("CLAUDE_CODE_USE_BEDROCK") == "1"
+        or os.environ.get("CLAUDE_CODE_USE_MANTLE") == "1"
+    )
+    if uses_bedrock or os.environ.get("CLAUDE_CODE_USE_ANTHROPIC_AWS") == "1":
+        allowed_names = allowed_names | _AWS_AUTH_ENV
+    if uses_bedrock:
+        allowed_names = allowed_names | {"AWS_BEARER_TOKEN_BEDROCK"}
+
     return {
         name: os.environ[name]
         for name in os.environ
-        if name in _CLAUDE_EVAL_ENV or name.startswith("LC_")
+        if name in allowed_names or name.startswith("LC_")
     }
 
 

@@ -36,11 +36,18 @@ UNRELATED = {
     "CLAUDECODE": "1",
 }
 
+AWS_AUTH_SETTINGS = {
+    "AWS_ACCESS_KEY_ID": "fixture-aws-access-key-id",
+    "AWS_SECRET_ACCESS_KEY": "fixture-aws-secret-access-key",
+    "AWS_SESSION_TOKEN": "fixture-aws-session-token",
+    "AWS_BEARER_TOKEN_BEDROCK": "fixture-bedrock-bearer-token",
+}
+
 
 class ClaudeEvalEnvironmentTests(unittest.TestCase):
     def test_description_subprocess_uses_scoped_environment(self):
         response = CompletedProcess([], 0, stdout="Example description", stderr="")
-        with patch.dict(os.environ, CLAUDE_SETTINGS | UNRELATED, clear=True):
+        with patch.dict(os.environ, CLAUDE_SETTINGS | UNRELATED | AWS_AUTH_SETTINGS, clear=True):
             with patch.object(improve_description.subprocess, "run", return_value=response) as launch:
                 actual = improve_description._call_claude("Example prompt", "example-model")
             self.assertEqual(UNRELATED["GITHUB_TOKEN"], os.environ["GITHUB_TOKEN"])
@@ -48,6 +55,15 @@ class ClaudeEvalEnvironmentTests(unittest.TestCase):
         self.assertEqual("Example description", actual)
         self.assertEqual(CLAUDE_SETTINGS, launch.call_args.kwargs["env"])
         self.assertEqual("Example prompt", launch.call_args.kwargs["input"])
+
+    def test_description_subprocess_retains_explicit_bedrock_authentication(self):
+        bedrock_settings = {"PATH": "/fixture/bin", "CLAUDE_CODE_USE_BEDROCK": "1"} | AWS_AUTH_SETTINGS
+        response = CompletedProcess([], 0, stdout="Example description", stderr="")
+        with patch.dict(os.environ, bedrock_settings | UNRELATED, clear=True):
+            with patch.object(improve_description.subprocess, "run", return_value=response) as launch:
+                improve_description._call_claude("Example prompt", "example-model")
+
+        self.assertEqual(bedrock_settings, launch.call_args.kwargs["env"])
 
     def test_trigger_subprocess_uses_scoped_environment_and_removes_fixture(self):
         process = Mock()
