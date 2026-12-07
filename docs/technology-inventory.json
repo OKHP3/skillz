@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-23",
+  "checked_at": "2026-12-07",
   "discovery": {
     "excluded_archives": [
       "docs/archive/root-scaffold/package-lock.json",
@@ -13,38 +13,38 @@
       ".agents/skills/okhp3-handoff-packaging/package.json": "12464153c950e88e236afe3d619dbd127b190fb4d4451ac2623cf533ca81e3d6",
       ".agents/skills/okhp3-process-gap-analysis/package.json": "9f4b739bfd8e03ed17b627752189cf93db834ac1426deadfd25e1f98ec55b000",
       ".agents/skills/okhp3-process-intake-and-scope/package.json": "a1cc8cad300d4ae6ff6aa2e5209c9ff167b554a30e1792bfa8155e4edfc51e30",
-      ".github/node-version": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33",
-      ".github/python-version": "7651ce7dab58e5733ba35597459414699ca339dde25a68aac3d8a89a0c89e5c6",
+      ".github/node-version": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4",
+      ".github/python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
       ".github/scripts/refresh_technology_inventory.py": "009a6f054ace396f525984880671d54a2c82c3bf019b3236c1e1f92e9375fe29",
-      ".github/scripts/requirements.txt": "952f691b62f47f0c9a3807bd6093329f539e6bd713eb5b9f381e2e3d19604357",
-      ".github/workflows/deploy-pages.yml": "7ce57f6c16ed1e1e7fc0a404b28f40d53f298e6cf274749a99f19c106748ec24",
+      ".github/scripts/requirements.txt": "37adc18782844ff05ef19da56113d778dc8d6fd9fff269fa3571da57f614f195",
+      ".github/workflows/deploy-pages.yml": "61e36f92739ae0c28329cb96913a34a6a9d259c22cc6aee04f67cc7f81fe4b11",
       ".github/workflows/publish-health-check.yml": "4100ea89a03530ed94cdb71044c975a06dbb26975fbedbd2b95898ab01b1ad01",
       ".github/workflows/refresh-technology-inventory.yml": "1ce0d7b222aec678de771f9d45c7eac9c7855af4f857fafcac069fe173a060b7",
-      ".github/workflows/release-validation.yml": "aa74e1211f7086c952f9bed5ded372486fc0668b02c0d498c24017f7573c76e9",
-      ".github/workflows/skill-security.yml": "7d33d5bfb63c79cd5a34410699b469bc68c91657faa2dfbf9699d2a427a501da",
+      ".github/workflows/release-validation.yml": "b8d743d6a3fbf886be33634b803b7d74833d5140fc93e16ee025fdc892457fb9",
+      ".github/workflows/skill-security.yml": "256ce66f40ec92d3f4a53539ce8e3456ca527af987f238ff2bfd77d103e9e652",
       ".github/workflows/technology-validation.yml": "57079efb093b331646e833db6f89abc358bfcc403030e1d9a3a484ee1fad0f31",
       ".github/workflows/test-landing-dispatch.yml": "b9c5e3fb0e277ee165a2618a8fc95fb5e7c80862cd70e21add8e6f8883aea02a",
       ".github/workflows/verify-skill-landing.yml": "b823e201355baec1158db19dc196219183a7c03a368f501b98ab8c9af56679ee",
       ".github/workflows/workflow-lint.yml": "d0bf0648f65fb073c5aefa8d629181568861da671e714c5cdd6c0f25afb35955",
       ".replit": "d139dea1df2bee0fc1922aa3415ee4ccdcc577d85c1196053343661cda7f677d",
       "artifacts/api-server/package.json": "0ce109eb9a6331cce4c84666420a514ff548dbc451ef44aa141f04dc74cf0a95",
-      "artifacts/forge-review-desk/package.json": "4010aaf11fe0bc16527018114fb176b9e0fd730c974beb338fe3a537157ecdfa",
-      "artifacts/forge/package.json": "2e19e852c5288415110e9a225a6bee7466b62283c1c57a5544bfa72fa920d173",
-      "artifacts/mockup-sandbox/package.json": "e839f718a9f1d5ca696a65583d2aa0cd90f4bf4ad4a68f6675b8f52ac9492f58",
+      "artifacts/forge-review-desk/package.json": "277bd6d3147f3aad59b0af494b9befd3f2b795a2df26aaba705fc6287a109550",
+      "artifacts/forge/package.json": "57f40b893a618c23c14f4889a4335d25b658b9d97c32af10f7159113b6028d58",
+      "artifacts/mockup-sandbox/package.json": "b5a931700351d057df1aa1c7f96ba32f63b9e46707cbab5326b4aadb864480fc",
       "community/mcp-builder/scripts/connections.py": "63f9f7eb68a5bf89ad69bb73e96e9ddcf26c71cd931a236fc0696befda2a0e6f",
       "community/mcp-builder/scripts/evaluation.py": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7",
-      "community/mcp-builder/scripts/requirements.txt": "ea3bcd8c8d343938754bbec72080261ebd00208d905839092efb68beed3bd58e",
-      "community/skill-creator/requirements.txt": "1fa566893dc304c29409c15cbd757b209c46d62617dc02e72ce0ab36fc4fecdb",
+      "community/mcp-builder/scripts/requirements.txt": "a39ed4dda9d59fbfc92df786375c73a05d789124d086bee0b11143f6662f055b",
+      "community/skill-creator/requirements.txt": "ad12b6ad6aea702ec2f425ba46d1dfdeabbb36ad5072deb5b1ca2ed839215e77",
       "community/skill-creator/scripts/quick_validate.py": "67cf5703402013936c8fb75ad6a1afecd8841d45cc5e606b634eb05825fde365",
       "community/sql-server-table-reconciliation/scripts/reconcile.py": "7ec5d08f5a8d7a31f8aef85ff7909587dd9e4786b04e1664815d15b3323c02ab",
       "lib/api-client-react/package.json": "ae70f97a12d1f7e7cbb291b5ffd1d6893f0d7a0ff7721a21e615d47bccfad789",
-      "lib/api-spec/package.json": "ceb13d7bba34db7cc16e36d5a823272ebdc1e75b1b8c19d8ecfd2be973c187a7",
+      "lib/api-spec/package.json": "29ffc130f81b27fb2ac8464b4de7ad1a278f43219ebd7cb8ff3c9ebf6b76ac34",
       "lib/api-zod/package.json": "07009861b2ba8decccb4e9d78d743cb7273bd91915231b5eb1463b296efca13e",
       "lib/db/package.json": "b3a3034936a6c5251cf1d8d9bdbde1471580db520456dd2af27a8f42208fd2c5",
       "mermaid/okhp3-mermaid-publish/package.json": "af949b36dbca935ca931b11e308999362f46657360c9efb03a54a13de234afa3",
-      "package.json": "f0f854258baf204673fc3606425d177f81b83518bab9df65a2a05e1413df0ec3",
-      "pnpm-lock.yaml": "d39635f613bc89e87f7ff979e2e64d211b5b6ca7786ca2c2a899874cb9675fd5",
-      "pnpm-workspace.yaml": "49d78cebd656fa87915dfb115fe01e915d788f52fcfcc0da3b68018c53f9774f",
+      "package.json": "61c440a7d6c516f976d5e90df64406855d0b1156166a7f6563e69f275895c207",
+      "pnpm-lock.yaml": "0d50e16cd1d7084e74ede78f891cc5d21574ec4c6be892bd85dbb086d43e76f5",
+      "pnpm-workspace.yaml": "6e7bcdc33073b1ea1a5fc895c5d933fdd96dc9f55f90f9e795418c3bc4453814",
       "process-capture/okhp3-as-is-process-capture/package.json": "84b42ed6871f94e0fcacbdbf7b65b30f53938128c8ec5971ff3b45b8e7d7639d",
       "process-capture/okhp3-decision-model-authoring/package.json": "aecc684d620ce48a039011eb27e3293912b4e66b4f4ef8822b9fcfc71e3dab02",
       "process-capture/okhp3-elicitation-interviews/package.json": "8d71d9477a384b95dc42b90576864438a74e7eeb1190e882df967c04bd6e3817",
@@ -81,7 +81,7 @@
         "requirement": "workspace:*"
       }
     ],
-    "lock_entries": 491,
+    "lock_entries": 516,
     "manifests": [
       ".agents/skills/okhp3-as-is-process-capture/package.json",
       ".agents/skills/okhp3-decision-model-authoring/package.json",
@@ -206,7 +206,7 @@
         "declarations": [
           {
             "path": ".github/workflows/skill-security.yml",
-            "requirement": "37930b1c2abaa49bbe596cd826c3c89aef350131"
+            "requirement": "9000827ccba6bdab643e8b6fd33ac0654aef8333"
           }
         ],
         "ecosystem": "github",
@@ -229,6 +229,10 @@
           {
             "path": ".github/workflows/refresh-technology-inventory.yml",
             "requirement": "949feb2413d6458794dcd2491c4babbbce0c15c1"
+          },
+          {
+            "path": ".github/workflows/release-validation.yml",
+            "requirement": "820762786026740c76f36085b0efc47a31fe5020"
           },
           {
             "path": ".github/workflows/release-validation.yml",
@@ -277,6 +281,10 @@
           {
             "path": ".github/workflows/publish-health-check.yml",
             "requirement": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+          },
+          {
+            "path": ".github/workflows/release-validation.yml",
+            "requirement": "ea165f8d65b6e75b540449e92b4886f43607fa02"
           },
           {
             "path": ".github/workflows/skill-security.yml",
@@ -582,16 +590,16 @@
         "declarations": [
           {
             "path": "artifacts/forge-review-desk/package.json",
-            "requirement": "^5.9.2"
+            "requirement": "^7.0.6"
           },
           {
             "path": "artifacts/mockup-sandbox/package.json",
-            "requirement": "^5.9.2"
+            "requirement": "^7.0.6"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "5.9.2"
+          "7.0.6"
         ],
         "name": "@hookform/resolvers",
         "roles": [
@@ -717,7 +725,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/angular",
         "roles": [
@@ -728,7 +736,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/axios",
         "roles": [
@@ -739,7 +747,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/core",
         "roles": [
@@ -750,7 +758,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/effect",
         "roles": [
@@ -761,7 +769,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/fetch",
         "roles": [
@@ -772,7 +780,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/hono",
         "roles": [
@@ -783,7 +791,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/mcp",
         "roles": [
@@ -794,7 +802,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/mock",
         "roles": [
@@ -805,7 +813,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/pinia-colada",
         "roles": [
@@ -816,7 +824,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/query",
         "roles": [
@@ -827,7 +835,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/solid-start",
         "roles": [
@@ -838,7 +846,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/swr",
         "roles": [
@@ -849,7 +857,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/valibot",
         "roles": [
@@ -860,9 +868,218 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "@orval/zod",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-android-arm-eabi": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-android-arm-eabi",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-android-arm64": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-android-arm64",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-darwin-arm64": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-darwin-arm64",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-darwin-x64": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-darwin-x64",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-freebsd-x64": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-freebsd-x64",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-arm-gnueabihf": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-arm-gnueabihf",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-arm-musleabihf": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-arm-musleabihf",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-arm64-gnu": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-arm64-gnu",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-arm64-musl": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-arm64-musl",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-ppc64-gnu": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-ppc64-gnu",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-riscv64-gnu": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-riscv64-gnu",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-riscv64-musl": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-riscv64-musl",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-s390x-gnu": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-s390x-gnu",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-x64-gnu": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-x64-gnu",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-linux-x64-musl": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-linux-x64-musl",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-openharmony-arm64": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-openharmony-arm64",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-win32-arm64-msvc": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-win32-arm64-msvc",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-win32-ia32-msvc": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-win32-ia32-msvc",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@oxc-parser/binding-win32-x64-msvc": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "@oxc-parser/binding-win32-x64-msvc",
         "roles": [
           "lock graph"
         ]
@@ -871,7 +1088,8 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "0.156.0"
+          "0.156.0",
+          "0.159.0"
         ],
         "name": "@oxc-project/types",
         "roles": [
@@ -1759,7 +1977,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "2.12.0"
+          "2.15.0"
         ],
         "name": "@reduxjs/toolkit",
         "roles": [
@@ -2061,7 +2279,7 @@
         "ecosystem": "npm",
         "locked": [
           "0.16.4",
-          "0.18.0"
+          "0.19.0"
         ],
         "name": "@scalar/helpers",
         "roles": [
@@ -2073,7 +2291,7 @@
         "ecosystem": "npm",
         "locked": [
           "0.16.1",
-          "0.19.1"
+          "0.22.0"
         ],
         "name": "@scalar/json-magic",
         "roles": [
@@ -2084,7 +2302,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "0.1.20"
+          "0.1.24"
         ],
         "name": "@scalar/json-schema-validator",
         "roles": [
@@ -2095,7 +2313,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "0.29.22"
+          "0.29.27"
         ],
         "name": "@scalar/openapi-parser",
         "roles": [
@@ -2106,8 +2324,8 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "0.9.8",
-          "0.9.9"
+          "0.9.10",
+          "0.9.8"
         ],
         "name": "@scalar/openapi-types",
         "roles": [
@@ -2118,7 +2336,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "0.4.9"
+          "0.5.1"
         ],
         "name": "@scalar/openapi-upgrader",
         "roles": [
@@ -2129,7 +2347,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "0.1.20"
+          "0.1.25"
         ],
         "name": "@scalar/openapi-validator",
         "roles": [
@@ -2140,7 +2358,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "0.28.1"
+          "0.32.0"
         ],
         "name": "@scalar/types",
         "roles": [
@@ -2282,7 +2500,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "5.107.1"
+          "5.108.3"
         ],
         "name": "@tanstack/query-core",
         "roles": [
@@ -2293,20 +2511,20 @@
         "declarations": [
           {
             "path": "artifacts/forge-review-desk/package.json",
-            "requirement": "^5.107.1"
+            "requirement": "^5.108.3"
           },
           {
             "path": "lib/api-client-react/package.json",
-            "requirement": "^5.107.1"
+            "requirement": "^5.108.3"
           },
           {
             "path": "pnpm-workspace.yaml",
-            "requirement": "^5.107.1"
+            "requirement": "^5.108.3"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "5.107.1"
+          "5.108.3"
         ],
         "name": "@tanstack/react-query",
         "roles": [
@@ -2463,7 +2681,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.1.8"
+          "3.2.0"
         ],
         "name": "@types/d3-shape",
         "roles": [
@@ -2499,6 +2717,17 @@
           "4.0.2"
         ],
         "name": "@types/deep-eql",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:@types/esrecurse": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "4.3.1"
+        ],
+        "name": "@types/esrecurse",
         "roles": [
           "lock graph"
         ]
@@ -2981,7 +3210,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "5.1.0"
+          "5.1.1"
         ],
         "name": "@vitest/mocker",
         "roles": [
@@ -2992,7 +3221,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "5.1.0"
+          "5.1.1"
         ],
         "name": "@vitest/spy",
         "roles": [
@@ -3168,12 +3397,13 @@
         "declarations": [
           {
             "path": "artifacts/mockup-sandbox/package.json",
-            "requirement": "^5.0.0"
+            "requirement": "^6.0.0"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "5.0.0"
+          "5.0.0",
+          "6.0.0"
         ],
         "name": "chokidar",
         "roles": [
@@ -3404,7 +3634,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.2.4"
+          "3.2.5"
         ],
         "name": "d3-array",
         "roles": [
@@ -3415,7 +3645,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.1.0"
+          "3.1.1"
         ],
         "name": "d3-color",
         "roles": [
@@ -3426,7 +3656,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.0.1"
+          "3.0.2"
         ],
         "name": "d3-ease",
         "roles": [
@@ -3437,7 +3667,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.1.2"
+          "3.1.3"
         ],
         "name": "d3-format",
         "roles": [
@@ -3448,7 +3678,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.0.1"
+          "3.0.2"
         ],
         "name": "d3-interpolate",
         "roles": [
@@ -3459,7 +3689,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.1.0"
+          "3.1.1"
         ],
         "name": "d3-path",
         "roles": [
@@ -3470,7 +3700,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "4.0.2"
+          "4.0.3"
         ],
         "name": "d3-scale",
         "roles": [
@@ -3481,7 +3711,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.2.0"
+          "3.2.1"
         ],
         "name": "d3-shape",
         "roles": [
@@ -3492,7 +3722,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.1.0"
+          "3.1.1"
         ],
         "name": "d3-time",
         "roles": [
@@ -3503,7 +3733,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "4.1.0"
+          "4.1.1"
         ],
         "name": "d3-time-format",
         "roles": [
@@ -3514,7 +3744,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "3.0.1"
+          "3.0.2"
         ],
         "name": "d3-timer",
         "roles": [
@@ -3814,7 +4044,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "1.52.0"
+          "1.53.2"
         ],
         "name": "es-toolkit",
         "roles": [
@@ -3867,6 +4097,39 @@
           "1.0.3"
         ],
         "name": "escape-html",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:eslint-scope": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "9.1.2"
+        ],
+        "name": "eslint-scope",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:esrecurse": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "4.3.0"
+        ],
+        "name": "esrecurse",
+        "roles": [
+          "lock graph"
+        ]
+      },
+      "npm:estraverse": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "5.3.0"
+        ],
+        "name": "estraverse",
         "roles": [
           "lock graph"
         ]
@@ -4085,20 +4348,20 @@
         "declarations": [
           {
             "path": "artifacts/forge-review-desk/package.json",
-            "requirement": "^13.4.1"
+            "requirement": "^14.14.0"
           },
           {
             "path": "artifacts/mockup-sandbox/package.json",
-            "requirement": "^13.4.1"
+            "requirement": "^14.14.0"
           },
           {
             "path": "pnpm-workspace.yaml",
-            "requirement": "^13.4.1"
+            "requirement": "^14.14.0"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "13.4.1"
+          "14.14.0"
         ],
         "name": "framer-motion",
         "roles": [
@@ -4337,7 +4600,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "11.1.18"
+          "11.2.10"
         ],
         "name": "immer",
         "roles": [
@@ -4589,24 +4852,24 @@
         "declarations": [
           {
             "path": "artifacts/forge-review-desk/package.json",
-            "requirement": "^1.72.0"
+            "requirement": "^1.77.0"
           },
           {
             "path": "artifacts/forge/package.json",
-            "requirement": "^1.72.0"
+            "requirement": "^1.77.0"
           },
           {
             "path": "artifacts/mockup-sandbox/package.json",
-            "requirement": "^1.72.0"
+            "requirement": "^1.77.0"
           },
           {
             "path": "pnpm-workspace.yaml",
-            "requirement": "^1.72.0"
+            "requirement": "^1.77.0"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "1.72.0"
+          "1.77.0"
         ],
         "name": "lucide-react",
         "roles": [
@@ -4730,7 +4993,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "13.4.1"
+          "14.14.0"
         ],
         "name": "motion-dom",
         "roles": [
@@ -4741,7 +5004,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "13.3.0"
+          "14.7.0"
         ],
         "name": "motion-utils",
         "roles": [
@@ -4764,7 +5027,7 @@
         "ecosystem": "npm",
         "locked": [
           "3.3.20",
-          "5.1.16"
+          "6.0.2"
         ],
         "name": "nanoid",
         "roles": [
@@ -4893,16 +5156,27 @@
         "declarations": [
           {
             "path": "lib/api-spec/package.json",
-            "requirement": "^8.47.0"
+            "requirement": "^8.49.0"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "8.47.0"
+          "8.49.0"
         ],
         "name": "orval",
         "roles": [
           "direct",
+          "lock graph"
+        ]
+      },
+      "npm:oxc-parser": {
+        "declarations": [],
+        "ecosystem": "npm",
+        "locked": [
+          "0.159.0"
+        ],
+        "name": "oxc-parser",
+        "roles": [
           "lock graph"
         ]
       },
@@ -5157,16 +5431,16 @@
         "declarations": [
           {
             "path": "artifacts/forge-review-desk/package.json",
-            "requirement": "^1.65.0"
+            "requirement": "^1.65.1"
           },
           {
             "path": "artifacts/forge/package.json",
-            "requirement": "^1.65.0"
+            "requirement": "^1.65.1"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "1.65.0"
+          "1.65.1"
         ],
         "name": "playwright",
         "roles": [
@@ -5178,7 +5452,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "1.65.0"
+          "1.65.1"
         ],
         "name": "playwright-core",
         "roles": [
@@ -5189,7 +5463,7 @@
         "declarations": [
           {
             "path": "package.json",
-            "requirement": "pnpm@10.34.7"
+            "requirement": "pnpm@10.34.9"
           }
         ],
         "ecosystem": "npm",
@@ -5530,7 +5804,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "9.3.0"
+          "9.3.1"
         ],
         "name": "react-redux",
         "roles": [
@@ -5563,16 +5837,16 @@
         "declarations": [
           {
             "path": "artifacts/forge-review-desk/package.json",
-            "requirement": "^4.22.0"
+            "requirement": "^4.24.1"
           },
           {
             "path": "artifacts/mockup-sandbox/package.json",
-            "requirement": "^4.22.0"
+            "requirement": "^4.24.1"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "4.22.0"
+          "4.24.1"
         ],
         "name": "react-resizable-panels",
         "roles": [
@@ -5584,7 +5858,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "7.18.5"
+          "7.18.6"
         ],
         "name": "react-router",
         "roles": [
@@ -5595,12 +5869,12 @@
         "declarations": [
           {
             "path": "artifacts/forge/package.json",
-            "requirement": "^7.18.5"
+            "requirement": "^7.18.6"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "7.18.5"
+          "7.18.6"
         ],
         "name": "react-router-dom",
         "roles": [
@@ -5645,16 +5919,16 @@
         "declarations": [
           {
             "path": "artifacts/forge-review-desk/package.json",
-            "requirement": "^3.10.1"
+            "requirement": "^3.11.0"
           },
           {
             "path": "artifacts/mockup-sandbox/package.json",
-            "requirement": "^3.10.1"
+            "requirement": "^3.11.0"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "3.10.1"
+          "3.11.0"
         ],
         "name": "recharts",
         "roles": [
@@ -6062,20 +6336,20 @@
         "declarations": [
           {
             "path": "artifacts/forge-review-desk/package.json",
-            "requirement": "^3.7.0"
+            "requirement": "^3.7.1"
           },
           {
             "path": "artifacts/mockup-sandbox/package.json",
-            "requirement": "^3.7.0"
+            "requirement": "^3.7.1"
           },
           {
             "path": "pnpm-workspace.yaml",
-            "requirement": "^3.7.0"
+            "requirement": "^3.7.1"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "3.7.0"
+          "3.7.1"
         ],
         "name": "tailwind-merge",
         "roles": [
@@ -6170,7 +6444,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "6.2.3"
+          "6.2.4"
         ],
         "name": "tinybench",
         "roles": [
@@ -6311,7 +6585,6 @@
         ],
         "ecosystem": "npm",
         "locked": [
-          "6.0.3",
           "7.0.2"
         ],
         "name": "typescript",
@@ -6325,7 +6598,7 @@
         "ecosystem": "npm",
         "locked": [
           "7.30.1",
-          "8.12.3"
+          "8.13.1"
         ],
         "name": "undici",
         "roles": [
@@ -6445,7 +6718,7 @@
         "declarations": [],
         "ecosystem": "npm",
         "locked": [
-          "37.3.6"
+          "37.4.1"
         ],
         "name": "victory-vendor",
         "roles": [
@@ -6486,12 +6759,12 @@
         "declarations": [
           {
             "path": "artifacts/forge/package.json",
-            "requirement": "^5.1.0"
+            "requirement": "^5.1.1"
           }
         ],
         "ecosystem": "npm",
         "locked": [
-          "5.1.0"
+          "5.1.1"
         ],
         "name": "vitest",
         "roles": [
@@ -6629,11 +6902,11 @@
           },
           {
             "path": ".github/scripts/requirements.txt",
-            "requirement": "==6.0.3"
+            "requirement": "==6.0.4"
           },
           {
             "path": "community/skill-creator/requirements.txt",
-            "requirement": ">=6.0.3"
+            "requirement": ">=6.0.4"
           },
           {
             "path": "community/skill-creator/scripts/quick_validate.py",
@@ -6660,7 +6933,7 @@
           },
           {
             "path": "community/mcp-builder/scripts/requirements.txt",
-            "requirement": ">=1.6.0"
+            "requirement": ">=2.12.0"
           }
         ],
         "ecosystem": "pypi",
@@ -6675,7 +6948,7 @@
         "declarations": [
           {
             "path": "community/mcp-builder/scripts/requirements.txt",
-            "requirement": "<3.0,>=2.10.0"
+            "requirement": "<3.0,>=2.16.2"
           }
         ],
         "ecosystem": "pypi",
@@ -6754,20 +7027,18 @@
     }
   },
   "proposed_runtime_updates": {
-    ".github/node-version": "24.22.3",
-    ".github/python-version": "3.14.10",
-    "package.json#packageManager": "pnpm@10.34.9"
+    ".github/node-version": "24.23.0"
   },
   "runtimes": {
     "Node.js": {
-      "current": "24.22.1",
-      "latest": "26.13.1",
-      "latest_lts": "26.13.1",
+      "current": "24.22.3",
+      "latest": "26.14.0",
+      "latest_lts": "26.14.0",
       "source": "https://nodejs.org/dist/index.json",
-      "target": "24.22.3"
+      "target": "24.23.0"
     },
     "Python": {
-      "current": "3.14.9",
+      "current": "3.14.10",
       "latest": "3.15.2",
       "source": "https://www.python.org/downloads/",
       "target": "3.14.10"
@@ -7059,8 +7330,8 @@
     },
     "github:actions/setup-node": {
       "basis": "publisher latest stable GitHub release",
-      "latest": "7.1.0",
-      "source": "https://github.com/actions/setup-node/releases/tag/v7.1.0",
+      "latest": "7.2.0",
+      "source": "https://github.com/actions/setup-node/releases/tag/v7.2.0",
       "tags": {
         "v1": "f1f314fca9dfce2769ece7d933488f076716723e",
         "v1.0.0": "0d7d2ca66539aca4af6c5102e29a33757e2c2d2c",
@@ -7134,9 +7405,10 @@
         "v6.3.0": "53b83947a5a98c8d113130e565377fae1a50d02f",
         "v6.4.0": "48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e",
         "v6.5.0": "249970729cb0ef3589644e2896645e5dc5ba9c38",
-        "v7": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+        "v7": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
         "v7.0.0": "820762786026740c76f36085b0efc47a31fe5020",
-        "v7.1.0": "949feb2413d6458794dcd2491c4babbbce0c15c1"
+        "v7.1.0": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+        "v7.2.0": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
       }
     },
     "github:actions/setup-python": {
@@ -7532,7 +7804,7 @@
       "engines": {
         "node": "^22.18.0 || >=24.11.0"
       },
-      "latest": "8.0.6",
+      "latest": "8.1.5",
       "source": "https://registry.npmjs.org/%40babel%2Fcode-frame"
     },
     "npm:@babel/generator": {
@@ -7541,7 +7813,7 @@
       "engines": {
         "node": "^22.18.0 || >=24.11.0"
       },
-      "latest": "8.1.3",
+      "latest": "8.1.5",
       "source": "https://registry.npmjs.org/%40babel%2Fgenerator"
     },
     "npm:@babel/helper-globals": {
@@ -7550,7 +7822,7 @@
       "engines": {
         "node": "^22.18.0 || >=24.11.0"
       },
-      "latest": "8.0.6",
+      "latest": "8.1.5",
       "source": "https://registry.npmjs.org/%40babel%2Fhelper-globals"
     },
     "npm:@babel/helper-string-parser": {
@@ -7559,7 +7831,7 @@
       "engines": {
         "node": "^22.18.0 || >=24.11.0"
       },
-      "latest": "8.1.3",
+      "latest": "8.1.5",
       "source": "https://registry.npmjs.org/%40babel%2Fhelper-string-parser"
     },
     "npm:@babel/helper-validator-identifier": {
@@ -7568,7 +7840,7 @@
       "engines": {
         "node": "^22.18.0 || >=24.11.0"
       },
-      "latest": "8.0.6",
+      "latest": "8.1.5",
       "source": "https://registry.npmjs.org/%40babel%2Fhelper-validator-identifier"
     },
     "npm:@babel/parser": {
@@ -7577,7 +7849,7 @@
       "engines": {
         "node": "^22.18.0 || >=24.11.0"
       },
-      "latest": "8.1.3",
+      "latest": "8.1.5",
       "source": "https://registry.npmjs.org/%40babel%2Fparser"
     },
     "npm:@babel/template": {
@@ -7586,7 +7858,7 @@
       "engines": {
         "node": "^22.18.0 || >=24.11.0"
       },
-      "latest": "8.1.2",
+      "latest": "8.1.5",
       "source": "https://registry.npmjs.org/%40babel%2Ftemplate"
     },
     "npm:@babel/traverse": {
@@ -7595,7 +7867,7 @@
       "engines": {
         "node": "^22.18.0 || >=24.11.0"
       },
-      "latest": "8.1.3",
+      "latest": "8.1.5",
       "source": "https://registry.npmjs.org/%40babel%2Ftraverse"
     },
     "npm:@babel/types": {
@@ -7604,7 +7876,7 @@
       "engines": {
         "node": "^22.18.0 || >=24.11.0"
       },
-      "latest": "8.1.3",
+      "latest": "8.1.5",
       "source": "https://registry.npmjs.org/%40babel%2Ftypes"
     },
     "npm:@commander-js/extra-typings": {
@@ -7646,7 +7918,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "2.2.0",
+      "latest": "2.3.0",
       "source": "https://registry.npmjs.org/%40emnapi%2Fwasi-threads"
     },
     "npm:@esbuild/linux-x64": {
@@ -7690,7 +7962,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "7.0.8",
+      "latest": "7.0.12",
       "source": "https://registry.npmjs.org/%40hookform%2Fresolvers"
     },
     "npm:@jridgewell/gen-mapping": {
@@ -7779,105 +8051,276 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fangular"
     },
     "npm:@orval/axios": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Faxios"
     },
     "npm:@orval/core": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fcore"
     },
     "npm:@orval/effect": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Feffect"
     },
     "npm:@orval/fetch": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Ffetch"
     },
     "npm:@orval/hono": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fhono"
     },
     "npm:@orval/mcp": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fmcp"
     },
     "npm:@orval/mock": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fmock"
     },
     "npm:@orval/pinia-colada": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fpinia-colada"
     },
     "npm:@orval/query": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fquery"
     },
     "npm:@orval/solid-start": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fsolid-start"
     },
     "npm:@orval/swr": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fswr"
     },
     "npm:@orval/valibot": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fvalibot"
     },
     "npm:@orval/zod": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/%40orval%2Fzod"
+    },
+    "npm:@oxc-parser/binding-android-arm-eabi": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-android-arm-eabi"
+    },
+    "npm:@oxc-parser/binding-android-arm64": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-android-arm64"
+    },
+    "npm:@oxc-parser/binding-darwin-arm64": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-darwin-arm64"
+    },
+    "npm:@oxc-parser/binding-darwin-x64": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-darwin-x64"
+    },
+    "npm:@oxc-parser/binding-freebsd-x64": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-freebsd-x64"
+    },
+    "npm:@oxc-parser/binding-linux-arm-gnueabihf": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm-gnueabihf"
+    },
+    "npm:@oxc-parser/binding-linux-arm-musleabihf": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm-musleabihf"
+    },
+    "npm:@oxc-parser/binding-linux-arm64-gnu": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm64-gnu"
+    },
+    "npm:@oxc-parser/binding-linux-arm64-musl": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm64-musl"
+    },
+    "npm:@oxc-parser/binding-linux-ppc64-gnu": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-ppc64-gnu"
+    },
+    "npm:@oxc-parser/binding-linux-riscv64-gnu": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-riscv64-gnu"
+    },
+    "npm:@oxc-parser/binding-linux-riscv64-musl": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-riscv64-musl"
+    },
+    "npm:@oxc-parser/binding-linux-s390x-gnu": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-s390x-gnu"
+    },
+    "npm:@oxc-parser/binding-linux-x64-gnu": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-x64-gnu"
+    },
+    "npm:@oxc-parser/binding-linux-x64-musl": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-x64-musl"
+    },
+    "npm:@oxc-parser/binding-openharmony-arm64": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-openharmony-arm64"
+    },
+    "npm:@oxc-parser/binding-win32-arm64-msvc": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-win32-arm64-msvc"
+    },
+    "npm:@oxc-parser/binding-win32-ia32-msvc": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-win32-ia32-msvc"
+    },
+    "npm:@oxc-parser/binding-win32-x64-msvc": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-win32-x64-msvc"
     },
     "npm:@oxc-project/types": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "0.159.0",
+      "latest": "0.161.0",
       "source": "https://registry.npmjs.org/%40oxc-project%2Ftypes"
     },
     "npm:@pinojs/redact": {
@@ -7891,385 +8334,385 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.3",
+      "latest": "1.1.5",
       "source": "https://registry.npmjs.org/%40radix-ui%2Fnumber"
     },
     "npm:@radix-ui/primitive": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.0",
+      "latest": "1.2.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Fprimitive"
     },
     "npm:@radix-ui/react-accordion": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.3.1",
+      "latest": "1.3.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-accordion"
     },
     "npm:@radix-ui/react-alert-dialog": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-alert-dialog"
     },
     "npm:@radix-ui/react-arrow": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.17",
+      "latest": "1.1.19",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-arrow"
     },
     "npm:@radix-ui/react-aspect-ratio": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.0",
+      "latest": "1.2.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-aspect-ratio"
     },
     "npm:@radix-ui/react-avatar": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.3.1",
+      "latest": "1.3.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-avatar"
     },
     "npm:@radix-ui/react-checkbox": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.4.1",
+      "latest": "1.4.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-checkbox"
     },
     "npm:@radix-ui/react-collapsible": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-collapsible"
     },
     "npm:@radix-ui/react-collection": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.0",
+      "latest": "1.2.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-collection"
     },
     "npm:@radix-ui/react-compose-refs": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.5",
+      "latest": "1.1.6",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-compose-refs"
     },
     "npm:@radix-ui/react-context": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.3.0",
+      "latest": "1.3.1",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-context"
     },
     "npm:@radix-ui/react-context-menu": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "2.4.1",
+      "latest": "2.4.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-context-menu"
     },
     "npm:@radix-ui/react-dialog": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.3.1",
+      "latest": "1.3.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-dialog"
     },
     "npm:@radix-ui/react-direction": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-direction"
     },
     "npm:@radix-ui/react-dismissable-layer": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-dismissable-layer"
     },
     "npm:@radix-ui/react-dropdown-menu": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "2.2.1",
+      "latest": "2.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-dropdown-menu"
     },
     "npm:@radix-ui/react-focus-guards": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-focus-guards"
     },
     "npm:@radix-ui/react-focus-scope": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.3.1",
+      "latest": "1.3.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-focus-scope"
     },
     "npm:@radix-ui/react-hover-card": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-hover-card"
     },
     "npm:@radix-ui/react-id": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.4",
+      "latest": "1.1.5",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-id"
     },
     "npm:@radix-ui/react-label": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "2.1.17",
+      "latest": "2.1.19",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-label"
     },
     "npm:@radix-ui/react-menu": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "2.2.1",
+      "latest": "2.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-menu"
     },
     "npm:@radix-ui/react-menubar": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-menubar"
     },
     "npm:@radix-ui/react-navigation-menu": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.4.1",
+      "latest": "1.4.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-navigation-menu"
     },
     "npm:@radix-ui/react-popover": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.3.1",
+      "latest": "1.3.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-popover"
     },
     "npm:@radix-ui/react-popper": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.4.0",
+      "latest": "1.4.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-popper"
     },
     "npm:@radix-ui/react-portal": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.0",
+      "latest": "1.2.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-portal"
     },
     "npm:@radix-ui/react-presence": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.11",
+      "latest": "1.1.12",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-presence"
     },
     "npm:@radix-ui/react-primitive": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "2.2.0",
+      "latest": "2.2.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-primitive"
     },
     "npm:@radix-ui/react-progress": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-progress"
     },
     "npm:@radix-ui/react-radio-group": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.5.1",
+      "latest": "1.5.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-radio-group"
     },
     "npm:@radix-ui/react-roving-focus": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-roving-focus"
     },
     "npm:@radix-ui/react-scroll-area": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.4.0",
+      "latest": "1.4.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-scroll-area"
     },
     "npm:@radix-ui/react-select": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "2.4.1",
+      "latest": "2.4.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-select"
     },
     "npm:@radix-ui/react-separator": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.0",
+      "latest": "1.2.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-separator"
     },
     "npm:@radix-ui/react-slider": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.6.1",
+      "latest": "1.6.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-slider"
     },
     "npm:@radix-ui/react-slot": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.5.0",
+      "latest": "1.5.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-slot"
     },
     "npm:@radix-ui/react-switch": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.4.1",
+      "latest": "1.4.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-switch"
     },
     "npm:@radix-ui/react-tabs": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-tabs"
     },
     "npm:@radix-ui/react-toast": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.3.1",
+      "latest": "1.3.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-toast"
     },
     "npm:@radix-ui/react-toggle": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-toggle"
     },
     "npm:@radix-ui/react-toggle-group": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.1",
+      "latest": "1.2.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-toggle-group"
     },
     "npm:@radix-ui/react-tooltip": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.4.1",
+      "latest": "1.4.3",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-tooltip"
     },
     "npm:@radix-ui/react-use-callback-ref": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.5",
+      "latest": "1.1.6",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-use-callback-ref"
     },
     "npm:@radix-ui/react-use-controllable-state": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.3.0",
+      "latest": "1.3.2",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-use-controllable-state"
     },
     "npm:@radix-ui/react-use-effect-event": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "0.0.5",
+      "latest": "0.0.6",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-use-effect-event"
     },
     "npm:@radix-ui/react-use-is-hydrated": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "0.1.3",
+      "latest": "0.1.4",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-use-is-hydrated"
     },
     "npm:@radix-ui/react-use-layout-effect": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.4",
+      "latest": "1.1.5",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-use-layout-effect"
     },
     "npm:@radix-ui/react-use-previous": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.4",
+      "latest": "1.1.5",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-use-previous"
     },
     "npm:@radix-ui/react-use-rect": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.4",
+      "latest": "1.1.6",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-use-rect"
     },
     "npm:@radix-ui/react-use-size": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.5",
+      "latest": "1.1.6",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-use-size"
     },
     "npm:@radix-ui/react-visually-hidden": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.2.13",
+      "latest": "1.2.15",
       "source": "https://registry.npmjs.org/%40radix-ui%2Freact-visually-hidden"
     },
     "npm:@radix-ui/rect": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.1.3",
+      "latest": "1.1.5",
       "source": "https://registry.npmjs.org/%40radix-ui%2Frect"
     },
     "npm:@reduxjs/toolkit": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "2.15.0",
+      "latest": "2.16.0",
       "source": "https://registry.npmjs.org/%40reduxjs%2Ftoolkit"
     },
     "npm:@replit/connectors-sdk": {
@@ -8306,7 +8749,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-android-arm-eabi"
     },
     "npm:@rolldown/binding-android-arm64": {
@@ -8315,7 +8758,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-android-arm64"
     },
     "npm:@rolldown/binding-darwin-arm64": {
@@ -8324,7 +8767,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-darwin-arm64"
     },
     "npm:@rolldown/binding-darwin-x64": {
@@ -8333,7 +8776,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-darwin-x64"
     },
     "npm:@rolldown/binding-freebsd-x64": {
@@ -8342,7 +8785,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-freebsd-x64"
     },
     "npm:@rolldown/binding-linux-arm-gnueabihf": {
@@ -8351,7 +8794,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-linux-arm-gnueabihf"
     },
     "npm:@rolldown/binding-linux-arm64-gnu": {
@@ -8360,7 +8803,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-linux-arm64-gnu"
     },
     "npm:@rolldown/binding-linux-arm64-musl": {
@@ -8369,7 +8812,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-linux-arm64-musl"
     },
     "npm:@rolldown/binding-linux-ppc64-gnu": {
@@ -8378,7 +8821,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-linux-ppc64-gnu"
     },
     "npm:@rolldown/binding-linux-s390x-gnu": {
@@ -8387,7 +8830,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-linux-s390x-gnu"
     },
     "npm:@rolldown/binding-linux-x64-gnu": {
@@ -8396,7 +8839,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-linux-x64-gnu"
     },
     "npm:@rolldown/binding-linux-x64-musl": {
@@ -8405,7 +8848,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-linux-x64-musl"
     },
     "npm:@rolldown/binding-openharmony-arm64": {
@@ -8414,7 +8857,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-openharmony-arm64"
     },
     "npm:@rolldown/binding-wasm32-wasi": {
@@ -8423,7 +8866,7 @@
       "engines": {
         "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-wasm32-wasi"
     },
     "npm:@rolldown/binding-win32-arm64-msvc": {
@@ -8432,7 +8875,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-win32-arm64-msvc"
     },
     "npm:@rolldown/binding-win32-x64-msvc": {
@@ -8441,7 +8884,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/%40rolldown%2Fbinding-win32-x64-msvc"
     },
     "npm:@rolldown/pluginutils": {
@@ -8457,7 +8900,7 @@
       "engines": {
         "node": ">=22"
       },
-      "latest": "0.19.0",
+      "latest": "0.21.2",
       "source": "https://registry.npmjs.org/%40scalar%2Fhelpers"
     },
     "npm:@scalar/json-magic": {
@@ -8466,7 +8909,7 @@
       "engines": {
         "node": ">=22.19.0"
       },
-      "latest": "0.22.0",
+      "latest": "0.24.2",
       "source": "https://registry.npmjs.org/%40scalar%2Fjson-magic"
     },
     "npm:@scalar/json-schema-validator": {
@@ -8475,7 +8918,7 @@
       "engines": {
         "node": ">=22"
       },
-      "latest": "0.1.24",
+      "latest": "0.1.30",
       "source": "https://registry.npmjs.org/%40scalar%2Fjson-schema-validator"
     },
     "npm:@scalar/openapi-parser": {
@@ -8484,7 +8927,7 @@
       "engines": {
         "node": ">=22"
       },
-      "latest": "0.29.27",
+      "latest": "0.29.33",
       "source": "https://registry.npmjs.org/%40scalar%2Fopenapi-parser"
     },
     "npm:@scalar/openapi-types": {
@@ -8502,7 +8945,7 @@
       "engines": {
         "node": ">=22"
       },
-      "latest": "0.5.1",
+      "latest": "0.5.6",
       "source": "https://registry.npmjs.org/%40scalar%2Fopenapi-upgrader"
     },
     "npm:@scalar/openapi-validator": {
@@ -8511,7 +8954,7 @@
       "engines": {
         "node": ">=22"
       },
-      "latest": "0.1.25",
+      "latest": "0.1.31",
       "source": "https://registry.npmjs.org/%40scalar%2Fopenapi-validator"
     },
     "npm:@scalar/types": {
@@ -8520,7 +8963,7 @@
       "engines": {
         "node": ">=22"
       },
-      "latest": "0.32.0",
+      "latest": "0.35.0",
       "source": "https://registry.npmjs.org/%40scalar%2Ftypes"
     },
     "npm:@sec-ant/readable-stream": {
@@ -8605,14 +9048,14 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "5.108.3",
+      "latest": "5.108.6",
       "source": "https://registry.npmjs.org/%40tanstack%2Fquery-core"
     },
     "npm:@tanstack/react-query": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "5.108.3",
+      "latest": "5.108.6",
       "source": "https://registry.npmjs.org/%40tanstack%2Freact-query"
     },
     "npm:@tybys/wasm-util": {
@@ -8626,7 +9069,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.19.6",
+      "latest": "2.2.0",
       "source": "https://registry.npmjs.org/%40types%2Fbody-parser"
     },
     "npm:@types/chai": {
@@ -8727,11 +9170,18 @@
       "latest": "4.0.2",
       "source": "https://registry.npmjs.org/%40types%2Fdeep-eql"
     },
+    "npm:@types/esrecurse": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {},
+      "latest": "4.3.1",
+      "source": "https://registry.npmjs.org/%40types%2Fesrecurse"
+    },
     "npm:@types/estree": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.0.10",
+      "latest": "1.0.11",
       "source": "https://registry.npmjs.org/%40types%2Festree"
     },
     "npm:@types/express": {
@@ -8759,7 +9209,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "26.6.6",
+      "latest": "26.6.11",
       "source": "https://registry.npmjs.org/%40types%2Fnode"
     },
     "npm:@types/pg": {
@@ -8787,7 +9237,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "19.3.0",
+      "latest": "19.3.3",
       "source": "https://registry.npmjs.org/%40types%2Freact"
     },
     "npm:@types/react-dom": {
@@ -9004,21 +9454,21 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "6.3.0",
+      "latest": "6.3.1",
       "source": "https://registry.npmjs.org/%40vitejs%2Fplugin-react"
     },
     "npm:@vitest/mocker": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "5.1.1",
+      "latest": "5.1.2",
       "source": "https://registry.npmjs.org/%40vitest%2Fmocker"
     },
     "npm:@vitest/spy": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "5.1.1",
+      "latest": "5.1.2",
       "source": "https://registry.npmjs.org/%40vitest%2Fspy"
     },
     "npm:accepts": {
@@ -9261,9 +9711,9 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {
-        "node": ">= 8"
+        "node": ">=22.13.0"
       },
-      "latest": "7.0.6",
+      "latest": "8.0.0",
       "source": "https://registry.npmjs.org/cross-spawn"
     },
     "npm:cssesc": {
@@ -9518,7 +9968,7 @@
       "engines": {
         "node": ">=10.13.0"
       },
-      "latest": "5.27.0",
+      "latest": "5.27.2",
       "source": "https://registry.npmjs.org/enhanced-resolve"
     },
     "npm:es-define-property": {
@@ -9585,6 +10035,33 @@
       "latest": "1.0.3",
       "source": "https://registry.npmjs.org/escape-html"
     },
+    "npm:eslint-scope": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=24"
+      },
+      "latest": "9.1.2",
+      "source": "https://registry.npmjs.org/eslint-scope"
+    },
+    "npm:esrecurse": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": ">=4.0"
+      },
+      "latest": "4.3.0",
+      "source": "https://registry.npmjs.org/esrecurse"
+    },
+    "npm:estraverse": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": ">=4.0"
+      },
+      "latest": "5.3.0",
+      "source": "https://registry.npmjs.org/estraverse"
+    },
     "npm:estree-walker": {
       "basis": "npm stable latest tag",
       "deprecated": "",
@@ -9648,7 +10125,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "4.3.3",
+      "latest": "4.3.4",
       "source": "https://registry.npmjs.org/fast-copy"
     },
     "npm:fast-deep-equal": {
@@ -9678,7 +10155,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "4.2.3",
+      "latest": "4.2.4",
       "source": "https://registry.npmjs.org/fast-uri"
     },
     "npm:fastq": {
@@ -9737,16 +10214,16 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "14.14.0",
+      "latest": "15.0.1",
       "source": "https://registry.npmjs.org/framer-motion"
     },
     "npm:fresh": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {
-        "node": ">= 0.6"
+        "node": ">=22"
       },
-      "latest": "0.5.2",
+      "latest": "3.0.0",
       "source": "https://registry.npmjs.org/fresh"
     },
     "npm:fsevents": {
@@ -9823,7 +10300,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "4.14.3",
+      "latest": "4.14.7",
       "source": "https://registry.npmjs.org/get-tsconfig"
     },
     "npm:glob-parent": {
@@ -9841,7 +10318,7 @@
       "engines": {
         "node": ">=18"
       },
-      "latest": "17.14.0",
+      "latest": "17.15.0",
       "source": "https://registry.npmjs.org/globals"
     },
     "npm:gopd": {
@@ -9916,7 +10393,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "11.2.10",
+      "latest": "11.2.14",
       "source": "https://registry.npmjs.org/immer"
     },
     "npm:inherits": {
@@ -10041,14 +10518,14 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "10.0.1",
+      "latest": "10.0.2",
       "source": "https://registry.npmjs.org/js-tokens"
     },
     "npm:js-yaml": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "5.5.0",
+      "latest": "5.5.1",
       "source": "https://registry.npmjs.org/js-yaml"
     },
     "npm:jsesc": {
@@ -10098,7 +10575,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "1.78.0",
+      "latest": "1.88.0",
       "source": "https://registry.npmjs.org/lucide-react"
     },
     "npm:magic-string": {
@@ -10189,14 +10666,14 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "14.14.0",
+      "latest": "15.0.1",
       "source": "https://registry.npmjs.org/motion-dom"
     },
     "npm:motion-utils": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "14.7.0",
+      "latest": "15.0.0",
       "source": "https://registry.npmjs.org/motion-utils"
     },
     "npm:ms": {
@@ -10307,8 +10784,17 @@
       "engines": {
         "node": ">=22.18.0"
       },
-      "latest": "8.49.0",
+      "latest": "8.52.0",
       "source": "https://registry.npmjs.org/orval"
+    },
+    "npm:oxc-parser": {
+      "basis": "npm stable latest tag",
+      "deprecated": "",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "latest": "0.161.0",
+      "source": "https://registry.npmjs.org/oxc-parser"
     },
     "npm:parse-ms": {
       "basis": "npm stable latest tag",
@@ -10341,7 +10827,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "9.0.0",
+      "latest": "9.0.1",
       "source": "https://registry.npmjs.org/path-to-regexp"
     },
     "npm:pathe": {
@@ -10470,7 +10956,7 @@
       "engines": {
         "node": ">=20"
       },
-      "latest": "1.65.1",
+      "latest": "1.65.2",
       "source": "https://registry.npmjs.org/playwright"
     },
     "npm:playwright-core": {
@@ -10479,7 +10965,7 @@
       "engines": {
         "node": ">=20"
       },
-      "latest": "1.65.1",
+      "latest": "1.65.2",
       "source": "https://registry.npmjs.org/playwright-core"
     },
     "npm:pnpm": {
@@ -10488,7 +10974,7 @@
       "engines": {
         "node": ">=18"
       },
-      "latest": "12.21.0",
+      "latest": "12.26.0",
       "source": "https://registry.npmjs.org/pnpm",
       "tracked_major_latest": "10.34.9"
     },
@@ -10498,7 +10984,7 @@
       "engines": {
         "node": "^10 || ^12 || >=14"
       },
-      "latest": "8.5.33",
+      "latest": "8.5.34",
       "source": "https://registry.npmjs.org/postcss"
     },
     "npm:postcss-selector-parser": {
@@ -10543,7 +11029,7 @@
       "engines": {
         "node": ">=12"
       },
-      "latest": "4.1.0",
+      "latest": "4.1.1",
       "source": "https://registry.npmjs.org/postgres-interval"
     },
     "npm:prettier": {
@@ -10552,7 +11038,7 @@
       "engines": {
         "node": ">=14"
       },
-      "latest": "3.10.1",
+      "latest": "3.10.2",
       "source": "https://registry.npmjs.org/prettier"
     },
     "npm:pretty-ms": {
@@ -10568,7 +11054,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "5.1.1",
+      "latest": "6.0.0",
       "source": "https://registry.npmjs.org/process-warning"
     },
     "npm:proxy-addr": {
@@ -10659,7 +11145,7 @@
       "engines": {
         "node": ">=18.0.0"
       },
-      "latest": "7.92.0",
+      "latest": "7.93.0",
       "source": "https://registry.npmjs.org/react-hook-form"
     },
     "npm:react-icons": {
@@ -10705,7 +11191,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "4.24.1",
+      "latest": "4.27.1",
       "source": "https://registry.npmjs.org/react-resizable-panels"
     },
     "npm:react-router": {
@@ -10714,7 +11200,7 @@
       "engines": {
         "node": ">=22.22.0"
       },
-      "latest": "8.5.2",
+      "latest": "8.5.3",
       "source": "https://registry.npmjs.org/react-router"
     },
     "npm:react-router-dom": {
@@ -10723,7 +11209,7 @@
       "engines": {
         "node": ">=20.0.0"
       },
-      "latest": "7.18.6",
+      "latest": "7.18.7",
       "source": "https://registry.npmjs.org/react-router-dom"
     },
     "npm:react-style-singleton": {
@@ -10757,7 +11243,7 @@
       "engines": {
         "node": ">=18"
       },
-      "latest": "3.11.0",
+      "latest": "3.11.3",
       "source": "https://registry.npmjs.org/recharts"
     },
     "npm:redux": {
@@ -10822,7 +11308,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "1.3.3",
+      "latest": "1.4.0",
       "source": "https://registry.npmjs.org/rolldown"
     },
     "npm:router": {
@@ -10986,7 +11472,7 @@
       "engines": {
         "node": ">=6.0.0"
       },
-      "latest": "1.2.4",
+      "latest": "1.3.0",
       "source": "https://registry.npmjs.org/source-map-js"
     },
     "npm:split2": {
@@ -11002,9 +11488,9 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {
-        "node": ">= 0.8"
+        "node": ">=22"
       },
-      "latest": "2.0.2",
+      "latest": "3.0.0",
       "source": "https://registry.npmjs.org/statuses"
     },
     "npm:std-env": {
@@ -11054,7 +11540,7 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "3.7.1",
+      "latest": "3.7.3",
       "source": "https://registry.npmjs.org/tailwind-merge"
     },
     "npm:tailwindcss": {
@@ -11077,7 +11563,7 @@
       "engines": {
         "node": ">=6"
       },
-      "latest": "2.3.4",
+      "latest": "2.3.6",
       "source": "https://registry.npmjs.org/tapable"
     },
     "npm:thread-stream": {
@@ -11102,7 +11588,7 @@
       "engines": {
         "node": ">=20.0.0"
       },
-      "latest": "6.2.4",
+      "latest": "6.2.5",
       "source": "https://registry.npmjs.org/tinybench"
     },
     "npm:tinyexec": {
@@ -11111,7 +11597,7 @@
       "engines": {
         "node": ">=18"
       },
-      "latest": "1.3.1",
+      "latest": "1.5.1",
       "source": "https://registry.npmjs.org/tinyexec"
     },
     "npm:tinyglobby": {
@@ -11197,14 +11683,14 @@
       "engines": {
         "node": ">=22.19.0"
       },
-      "latest": "8.13.1",
+      "latest": "8.14.1",
       "source": "https://registry.npmjs.org/undici"
     },
     "npm:undici-types": {
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {},
-      "latest": "8.13.1",
+      "latest": "8.14.1",
       "source": "https://registry.npmjs.org/undici-types"
     },
     "npm:unicorn-magic": {
@@ -11261,9 +11747,9 @@
       "basis": "npm stable latest tag",
       "deprecated": "",
       "engines": {
-        "node": ">= 0.8"
+        "node": ">=22"
       },
-      "latest": "1.1.2",
+      "latest": "2.0.0",
       "source": "https://registry.npmjs.org/vary"
     },
     "npm:vaul": {
@@ -11286,7 +11772,7 @@
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
-      "latest": "8.3.8",
+      "latest": "8.4.1",
       "source": "https://registry.npmjs.org/vite"
     },
     "npm:vitest": {
@@ -11295,7 +11781,7 @@
       "engines": {
         "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
       },
-      "latest": "5.1.1",
+      "latest": "5.1.2",
       "source": "https://registry.npmjs.org/vitest"
     },
     "npm:which": {
@@ -11371,12 +11857,12 @@
     },
     "pypi:anthropic": {
       "basis": "highest non-yanked stable PyPI release",
-      "latest": "2.12.0",
+      "latest": "2.17.0",
       "source": "https://pypi.org/pypi/anthropic/json"
     },
     "pypi:httpx2": {
       "basis": "highest non-yanked stable PyPI release",
-      "latest": "2.16.2",
+      "latest": "2.18.0",
       "source": "https://pypi.org/pypi/httpx2/json"
     },
     "pypi:mcp": {
@@ -11386,17 +11872,17 @@
     },
     "pypi:mssql-python": {
       "basis": "highest non-yanked stable PyPI release",
-      "latest": "1.18.0",
+      "latest": "1.19.0",
       "source": "https://pypi.org/pypi/mssql-python/json"
     },
     "pypi:packaging": {
       "basis": "highest non-yanked stable PyPI release",
-      "latest": "26.3",
+      "latest": "26.4",
       "source": "https://pypi.org/pypi/packaging/json"
     },
     "pypi:pandas": {
       "basis": "highest non-yanked stable PyPI release",
-      "latest": "3.1.1",
+      "latest": "3.1.2",
       "source": "https://pypi.org/pypi/pandas/json"
     }
   }
