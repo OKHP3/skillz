@@ -13,7 +13,7 @@
     "@replit/connectors-sdk": "^0.7.0"
   },
   "devDependencies": {
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "typescript": "~7.0.2"
   },
   "packageManager": "pnpm@10.34.9"
