@@ -1,6 +1,6 @@
 # Install and run the local AI stack upgrade skill
 
-**Release decision for 0.1.0: draftable, supervised use.** The workflow comes from six Open WebUI upgrades (v0.11.4 to v0.13.5) and the related stack maintenance on one Mac. The helper scripts pass 19 standard-library tests, including a simulated Docker run of every upgrade outcome. The generalized container script has not yet run against a real Docker host, so start with `--dry-run`.
+**Release decision for 0.1.1: draftable, supervised use.** The workflow comes from six Open WebUI upgrades (v0.11.4 to v0.13.5) and the related stack maintenance on one Mac. The helper scripts pass 19 standard-library tests, including a simulated Docker run of every upgrade outcome. On 2026-12-07/08 the generalized container script ran against a real Docker host under macOS bash 3.2 for three upgrades (Open WebUI, Qdrant, SearXNG), each RESULT=PASS with a kept rollback, and 0.1.1 fixes two version-detection bugs that run exposed. Still start each new container with `--dry-run`: the gate is what caught a stopped Docker engine in that run.
 
 ## Download
 

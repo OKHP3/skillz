@@ -115,7 +115,6 @@
   ],
   "generated_at": "2026-11-25",
   "blockers": [
-    "No with/without-skill agent benchmark has been run.",
-    "upgrade_container.sh has not yet run against a real Docker host or macOS bash 3.2."
+    "No with/without-skill agent benchmark has been run."
   ]
 }
