@@ -95,7 +95,9 @@ def installed_version(inst: dict) -> Optional[str]:
         return tag
     if kind == "brew":
         out = run(["brew", "list", "--versions", inst["formula"]])
-        return out.split()[-1] if out else None
+        # "name v1 v2 ..." lists every kept keg (old ones stay with HOMEBREW_NO_INSTALL_CLEANUP); report the newest
+        vers = out.split()[1:] if out else []
+        return max(vers, key=lambda v: norm(v) or ()) if vers else None
     if kind == "npm":
         out = run(["npm", "ls", "-g", inst["package"], "--depth=0", "--json"])
         try:
@@ -107,7 +109,7 @@ def installed_version(inst: dict) -> Optional[str]:
         if not out:
             return None
         m = re.search(inst.get("regex", r"(\d+(?:\.\d+)+)"), out)
-        return m.group(1) if m else out.splitlines()[0]
+        return m.group(1) if m else None  # no version string found (e.g. a banner): report unknown, not the banner
     raise ValueError(f"unknown installed.type {kind!r}")
 
 
