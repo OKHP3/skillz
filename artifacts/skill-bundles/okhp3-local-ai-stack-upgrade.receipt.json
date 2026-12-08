@@ -1,9 +1,9 @@
 {
   "name": "okhp3-local-ai-stack-upgrade",
   "version": "0.1.1",
-  "source_commit": "711726e0216fb13699b911aab78b26a308996eac",
-  "package_tree": "c161ca65aabab5403d3fbfae5418bf21d2b3df0e",
-  "sha256": "7dfca7f245bdcef2d14569e4cec61a4034f2556361987485c82dd346c82ba72b",
+  "source_commit": "d278edf4145d49e01e99415184f96cdf46eb4181",
+  "package_tree": "ed2f66050c72430dcbfb16bf40c2fc8d9a113a74",
+  "sha256": "c0b6f77137824c9593fd68e463456b2b9deb36acadcc23ae43ec0fd6baef7c1e",
   "files": 18,
   "canonical_source": "https://github.com/OKHP3/mac-studio-local-ai-workbench/tree/main/skills/okhp3-local-ai-stack-upgrade",
   "release_decision": "supervised-use",
