@@ -18,7 +18,7 @@ compatibility: >
   owner-configured loopback or tailnet health URLs.
 metadata:
   author: "Jamie Hill (OverKill Hill P³)"
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: "draftable"
   category: "infrastructure-operations"
   origin: "okhp3/mac-studio-local-ai-workbench"
