@@ -79,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           title='Verified Skillz Shield update is ready'
-          body="$(printf '%s\n\nThe follower cannot edit workflow files with the built-in token. Add secret AUTOMATION_TOKEN (fine-grained; Contents, Pull requests, Workflows and Actions read/write on this repository) and it will apply this automatically, or apply this change by hand:\n\n```diff\n%s\n```\n' "$MESSAGE" "$(git diff)")"
+          body="$(printf '%s\n\nThe follower cannot edit workflow files with the built-in token. Add secret AUTOMATION_TOKEN (fine-grained; Contents, Pull requests, Workflows and Actions read/write on this repository) and it will apply this automatically, or apply this change by hand:\n\n~~~diff\n%s\n~~~\n' "$MESSAGE" "$(git diff)")"
           existing="$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')"
           if [ -z "$existing" ]; then gh issue create --title "$title" --body "$body"; fi
           echo "::warning::$MESSAGE needs secret AUTOMATION_TOKEN to apply automatically."
