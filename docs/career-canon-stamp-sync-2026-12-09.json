@@ -1,0 +1,96 @@
+{
+ "schema_version": "1.0",
+ "date": "2026-12-09",
+ "canonical_repository": "OKHP3/askjamie-foundry",
+ "canonical_branch": "fix/stamp-scanner-clean",
+ "canonical_commit": "22497a232264ef035aa5f77abfe43de70e130be4",
+ "mirror_repository": "OKHP3/skillz",
+ "mirror_base": "273859c902c9d47f886c58b95a6b5bebcf2a36b9",
+ "authorization": "Owner asked for a reusable résumé template, a visible prepared-date footer and private tracking metadata in the shared résumé skills, with no personal data in the payload (2026-12-09).",
+ "evidence_limit": "Structural, unit-test, hash and local scanner verification only (Cisco Skill Scanner 2.3.3, NVIDIA SkillSpector 2.13.8). No live benchmark, unseen holdout or native-host acceptance.",
+ "packages": {
+  "okhp3-targeted-resume": {
+   "kind": "exact-mirror",
+   "canonical_path": "capabilities/resume-representative/skills/okhp3-targeted-resume",
+   "mirror_path": "career-canon/okhp3-targeted-resume",
+   "files": {
+    "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+    "SKILL.md": "2e7e1d377b14c832744eb50da4e01f03fb5fd3c94d75d9a8e6261f11f92c672d",
+    "evals/evals.json": "b5ebc1ed0b87a3f710d09246d2fd94e60685a8b4b0b0f5c1d51fd4757aeaf49c",
+    "evals/review.json": "d4caf1ba5ffc3c1ebae93078adf329bb780e42e55c9b0c09c6e23bfed8b86187",
+    "references/mapping.md": "c46aed934c341e74ab104b33c7d40a606d46a49318de838342e744c74c6549aa",
+    "references/stamp.md": "6a2f3c5541b0a1298fa1d1ca4d72be79025f5ea535e2d38ca3c98d27073240b7",
+    "scripts/build_resume_template.py": "07f39db3fb32b203c03a0bd5273920919c38a02be7b84d20caa7a4341af4ad02",
+    "scripts/resume_stamp.py": "594034f78ab0971c8d4d2cbc3b135b745de19bdd44ce47db085cd0ab736a2870"
+   }
+  },
+  "okhp3-resume-quality-gate": {
+   "kind": "exact-mirror",
+   "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-quality-gate",
+   "mirror_path": "career-canon/okhp3-resume-quality-gate",
+   "files": {
+    "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+    "SKILL.md": "01742b5c5c40ecc6da65b3c48ec1be3b719c399fb273a666066670b8aef94ee1",
+    "evals/evals.json": "237c04801ecbc071664c95701907b6c98f655f20a2ba0dd77d6154d8f552009b",
+    "references/format-standard-2026.md": "6d789e6d8a6a6ba4b7758a581a87b0dbacae10f4c438e547fcd598275d971633",
+    "references/ledger-schema.md": "14ce78bb98b25c3aca0b76b5a6ac7769e012c1e134b095b2071166fa82cbc171",
+    "references/rubric.md": "8e37c34e3b263354d67d4859476edfeedddb884edf56b1aab45740b24b643956",
+    "references/stamp.md": "6a2f3c5541b0a1298fa1d1ca4d72be79025f5ea535e2d38ca3c98d27073240b7",
+    "scripts/grade_resumes.py": "e85da80a89998738c3fd21fcf1fd0c05dece4e2e7fe517c68dc3fc8a54b7e918",
+    "scripts/resume_stamp.py": "594034f78ab0971c8d4d2cbc3b135b745de19bdd44ce47db085cd0ab736a2870",
+    "templates/fact-ledger.template.json": "e2ef167ea8e8ec18235be88545291f7bb2336d750fd4a442fc620df7441202e3"
+   }
+  },
+  "okhp3-resume-corpus-perfection": {
+   "kind": "exact-mirror",
+   "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-corpus-perfection",
+   "mirror_path": "career-canon/okhp3-resume-corpus-perfection",
+   "files": {
+    "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+    "SKILL.md": "ebb9b60f235b15a0221089da092862c871329c8388de430b0c6077a3a5b8ba1a",
+    "evals/evals.json": "a4c4395bc2e754bc4e437db58c0dae5870d7c584ad6db2fd97ee7a2ee04aeccb",
+    "references/playbook.md": "4abb2b22c36e6c9ac1bf80868184e34d377fbc1fb483339d6419996a63a8211c",
+    "references/stamp.md": "6a2f3c5541b0a1298fa1d1ca4d72be79025f5ea535e2d38ca3c98d27073240b7",
+    "references/worker-brief.md": "5d3a532698c0b0d2e316224d535dff13d873884e7571f9103a12ccc9bf9161a8",
+    "scripts/grade_resumes.py": "e85da80a89998738c3fd21fcf1fd0c05dece4e2e7fe517c68dc3fc8a54b7e918",
+    "scripts/pfct_run.py": "ddb010bda8e7edff6932407f8a0d49fd2610096d7aba808a1a79e029ef1cdf21",
+    "scripts/pfct_tools.py": "f63a10309322791e28c98484342ad44e9375059887bf5cdd1fd28c5ca76e4cb0",
+    "scripts/resume_stamp.py": "594034f78ab0971c8d4d2cbc3b135b745de19bdd44ce47db085cd0ab736a2870"
+   }
+  },
+  "okhp3-resume-generator": {
+   "kind": "exact-mirror",
+   "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-generator",
+   "mirror_path": "career-canon/okhp3-resume-generator",
+   "files": {
+    "LICENSE.md": "d4881d1e15cd338423bf076ef47f8a8c15b65035631cf0ff9fc08b4c3860869a",
+    "SKILL.md": "b4b24b219b4f592199b0b83f49b773c38cd2d619bf346617f4d325a0ee9cd048",
+    "evals/README.md": "2391ce0bff912d6f6ad56383611813731e4a32656ac8a2870439a0e8a63cba40",
+    "evals/evals.json": "9b762b2c87561758ace17cc3bb111760cc2a4f026ca86f1d01a194250fbf3494",
+    "examples/museum-brief.md": "e40ce952035ead37317514bf8a19545d853d411534fd41158fd6576aefbc11ed",
+    "examples/museum-edit-notes.md": "64c8022778145b8a85c1726aa6a76592c82190a6c375ff7f467e4a5a586442b9",
+    "examples/museum-resume.md": "b4b8deccc9ef7f793a26c0abbbba87e3e5254d0e4322e486d4784b30be496f7b",
+    "examples/transferable-experience.md": "ccf9f7164e47d9cbc9e2a9a9ab6d24190b563cef0b697be317b6c6397b7d1db7",
+    "prompts/intake.md": "84251c3679642a9bc95fadf9a8d04dbd7bcc0295281a14b1fea1510a322530d1",
+    "prompts/the-resume-that-earns-the-interview.md": "8f3593a9a9e060e5380fb452a6c12e71725fd33ab3273a220084ece68b6d3971",
+    "references/claim-guide.md": "d59e46aabb5f4efb632c9a5aa599854da9b98ac424b39dce0e6dbe44f5e68398",
+    "references/final-check.md": "82a2e31c2d215e4e4b6723bd2d8d8ffac16401afd951748124f1a1041c883c7f",
+    "templates/brief.md": "30c257111f859dc98b0e9ce3e2c807af677c927d3dc7e6c7ff1fdd0e9f3b10b1",
+    "templates/evidence-map.md": "5c2925954aaca208455fad08411c02e6ae131fc8e18cc8a82fc8832e9214b474",
+    "templates/resume.md": "c966cd82577ce28ab8a873f554144f5070fc44cc905f400931715256ad86b502"
+   }
+  },
+  "okhp3-role-master-resumes": {
+   "kind": "exact-mirror",
+   "canonical_path": "capabilities/resume-representative/skills/okhp3-role-master-resumes",
+   "mirror_path": "career-canon/okhp3-role-master-resumes",
+   "files": {
+    "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+    "SKILL.md": "64cd153d6d56b912a9456473bc2ecbf893804d6d85e38c06030d83865b394f70",
+    "evals/discovery.json": "a216ac96f7908ded16a603c4f13c4dbb50a65d1b0028971f45b3f93496804db4",
+    "evals/evals.json": "5ffa493b2a60c4f689c40879c2b57627db9600fc8d924f1e50f9f0e296c1fd75",
+    "references/master-edition.md": "d9ba1d30f5a8cc680d99ff4647a51ced11ea28e2a478de995eac61d0bb6d30ae"
+   }
+  }
+ }
+}

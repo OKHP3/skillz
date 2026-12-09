@@ -16,7 +16,7 @@ Configure with RESUME_GATE_LEDGER, RESUME_GATE_ROOT and RESUME_GATE_EVIDENCE, th
     T.set_text(P[12], "New bullet text")  # rewrite one paragraph, keeping its formatting
     T.insert_after(P[12], "Another bullet in the same style")
     T.delete(P[30])
-    out = T.save_pfct(doc, src)
+    out = T.save_pfct(doc, src, record={"company": ..., "job_title": ..., "application_date": ...})
     T.check(out, jd="<job description file or None>", role="<target title>")
     T.pages(out)                          # real page count via LibreOffice
 """
@@ -146,9 +146,19 @@ def pfct_path(src):
     stem, ext = os.path.splitext(src)
     return f"{stem}-PFCT{ext}"
 
-def save_pfct(doc, src):
+def save_pfct(doc, src, record=None, prepared=None):
+    """Save the -PFCT sibling and stamp it as a hindsight version of the original.
+
+    record: the stamp record for this posting (company, job_title, requisition_id,
+    application_date, change_note). Fields missing from it are inherited from the
+    original's own stamp when it has one. See references/stamp.md."""
     out = pfct_path(src)
     doc.save(out)
+    if record is not None:
+        import resume_stamp as STAMP
+        rec = {**record, "status": "hindsight"}
+        rec.setdefault("change_note", "Hindsight perfected copy of the original")
+        STAMP.stamp(out, rec, parent=src, prepared=prepared)
     print("saved", out)
     return out
 
