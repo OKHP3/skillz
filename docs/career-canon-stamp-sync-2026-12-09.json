@@ -3,7 +3,7 @@
  "date": "2026-12-09",
  "canonical_repository": "OKHP3/askjamie-foundry",
  "canonical_branch": "fix/stamp-scanner-clean",
- "canonical_commit": "22497a232264ef035aa5f77abfe43de70e130be4",
+ "canonical_commit": "3d2d5a45fa7345ae51c0c75db5bb8f6980098be7",
  "mirror_repository": "OKHP3/skillz",
  "mirror_base": "273859c902c9d47f886c58b95a6b5bebcf2a36b9",
  "authorization": "Owner asked for a reusable résumé template, a visible prepared-date footer and private tracking metadata in the shared résumé skills, with no personal data in the payload (2026-12-09).",
@@ -21,7 +21,7 @@
     "references/mapping.md": "c46aed934c341e74ab104b33c7d40a606d46a49318de838342e744c74c6549aa",
     "references/stamp.md": "6a2f3c5541b0a1298fa1d1ca4d72be79025f5ea535e2d38ca3c98d27073240b7",
     "scripts/build_resume_template.py": "07f39db3fb32b203c03a0bd5273920919c38a02be7b84d20caa7a4341af4ad02",
-    "scripts/resume_stamp.py": "594034f78ab0971c8d4d2cbc3b135b745de19bdd44ce47db085cd0ab736a2870"
+    "scripts/resume_stamp.py": "ae8b2b213570b1c3159cc7fbd046b84a3e5ee269a641bf4195773a119001fcbd"
    }
   },
   "okhp3-resume-quality-gate": {
@@ -37,7 +37,7 @@
     "references/rubric.md": "8e37c34e3b263354d67d4859476edfeedddb884edf56b1aab45740b24b643956",
     "references/stamp.md": "6a2f3c5541b0a1298fa1d1ca4d72be79025f5ea535e2d38ca3c98d27073240b7",
     "scripts/grade_resumes.py": "e85da80a89998738c3fd21fcf1fd0c05dece4e2e7fe517c68dc3fc8a54b7e918",
-    "scripts/resume_stamp.py": "594034f78ab0971c8d4d2cbc3b135b745de19bdd44ce47db085cd0ab736a2870",
+    "scripts/resume_stamp.py": "ae8b2b213570b1c3159cc7fbd046b84a3e5ee269a641bf4195773a119001fcbd",
     "templates/fact-ledger.template.json": "e2ef167ea8e8ec18235be88545291f7bb2336d750fd4a442fc620df7441202e3"
    }
   },
@@ -55,7 +55,7 @@
     "scripts/grade_resumes.py": "e85da80a89998738c3fd21fcf1fd0c05dece4e2e7fe517c68dc3fc8a54b7e918",
     "scripts/pfct_run.py": "ddb010bda8e7edff6932407f8a0d49fd2610096d7aba808a1a79e029ef1cdf21",
     "scripts/pfct_tools.py": "f63a10309322791e28c98484342ad44e9375059887bf5cdd1fd28c5ca76e4cb0",
-    "scripts/resume_stamp.py": "594034f78ab0971c8d4d2cbc3b135b745de19bdd44ce47db085cd0ab736a2870"
+    "scripts/resume_stamp.py": "ae8b2b213570b1c3159cc7fbd046b84a3e5ee269a641bf4195773a119001fcbd"
    }
   },
   "okhp3-resume-generator": {
