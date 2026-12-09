@@ -1,9 +1,9 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 40
+skill_count: 42
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-09T04:33:26Z
+generated_at: 2026-12-09T05:01:50Z
 ---
 
 # career-canon
@@ -20,9 +20,11 @@ Four packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-career-addendum`, `okhp3-recruiter-legitimacy-check` and
 `okhp3-network-referral-tracker`.
 
-Not mirrored yet: `okhp3-application-status-reconciliation` (39 characters) and
-`okhp3-application-submission-evidence` (37 characters) exceed the 36-character
-package-name limit and remain FoundRy-only until renamed at the source.
+`okhp3-application-status-reconcile` and `okhp3-application-submission-proof`
+were renamed at the source on 2026-12-08 (formerly
+`okhp3-application-status-reconciliation` and
+`okhp3-application-submission-evidence`) to fit the 36-character package-name
+limit.
 `okhp3-linkedin-dm-reconcile` stays canonical in `social-posting/`.
 
 ## How the work flows
@@ -34,7 +36,7 @@ package-name limit and remain FoundRy-only until renamed at the source.
 | 3. Odds | (none yet) | `outcome-modeling/okhp3-outcome-modeling-core`, with `okhp3-outcome-modeling-sales` as the nearest funnel analog |
 | 4. Materials | `okhp3-role-master-resumes`, `okhp3-targeted-resume`, `okhp3-resume-generator`, `okhp3-career-addendum`, `okhp3-career-profile-alignment`, `okhp3-career-portfolio-curation`, `okhp3-professional-headshot`, `resume-representative` | `murderbird/okhp3-murderbird-argument-audit` to red-team the narrative; `social-posting/okhp3-linkedin-voice` for profile copy |
 | 5. Quality | `okhp3-resume-quality-gate`, `okhp3-resume-corpus-perfection`, `okhp3-resume-screen-simulation` | `universal/okhp3-equilibrium-review` for an independent second read |
-| 6. Apply and network | `okhp3-application-action-gates`, `okhp3-job-application-completion`, `okhp3-application-inventory-audit`, `okhp3-work-search-evidence`, `okhp3-job-search-workspace-intake`, `okhp3-recruiter-legitimacy-check`, `okhp3-network-referral-tracker`, `referral-follow-up`, `concept-first-outreach` | `social-posting/okhp3-linkedin-message` and `okhp3-linkedin-dm-reconcile`; `knowledge-operations/okhp3-activity-reconciliation` |
+| 6. Apply and network | `okhp3-application-action-gates`, `okhp3-job-application-completion`, `okhp3-application-submission-proof`, `okhp3-application-status-reconcile`, `okhp3-application-inventory-audit`, `okhp3-work-search-evidence`, `okhp3-job-search-workspace-intake`, `okhp3-recruiter-legitimacy-check`, `okhp3-network-referral-tracker`, `referral-follow-up`, `concept-first-outreach` | `social-posting/okhp3-linkedin-message` and `okhp3-linkedin-dm-reconcile`; `knowledge-operations/okhp3-activity-reconciliation` |
 | 7. Interview | `okhp3-job-screening-handoff`, `okhp3-interview-intelligence`, `okhp3-interview-evidence-map`, `okhp3-interview-questions`, `okhp3-interview-cue-cards`, `okhp3-role-to-practice`, `okhp3-interview-follow-up-draft` | `copilot/okhp3-cowork-meeting-closeout` for debrief notes |
 | 8. Decide and sustain | `okhp3-offer-decision`, `okhp3-career-ai-resilience`, `okhp3-coaching-engagement` | `copilot/okhp3-cowork-decision-record` |
 
@@ -58,16 +60,18 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (40)
+## Skills (42)
 
 <!-- FAMILY_INVENTORY_START -->
-*40 skills &nbsp;·&nbsp; inventory last updated: **December 9, 2026 at 04:33 UTC***
+*42 skills &nbsp;·&nbsp; inventory last updated: **December 9, 2026 at 05:01 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [concept-first-outreach](concept-first-outreach/SKILL.md) | >- | 1.0.0 |
 | [okhp3-application-action-gates](okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.0.0 |
 | [okhp3-application-inventory-audit](okhp3-application-inventory-audit/SKILL.md) | Audit a candidate's submitted applications across an employer or defined group. Use for “anything... | 1.0.0 |
+| [okhp3-application-status-reconcile](okhp3-application-status-reconcile/SKILL.md) | Reconcile job application status across candidate portals, recruiter email, job trackers, and app... | 1.6.0 |
+| [okhp3-application-submission-proof](okhp3-application-submission-proof/SKILL.md) | Verify the final selected résumé and exact requisition for a specific job application attempt. Us... | 1.1.0 |
 | [okhp3-career-addendum](okhp3-career-addendum/SKILL.md) | Write a role-specific career addendum: a one-page, cover-letter-style document that expands what ... | 1.0.0 |
 | [okhp3-career-ai-resilience](okhp3-career-ai-resilience/SKILL.md) | Evaluate career resilience and earning-capacity scenarios under AI-driven task change. Use when c... | 0.2.0 |
 | [okhp3-career-artifact-audit](okhp3-career-artifact-audit/SKILL.md) | Audit career files, role folders and tracker links across local and cloud storage. Use for legacy... | 1.0.0 |

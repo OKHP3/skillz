@@ -2,14 +2,12 @@
   "schema_version": "1.0",
   "date": "2026-12-08",
   "canonical_repository": "OKHP3/askjamie-foundry",
-  "canonical_commit": "2aa5d98dd629f92074364226e60f93df5c1fe271",
+  "canonical_commit": "fac1419af6ebca1af38d9830d3361a2f9875fcd0",
   "canonical_branch": "feat/resume-quality-layer",
   "mirror_repository": "OKHP3/skillz",
   "mirror_base": "7df00f9484b85ec5d126a04860c0973f6efb0474",
   "authorization": "Owner requested a new Skillz family named Career Canon containing the AskJamie career skills and all Resume Representative skills, with FoundRy remaining the master refinement location (2026-12-08).",
   "excluded": {
-    "okhp3-application-status-reconciliation": "39-character package name exceeds the 36-character portable limit; rename at source before mirroring",
-    "okhp3-application-submission-evidence": "37-character package name exceeds the 36-character portable limit; rename at source before mirroring",
     "okhp3-linkedin-dm-reconcile": "canonical in Skillz social-posting; FoundRy holds the mirror"
   },
   "evidence_limit": "Structural and hash verification only. No live benchmark, unseen holdout or native-host acceptance.",
@@ -56,6 +54,47 @@
         "references/inventory-record.md": "2b95069719b2b545e0a8384f88cb82c05f95d5b606a5dfdeccc56bae3861d626",
         "evals/review-1.0.0.json": "4f59c17604f1d0e1aa7b42e54383c97fe7a614e184326a95780ff0787d82909c",
         "evals/evals.json": "fa907e73eb96c2c6086782319c33924674e6d736ff3ad9d605fdeb314eb4fd6c"
+      },
+      "exact_match": true
+    },
+    "okhp3-application-status-reconcile": {
+      "kind": "exact-mirror",
+      "previous_path": null,
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-application-status-reconcile",
+      "mirror_path": "career-canon/okhp3-application-status-reconcile",
+      "files": {
+        "SKILL.md": "3b60d763e9a7cf1f58b9a713d2c5123706f56ad94281ba11a7f3126f710b8115",
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "references/reconciliation-record.md": "b83de39a5cad60cefd6bafced0f3ffb5e84f6b9a5515b84ae23f9efd67a05237",
+        "evals/review-1.1.0.json": "b37a043ee71f2bfffb2d5b708d05536514d8fcd1cb8fd2011850de31e530028e",
+        "evals/destination-verification-cases.json": "de22adc9ab5c3ac93b593d11bc6152fa0b119bcf3348bf764cc33e7c5c418564",
+        "evals/review-1.4.0-staffing-agency.json": "4bc3b096ab559ce284c3ed86827fe954b5cb189ba00bc3f3621c0e200ea193dc",
+        "evals/review-1.5.2-integration.json": "43fdf9b2d07e1b8a27442deab1a77ce4b2b8f17bfa4e1faf60cd4422ff8a971f",
+        "evals/review.md": "8a7052dc904b64e34797ac816100f64d2d90b2e557714fe53735201383abcebc",
+        "evals/review-1.4.0.json": "f6624a4eb6efa68fed938460bc8aeab7490a7493fbf90acdc77cf0b6e044ab47",
+        "evals/review-1.2.0.json": "54b8e521b5056dba513ce9ce5d6e802d6bcc3f19241d9fb60ed5195861a58b2a",
+        "evals/review-1.5.1-integration.json": "af32c9f14db70468e9a32df3bc685fafbacb52af1e367a85e1e9f318552020c7",
+        "evals/review-1.4.0-staged-forms-history.json": "347b2d0f747388860c74e86a5354fa12783cd213b2a61c22d5a9004348794d79",
+        "evals/attempt-detail-cases.json": "f6229f0f6913a14fc008386b2ffff916b534bba1395f2d78b94126fbc720f971",
+        "evals/cases.json": "9afd4c5353f7c20ddeac5c86dcadf8756a33574ac56b12ccd36e772a24571b63",
+        "evals/portfolio-cases.json": "7c7b9395204a0ef8f5378ab2a9b864ca7302ac99eb120b860980977a9abf1190",
+        "evals/review-1.5.0-integration.json": "ccd3955da2820eddbb0040dc244050adf14588d58802f2d8045e6c5b26bb02a4",
+        "evals/review-1.3.1.md": "91546adf6b3180bfb9de2441ee299e0579617fdcbfadde165973602f719f6ff8"
+      },
+      "exact_match": true
+    },
+    "okhp3-application-submission-proof": {
+      "kind": "exact-mirror",
+      "previous_path": null,
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-application-submission-proof",
+      "mirror_path": "career-canon/okhp3-application-submission-proof",
+      "files": {
+        "SKILL.md": "d56be4f8a5752f1dd6b22ca56a8c55344a4429bb82e49040a8b3d6becae7f3c3",
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "references/submission-record.md": "7e0fa7122c7eb9e9fe67186d0889d860c2fbd8a8687a23a857727cc5e420a6fb",
+        "evals/review.md": "3aab66a7e84f6d41885e274da488b282e75a0476f06aa6860e55cbd67a9d4059",
+        "evals/review.json": "5942bb49a54fa45e7bcff67b7280a187e964fce410bb775af204cfaa21547903",
+        "evals/cases.json": "e6c3e0067ef7358730dcb375b6ca01c5341c07781306ea455e5f00250ec47644"
       },
       "exact_match": true
     },
@@ -313,7 +352,7 @@
       "canonical_path": "capabilities/resume-representative/skills/okhp3-job-search-workspace-intake",
       "mirror_path": "career-canon/okhp3-job-search-workspace-intake",
       "files": {
-        "SKILL.md": "2664f8c66ff4a6ed34fa074732d51ff99871b3941eb31e46f8cdf3f5f75fcfa1",
+        "SKILL.md": "89efb4da7372bcca91bb3c5c2b3bb5991455b16e0dde596ae0ff64efeb6735a1",
         "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
         "references/operating-map.md": "613614d93c731c8b0d70b6ea5a65f98fd5f41d688960aa78bc8fa919493dd1b3",
         "evals/review-1.0.0.json": "da9549a4c96d3e28590f786d659cc94e7948701a74f34e28b961737ffcba5b0a",
@@ -581,5 +620,9 @@
       },
       "exact_match": true
     }
+  },
+  "renamed_at_source": {
+    "okhp3-application-status-reconciliation": "okhp3-application-status-reconcile",
+    "okhp3-application-submission-evidence": "okhp3-application-submission-proof"
   }
 }

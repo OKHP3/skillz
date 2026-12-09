@@ -20,19 +20,19 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 396,
+  "distributionSkillCount": 398,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 55,
   "maturityCounts": {
     "draftable": 307,
-    "skeleton": 84,
+    "skeleton": 86,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 7,
     "not-run": 215,
-    "none": 116,
+    "none": 118,
     "analytical": 12,
     "local-checks": 36,
     "live": 10
@@ -76,6 +76,8 @@
         "concept-first-outreach",
         "okhp3-application-action-gates",
         "okhp3-application-inventory-audit",
+        "okhp3-application-status-reconcile",
+        "okhp3-application-submission-proof",
         "okhp3-career-addendum",
         "okhp3-career-ai-resilience",
         "okhp3-career-artifact-audit",
@@ -586,6 +588,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-09T04:34:54.264Z",
+  "countsGeneratedAt": "2026-12-09T05:01:50.467Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

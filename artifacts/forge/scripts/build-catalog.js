@@ -94,13 +94,6 @@ const APPROVED_COMPANION_REFERENCES = new Map([
     label: 'Project-local',
     explanation: 'This companion is an approved project-local support skill under .agents/skills/, so it is intentionally outside the public catalog.',
   }],
-  // The Career Canon mirror names a FoundRy companion whose package name
-  // exceeds the 36-character portable limit; it ships once renamed at source.
-  ['career-canon/okhp3-job-search-workspace-intake/SKILL.md::okhp3-application-status-reconciliation', {
-    kind: 'deferred',
-    label: 'Deferred',
-    explanation: 'This companion exists in AskJamie FoundRy but is not mirrored yet because its package name exceeds the 36-character limit; it ships after a rename at the source.',
-  }],
 ]);
 
 // Kept as a Set because catalog integrity checks use it as the allow-list of
