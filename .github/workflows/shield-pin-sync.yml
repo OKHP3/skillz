@@ -4,6 +4,11 @@ name: Follow verified Skillz Shield
 # Shield main commit whose contract and real-engine checks passed on that exact
 # commit, only forward and only when Shield's control code changed. Then run a
 # full skill scan on the new pin. Set repository variable SHIELD_PIN_SYNC=off to pause.
+#
+# GitHub never lets the built-in Actions token edit .github/workflows/, and the pin
+# lives there. Store a fine-grained token as secret AUTOMATION_TOKEN (repository
+# OKHP3/skillz; Contents, Pull requests, Workflows and Actions: read and write).
+# Without it, the job opens an issue with the exact verified pin instead.
 
 on:
   schedule:
@@ -21,13 +26,18 @@ jobs:
     if: github.ref == 'refs/heads/main' && vars.SHIELD_PIN_SYNC != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      HAS_TOKEN: ${{ secrets.AUTOMATION_TOKEN != '' }}
     permissions:
       contents: write
       pull-requests: write
       actions: write
+      issues: write
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.AUTOMATION_TOKEN || github.token }}
 
       - name: Find the newest verified Shield control commit
         id: sync
@@ -38,9 +48,9 @@ jobs:
           python -I .github/scripts/shield_pin_sync.py
 
       - name: Advance the pin and rescan
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.sync.outputs.changed == 'true' && env.HAS_TOKEN == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
           MESSAGE: ${{ steps.sync.outputs.message }}
         run: |
           set -euo pipefail
@@ -58,5 +68,18 @@ jobs:
             git push origin HEAD:main
             git push origin --delete "$branch"
           fi
-          # Merges made with the workflow token do not trigger push workflows.
+          # Run a full scan on the new pin right away.
           gh workflow run skill-security.yml --ref main
+
+      - name: Ask for the token instead of failing silently
+        if: steps.sync.outputs.changed == 'true' && env.HAS_TOKEN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.sync.outputs.message }}
+        run: |
+          set -euo pipefail
+          title='Verified Skillz Shield update is ready'
+          body="$(printf '%s\n\nThe follower cannot edit workflow files with the built-in token. Add secret AUTOMATION_TOKEN (fine-grained; Contents, Pull requests, Workflows and Actions read/write on this repository) and it will apply this automatically, or apply this change by hand:\n\n~~~diff\n%s\n~~~\n' "$MESSAGE" "$(git diff)")"
+          existing="$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then gh issue create --title "$title" --body "$body"; fi
+          echo "::warning::$MESSAGE needs secret AUTOMATION_TOKEN to apply automatically."
