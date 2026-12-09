@@ -72,9 +72,9 @@ that displaces reading the code on disk.
    URLs can contain embedded credentials (e.g. `https://<token>@github.com/...`)
    — **redact any credentials/tokens** from the URL before recording it in the
    document.
-2. **Detect, don't assume.** Read the real manifests (`go.mod`, `package.json`,
-   `Cargo.toml`, `pyproject.toml`, `pom.xml`, etc.), the `Makefile`/task runner,
-   CI config, and any repo-specific agent or contributor docs (`AGENTS.md`,
+2. **Detect, don't assume.** Read the real manifests (`go.mod`, package.json,
+   Cargo.toml, pyproject.toml, pom.xml, etc.), the `Makefile`/task runner,
+   CI config, and any repo-specific agent or contributor docs (AGENTS.md,
    `CONTRIBUTING`, `README`, `docs/`). These are the source of truth for the tech
    stack and commands — prefer them over your prior knowledge of the framework.
 3. **Map breadth, then drill into depth.** First build the whole-repo map (the
@@ -118,7 +118,7 @@ verification discipline.
   and backing-service versions are pinned *for running* the system (not just
   building it): container base images (`Dockerfile`/`Containerfile`,
   `docker-compose*` build contexts), CI runner images / `setup-*` versions,
-  `engines`/`.nvmrc`/`.tool-versions`/`runtime.txt`, serverless/lambda runtimes,
+  `engines`/`.nvmrc`/`.tool-versions`/runtime.txt, serverless/lambda runtimes,
   and stateful data-store image tags (DB/cache/broker/search). Cite each with
   file+line. This surface is what a later platform/runtime bump must move in
   lockstep — flag any drift between build-runtime and run-runtime here so it's
@@ -427,7 +427,7 @@ scaffolding — a lint-only or build-only workflow — may appear earlier, but t
 authoritative test gate lands at the CI Milestone.)
 
 **CI is two distinct steps, and the second is human-only** — call both out:
-1. **Author the CI workflow file** (e.g. `.github/workflows/*.yml`, `.gitlab-ci.yml`,
+1. **Author the CI workflow file** (e.g. `.github/workflows/*.yml`, .gitlab-ci.yml,
    Azure Pipelines) that runs the gate. **An agent can do this.**
 2. **Make that workflow an *enforced* gate** — a **required status check /
    branch-protection rule / merge-request approval rule**. This is a manual
@@ -725,7 +725,7 @@ keeps each phase honest and reversible (generic across any ecosystem):
 - **Keep the executable docs alive too (H8).** The living-plan discipline is not
   only the plan file. Any phase that changes **topology** — module/reactor
   membership, removed services, renamed branches, changed commands, new/removed
-  endpoints — must update `.github/copilot-instructions.md`, the `README`, and any
+  endpoints — must update copilot-instructions.md under `.github/`, the `README`, and any
   module/topology list **in the same PR**. Treat those doc updates as part of the
   phase's Definition of Done, not a follow-up — a stale "quarantined module" list
   or a hard-coded old-branch link actively misleads the next agent/human.
@@ -733,15 +733,15 @@ keeps each phase honest and reversible (generic across any ecosystem):
   against `references/migration-hazards.md` (H1–H8) and fold the fixes into tasks
   and exit criteria before writing code. Record the cleared checklist in the
   phase's "Decisions made".
-- **Emit editable instructions.** Produce a `.github/copilot-instructions.md`
+- **Emit editable instructions.** Produce a copilot-instructions.md under `.github/`
   (create the `.github/` directory if needed) from the template at
   `references/copilot-instructions.template.md` — a commands table plus the
   regime-aware phase-gate and branch/PR rules — so the executing agent/human has
   the canonical commands and gates in the location GitHub Copilot auto-loads. The
-  user edits it to their own gates. If a `.github/copilot-instructions.md` already
+  user edits it to their own gates. If a copilot-instructions.md under `.github/` already
   exists, do not overwrite it — merge the commands/gating/branch sections in, or
   write the generated file alongside as
-  `.github/copilot-instructions.modernization.md` and tell the user to merge.
+  copilot-instructions.modernization.md under `.github/` and tell the user to merge.
 
 #### Phase 7: Migration Safety Net
 
@@ -797,13 +797,13 @@ Produce a primary Markdown file named `MODERNIZATION_PLAN.md` with:
    platform-configuration handoffs the agent cannot perform (e.g. enabling
    required status checks / branch protection to make CI an enforced gate)
 
-Also emit a companion **`.github/copilot-instructions.md`** (the path GitHub
+Also emit a companion **copilot-instructions.md under `.github/`** (the path GitHub
 Copilot auto-loads; create `.github/` if absent) from
 `references/copilot-instructions.template.md`, populated with the project's
 canonical commands and phase-gating / branch rules, for whoever executes the
 plan to edit and adopt. Never overwrite an existing
-`.github/copilot-instructions.md` — merge into it or write a sibling
-`.github/copilot-instructions.modernization.md` and flag it for the user.
+copilot-instructions.md under `.github/` — merge into it or write a sibling
+copilot-instructions.modernization.md under `.github/` and flag it for the user.
 
 ### Conventions
 

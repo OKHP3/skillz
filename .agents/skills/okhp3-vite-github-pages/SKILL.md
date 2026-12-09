@@ -23,22 +23,22 @@ Use this focused runbook to keep the Abrahamic Reference Engine compatible with 
 
 | In scope | Out of scope |
 | --- | --- |
-| `vite.config.ts`, `.github/workflows/deploy-pages.yml`, production base paths, `BrowserRouter`, build artifacts, Pages permissions/artifacts, environment wiring, and deployment diagnosis | Servers, databases, backend proxies, `gh-pages` branches, the legacy `npm run deploy`, secret creation, commits, pushes, and unrelated application changes |
+| vite.config.ts, deploy-pages.yml under `.github/workflows/`, production base paths, `BrowserRouter`, build artifacts, Pages permissions/artifacts, environment wiring, and deployment diagnosis | Servers, databases, backend proxies, `gh-pages` branches, the legacy `npm run deploy`, secret creation, commits, pushes, and unrelated application changes |
 
 ## Project contract
 
 Treat these current facts as constraints, then re-read the files if the task may have changed them:
 
-- `vite.config.ts` sets `base` to `/abrahamic-reference-engine/` when `command === 'build'` and `/` otherwise. The dev server listens on `0.0.0.0:5000`.
-- `src/App.tsx` uses `BrowserRouter` with `basename={import.meta.env.BASE_URL.replace(/\/$/, '')}`.
-- `.github/workflows/deploy-pages.yml` runs on pushes to `main` or manual dispatch, uses Pages permissions and concurrency, installs with `npm ci`, builds with `npm run build`, copies `dist/index.html` to `dist/404.html`, uploads `dist`, and deploys with the Pages actions.
+- vite.config.ts sets `base` to `/abrahamic-reference-engine/` when `command === 'build'` and `/` otherwise. The dev server listens on `0.0.0.0:5000`.
+- App.tsx under `src/` uses `BrowserRouter` with `basename={import.meta.env.BASE_URL.replace(/\/$/, '')}`.
+- deploy-pages.yml under `.github/workflows/` runs on pushes to `main` or manual dispatch, uses Pages permissions and concurrency, installs with `npm ci`, builds with `npm run build`, copies index.html under `dist/` to 404.html under `dist/`, uploads `dist`, and deploys with the Pages actions.
 - No environment variables are passed to the Vite build at this time.
 
 ## Workflow
 
 ### 1. Plan
 
-Read `AGENTS.md`, `vite.config.ts`, `.github/workflows/deploy-pages.yml`, `package.json`, `src/App.tsx`, and the relevant recent diff. Check `git status --short`. Classify the request as configuration, workflow, artifact, or diagnosis before editing. Do not change deployment settings merely because a validation command succeeds.
+Read AGENTS.md, vite.config.ts, deploy-pages.yml under `.github/workflows/`, package.json, App.tsx under `src/`, and the relevant recent diff. Check `git status --short`. Classify the request as configuration, workflow, artifact, or diagnosis before editing. Do not change deployment settings merely because a validation command succeeds.
 
 ### 2. Validate the source of truth
 
@@ -50,7 +50,7 @@ Make the smallest compatible edit. Keep the production base exactly `/abrahamic-
 
 ### 4. Validate
 
-Run `npm run build` for build-affecting changes. Inspect the generated `dist/index.html` for `/abrahamic-reference-engine/` asset URLs and confirm the workflow creates `dist/404.html` after the build. For workflow-only edits, inspect YAML structure and still run the narrowest available checks.
+Run `npm run build` for build-affecting changes. Inspect the generated index.html under `dist/` for `/abrahamic-reference-engine/` asset URLs and confirm the workflow creates 404.html under `dist/` after the build. For workflow-only edits, inspect YAML structure and still run the narrowest available checks.
 
 ### 5. Report
 
@@ -62,7 +62,7 @@ Summarize changed files, verified local results, expected Actions behavior, requ
 - A successful Vite build does not prove Pages permissions, secrets, CORS, or deployed behavior are healthy.
 - If environment variables are ever added to the Vite build, pass them via GitHub Actions secrets and never print or hard-code their values.
 - Preserve `npm ci` and the checked-in lockfile. Do not switch to pnpm or `npm install` as a workaround.
-- Do not claim `dist/404.html` exists from a local build unless the copy step was actually run; it is created by the workflow.
+- Do not claim 404.html under `dist/` exists from a local build unless the copy step was actually run; it is created by the workflow.
 
 ## Output contract
 

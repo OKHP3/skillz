@@ -16,8 +16,8 @@ catalog derivation, or generated catalog assets.
 node .agents/skills/catalog-integrity/run.mjs
 ```
 
-The command runs the existing `artifacts/forge/scripts/build-catalog.js` and
-`test-catalog.mjs` from their migrated workspace locations. It builds the
+The command runs the existing build-catalog.js under `artifacts/forge/scripts/` and
+test-catalog.mjs from their migrated workspace locations. It builds the
 catalog and project summary in a temporary validation directory, and checks an
 unchanged copy of the source manifest before generation can conceal inventory
 drift. A local check does not rewrite tracked release metadata. If it reports

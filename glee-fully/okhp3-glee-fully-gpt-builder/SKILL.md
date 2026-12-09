@@ -182,7 +182,7 @@ Knowledge file quality rules:
 - Clean formatting; remove headers/footers/watermarks/artifacts
 - Use clear section headings (retrieval chunks by structure)
 - Prefer multiple focused files over one monolithic dump
-- Name files descriptively (`acme-brand-voice-v3.pdf` not `Document1.pdf`)
+- Name files descriptively (acme-brand-voice-v3.pdf not Document1.pdf)
 - Include a manifest/index file mapping filenames to topics
 - Front-load critical content in the first 20% of each file
 - Test retrieval explicitly after upload

@@ -36,7 +36,7 @@ Confirm the requested format and destination before running a publish step. Pref
 
 ## MCP Publish (Mermaid Chart)
 
-If the Mermaid Chart MCP connector is available, this is the preferred publish path for diagrams that need a shareable link (vs. a local file only). See `references/mcp-publish-workflow.md` for the check-then-publish sequence and how to capture the resulting share link back into `DIAGRAMS.md` (per core's naming-conventions.md registry pattern).
+If the Mermaid Chart MCP connector is available, this is the preferred publish path for diagrams that need a shareable link (vs. a local file only). See `references/mcp-publish-workflow.md` for the check-then-publish sequence and how to capture the resulting share link back into DIAGRAMS.md (per core's naming-conventions.md registry pattern).
 
 If the MCP is not connected, fall back to local render and note in the registry that the diagram is local-only.
 

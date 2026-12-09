@@ -241,7 +241,7 @@ Verify policy enforcement is deterministic — not LLM-based.
 Verify agent plugins and tools have integrity verification.
 
 **What to search for:**
-- `INTEGRITY.json` or manifest files with SHA-256 hashes
+- INTEGRITY.json or manifest files with SHA-256 hashes
 - Signature verification on plugin installation
 - Dependency pinning (no `@latest`, `>=` without upper bound)
 - SBOM generation

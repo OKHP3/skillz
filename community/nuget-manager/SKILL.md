@@ -17,7 +17,7 @@ This skill ensures consistent and safe management of NuGet packages across .NET 
 
 ## Core Rules
 
-1.  **NEVER** directly edit `.csproj`, `.props`, or `Directory.Packages.props` files to **add** or **remove** packages. Always use `dotnet add package` and `dotnet remove package` commands.
+1.  **NEVER** directly edit `.csproj`, `.props`, or Directory.Packages.props files to **add** or **remove** packages. Always use `dotnet add package` and `dotnet remove package` commands.
 2.  **DIRECT EDITING** is ONLY permitted for **changing versions** of existing packages.
 3.  **VERSION UPDATES** must follow the mandatory workflow:
     - Verify the target version exists on NuGet.
@@ -63,6 +63,6 @@ When updating a version, follow these steps:
 ### User: "Update Newtonsoft.Json to 13.0.3 in the whole solution"
 **Action**:
 1. Verify 13.0.3 exists: `dotnet package search Newtonsoft.Json --exact-match --format json` (and parse output to confirm "13.0.3" is present).
-2. Find where it's defined (e.g., `Directory.Packages.props`).
+2. Find where it's defined (e.g., Directory.Packages.props).
 3. Edit the file to update the version.
 4. Run `dotnet restore`.

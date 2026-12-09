@@ -56,13 +56,13 @@ never one compounded skill.
 
 ## Required inputs
 
-- The site's own generated search index (a JSON file the consuming site already builds, commonly at a path like assets/data/search-index.json; the exact path is set by that site's own `search_index` config field, not fixed by this package), already current. This skill does not build or refresh it.
-- `i18n/sync.config.json` in the consuming repository (see `references/config-schema.md`). Its absence is a valid, expected state for a site that has not started translating yet: every mode exits 0 and says so.
+- The site's own generated search index (a JSON file the consuming site already builds, commonly a search-index.json file in the site's assets/data folder; the exact path is set by that site's own `search_index` config field, not fixed by this package), already current. This skill does not build or refresh it.
+- sync.config.json under `i18n/` in the consuming repository (see `references/config-schema.md`). Its absence is a valid, expected state for a site that has not started translating yet: every mode exits 0 and says so.
 - One `okhp3-translation-en-us-<pair>` skill per configured target locale, available to whoever acts on the drift report.
 
 ## Procedure
 
-1. Load `i18n/sync.config.json`. If it does not exist, stop here and report "not configured" with exit code 0. This is not an error state.
+1. Load sync.config.json under `i18n/`. If it does not exist, stop here and report "not configured" with exit code 0. This is not an error state.
 2. Load the site's search index and take its `entries[].url` values as the candidate page list, excluding any URL containing `#` (a fragment, not a page) and any URL already under a configured target locale's root.
 3. If `in_scope_routes` is set, narrow the candidate list to exactly those routes. A route never listed there can never appear in a drift report, no matter how long its translation has lagged. This is what makes a partial pilot rollout safe to run in CI without failing the build over content nobody has committed to translating.
 4. For each in-scope English page and each configured target locale, compare the target file's presence and the ledger's recorded `synced_source_sha256` against the current source-page bytes to classify it `missing`, `stale`, `needs_baseline` (a translation exists but was never confirmed in the ledger), or `in_sync`.
@@ -72,7 +72,7 @@ never one compounded skill.
 
 ## Format-adapter boundary
 
-This skill assumes a page is exactly the file at `<locale-root>/<route-path>/index.html` (or `index.html` at the site root). A site whose routing does not follow that convention needs its own discovery adapter before this skill's route-to-path mapping applies; this package does not attempt to be a general static-site router.
+This skill assumes a page is exactly the file at `<locale-root>/<route-path>/index.html` (or index.html at the site root). A site whose routing does not follow that convention needs its own discovery adapter before this skill's route-to-path mapping applies; this package does not attempt to be a general static-site router.
 
 ## Controlled automation
 
@@ -98,7 +98,7 @@ Return `Configured` (yes/no), `Missing routes` (route, locale, skill to run), `S
 
 ## Resource routing
 
-- Read `references/config-schema.md` before writing or editing a consuming site's `i18n/sync.config.json`.
+- Read `references/config-schema.md` before writing or editing a consuming site's sync.config.json under `i18n/`.
 - Copy `templates/i18n-page-sync-workflow.yml` into a consuming repository's `.github/workflows/` to wire this into CI. It requires no secrets and calls no external service.
 - Run `scripts/i18n-page-sync.py --help` before using it directly. Use `--mode report` to preview drift, `--mode check` to verify a repository the way CI does, and `--mode adopt` only for a baseline or an explicit `--refresh-stale --routes` review-confirmed refresh.
 - Route a reviewed localized HTML target to `okhp3-i18n-page-release` before

@@ -4,7 +4,7 @@ description: "Design a target-state process and a structured change strategy fro
 license: "MIT"
 compatibility: "Prioritising gaps and drafting the change strategy need no special runtime. scripts/generate-future-state.mjs needs a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If it cannot run, scaffold the future-state YAML by hand from the gap analysis using references/change-strategy-framework.md and say so in your output rather than presenting the result as machine-generated."
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: "recommended-extension"
   version: "0.2.0"
   author: "OverKill Hill P³"
@@ -16,7 +16,7 @@ metadata:
   out_of_scope: "Current-state documentation only, unapproved implementation, unsupported organizational claims, or autonomous change execution."
   standards_refs: "BPM CBOK v4 §7 (Process Transformation); BABOK v3 §7.5 (Recommend Actions to Increase Solution Value); Kotter 8-Step Change Model; ADKAR Change Management Model"
   produces: "future-state.yaml, change-strategy.md"
-  consumes: "gap-analysis.yaml"
+  consumes: gap-analysis.yaml
   depends_on: "okhp3-process-gap-exception-analysis"
   tags: "future-state, to-be-process, change-strategy, process-redesign, transformation, ADKAR, Kotter, BPM-CBOK"
   triggers: "design the future state; to-be process; change plan; redesign the process; improvement strategy; fix the gaps; target state; change management"
@@ -38,7 +38,7 @@ Design the target-state (to-be) process and a structured change strategy based o
 
 ## When to use this skill
 
-- `gap-analysis.yaml` exists with at least one `critical` or `major` gap
+- gap-analysis.yaml exists with at least one `critical` or `major` gap
 - User wants to redesign a process based on identified gaps
 - User needs a change management plan to accompany process redesign
 - Preparing the target-state PNS input for `okhp3-process-narrative-authoring`
@@ -65,7 +65,7 @@ This skill operates on process abstractions. Before authoring the future state:
 
 ### Step 1: Prioritise gaps
 
-Rank gaps from `gap-analysis.yaml` by severity: `critical → major → minor → observation`.
+Rank gaps from gap-analysis.yaml by severity: `critical → major → minor → observation`.
 
 Focus the future-state design on resolving all critical and major gaps.
 
@@ -107,11 +107,11 @@ Structure the change strategy document with:
 
 ## Output Schema
 
-`future-state.yaml` contains:
+future-state.yaml contains:
 - `process_id`: matches PIR `process_id`
 - `future_state_version`: "0.1-draft" initially
 - `design_date`, `designed_by_role`
-- `resolved_gaps[]`: each gap from `gap-analysis.yaml` with its resolution
+- `resolved_gaps[]`: each gap from gap-analysis.yaml with its resolution
 - `to_be_steps[]`: `id`, `description`, `actor_role_id`, `systems[]`, `confidence`
 - `open_assumptions[]`: assumed constraints flagged for user confirmation
 - `change_items[]`: each with `change_type`, `effort`, `risk`, `dependencies[]`, `owner_role`
@@ -120,7 +120,7 @@ Structure the change strategy document with:
 
 ## Handoff Instruction
 
-Pass `future-state.yaml` to `okhp3-process-intake-and-scope` or `okhp3-process-narrative-authoring` to create the target-state PNS. The future-state steps map directly to `activity_sequence.activities[]` in the new PNS.
+Pass future-state.yaml to `okhp3-process-intake-and-scope` or `okhp3-process-narrative-authoring` to create the target-state PNS. The future-state steps map directly to `activity_sequence.activities[]` in the new PNS.
 
 ---
 
@@ -134,7 +134,7 @@ Apply this contract on every run so the artifact is trustworthy and reusable:
 4. Validate the result with the bundled script or fixture when available. Report validation status, warnings, and any manual review still required.
 5. Stop and request the missing input when a boundary, approval authority, or safety-critical rule cannot be inferred. A partial artifact with clearly marked open questions is safer than a confident fabrication.
 
-If `scripts/generate-future-state.mjs` cannot run, scaffold the YAML by hand from `gap-analysis.yaml` using `references/change-strategy-framework.md`, and state in the output that automated scaffolding was not run.
+If `scripts/generate-future-state.mjs` cannot run, scaffold the YAML by hand from gap-analysis.yaml using `references/change-strategy-framework.md`, and state in the output that automated scaffolding was not run.
 
 ## References
 
@@ -151,7 +151,7 @@ Load on demand:
 
 ## Evaluation and release status
 
-No `evals/evals.json` exists for this skill yet, and none of the five root-level `evals/` categories cover future-state output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/future-state-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
+No evals.json under `evals/` exists for this skill yet, and none of the five root-level `evals/` categories cover future-state output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/future-state-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, the script fallback instruction, and a sharper discovery-time boundary against `okhp3-as-is-process-capture`. Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
 

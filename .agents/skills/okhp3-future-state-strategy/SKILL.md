@@ -5,7 +5,7 @@ license: MIT
 homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/future-state-and-change-strategy
 repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: recommended-extension
   version: "0.1.0"
   author: OverKill Hill P³
@@ -17,7 +17,7 @@ metadata:
     - "Kotter 8-Step Change Model"
     - "ADKAR Change Management Model"
   produces: "future-state.yaml, change-strategy.md"
-  consumes: "gap-analysis.yaml"
+  consumes: gap-analysis.yaml
   depends_on: ["process-gap-and-exception-analysis"]
   tags: future-state, to-be-process, change-strategy, process-redesign, transformation, ADKAR, Kotter, BPM-CBOK
   triggers:
@@ -48,7 +48,7 @@ Design the target-state (to-be) process and a structured change strategy based o
 
 ## When to use this skill
 
-- `gap-analysis.yaml` exists with at least one `critical` or `major` gap
+- gap-analysis.yaml exists with at least one `critical` or `major` gap
 - User wants to redesign a process based on identified gaps
 - User needs a change management plan to accompany process redesign
 - Preparing the target-state PNS input for `process-narrative-authoring`
@@ -75,7 +75,7 @@ This skill operates on process abstractions. Before authoring the future state:
 
 ### Step 1 — Prioritise gaps
 
-Rank gaps from `gap-analysis.yaml` by severity: `critical → major → minor → observation`.
+Rank gaps from gap-analysis.yaml by severity: `critical → major → minor → observation`.
 
 Focus the future-state design on resolving all critical and major gaps.
 
@@ -117,11 +117,11 @@ Structure the change strategy document with:
 
 ## Output Schema
 
-`future-state.yaml` contains:
+future-state.yaml contains:
 - `process_id` — matches PIR `process_id`
 - `future_state_version` — "0.1-draft" initially
 - `design_date`, `designed_by_role`
-- `resolved_gaps[]` — each gap from `gap-analysis.yaml` with its resolution
+- `resolved_gaps[]` — each gap from gap-analysis.yaml with its resolution
 - `to_be_steps[]` — `id`, `description`, `actor_role_id`, `systems[]`, `confidence`
 - `open_assumptions[]` — assumed constraints flagged for user confirmation
 - `change_items[]` — each with `change_type`, `effort`, `risk`, `dependencies[]`, `owner_role`
@@ -130,7 +130,7 @@ Structure the change strategy document with:
 
 ## Handoff Instruction
 
-Pass `future-state.yaml` to `process-intake-and-scope` or `process-narrative-authoring` to create the target-state PNS. The future-state steps map directly to `activity_sequence.activities[]` in the new PNS.
+Pass future-state.yaml to `process-intake-and-scope` or `process-narrative-authoring` to create the target-state PNS. The future-state steps map directly to `activity_sequence.activities[]` in the new PNS.
 
 ---
 

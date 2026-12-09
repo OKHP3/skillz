@@ -29,7 +29,7 @@ the context it needs before any specification or change work begins.
 
 The output is a small, lean set of **onboarding documents** under `docs/`, not a
 comprehensive knowledge base. Each document is written so it can be linked from a
-`CLAUDE.md` / `AGENTS.md` without consuming an unreasonable amount of context.
+CLAUDE.md / AGENTS.md without consuming an unreasonable amount of context.
 
 This skill is the orchestrator. It runs five phases, each defined in its own playbook
 under `playbooks/`. Read and follow the relevant playbook at each phase.
@@ -98,10 +98,10 @@ At the start of each phase, check what is available and adapt — never hard-fai
 This skill keeps its memory in plain files so it works on any host and resumes across
 sessions:
 
-- `docs/_discovery/discovery-state.md` — the evolving memory: facts, assumptions,
+- discovery-state.md under `docs/_discovery/` — the evolving memory: facts, assumptions,
   unknowns, decisions, glossary-in-progress. **Read it at the start of every session and
   rewrite it as understanding changes.**
-- `docs/_discovery/recon-manifest.md` — which source files (with hashes/timestamps) and
+- recon-manifest.md under `docs/_discovery/` — which source files (with hashes/timestamps) and
   which existing docs fed the recon, so later runs can detect staleness.
 
 On invocation: if these exist, read them first and resume; do not restart from zero.
@@ -110,7 +110,7 @@ On invocation: if these exist, read them first and resume; do not restart from z
 
 ## Freshness check (staleness detection, no hooks)
 
-If `docs/_discovery/recon-manifest.md` exists from a previous run, compare the recorded
+If recon-manifest.md under `docs/_discovery/` exists from a previous run, compare the recorded
 file hashes/timestamps against the current tree before trusting prior findings. Report any
 drift ("N source files changed since last recon") and re-recon the affected areas rather
 than assuming the existing docs are still accurate.
@@ -137,7 +137,7 @@ Do not skip phases. In code-only mode, skip only Phase 2.
 ## Status / provenance model (exception-only)
 
 Do **not** stamp settled knowledge as "confirmed" — accepted knowledge is unmarked. Only
-flag exceptions inline, and track them in `docs/_discovery/assumptions-register.md`:
+flag exceptions inline, and track them in assumptions-register.md under `docs/_discovery/`:
 
 - `[unverified]` — derived from code but not yet validated by a person.
 - `[assumption]` — inferred, not directly evidenced; record why and the impact if wrong.
@@ -145,7 +145,7 @@ flag exceptions inline, and track them in `docs/_discovery/assumptions-register.
 - `[contradicted]` — two sources disagree and it is unresolved.
 
 Every substantive claim links to its evidence in
-`docs/_discovery/traceability-index.md` (code path / stakeholder). See
+traceability-index.md under `docs/_discovery/` (code path / stakeholder). See
 [`references/provenance-and-status.md`](./references/provenance-and-status.md).
 
 ---
@@ -160,7 +160,7 @@ When Phases 0–4 are complete:
    item, ask the user — one at a time — to confirm the correct version, **including a
    suggested wording derived from the code**. Do not silently pick a version.
 3. **Agent file (optional).** Offer to create or augment an agent onboarding file:
-   - **Detect and match** whatever already exists (`CLAUDE.md` or `AGENTS.md`).
+   - **Detect and match** whatever already exists (CLAUDE.md or AGENTS.md).
    - If **neither** exists, offer **both**.
    - Never overwrite an existing file — propose additions (links to the new `docs/`),
      and note anything that no longer matches the current code. Ask before writing.
@@ -182,7 +182,7 @@ When done, report:
 - Documents created or updated under `docs/`.
 - Doc-drift findings (existing docs vs code).
 - Open `[assumption]` / `[unverified]` / `[contradicted]` items and their impact.
-- Whether a `CLAUDE.md` / `AGENTS.md` was created or proposed.
+- Whether a CLAUDE.md / AGENTS.md was created or proposed.
 - **`docs/_discovery/` disposition.** It holds provenance + resume/staleness state (not
   onboarding material). Recommend the user git-ignore it (add `docs/_discovery/` to
   `.gitignore`) so it isn't committed. It's safe to delete — but **warn that deleting it makes

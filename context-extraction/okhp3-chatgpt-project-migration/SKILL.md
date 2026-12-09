@@ -179,9 +179,9 @@ Owner decisions needed: <list or none>
 
 - `references/source-manifest-schema.md` -- capture manifest, normalized
   transcript, and reconciliation record contracts.
-- `custom-gpts/ingestion/README.md` -- local staging boundary for source files.
-- `custom-gpts/consolidated/CORPUS-LEDGER.md` -- existing evidence-ledger model.
-- `custom-gpts/consolidated/EVIDENCE-REGISTER.md` -- claim classification and
+- README.md under `custom-gpts/ingestion/` -- local staging boundary for source files.
+- CORPUS-LEDGER.md under `custom-gpts/consolidated/` -- existing evidence-ledger model.
+- EVIDENCE-REGISTER.md under `custom-gpts/consolidated/` -- claim classification and
   source discipline.
 
 ---

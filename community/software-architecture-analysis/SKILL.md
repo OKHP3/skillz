@@ -147,7 +147,7 @@ Read every file that touches the storage layer (database, filesystem, external s
 | Maintenance | similarity_candidates, random_sample, get_metrics |
 | Transactions | begin, commit, rollback |
 
-Target files by naming convention: `db.py`, `store.py`, `storage.py`, `embedding.py`, `session.py`, `persist.py`, and any batch/maintenance modules.
+Target files by naming convention: db.py, store.py, storage.py, embedding.py, session.py, persist.py, and any batch/maintenance modules.
 
 ### Step 3 — Identify workarounds that signal boundary leaks
 

@@ -4,7 +4,7 @@ description: "Define process performance measures, KPIs, and compliance controls
 license: "MIT"
 compatibility: "Drafting KPIs and controls needs no special runtime. scripts/generate-measures-register.mjs needs a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If it cannot run, scaffold both registers by hand from the PNS kpis and controls_and_compliance sections using references/kpi-design-rules.md and say so in your output rather than presenting the result as machine-generated."
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: "recommended-extension"
   version: "0.2.0"
   author: "OverKill Hill P³"
@@ -16,7 +16,7 @@ metadata:
   out_of_scope: "Unvalidated process redesign, operational control execution, legal certification, or unsupported target claims."
   standards_refs: "ISO 9001:2015 §9.1 (Monitoring, measurement, analysis and evaluation); COSO Internal Control Integrated Framework 2013; BABOK v3 §7.4 (Assess Solution Limitations); BPM CBOK v4 §8 (Process Performance Management)"
   produces: "measures-register.yaml, controls-register.yaml"
-  consumes: "pns.yaml"
+  consumes: pns.yaml
   depends_on: "okhp3-process-narrative-authoring"
   tags: "KPIs, measures, controls, governance, ISO9001, COSO, performance-management, compliance, process-controls"
   triggers: "define KPIs; add performance measures; compliance controls; governance framework; measures register; controls register; performance targets; ISO 9001 controls"
@@ -66,7 +66,7 @@ Define measurable process KPIs and structured compliance controls, enriching the
 
 ### KPI schema
 
-Each KPI in `measures-register.yaml`:
+Each KPI in measures-register.yaml:
 - `kpi_id`: stable identifier (kpi-001, kpi-002, …)
 - `name`: human-readable label
 - `category`: from taxonomy above
@@ -92,7 +92,7 @@ Each KPI in `measures-register.yaml`:
 
 ### Control schema
 
-Each control in `controls-register.yaml`:
+Each control in controls-register.yaml:
 - `control_id`: stable identifier (ctrl-001, ctrl-002, …)
 - `type`: from COSO taxonomy above
 - `description`: what the control does
@@ -106,7 +106,7 @@ Each control in `controls-register.yaml`:
 
 ## Handoff Instruction
 
-Merge `measures-register.yaml` KPI entries back into `pns.yaml` `kpis[]` section. Merge `controls-register.yaml` entries into `pns.yaml` `controls_and_compliance[]`. Re-run `okhp3-process-validation-scoring` to verify score improves.
+Merge measures-register.yaml KPI entries back into pns.yaml `kpis[]` section. Merge controls-register.yaml entries into pns.yaml `controls_and_compliance[]`. Re-run `okhp3-process-validation-scoring` to verify score improves.
 
 ---
 
@@ -137,7 +137,7 @@ Load on demand:
 
 ## Evaluation and release status
 
-No `evals/evals.json` exists for this skill yet. Its output feeds back into the PNS, so it is indirectly touched by `evals/control-coverage/` once that category's stale `validator_module` path is fixed (see `okhp3-process-narrative-authoring`'s Evaluation section), but nothing evaluates `measures-register.yaml` or `controls-register.yaml` directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/measures-register-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
+No evals.json under `evals/` exists for this skill yet. Its output feeds back into the PNS, so it is indirectly touched by `evals/control-coverage/` once that category's stale `validator_module` path is fixed (see `okhp3-process-narrative-authoring`'s Evaluation section), but nothing evaluates measures-register.yaml or controls-register.yaml directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/measures-register-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, the script fallback instruction, and a sharper discovery-time boundary against the PNS's own inline `kpis[]` authoring. Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
 

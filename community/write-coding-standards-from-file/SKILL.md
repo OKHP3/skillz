@@ -58,24 +58,24 @@ If any of the variable names are passed to prompt as-is, or as a similar but cle
 
 ### `${addToREADME} == true`
 
-* Insert the coding standards into the `README.md` instead of outputting to the prompt or creating a new file.
+* Insert the coding standards into the README.md instead of outputting to the prompt or creating a new file.
 * If true, toggle both `${createNewFile}` and `${outputSpecToPrompt}` to false.
 
 ### `${addToREADMEInsertions} == "atBegin"`
 
-* If `${addToREADME}` is true, then insert the coding standards data at the **beginning** of the `README.md` file after the title.
+* If `${addToREADME}` is true, then insert the coding standards data at the **beginning** of the README.md file after the title.
 
 ### `${addToREADMEInsertions} == "middle"`
 
-* If `${addToREADME}` is true, then insert the coding standards data at the **middle** of the `README.md` file, changing the standards title heading to match that of the `README.md` composition.
+* If `${addToREADME}` is true, then insert the coding standards data at the **middle** of the README.md file, changing the standards title heading to match that of the README.md composition.
 
 ### `${addToREADMEInsertions} == "beforeEnd"`
 
-* If `${addToREADME}` is true, then insert the coding standards data at the **end** of the `README.md` file, inserting a new line after the last character, then inserting the data on a new line.
+* If `${addToREADME}` is true, then insert the coding standards data at the **end** of the README.md file, inserting a new line after the last character, then inserting the data on a new line.
 
 ### `${addToREADMEInsertions} == "bestFitUsingContext"`
 
-* If `${addToREADME}` is true, then insert the coding standards data at the **best fitting line** of the `README.md` file in regards to the context of the `README.md` composition and flow of data.
+* If `${addToREADME}` is true, then insert the coding standards data at the **best fitting line** of the README.md file in regards to the context of the README.md composition and flow of data.
 
 ### `${addStandardsTest} == true`
 
@@ -88,7 +88,7 @@ If any of the variable names are passed to prompt as-is, or as a similar but cle
 
 ### `${fetchStyleURL} == true`
 
-* Additionally use the data fetched from the links nested under level three heading `### Fetch Links` as context for creating standards, specifications, and styling data for the new file, prompt, or `README.md`.
+* Additionally use the data fetched from the links nested under level three heading `### Fetch Links` as context for creating standards, specifications, and styling data for the new file, prompt, or README.md.
 * For each relevant item in `### Fetch Links`, run `#fetch ${item}`.
 
 ### `${findInconsistencies} == true`

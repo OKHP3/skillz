@@ -48,11 +48,11 @@ Determine what to scan:
 
 ### Step 2 — Dependency Audit
 Before scanning source code, audit dependencies first (fast wins):
-- **Node.js**: Check `package.json` + `package-lock.json` for known vulnerable packages
-- **Python**: Check `requirements.txt` / `pyproject.toml` / `Pipfile`
-- **Java**: Check `pom.xml` / `build.gradle`
-- **Ruby**: Check `Gemfile.lock`
-- **Rust**: Check `Cargo.toml`
+- **Node.js**: Check package.json + package-lock.json for known vulnerable packages
+- **Python**: Check requirements.txt / pyproject.toml / `Pipfile`
+- **Java**: Check pom.xml / build.gradle
+- **Ruby**: Check Gemfile.lock
+- **Rust**: Check Cargo.toml
 - **Go**: Check `go.sum`
 - Flag packages with known CVEs, deprecated crypto libs, or suspiciously old pinned versions
 - Read `references/vulnerable-packages.md` for a curated watchlist
@@ -161,7 +161,7 @@ For detailed detection guidance, load the following reference files as needed:
 - `references/secret-patterns.md` — Regex patterns, entropy-based detection, and CI/CD secret risks
   - Search patterns: `API key`, `token`, `private key`, `connection string`, `entropy`, `.env`, `GitHub Actions`, `Docker`, `Terraform`
 - `references/language-patterns.md` — Framework-specific vulnerability patterns for JavaScript, Python, Java, PHP, Go, Ruby, and Rust
-  - Search patterns: `Express`, `React`, `Next.js`, `Django`, `Flask`, `FastAPI`, `Spring Boot`, `PHP`, `Go`, `Rails`, `Rust`
+  - Search patterns: `Express`, `React`, Next.js, `Django`, `Flask`, `FastAPI`, `Spring Boot`, `PHP`, `Go`, `Rails`, `Rust`
 - `references/vulnerable-packages.md` — Curated CVE watchlist for npm, pip, Maven, Rubygems, Cargo, and Go modules
   - Search patterns: `lodash`, `axios`, `jsonwebtoken`, `Pillow`, `log4j`, `nokogiri`, `CVE`
 - `references/report-format.md` — Structured output template for security reports with finding cards, dependency audit, secrets scan, and patch proposal formatting

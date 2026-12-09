@@ -5,7 +5,7 @@ license: MIT
 homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/publication-and-handoff-packaging
 repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: core
   version: "0.1.0"
   author: OverKill Hill P³
@@ -46,7 +46,7 @@ Assemble all validated process artifacts into a publication-ready bundle. The bu
 
 ## When to use this skill
 
-- `validation-report.yaml` exists with `ready_for_publication: true` (Band A or B)
+- validation-report.yaml exists with `ready_for_publication: true` (Band A or B)
 - User is ready to hand off the process documentation to stakeholders or a document management system
 - User wants to create a release package for audit, certification, or onboarding
 
@@ -63,18 +63,18 @@ The following artifacts must be present and validated before bundling:
 
 | Artifact | Source skill | Required |
 |---|---|---|
-| `pir.yaml` | process-intake-and-scope | **yes** |
-| `pns.yaml` | process-narrative-authoring | **yes** |
-| `bpmn-beta.mmd` | visual-process-modeling | **yes** |
-| `sop.md` | sop-and-work-instruction-generation | **yes** |
-| `validation-report.yaml` | process-validation-and-quality-scoring | **yes** |
-| `stakeholder-register.yaml` | stakeholder-and-role-mapping | recommended |
-| `raci.md` | raci-and-governance-matrix-generation | recommended |
-| `sipoc.md` | sipoc-generation | recommended |
-| `decision-model.yaml` | decision-model-authoring | if ≥3 gateways |
-| `work-instructions.md` | sop-and-work-instruction-generation | recommended |
-| `gap-analysis.yaml` | process-gap-and-exception-analysis | if redesign |
-| `measures-register.yaml` | process-measures-and-controls-definition | if governance extended |
+| pir.yaml | process-intake-and-scope | **yes** |
+| pns.yaml | process-narrative-authoring | **yes** |
+| bpmn-beta.mmd | visual-process-modeling | **yes** |
+| sop.md | sop-and-work-instruction-generation | **yes** |
+| validation-report.yaml | process-validation-and-quality-scoring | **yes** |
+| stakeholder-register.yaml | stakeholder-and-role-mapping | recommended |
+| raci.md | raci-and-governance-matrix-generation | recommended |
+| sipoc.md | sipoc-generation | recommended |
+| decision-model.yaml | decision-model-authoring | if ≥3 gateways |
+| work-instructions.md | sop-and-work-instruction-generation | recommended |
+| gap-analysis.yaml | process-gap-and-exception-analysis | if redesign |
+| measures-register.yaml | process-measures-and-controls-definition | if governance extended |
 
 ---
 
@@ -131,12 +131,12 @@ For ISO 9001 §7.5.3 document control:
 
 `scripts/build-publication-bundle.mjs` executes:
 
-1. Read `validation-report.yaml` — abort if `ready_for_publication: false`
+1. Read validation-report.yaml — abort if `ready_for_publication: false`
 2. Inventory all artifacts in `process-artifacts/<process-id>/`
 3. Check required artifacts are present
 4. Compute SHA256 hashes for all present files
-5. Generate `MANIFEST.yaml` with artifact inventory and quality metadata
-6. Generate `APPROVALS.yaml` stub with `status: pending` for each required approver
+5. Generate MANIFEST.yaml with artifact inventory and quality metadata
+6. Generate APPROVALS.yaml stub with `status: pending` for each required approver
 7. Report `missing_required[]` — must be empty for release
 8. Return `{ valid, errors, warnings, manifest_path, approvals_path }`
 
@@ -145,7 +145,7 @@ For ISO 9001 §7.5.3 document control:
 ## Publication Gate
 
 Release is blocked if:
-- `validation-report.yaml` is missing or `ready_for_publication: false`
+- validation-report.yaml is missing or `ready_for_publication: false`
 - Any `missing_required[]` artifact is present in MANIFEST
 - APPROVALS has any entry with `status: rejected`
 
@@ -153,7 +153,7 @@ Release is blocked if:
 
 ## Handoff Instruction
 
-Once the bundle is assembled and all approvals collected, archive the `process-artifacts/<process-id>/` directory and distribute per `APPROVALS.yaml` `distribution[]`. Tag the version in your document management system.
+Once the bundle is assembled and all approvals collected, archive the `process-artifacts/<process-id>/` directory and distribute per APPROVALS.yaml `distribution[]`. Tag the version in your document management system.
 
 ---
 

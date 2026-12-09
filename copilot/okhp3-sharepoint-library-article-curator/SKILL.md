@@ -92,7 +92,7 @@ current user's permissions.
 
 - Do not claim an article is authoritative without an owner-supplied rule.
 - Do not create folders, edit documents, alter labels, or publish content.
-- Do not use a community `SHAREPOINT.md` convention as a guaranteed host tool.
+- Do not use a community SHAREPOINT.md convention as a guaranteed host tool.
 
 ## Validation
 

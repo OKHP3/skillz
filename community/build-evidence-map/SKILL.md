@@ -37,7 +37,7 @@ between evidence, intermediate claims, trade-offs, and missing facts matter.
    `qualifies` edges.
 6. **Express uncertainty structurally.** Do not invent confidence percentages.
    Add an `unknown`, narrow the position, or qualify a claim.
-7. **Write UTF-8 JSON** with a `.doubt.json` suffix. Follow
+7. **Write UTF-8 JSON** with a .doubt.json suffix. Follow
    [references/map-schema.md](references/map-schema.md). Keep IDs short,
    stable, and semantic.
 8. **Validate fail-closed.** Resolve

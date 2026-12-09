@@ -5,7 +5,7 @@ license: MIT
 homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/process-intake-and-scope
 repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: core
   version: "0.1.0"
   author: OverKill Hill P³
@@ -159,17 +159,17 @@ Record all unresolved gaps as `open_questions` — do not assume answers.
 
 ## Output Format
 
-1. Produce `pir.yaml` using `assets/fixtures/intake-purchase-approval.yaml` as the schema reference
+1. Produce pir.yaml using `assets/fixtures/intake-purchase-approval.yaml` as the schema reference
 2. Run `scripts/score-intake-completeness.mjs` to compute `completeness_score` and `ready_for_narrative`
-3. Produce `scope-statement.md` summarising process name, trigger, boundary, exclusions, and success criteria
+3. Produce scope-statement.md summarising process name, trigger, boundary, exclusions, and success criteria
 
 ---
 
 ## Handoff Instruction
 
 When `ready_for_narrative: true`:
-- Pass `pir.yaml` to `stakeholder-and-role-mapping` to derive the stakeholder register
-- Then pass `pir.yaml` + `stakeholder-register.yaml` to `process-narrative-authoring`
+- Pass pir.yaml to `stakeholder-and-role-mapping` to derive the stakeholder register
+- Then pass pir.yaml + stakeholder-register.yaml to `process-narrative-authoring`
 
 When `ready_for_narrative: false`, report missing sections and ask targeted follow-up questions.
 

@@ -32,7 +32,7 @@ plain, unauthenticated HTTPS requests, no repository access, no production
 credentials. It forces a skill-detail contract load to fail and checks that
 the failed-contract alert, the raw-markdown fallback link, and the focusable
 panel remain keyboard reachable, exactly as validated locally by
-`artifacts/forge/scripts/test-review-surface-browser.mjs`.
+test-review-surface-browser.mjs under `artifacts/forge/scripts/`.
 
 Failures are reported on two distinct channels so an operator does not
 confuse "the deploy did not ship" with "the deploy shipped a regression":

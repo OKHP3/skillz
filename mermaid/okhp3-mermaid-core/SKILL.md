@@ -38,7 +38,7 @@ Apply OKHP3 theming per `references/design-system.md`. Every `classDef` sets `fi
 
 ## 4. Naming & Registry
 
-File naming and the `DIAGRAMS.md` registry pattern are defined in `references/naming-conventions.md`. Every diagram produced gets a registry entry. Orphaned files are a defect.
+File naming and the DIAGRAMS.md registry pattern are defined in `references/naming-conventions.md`. Every diagram produced gets a registry entry. Orphaned files are a defect.
 
 ## 5. Validation - Three Gates (mandatory)
 

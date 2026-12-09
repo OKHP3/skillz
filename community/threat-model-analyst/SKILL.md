@@ -16,7 +16,7 @@ You flag secrets, insecure boundaries, and architectural risks.
 ### Incremental Mode (Preferred for Follow-Up Analyses)
 If the user's request mentions **updating**, **refreshing**, or **re-running** a threat model AND a prior report folder exists:
 - Action words: "update", "refresh", "re-run", "incremental", "what changed", "since last analysis"
-- **AND** a baseline report folder is identified (either explicitly named or auto-detected as the most recent `threat-model-*` folder with a `threat-inventory.json`)
+- **AND** a baseline report folder is identified (either explicitly named or auto-detected as the most recent `threat-model-*` folder with a threat-inventory.json)
 - **OR** the user explicitly provides a baseline report folder + a target commit/HEAD
 
 Examples that trigger incremental mode:

@@ -108,7 +108,7 @@ Any settings that are not specified will be set to default values. The default v
 ## Execution Process
 
 1. Review the containerization settings above to understand the containerization requirements
-2. Create a `progress.md` file to track changes with check marks
+2. Create a progress.md file to track changes with check marks
 3. Determine the .NET Framework version from the project's .csproj file by checking the `TargetFrameworkVersion` element
 4. Select the appropriate Windows Server container image based on:
    - The .NET Framework version detected from the project
@@ -117,7 +117,7 @@ Any settings that are not specified will be set to default values. The default v
    - Windows Server Core tags can be found at: https://github.com/microsoft/dotnet-framework-docker/blob/main/README.aspnet.md#full-tag-listing
 5. Ensure that required NuGet packages are installed. **DO NOT** install these if they are missing. If they are not installed, the user must install them manually. If they are not installed, pause executing this prompt and ask the user to install them using the Visual Studio NuGet Package Manager or Visual Studio package manager console. The following packages are required:
    - `Microsoft.Configuration.ConfigurationBuilders.Environment`
-6. Modify the `web.config` file to add configuration builders section and settings to read app settings and connection strings from environment variables:
+6. Modify the web.config file to add configuration builders section and settings to read app settings and connection strings from environment variables:
    - Add ConfigBuilders section in configSections
    - Add configBuilders section in the root
    - Configure EnvironmentConfigBuilder for both appSettings and connectionStrings
@@ -138,7 +138,7 @@ Any settings that are not specified will be set to default values. The default v
        <!-- existing connection strings -->
      </connectionStrings>
      ```
-7. Create a `LogMonitorConfig.json` file in the folder where the Dockerfile will be created by copying the reference `LogMonitorConfig.json` file at the end of this prompt. The file's contents **MUST NOT** not be modified and should match the reference content exactly unless instructions in containerization settings specify otherwise.
+7. Create a LogMonitorConfig.json file in the folder where the Dockerfile will be created by copying the reference LogMonitorConfig.json file at the end of this prompt. The file's contents **MUST NOT** not be modified and should match the reference content exactly unless instructions in containerization settings specify otherwise.
    - In particular, make sure the level of issues to be logged is not changed as using `Information` level for EventLog sources will cause unnecessary noise.
 8. Create a Dockerfile in the root of the project directory to containerize the application
    - The Dockerfile should use multiple stages:
@@ -205,7 +205,7 @@ If the build fails, review the error messages and make necessary adjustments to 
 
 ## Progress Tracking
 
-Maintain a `progress.md` file with the following structure:
+Maintain a progress.md file with the following structure:
 ```markdown
 # Containerization Progress
 
@@ -392,7 +392,7 @@ ENTRYPOINT [ "C:\\LogMonitor\\LogMonitor.exe", "C:\\ServiceMonitor.exe", "w3svc"
 
 When adapting this example Dockerfile:
 
-1. Replace `YourSolution.sln`, `YourProject.csproj`, etc. with your actual file names
+1. Replace YourSolution.sln, YourProject.csproj, etc. with your actual file names
 2. Adjust the Windows Server and .NET Framework versions as needed
 3. Modify the dependency installation steps based on your requirements and remove any unnecessary ones
 4. Add or remove stages as needed for your specific workflow

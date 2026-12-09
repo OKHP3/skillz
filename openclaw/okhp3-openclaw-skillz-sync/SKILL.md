@@ -35,10 +35,10 @@ exists before doing anything; if not, ask for the correct path.
 
 1. `git --no-optional-locks -C <repo> status --porcelain=v1` first, and tell
    Jamie if there are uncommitted changes before you run anything that
-   regenerates generated files (FAMILY.md inventories, `.catalog-meta.json`)
+   regenerates generated files (FAMILY.md inventories, .catalog-meta.json)
    -- he should know a regen is about to touch tracked files.
 2. Look for a runnable entry point under `.agents/skills/okhp3-skill-cataloger/`
-   and `.agents/skills/catalog-integrity/` (a `run.mjs` or documented CLI
+   and `.agents/skills/catalog-integrity/` (a run.mjs or documented CLI
    command in that skill's own `SKILL.md`) and run it against the repo root.
 3. After it runs, `git --no-optional-locks -C <repo> diff --stat` to show
    exactly what the catalog run changed.

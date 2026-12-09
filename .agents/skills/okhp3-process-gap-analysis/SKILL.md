@@ -5,7 +5,7 @@ license: MIT
 homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/process-gap-and-exception-analysis
 repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: core
   version: "0.1.0"
   author: OverKill Hill P³
@@ -17,7 +17,7 @@ metadata:
     - "ISO 9001:2015 §10.2 (Nonconformity and corrective action)"
     - "Six Sigma DMAIC — Analyse phase"
   produces: "gap-analysis.yaml, exception-catalog.yaml"
-  consumes: "as-is-process.yaml"
+  consumes: as-is-process.yaml
   depends_on: ["as-is-process-capture"]
   tags: gap-analysis, exception-analysis, process-improvement, root-cause, nonconformity, BPM-CBOK, six-sigma
   triggers:
@@ -53,7 +53,7 @@ Systematically identify gaps, deviations, and exception paths in a captured as-i
 
 ## When to use this skill
 
-- You have an `as-is-process.yaml` and want to identify improvement opportunities
+- You have an as-is-process.yaml and want to identify improvement opportunities
 - User asks where the current process fails, slows down, or creates risk
 - Preparing the input for `future-state-and-change-strategy`
 - User needs a root cause analysis of a known process failure
@@ -132,9 +132,9 @@ For each exception found, record:
 
 ## Handoff Instruction
 
-Pass `gap-analysis.yaml` and `exception-catalog.yaml` to `future-state-and-change-strategy` to prioritise gaps and design the target state.
+Pass gap-analysis.yaml and exception-catalog.yaml to `future-state-and-change-strategy` to prioritise gaps and design the target state.
 
-Also use `exception-catalog.yaml` to enrich `exception_paths[]` in `process-narrative-authoring`.
+Also use exception-catalog.yaml to enrich `exception_paths[]` in `process-narrative-authoring`.
 
 ---
 

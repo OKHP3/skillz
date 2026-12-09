@@ -15,7 +15,7 @@ metadata:
   origin: okhp3/abrahamic-reference-engine
   homepage: https://overkillhill.com
   author-github: https://github.com/OKHP3
-  spec-version: "agentskills-1.0"
+  spec-version: agentskills-1.0
   reviewed: "2026-07-21"
   in_scope: "Reference, comparison, lookup, and observance work for the named in-scope Abrahamic traditions and sources."
   out_of_scope: "Theological adjudication, pastoral direction, invented scripture text, or unsupported doctrinal claims."

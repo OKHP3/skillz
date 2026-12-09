@@ -110,7 +110,7 @@ Any settings that are not specified will be set to default values. The default v
 ## Execution Process
 
 1. Review the containerization settings above to understand the containerization requirements
-2. Create a `progress.md` file to track changes with check marks
+2. Create a progress.md file to track changes with check marks
 3. Determine the .NET version from the project's .csproj file by checking the `TargetFramework` element
 4. Select the appropriate Linux container image based on:
    - The .NET version detected from the project
@@ -177,7 +177,7 @@ If the build fails, review the error messages and make necessary adjustments to 
 
 ## Progress Tracking
 
-Maintain a `progress.md` file with the following structure:
+Maintain a progress.md file with the following structure:
 ```markdown
 # Containerization Progress
 
@@ -338,7 +338,7 @@ ENTRYPOINT ["dotnet", "YourProject.dll"]
 
 When adapting this example Dockerfile:
 
-1. Replace `YourProject.csproj`, `YourProject.dll`, etc. with your actual project names
+1. Replace YourProject.csproj, `YourProject.dll`, etc. with your actual project names
 2. Adjust the .NET version and Linux distribution as needed
 3. Modify the dependency installation steps based on your requirements and remove any unnecessary ones
 4. Configure environment variables specific to your application

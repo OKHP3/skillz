@@ -4,7 +4,7 @@ description: "Author and validate decision models from PNS decision points using
 license: "MIT"
 compatibility: "Extracting decision points and drafting the table needs no special runtime. scripts/validate-decision-model.mjs needs a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If it cannot run, check hit-policy completeness and PNS traceability by hand against references/dmn-modeling-rules.md and say so in your output rather than presenting the result as machine-validated."
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: "recommended-extension"
   version: "0.2.0"
   author: "OverKill Hill P³"
@@ -16,7 +16,7 @@ metadata:
   out_of_scope: "Decision modeling below the stated gateway threshold, unrelated process redesign, unauthorized publication, or unsupported business claims."
   standards_refs: "OMG DMN 1.4 (Decision Model and Notation); BABOK v3 §10.11 (Business Rules Analysis); BPM CBOK v4 §5.4 (Decision Modelling)"
   produces: "decision-model.yaml, dmn-table.md"
-  consumes: "pns.yaml"
+  consumes: pns.yaml
   depends_on: "okhp3-process-narrative-authoring"
   tags: "decision-model, DMN, business-rules, decision-table, gateways, rule-table, process-logic"
   triggers: "decision table; DMN model; business rules table; document decision logic; decision model; rule table; three or more gateways; make the decision criteria explicit"
@@ -117,9 +117,9 @@ Hit policy: **U** (Unique)
 
 ## Handoff Instruction
 
-Pass `decision-model.yaml` and `dmn-table.md` to `okhp3-publication-handoff-packaging` for bundle assembly.
+Pass decision-model.yaml and dmn-table.md to `okhp3-publication-handoff-packaging` for bundle assembly.
 
-Use `decision_id` values as gateway label annotations in the `bpmn-beta.mmd` diagram.
+Use `decision_id` values as gateway label annotations in the bpmn-beta.mmd diagram.
 
 ---
 
@@ -150,7 +150,7 @@ Load on demand:
 
 ## Evaluation and release status
 
-No `evals/evals.json` exists for this skill yet, and none of the five root-level `evals/` categories cover decision-model output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/decision-model-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
+No evals.json under `evals/` exists for this skill yet, and none of the five root-level `evals/` categories cover decision-model output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/decision-model-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, the script fallback instruction, and a sharper discovery-time boundary against inlining decisions in the PNS. Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
 

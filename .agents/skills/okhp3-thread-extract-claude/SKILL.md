@@ -203,7 +203,7 @@ Example: a detailed discussion of preserving AI conversations becomes the
 introduction "A human-mediated workflow for turning pasted AI threads into
 traceable repository knowledge." Its primary topic is "Human-mediated AI thread
 distillation for repository knowledge," and a suitable filename is
-`ai-thread-distillation.md`.
+ai-thread-distillation.md.
 
 ### 4. Draft and write the durable extract
 

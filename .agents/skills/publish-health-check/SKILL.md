@@ -10,19 +10,19 @@ Forge publish silently stops going live.
 
 ## Why this exists
 
-`.github/workflows/deploy-pages.yml` once failed on every push for months
+deploy-pages.yml under `.github/workflows/` once failed on every push for months
 after a monorepo migration, and nobody noticed: pushes to `main` looked
 normal, but the live site quietly served a stale build. There was no signal
 that surfaced the failure without an agent deliberately going and checking.
 
 This check closes that gap two ways at once:
 
-1. It re-checks the *last* `deploy-pages.yml` run's conclusion for `main`,
+1. It re-checks the *last* deploy-pages.yml run's conclusion for `main`,
    so a failed publish is flagged even if nobody is watching the Actions tab.
-2. It independently compares the *live* `catalog.json`'s `sourceCommit`
+2. It independently compares the *live* catalog.json's `sourceCommit`
    against the commit that the last successful deploy run actually built
    (its `head_sha`) -- not against `main`'s current tip, since
-   `deploy-pages.yml` only fires on a `push.paths` allowlist and plenty of
+   deploy-pages.yml only fires on a `push.paths` allowlist and plenty of
    legitimate `main` commits (docs, unrelated workflows) never trigger a
    deploy at all. A mismatch here means a run reported "success" but didn't
    actually ship the commit it built (a stale Pages cache, a mis-scoped
@@ -40,9 +40,9 @@ No credentials are required -- it only issues public, unauthenticated
 published GitHub Pages site.
 
 Regression check: a `main` commit that does not touch any of
-`deploy-pages.yml`'s watched paths never triggers a deploy, so it must not
+deploy-pages.yml's watched paths never triggers a deploy, so it must not
 be misreported as a stale site. This was verified by pushing a change to the
-top-level README (which matches none of `deploy-pages.yml`'s `push.paths`
+top-level README (which matches none of deploy-pages.yml's `push.paths`
 patterns -- unlike this SKILL.md, which does) and confirming the check still
 reported `healthy`, correctly comparing against the previous successful
 run's `head_sha` instead of `main`'s new tip.
@@ -53,14 +53,14 @@ response:
 | Exit | Stage | Meaning |
 | --- | --- | --- |
 | `0` | healthy | Last run succeeded and the live commit matches that run's `head_sha`. |
-| `2` | `workflow_failed` | The last `deploy-pages.yml` run for `main` did not succeed. |
+| `2` | `workflow_failed` | The last deploy-pages.yml run for `main` did not succeed. |
 | `3` | `unreachable` | The site, its catalog, or the Actions API could not be reached. |
 | `4` | `stale` | The run reported success, but the live `sourceCommit` still doesn't match that run's `head_sha`. |
 
 ## CI wiring
 
-`.github/workflows/publish-health-check.yml` runs this on a schedule (every
-30 minutes) and immediately after every `deploy-pages.yml` run completes, so
+publish-health-check.yml under `.github/workflows/` runs this on a schedule (every
+30 minutes) and immediately after every deploy-pages.yml run completes, so
 a failure surfaces within minutes rather than at the next unrelated push. An
 scheduled unhealthy result must persist across three consecutive scheduled
 runs before it opens or updates a tracking issue, preventing a one-off CDN,
