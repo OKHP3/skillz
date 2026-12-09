@@ -8,6 +8,12 @@
 - Packages whose current SKILL.md bytes are pinned by release or review evidence are left unchanged: `okhp3-project-compass`, `okhp3-github-notification-maintainer`, `okhp3-repository-janitor`, `okhp3-replit-task-executor`, `okhp3-skill-promotion`, `okhp3-universe-map`. Career Canon mirrors change only at the FoundRy source.
 - Wording only. No behavior, version or catalog count change.
 
+## 2026-12-09: Job description decoder
+
+- Mirror `okhp3-job-description-decoder` 0.1.0 into Career Canon (43 packages; 399 distribution skills in 23 families). It was the first package on the family backlog. FoundRy Resume Representative remains canonical.
+- Re-mirror `okhp3-targeted-resume` and `okhp3-resume-generator`, whose eval sets now record their current versions and add a fact-ledger gate case.
+- Re-mirror the résumé quality gate and corpus perfection: a requisition number carried by the target's folder or file name is no longer counted as an unverified claim.
+
 ## 2026-12-08: Career Canon family
 
 - Add the `career-canon/` family (42 packages, 23 active families, 398 distribution skills). It gathers evidence-grounded career work in one installable home and adds a stage map with a cross-family composition index (`career-canon/FAMILY.md`).

@@ -433,7 +433,6 @@
         "scripts/pfct_tools.py": "b4be78d0e771a6908ffbf5d3a6a86b16d4c7562781981847e8f037a20ea606e2",
         "scripts/grade_resumes.py": "3e17169c51b19dc3ef6865725c1517868634863a73570fc1957e0643943ea647",
         "scripts/pfct_run.py": "ddb010bda8e7edff6932407f8a0d49fd2610096d7aba808a1a79e029ef1cdf21",
-        "scripts/__pycache__/grade_resumes.cpython-313.pyc": "5752ad17cd0dcc91a114573fc279c0bc59bea59b362ae9906d5de9ec5dc97d7d",
         "evals/evals.json": "448c5815c3d776d688a4d81a61485101a4e6ad69ee5f782f7fc7f6941c562172"
       },
       "exact_match": true
@@ -474,7 +473,6 @@
         "references/format-standard-2026.md": "6d789e6d8a6a6ba4b7758a581a87b0dbacae10f4c438e547fcd598275d971633",
         "references/rubric.md": "8e37c34e3b263354d67d4859476edfeedddb884edf56b1aab45740b24b643956",
         "scripts/grade_resumes.py": "3e17169c51b19dc3ef6865725c1517868634863a73570fc1957e0643943ea647",
-        "scripts/__pycache__/grade_resumes.cpython-313.pyc": "cb06919408ce7a29b80accc4d63c48a6d111b32cafa40e028061746976f4099c",
         "templates/fact-ledger.template.json": "e2ef167ea8e8ec18235be88545291f7bb2336d750fd4a442fc620df7441202e3",
         "evals/evals.json": "99cb646972d6e64822c35a5f0e2de8b3eb9db4bf6464ad16e89d94a5eae1418d"
       },

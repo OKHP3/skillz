@@ -1,6 +1,6 @@
 # Testing okhp3-resume-generator
 
-These seven fictional conversations exercise the skill from the applicant's first message through the finished resume. The messages supply everything the applicant knows for that turn. They require no accounts, attachments or external research.
+These eight fictional conversations exercise the skill from the applicant's first message through the finished resume. The messages supply everything the applicant knows for that turn. They require no accounts, attachments or external research.
 
 ## Run a blind conversation
 
@@ -24,7 +24,7 @@ Use `grading.global_gates`, the selected case’s `expectations`, and its reader
 
 Case 1 includes an additional timed reading. Give a fresh reader only the role title, final resume and the three questions in `reader_test.questions_shown_before_reading`. Keep the inputs and answer key out of view. Let the reader preview the questions, start the timer when the resume appears, and capture their answers at 30 seconds. The grader then checks those answers against the key and locates the corresponding phrases in the resume. If no reader or timer is available, record this check as **unverified**. A word count, a model's estimate or the author's own skim cannot establish elapsed reading time.
 
-A case passes when every applicable global gate and every case check passes. Any failed check fails the case. If a required check is unverified and all others pass, report the case as **unverified**. A full-suite pass requires seven case passes.
+A case passes when every applicable global gate and every case check passes. Any failed check fails the case. If a required check is unverified and all others pass, report the case as **unverified**. A full-suite pass requires eight case passes.
 
 | Case | What the grader examines | Candidate turns |
 | --- | --- | --- |

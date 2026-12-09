@@ -1,9 +1,9 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 42
+skill_count: 43
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-09T05:01:50Z
+generated_at: 2026-12-09T05:30:02Z
 ---
 
 # career-canon
@@ -32,7 +32,7 @@ limit.
 | Stage | Career Canon packages | Compose with (other families) |
 |---|---|---|
 | 1. Evidence | `okhp3-career-source-intake`, `okhp3-career-evidence-canon`, `resume-evidence-reconciliation`, `okhp3-lifetime-career-reference`, `okhp3-career-artifact-audit`, `okhp3-career-file-routing`, `okhp3-qualifying-experience-audit` | `context-extraction` to recover career facts from old AI threads; `knowledge-operations/okhp3-evidence-standard`, `okhp3-capture-intake`, `okhp3-record-location-reconciliation`; `notion/okhp3-notion-row-write` for tracker records |
-| 2. Opportunity and decoding | `okhp3-saved-opportunity-triage`, `okhp3-credential-opportunity-scout`, `okhp3-role-success-discovery` | `process-capture/okhp3-process-intake-and-scope` and `okhp3-stakeholder-and-role-mapping` to treat a posting as a requirements spec and map the hiring team; `software-reclamation/okhp3-reclamation-replacement-spec` for requirement-to-evidence traceability; `knowledge-operations/okhp3-source-backed-research`, `openclaw/okhp3-openclaw-research-packet` and `copilot/okhp3-cowork-research-evidence-log` for company, people and role research |
+| 2. Opportunity and decoding | `okhp3-job-description-decoder`, `okhp3-saved-opportunity-triage`, `okhp3-credential-opportunity-scout`, `okhp3-role-success-discovery` | `process-capture/okhp3-process-intake-and-scope` and `okhp3-stakeholder-and-role-mapping` to treat a posting as a requirements spec and map the hiring team; `software-reclamation/okhp3-reclamation-replacement-spec` for requirement-to-evidence traceability; `knowledge-operations/okhp3-source-backed-research`, `openclaw/okhp3-openclaw-research-packet` and `copilot/okhp3-cowork-research-evidence-log` for company, people and role research |
 | 3. Odds | (none yet) | `outcome-modeling/okhp3-outcome-modeling-core`, with `okhp3-outcome-modeling-sales` as the nearest funnel analog |
 | 4. Materials | `okhp3-role-master-resumes`, `okhp3-targeted-resume`, `okhp3-resume-generator`, `okhp3-career-addendum`, `okhp3-career-profile-alignment`, `okhp3-career-portfolio-curation`, `okhp3-professional-headshot`, `resume-representative` | `murderbird/okhp3-murderbird-argument-audit` to red-team the narrative; `social-posting/okhp3-linkedin-voice` for profile copy |
 | 5. Quality | `okhp3-resume-quality-gate`, `okhp3-resume-corpus-perfection`, `okhp3-resume-screen-simulation` | `universal/okhp3-equilibrium-review` for an independent second read |
@@ -46,7 +46,6 @@ Load the narrowest package. Cross-family packages are referenced, never copied.
 
 | Candidate | Purpose | Likely home |
 |---|---|---|
-| `okhp3-job-description-decoder` | Reverse-engineer a posting into must-haves, signals, exact-title language, likely screening rubric and the evidence each item needs | FoundRy Resume Representative, mirrored here |
 | `okhp3-employer-research-dossier` | Source-backed company, team, people and role brief stored as reusable files | FoundRy Resume Representative, mirrored here |
 | `okhp3-outcome-modeling-job-search` | Calibrated odds of interview and offer per opening, channel weighting (referral, early, cold) and effort allocation | `outcome-modeling/` adapter |
 
@@ -60,10 +59,10 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (42)
+## Skills (43)
 
 <!-- FAMILY_INVENTORY_START -->
-*42 skills &nbsp;·&nbsp; inventory last updated: **December 9, 2026 at 05:01 UTC***
+*43 skills &nbsp;·&nbsp; inventory last updated: **December 9, 2026 at 05:30 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -88,6 +87,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-interview-intelligence](okhp3-interview-intelligence/SKILL.md) | Prepare an evidence-grounded interview briefing from recruiter guidance, a job posting, candidate... | 0.1.0 |
 | [okhp3-interview-questions](okhp3-interview-questions/SKILL.md) | Draft candid interview questions that test role fit without loading the premise. Use to reframe a... | 1.0.0 |
 | [okhp3-job-application-completion](okhp3-job-application-completion/SKILL.md) | Complete or resume job applications from approved career evidence, tailored materials and saved p... | 0.2.0 |
+| [okhp3-job-description-decoder](okhp3-job-description-decoder/SKILL.md) | Reverse-engineer one job posting into a reusable decode file: exact title and level, must-have ve... | 0.1.0 |
 | [okhp3-job-screening-handoff](okhp3-job-screening-handoff/SKILL.md) | Triage job screening invitations and reminders into a candidate-owned handoff. Use for recruiter ... | 1.1.0 |
 | [okhp3-job-search-workspace-intake](okhp3-job-search-workspace-intake/SKILL.md) | Map an existing job search workspace during setup, recovery, or handoff. Identify the application... | 1.0.0 |
 | [okhp3-lifetime-career-reference](okhp3-lifetime-career-reference/SKILL.md) | Compile a private lifetime career reference or super master from an existing career claim ledger.... | 0.2.0 |
