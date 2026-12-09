@@ -27,7 +27,7 @@ jobs:
 
       - name: Plan package-only scope
         id: plan
-        uses: OKHP3/skillz-shield@f436cfad740cd13992a61d670b6080aca4b3b8ca # reviewed vendor wheel fallback (PR 43)
+        uses: OKHP3/skillz-shield@70e57558005009a5765d87df1a3543dc9db9e52d # v1.1.0, verified Shield main 2026-12-09
         with:
           mode: plan
           state: ${{ runner.temp }}/security-state
@@ -51,7 +51,7 @@ jobs:
       - name: Resolve current stable vendors to immutable pins
         id: resolve
         if: steps.plan.outputs.scan == 'true'
-        uses: OKHP3/skillz-shield@f436cfad740cd13992a61d670b6080aca4b3b8ca # reviewed vendor wheel fallback (PR 43)
+        uses: OKHP3/skillz-shield@70e57558005009a5765d87df1a3543dc9db9e52d # v1.1.0, verified Shield main 2026-12-09
         env:
           GH_TOKEN: ${{ github.token }}
         with:
@@ -69,7 +69,7 @@ jobs:
 
       - name: Install the pinned vendor environments
         if: steps.plan.outputs.scan == 'true' && (github.event_name != 'schedule' || steps.attempted.outputs.cache-hit != 'true')
-        uses: OKHP3/skillz-shield@f436cfad740cd13992a61d670b6080aca4b3b8ca # reviewed vendor wheel fallback (PR 43)
+        uses: OKHP3/skillz-shield@70e57558005009a5765d87df1a3543dc9db9e52d # v1.1.0, verified Shield main 2026-12-09
         with:
           mode: install
           state: ${{ runner.temp }}/security-state
@@ -78,7 +78,7 @@ jobs:
         id: scan
         if: steps.plan.outputs.scan == 'true' && (github.event_name != 'schedule' || steps.attempted.outputs.cache-hit != 'true')
         continue-on-error: true
-        uses: OKHP3/skillz-shield@f436cfad740cd13992a61d670b6080aca4b3b8ca # reviewed vendor wheel fallback (PR 43)
+        uses: OKHP3/skillz-shield@70e57558005009a5765d87df1a3543dc9db9e52d # v1.1.0, verified Shield main 2026-12-09
         with:
           mode: scan
           state: ${{ runner.temp }}/security-state
@@ -182,7 +182,7 @@ jobs:
 
       - name: Check exact reviewed scanner limitations
         if: steps.scope.outputs.scan == 'true'
-        uses: OKHP3/skillz-shield@f436cfad740cd13992a61d670b6080aca4b3b8ca # reviewed vendor wheel fallback (PR 43)
+        uses: OKHP3/skillz-shield@70e57558005009a5765d87df1a3543dc9db9e52d # v1.1.0, verified Shield main 2026-12-09
         with:
           mode: review
           state: ${{ runner.temp }}/security-review
