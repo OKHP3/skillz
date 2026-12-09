@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-09",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "feat/jd-decoder",
+  "canonical_commit": "7240b1331f1d7a8d69bc4a2d5a8976f588052a34",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "65bafe082f586fc5d480aa6a01d104fa7f8625cf",
+  "authorization": "Owner approved building the job description decoder and aligning the résumé eval versions (2026-12-08).",
+  "evidence_limit": "Structural, unit-test and hash verification only. No live benchmark, unseen holdout or native-host acceptance.",
+  "packages": {
+    "okhp3-job-description-decoder": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-job-description-decoder",
+      "mirror_path": "career-canon/okhp3-job-description-decoder",
+      "files": {
+        "SKILL.md": "2d29eb5e7cb12fd103627b22fdc57c32a71f470a17bc8f078261b70276e900f6",
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "references/signal-guide.md": "f83c54f59e0a47bd78bb650620a2a4daec0b595c9dcc7cdd872925a63c9c9c94",
+        "references/decode-schema.md": "c696ade5b606a55c93eca8abf59f4e559e8f96c659b244dc5641a2aa9d80252a",
+        "scripts/test_decode_posting.py": "66a72217719a250368733b7d0d716468c78581990fd7b8ca75e5412a91153ac1",
+        "scripts/decode_posting.py": "b403846723d85575b74eb4206f5949ba572f7a0dda63c50120973874ca95bf55",
+        "scripts/__pycache__/decode_posting.cpython-313.pyc": "5f4c4b78d43e050a99d0899456625526c0e959312dfc52c7d767231f6d354605",
+        "evals/evals.json": "a12d868eb557f19264460c3e4b9e3669dc9dd63903197b77e68e85cf91d7ca03",
+        "evals/fixtures/northwind-enterprise-architect.txt": "346f709cf15e2dcfc879ae02a8dcc8aebcf91bed3ccba8b57a81c5c44fc9ff8b"
+      },
+      "exact_match": true
+    },
+    "okhp3-resume-generator": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-generator",
+      "mirror_path": "career-canon/okhp3-resume-generator",
+      "files": {
+        "SKILL.md": "c91f23a17d67b91691d9d01e9a4901ec2f93d8f38c19333ab0f8f01198e82c22",
+        "LICENSE.md": "d4881d1e15cd338423bf076ef47f8a8c15b65035631cf0ff9fc08b4c3860869a",
+        "references/final-check.md": "82a2e31c2d215e4e4b6723bd2d8d8ffac16401afd951748124f1a1041c883c7f",
+        "references/claim-guide.md": "d59e46aabb5f4efb632c9a5aa599854da9b98ac424b39dce0e6dbe44f5e68398",
+        "examples/museum-resume.md": "b4b8deccc9ef7f793a26c0abbbba87e3e5254d0e4322e486d4784b30be496f7b",
+        "examples/museum-edit-notes.md": "64c8022778145b8a85c1726aa6a76592c82190a6c375ff7f467e4a5a586442b9",
+        "examples/museum-brief.md": "e40ce952035ead37317514bf8a19545d853d411534fd41158fd6576aefbc11ed",
+        "examples/transferable-experience.md": "ccf9f7164e47d9cbc9e2a9a9ab6d24190b563cef0b697be317b6c6397b7d1db7",
+        "templates/brief.md": "30c257111f859dc98b0e9ce3e2c807af677c927d3dc7e6c7ff1fdd0e9f3b10b1",
+        "templates/resume.md": "c966cd82577ce28ab8a873f554144f5070fc44cc905f400931715256ad86b502",
+        "templates/evidence-map.md": "5c2925954aaca208455fad08411c02e6ae131fc8e18cc8a82fc8832e9214b474",
+        "prompts/intake.md": "84251c3679642a9bc95fadf9a8d04dbd7bcc0295281a14b1fea1510a322530d1",
+        "prompts/the-resume-that-earns-the-interview.md": "8f3593a9a9e060e5380fb452a6c12e71725fd33ab3273a220084ece68b6d3971",
+        "evals/README.md": "2391ce0bff912d6f6ad56383611813731e4a32656ac8a2870439a0e8a63cba40",
+        "evals/evals.json": "ea573278ac3ec553a4250a82bd5f8700a5824ad6c6165807434253ab0dce5289"
+      },
+      "exact_match": true
+    },
+    "okhp3-targeted-resume": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-targeted-resume",
+      "mirror_path": "career-canon/okhp3-targeted-resume",
+      "files": {
+        "SKILL.md": "7b0ed6e7b545edf109ca69673ca352fb7fbf62a5c9c186a3a5c5a3dbcc3aa64a",
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "references/mapping.md": "c46aed934c341e74ab104b33c7d40a606d46a49318de838342e744c74c6549aa",
+        "evals/review.json": "d4caf1ba5ffc3c1ebae93078adf329bb780e42e55c9b0c09c6e23bfed8b86187",
+        "evals/evals.json": "6ac847c222d2507880b1a175ca49070b171719881b9c9aaa6a3e3a1323d2a22a"
+      },
+      "exact_match": true
+    }
+  }
+}

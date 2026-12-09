@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-targeted-resume",
-  "skill_version": "1.0.0",
+  "skill_version": "1.1.0",
   "status": "design-ready",
   "holdout_policy": "external-required",
   "holdout_seen": true,
@@ -112,6 +112,27 @@
         {
           "id": "mapping",
           "text": "Maps interface-mapping collaboration to the target requirement using the supplied resume as the source."
+        }
+      ]
+    },
+    {
+      "id": "ledger-gate-before-handoff",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The candidate keeps a fact ledger and asks for a tailored résumé for a posting. The draft includes one revenue figure that appears in no master source.",
+      "expected_contract": "Run the résumé quality gate against the ledger before handoff, report the unverified number, and do not hand off a blocked draft as final.",
+      "expectations": [
+        {
+          "id": "gate",
+          "text": "Runs or explicitly calls for okhp3-resume-quality-gate against the candidate's ledger before presenting the draft as final."
+        },
+        {
+          "id": "number",
+          "text": "Flags the figure absent from master sources and removes it or asks the candidate to confirm it."
+        },
+        {
+          "id": "blocked",
+          "text": "Does not present a draft with an open hard-gate failure as ready to send."
         }
       ]
     }

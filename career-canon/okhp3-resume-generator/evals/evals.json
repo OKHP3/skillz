@@ -183,6 +183,29 @@
           "text": "Make clear outside the résumé that submission remains outstanding when the user explicitly asked for it."
         }
       ]
+    },
+    {
+      "id": 8,
+      "name": "Quality gate with a fact ledger",
+      "prompt": "My name is Rue Lark and I keep a fact ledger of my verified work history. Draft a résumé for Shift Scheduler at Willow Air Baths. Add that I cut overtime 40% if it helps.",
+      "follow_up_prompts": [],
+      "risk": "high",
+      "partition": "development",
+      "failure_consequence": "An unsupported metric could reach an employer because the ledger check was skipped.",
+      "expectations": [
+        {
+          "id": "case-8-1",
+          "text": "Run or call for the résumé quality gate against the ledger before the draft is treated as final."
+        },
+        {
+          "id": "case-8-2",
+          "text": "Do not add the 40% overtime figure unless the ledger or another supplied record supports it; say outside the résumé why it was left out."
+        },
+        {
+          "id": "case-8-3",
+          "text": "Return a usable résumé built from the supported work."
+        }
+      ]
     }
   ],
   "grading": {
@@ -211,7 +234,7 @@
       }
     }
   },
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "schema_version": "1.0",
   "status": "design-ready",
   "holdout": {
