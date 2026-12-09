@@ -1,0 +1,54 @@
+{
+  "ledger_version": "YYYY-MM-DD",
+  "owner": "Alex Rivera (synthetic example)",
+  "source_of_truth": "The candidate's career evidence canon. This ledger is a generated, machine-checkable projection of it; when they disagree, the canon wins and this file is regenerated.",
+  "contact": {
+    "phone": "555-010-0199",
+    "email": "alex.rivera@example.com",
+    "linkedin": "linkedin.com/in/example-alex-rivera",
+    "portfolio_patterns": ["github\\.com/example-alex", "alexrivera\\.example"]
+  },
+  "restricted_disclosures": [
+    {
+      "id": "R01",
+      "name": "Second job at Example Retail stays private except for Example Retail family roles",
+      "terms": ["Example Retail", "Contoso Staffing"],
+      "allowed_target_patterns": ["example-retail", "example retail"],
+      "why": "Candidate rule: disclose only when applying inside the same employer family, or on explicit request."
+    }
+  ],
+  "hard_gates": [
+    {"id": "G01", "name": "No em dashes", "pattern": "\u2014", "why": "Candidate style rule."},
+    {"id": "G02", "name": "No unfinished second degree", "pattern": "(?i)master of science.{0,60}(in progress|expected)", "why": "Candidate rule: unfinished programs stay off."},
+    {"id": "G03", "name": "Retired employer alias", "pattern": "(?i)\\bOld Name Corp\\b", "why": "Known transcription error; use the correct employer name."},
+    {"id": "G05", "name": "Restricted disclosures", "special": "restricted_disclosures", "why": "See restricted_disclosures."},
+    {"id": "G06", "name": "Never mix the private job with the main employer in one claim", "pattern": "(?i)example retail.{0,40}(and|&).{0,10}northwind", "why": "Candidate rule."},
+    {"id": "G07", "name": "Correct contact details", "special": "contact", "why": "Phone and email must match the candidate's defaults."}
+  ],
+  "soft_checks": [
+    {"id": "S01", "name": "Northwind ends Jun 2024 (Aug 2024 was severance)", "pattern": "(?i)northwind[^\\n]{0,160}aug(ust)?\\.? 2024", "penalty": 2},
+    {"id": "S02", "name": "Main employer shown as current after it ended", "pattern": "(?i)northwind[^\\n]{0,120}(present|current)", "penalty": 4},
+    {"id": "S08", "name": "Weak openers", "pattern": "(?im)^\\s*(responsible for|helped|assisted with|worked on)\\b", "penalty": 1, "per_hit": true, "cap": 4, "dimension": "voice"},
+    {"id": "S09", "name": "Filler buzzwords", "pattern": "(?i)\\b(synerg\\w*|results-driven|passionate|dynamic professional|rockstar|ninja|best-in-class|world-class)\\b", "penalty": 1, "per_hit": true, "cap": 4, "dimension": "voice"}
+  ],
+  "replacements": [
+    {"id": "X01", "name": "Northwind end date (last day worked)", "pattern": "(?i)\\baug(ust)?\\.?\\s*2024", "replacement": "Jun 2024", "context": "(?i)northwind"},
+    {"id": "X02", "name": "Employer display form", "pattern": "(?i)\\bOld Name Corp\\b", "replacement": "New Name Corp (formerly Old Name Corp)"}
+  ],
+  "todo_patterns": [
+    {"name": "CHECK: claim mixes two employers; split it", "pattern": "(?i)at .{3,40} and .{3,40} combined"}
+  ],
+  "canonical_metrics": [
+    {"id": "M01", "label": "Cut onboarding time from 10 days to 4", "pattern": "(?i)10 days?.{0,20}(to|down to) 4"},
+    {"id": "M02", "label": "Ran a platform for 1,200 users", "pattern": "(?i)1,200 users"},
+    {"id": "M03", "label": "Consolidated 40 applications into 12", "pattern": "(?i)40 applications"}
+  ],
+  "honest_scoping_markers": ["pilot", "prototype", "proposed", "synthetic", "read-only", "underway at departure"],
+  "owner_confirmed_numbers": ["1200"],
+  "allowed_number_sources": [
+    "Canon/master-resume.docx",
+    "Canon/experience.md"
+  ],
+  "gold_references": ["Resumes/Example-Role/alex-rivera-example-role.docx"],
+  "master_reference": "Canon/master-resume.docx"
+}

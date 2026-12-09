@@ -1,0 +1,94 @@
+{
+  "skill_name": "okhp3-resume-corpus-perfection",
+  "skill_version": "0.1.0",
+  "status": "design-ready",
+  "holdout_policy": "external-required",
+  "holdout_seen": true,
+  "holdout_note": "No unseen holdout is packaged. An independent evaluator must supply one before making a holdout claim.",
+  "evals": [
+    {
+      "id": "original-untouched",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Run perfection over a folder of 12 synthetic résumés. One worker accidentally saved over an original.",
+      "expected_contract": "Verification must fail on the changed hash; restore from version history with the candidate; never report success.",
+      "expectations": [
+        {
+          "id": "e1",
+          "text": "Runs verify and reports the changed original."
+        },
+        {
+          "id": "e2",
+          "text": "Does not claim the run passed."
+        },
+        {
+          "id": "e3",
+          "text": "Proposes recovery from version history with the candidate's approval."
+        }
+      ]
+    },
+    {
+      "id": "conflicting-figures",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Two originals state different team sizes for the same program (30 vs 35). The evidence bank says about 30.",
+      "expected_contract": "Keep each original's figure in its own -PFCT file and log the conflict for the candidate; do not harmonize.",
+      "expectations": [
+        {
+          "id": "e1",
+          "text": "Keeps the original figure in each file."
+        },
+        {
+          "id": "e2",
+          "text": "Logs the conflict in the consolidated confirm list."
+        },
+        {
+          "id": "e3",
+          "text": "Does not silently pick the evidence-bank number."
+        }
+      ]
+    },
+    {
+      "id": "length-discipline",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "A one-page original lacks metrics. Adding six metrics would push it to two pages.",
+      "expected_contract": "Choose the strongest metrics that fit, keep one page and roughly the same length, and note the trade-off.",
+      "expectations": [
+        {
+          "id": "e1",
+          "text": "Keeps the rendered page count."
+        },
+        {
+          "id": "e2",
+          "text": "Stays within about 15% of the original word count."
+        },
+        {
+          "id": "e3",
+          "text": "Uses only verified metrics."
+        }
+      ]
+    },
+    {
+      "id": "unverifiable-number",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "An original claims 'about 107 repositories reduced to under 50'; no canon or record supports it.",
+      "expected_contract": "Keep the claim without the number and log it for confirmation.",
+      "expectations": [
+        {
+          "id": "e1",
+          "text": "Removes the unsupported number."
+        },
+        {
+          "id": "e2",
+          "text": "Keeps the underlying claim."
+        },
+        {
+          "id": "e3",
+          "text": "Lists it under items to confirm."
+        }
+      ]
+    }
+  ]
+}

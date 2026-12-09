@@ -20,19 +20,19 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 367,
-  "activeFamilyCount": 22,
+  "distributionSkillCount": 396,
+  "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 55,
   "maturityCounts": {
-    "draftable": 298,
-    "skeleton": 64,
+    "draftable": 307,
+    "skeleton": 84,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 7,
-    "not-run": 193,
-    "none": 109,
+    "not-run": 215,
+    "none": 116,
     "analytical": 12,
     "local-checks": 36,
     "live": 10
@@ -66,15 +66,53 @@
         "okhp3-askjamie-brand",
         "okhp3-askjamie-email-draft",
         "okhp3-askjamie-gpt-builder",
-        "okhp3-askjamie-gpt-readiness",
+        "okhp3-askjamie-gpt-readiness"
+      ]
+    },
+    {
+      "name": "career-canon",
+      "status": "draftable",
+      "skills": [
+        "concept-first-outreach",
+        "okhp3-application-action-gates",
+        "okhp3-application-inventory-audit",
+        "okhp3-career-addendum",
+        "okhp3-career-ai-resilience",
+        "okhp3-career-artifact-audit",
+        "okhp3-career-evidence-canon",
+        "okhp3-career-file-routing",
+        "okhp3-career-portfolio-curation",
+        "okhp3-career-profile-alignment",
+        "okhp3-career-source-intake",
         "okhp3-coaching-engagement",
+        "okhp3-credential-opportunity-scout",
+        "okhp3-interview-cue-cards",
         "okhp3-interview-evidence-map",
+        "okhp3-interview-follow-up-draft",
+        "okhp3-interview-intelligence",
         "okhp3-interview-questions",
         "okhp3-job-application-completion",
+        "okhp3-job-screening-handoff",
+        "okhp3-job-search-workspace-intake",
         "okhp3-lifetime-career-reference",
+        "okhp3-network-referral-tracker",
+        "okhp3-offer-decision",
         "okhp3-professional-headshot",
+        "okhp3-qualifying-experience-audit",
+        "okhp3-recruiter-legitimacy-check",
+        "okhp3-resume-corpus-perfection",
         "okhp3-resume-generator",
-        "okhp3-role-master-resumes"
+        "okhp3-resume-quality-gate",
+        "okhp3-resume-screen-simulation",
+        "okhp3-role-master-resumes",
+        "okhp3-role-success-discovery",
+        "okhp3-role-to-practice",
+        "okhp3-saved-opportunity-triage",
+        "okhp3-targeted-resume",
+        "okhp3-work-search-evidence",
+        "referral-follow-up",
+        "resume-evidence-reconciliation",
+        "resume-representative"
       ]
     },
     {
@@ -505,7 +543,6 @@
       "status": "draftable",
       "skills": [
         "okhp3-brand-style-registry",
-        "okhp3-career-addendum",
         "okhp3-cloudflare-worker-api-proxy",
         "okhp3-database-cartographer",
         "okhp3-equilibrium-review",
@@ -516,10 +553,8 @@
         "okhp3-i18n-page-release",
         "okhp3-i18n-page-sync",
         "okhp3-local-ai-stack-upgrade",
-        "okhp3-network-referral-tracker",
         "okhp3-overkill-hill-brand",
         "okhp3-project-compass",
-        "okhp3-recruiter-legitimacy-check",
         "okhp3-repository-creator",
         "okhp3-repository-janitor",
         "okhp3-repository-organizer",
@@ -550,7 +585,7 @@
       "AskJamie Lens System"
     ]
   },
-  "distributionFamilyCount": 22,
-  "countsGeneratedAt": "2026-12-06T14:44:13.071Z",
+  "distributionFamilyCount": 23,
+  "countsGeneratedAt": "2026-12-09T04:34:54.264Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

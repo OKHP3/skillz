@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: OKHP3
-  version: 0.1.0
+  version: 0.1.1
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -48,7 +48,7 @@ Use the [résumé template](templates/resume.md) as a loose starting point. Choo
 
 Use the requested length and file format. One or two pages usually suffice. An agreed third page can carry distinct work samples or evidence the employer needs while leaving page one persuasive on its own. Honor posting-specific file requirements and flag any real conflict with the user's requested format. If no file was requested, provide clean selectable text.
 
-Run the [interview and file checks](references/final-check.md). Deliver the finished résumé or its files first. Keep research notes, prompts, claim labels, and draft placeholders out of it. Add a short private note only for a material gap, a disputed fact, or a delivery limitation. This skill ends at delivery to the user. It does not send or submit applications.
+Run the [interview and file checks](references/final-check.md). When the candidate keeps a fact ledger, also run `okhp3-resume-quality-gate` and fix every hard gate before delivery. Deliver the finished résumé or its files first. Keep research notes, prompts, claim labels, and draft placeholders out of it. Add a short private note only for a material gap, a disputed fact, or a delivery limitation. This skill ends at delivery to the user. It does not send or submit applications.
 
 ## Use or test this package
 

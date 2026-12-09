@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-08: Career Canon family
+
+- Add the `career-canon/` family (40 packages, 23 active families, 396 distribution skills). It gathers evidence-grounded career work in one installable home and adds a stage map with a cross-family composition index (`career-canon/FAMILY.md`).
+- Move eight career packages from `askjamie/` (résumé generator, role master résumés, lifetime career reference, job application completion, interview questions, interview evidence map, coaching engagement, professional headshot) and three from `universal/` (career addendum, recruiter legitimacy check, network referral tracker). Location only; content unchanged. The old directories are README-only compatibility pointers.
+- Mirror the rest of AskJamie FoundRy Resume Representative exactly, including the new résumé quality layer (`okhp3-resume-quality-gate`, `okhp3-resume-corpus-perfection`, `okhp3-resume-screen-simulation`), `okhp3-targeted-resume` 1.1.0 and `okhp3-resume-generator` 0.1.1. FoundRy remains the canonical refinement location. Hashes are in `docs/career-canon-family-sync-2026-12-08.json`.
+- Not mirrored: `okhp3-application-status-reconciliation` and `okhp3-application-submission-evidence` exceed the 36-character package-name limit and wait on a rename at the source. `okhp3-linkedin-dm-reconcile` stays in `social-posting/`.
+- Evidence: structural validation and hash equality only. No live benchmark, unseen holdout or native-host acceptance.
+
 ## 2026-12-02: LinkedIn outreach evidence and queue reconciliation
 
 - Network plan and connection note 1.1.1 preserve exclusion screening and separate discovery from verified relationship state. A required two-post check leaves the note blank if evidence is missing; a labeled profile fallback applies only when allowed.

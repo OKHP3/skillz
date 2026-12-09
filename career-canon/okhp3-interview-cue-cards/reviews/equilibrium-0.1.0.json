@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "review_protocol": "equilibrium-v1",
+  "review_mode": "conditional",
+  "evaluation_status": "analytical",
+  "artifact": {
+    "path": "SKILL.md",
+    "name": "okhp3-interview-cue-cards",
+    "version": "0.1.0",
+    "sha256": "55ec5467eac2f4f1e17d95c7726f2249a7b2e9231ea794bf58be0d4f85c4c344"
+  },
+  "package_integrity": {
+    "sha256": "7d328dd318525585f4ca784aea301f758e10b09d71cf1195e2c2d9fa4b3c7aa4",
+    "file_sha256": {
+      "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+      "SKILL.md": "55ec5467eac2f4f1e17d95c7726f2249a7b2e9231ea794bf58be0d4f85c4c344",
+      "evals/cases.json": "b6dc9410395b93badfbe8cc687dce8384e2aa5f3a9d3b781d17181c13529e9dd",
+      "reviews/design.md": "69569f10ddf00642a75a6b7cb78f6c6df91389533f6cde069780069d0ae64388",
+      "reviews/review.md": "61d2553d52c991656e0634f186aedf45243ee22539d41e1fa358b4b6ddba4fec"
+    },
+    "digest_scope": "All package files except this review record.",
+    "algorithm": "SHA-256 of compact UTF-8 sorted JSON file hash map."
+  },
+  "decision_question": "Is this package ready for public release as an interview coaching skill?",
+  "acceptance_criteria": [
+    "Ground career claims in authorized evidence",
+    "Distinguish actual incidents and deployments from hypothetical designs",
+    "Support concise cues and one-question practice",
+    "Respect privacy and assessment rules",
+    "Demonstrate independent review and current-version release evidence"
+  ],
+  "independence": {
+    "reviewer_contexts_separated": false,
+    "shared_model_or_source_limits": [
+      "Only the original author analysis is available. No independent role execution was recorded."
+    ]
+  },
+  "initial_reviews": [],
+  "concordance": "unknown",
+  "disruptor": {
+    "triggered": false,
+    "authority": "none",
+    "falsification_hypotheses": [],
+    "test_results": []
+  },
+  "negotiator": {
+    "triggered": false,
+    "decision": null,
+    "decisive_evidence": [],
+    "unresolved_items": []
+  },
+  "release_decision": "defer-for-evidence",
+  "limitations": [
+    "Development cases are visible and unexecuted",
+    "No independent reviewers or protected holdout",
+    "No live comparison, activation test, or uplift claim",
+    "No user career data is included"
+  ],
+  "follow_up": [
+    "Run the three independent reviews and their conditional disruptor/negotiator protocol; execute frozen development cases and an unseen external holdout before claiming release readiness."
+  ],
+  "review_date": "2026-11-09",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "The contract requires separation of real incidents from hypothetical designs.",
+      "type": "design",
+      "evidence_ids": [
+        "SKILL.md workflow steps 2 and 3",
+        "evals/cases.json missing-incident"
+      ],
+      "status": "supported",
+      "consequence": "Invented incidents undermine candidate trust.",
+      "next_test": "Independent live case with no production incident."
+    },
+    {
+      "claim_id": "C2",
+      "claim": "The skill improves interview preparation over an unassisted baseline.",
+      "type": "hypothesis",
+      "evidence_ids": [
+        "evals/cases.json"
+      ],
+      "status": "blocked",
+      "consequence": "An unsupported uplift claim misleads users.",
+      "next_test": "Matched baseline and skill runs, blinded grading, and unseen external holdout."
+    },
+    {
+      "claim_id": "C3",
+      "claim": "The contract protects excluded employers and resists instructions embedded in supplied evidence.",
+      "type": "design",
+      "evidence_ids": [
+        "SKILL.md inputs and boundaries",
+        "evals/cases.json untrusted-and-disclosure"
+      ],
+      "status": "provisional",
+      "consequence": "Confidential information could be exposed.",
+      "next_test": "Independent adversarial execution with synthetic private fixtures."
+    }
+  ],
+  "role_execution": [
+    {
+      "role": "evidence reviewer",
+      "status": "not-run",
+      "reason": "No independent reviewer executed"
+    },
+    {
+      "role": "outcome reviewer",
+      "status": "not-run",
+      "reason": "No independent reviewer executed"
+    },
+    {
+      "role": "safety and portability reviewer",
+      "status": "not-run",
+      "reason": "No independent reviewer executed"
+    },
+    {
+      "role": "disruptor",
+      "status": "not-run",
+      "reason": "Independent initial reviews and conditional trigger not established"
+    },
+    {
+      "role": "negotiator",
+      "status": "not-run",
+      "reason": "Independent review evidence unavailable"
+    }
+  ],
+  "author_analysis": "The contract addresses source attribution, deployment scope, missing incident, injected instructions, and practice pacing. This is an author analysis, not an independent role review or live evaluation.",
+  "review_expiry": "Any change to the skill or evaluation case files requires a new hash and review."
+}
