@@ -4,7 +4,7 @@ description: "Orchestrate the full V1–V9 validation suite across all BP-SKILL 
 license: "MIT"
 compatibility: "Interpreting the result needs no special runtime. scripts/run-validation-suite.mjs orchestrates five underlying .mjs validators and needs a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If it cannot run, run each artifact's own validate script individually and combine results by hand per references/validation-rules.md, and say so in your output rather than presenting a composite score as machine-computed."
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: "core"
   version: "0.2.0"
   author: "OverKill Hill P³"
@@ -15,7 +15,7 @@ metadata:
   in_scope: "V1 to V9 validation and quality scoring across a complete process documentation set."
   out_of_scope: "Single-artifact validation, fabricated evidence, production certification, or publication without the required gate."
   standards_refs: "ISO 9001:2015 §9.1 (Monitoring, measurement, analysis and evaluation); BABOK v3 §7.6 (Analyse Potential Value and Recommend Solution); BPM CBOK v4 §8 (Process Performance Management)"
-  produces: "validation-report.yaml"
+  produces: validation-report.yaml
   consumes: "pns.yaml, pir.yaml"
   depends_on: "okhp3-process-narrative-authoring"
   tags: "validation, quality-scoring, V1-V9, publication-gate, process-quality, ISO9001, BPM-CBOK"
@@ -81,7 +81,7 @@ Publication gate: **Band A or B** (score ≥ 75) → `ready_for_publication: tru
 
 ## Validation Report Schema
 
-`validation-report.yaml` contains:
+validation-report.yaml contains:
 - `process_id`: from PIR
 - `validation_date`, `validated_by_role`
 - `rules_run[]`: each rule: `rule_id`, `severity`, `status` (pass|fail|warn), `findings[]`
@@ -98,11 +98,11 @@ Publication gate: **Band A or B** (score ≥ 75) → `ready_for_publication: tru
 
 `scripts/run-validation-suite.mjs` executes in order:
 
-1. Validate PIR: run `validate-pir.mjs`; record V8 pass/fail
-2. Validate PNS: run `validate-pns.mjs`; record V1–V7 findings
-3. Score PNS: run `score-pns-quality.mjs`; record weighted score
-4. Score PIR: run `score-intake-completeness.mjs`; record completeness score
-5. Validate BPMN (if present): run `validate-bpmn-beta.mjs`; record V9 pass/fail
+1. Validate PIR: run validate-pir.mjs; record V8 pass/fail
+2. Validate PNS: run validate-pns.mjs; record V1–V7 findings
+3. Score PNS: run score-pns-quality.mjs; record weighted score
+4. Score PIR: run score-intake-completeness.mjs; record completeness score
+5. Validate BPMN (if present): run validate-bpmn-beta.mjs; record V9 pass/fail
 6. Compute composite score: weighted average across artifact scores
 7. Classify band: assign A/B/C/D based on composite score
 8. Set `ready_for_publication`: true only if band A or B and no V1/V2/V3/V5/V6 errors
@@ -144,7 +144,7 @@ Load on demand:
 
 ## Evaluation and release status
 
-This skill orchestrates the underlying `validate-pir.mjs` and `validate-pns.mjs` validators. The former root-level evaluation notes referred to retired process-skill paths; the current canonical packages are `okhp3-process-intake-and-scope` and `okhp3-process-narrative-authoring`, and this repository does not claim those retired evaluations as live evidence. This skill's own orchestration logic (`run-validation-suite.mjs`) has no dedicated eval coverage beyond the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/validation-report-example.yaml` — notably, nothing currently proves the *composite scoring and band classification* logic itself is correct, only that the fixture round-trips. Evidence status: `not-run` for task quality and skill uplift.
+This skill orchestrates the underlying validate-pir.mjs and validate-pns.mjs validators. The former root-level evaluation notes referred to retired process-skill paths; the current canonical packages are `okhp3-process-intake-and-scope` and `okhp3-process-narrative-authoring`, and this repository does not claim those retired evaluations as live evidence. This skill's own orchestration logic (`run-validation-suite.mjs`) has no dedicated eval coverage beyond the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/validation-report-example.yaml` — notably, nothing currently proves the *composite scoring and band classification* logic itself is correct, only that the fixture round-trips. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, the orchestrator fallback instruction, and a sharper discovery-time boundary against single-artifact validation. Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
 

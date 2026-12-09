@@ -34,7 +34,7 @@ or the AI key are unavailable.
 | --- | --- |
 | `tarotapi.dev` card fetch with a deterministic Major Arcana fallback | Birth charts, natal calculations, or multi-day forecasts |
 | Optional `freehoroscopeapi.com` daily horoscope | Push notifications, external writes, or server-side persistence |
-| Anthropic message generation through this repo's `src/lib/oracle.ts` | Adding a backend, Cloudflare Worker, API route, secure proxy, or database |
+| Anthropic message generation through this repo's oracle.ts under `src/lib/` | Adding a backend, Cloudflare Worker, API route, secure proxy, or database |
 | Per-user, per-day `localStorage` cache and graceful degradation | Non-Claude AI providers or public multi-user secret management |
 | Existing `useOracle`, `OracleReading`, and `OracleCard` integration | Replacing the app's state and storage architecture |
 
@@ -42,9 +42,9 @@ or the AI key are unavailable.
 
 When working in Kieran's LifeTrkr, preserve these facts:
 
-- `src/lib/oracle.ts` owns tarot, horoscope, Anthropic access, the fallback, and
-  the oracle-message cache. `src/hooks/useOracle.ts` orchestrates the reading;
-  `src/components/OracleCard.tsx` renders it.
+- oracle.ts under `src/lib/` owns tarot, horoscope, Anthropic access, the fallback, and
+  the oracle-message cache. useOracle.ts under `src/hooks/` orchestrates the reading;
+  OracleCard.tsx under `src/components/` renders it.
 - The cache key is exactly
   `lifetrkr:{userId}:oracle:{YYYY-MM-DD}`. The profile `sub` is the user ID;
   use `guest` when no profile exists or parsing fails. The date is
@@ -64,8 +64,8 @@ When working in Kieran's LifeTrkr, preserve these facts:
 
 1. Identify whether the task changes the data layer, cache contract, UI, or
    validation only.
-2. Inspect `src/lib/oracle.ts`, `src/hooks/useOracle.ts`, `src/types.ts`, and
-   `src/components/OracleCard.tsx` before editing. Preserve their public names
+2. Inspect oracle.ts under `src/lib/`, useOracle.ts under `src/hooks/`, types.ts under `src/`, and
+   OracleCard.tsx under `src/components/` before editing. Preserve their public names
    and data flow.
 3. Decide the fallback at each layer: tarot must always resolve, horoscope may
    become `undefined`, and the AI message must fall back to `card.meaning_up`.
@@ -94,7 +94,7 @@ When working in Kieran's LifeTrkr, preserve these facts:
 ### 3. Execute
 
 1. Use the existing `useOracle()` hook in the app. Keep network and local
-   storage work in `src/lib/oracle.ts`; do not move it into a component.
+   storage work in oracle.ts under `src/lib/`; do not move it into a component.
 2. Fetch tarot and the local celestial values in parallel. Fetch the horoscope
    only when `settings.birthSign` exists; treat failure as optional.
 3. Generate the AI message only after the tarot card is available. Cache the
@@ -143,7 +143,7 @@ zero-TTL expiry. Do not use `toLocaleDateString()`, `toDateString()`, or
 
 ## Anthropic security boundary
 
-This repository has one intentional exception: `src/lib/oracle.ts` performs a
+This repository has one intentional exception: oracle.ts under `src/lib/` performs a
 direct browser request for a personal app. If using that path, preserve all of
 the following:
 
@@ -173,7 +173,7 @@ repository task; do not implement it here.
 - Treat public endpoints as optional and CORS-sensitive. The smoke script is a
   diagnostic, not a production dependency or uptime guarantee.
 - Do not introduce ad hoc storage keys in components. Use the existing
-  `lifetrkr` conventions and `src/lib/storage.ts` where applicable.
+  `lifetrkr` conventions and storage.ts under `src/lib/` where applicable.
 
 ## Bundled resources
 

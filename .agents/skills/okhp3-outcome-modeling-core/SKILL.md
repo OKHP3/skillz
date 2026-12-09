@@ -175,10 +175,10 @@ Load this skill first, then add the narrowest adapter:
 - `references/glossary.md` -- plain-language definitions and abbreviations.
 - `examples/core-example.json` -- synthetic input fixture.
 - `scripts/calculate-outcome-model.py` -- dependency-free local calculator.
-- `okhp3-outcome-modeling-sports/SKILL.md` -- sports state and matchup adapter.
-- `okhp3-nfl-fantasy-picks/SKILL.md` -- NFL fantasy decision adapter.
-- `okhp3-outcome-modeling-sales/SKILL.md` -- commercial value and sales adapter.
-- `okhp3-outcome-modeling-markets/SKILL.md` -- market-price and risk adapter.
+- `../okhp3-outcome-modeling-sports/SKILL.md` -- sports state and matchup adapter.
+- `../okhp3-nfl-fantasy-picks/SKILL.md` -- NFL fantasy decision adapter.
+- `../okhp3-outcome-modeling-sales/SKILL.md` -- commercial value and sales adapter.
+- `../okhp3-outcome-modeling-markets/SKILL.md` -- market-price and risk adapter.
 
 ## About
 

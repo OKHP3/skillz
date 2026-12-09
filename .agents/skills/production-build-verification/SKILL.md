@@ -18,5 +18,5 @@ node .agents/skills/production-build-verification/run.mjs
 ```
 
 The command supplies the managed artifact's local port and preview base path,
-runs the package build, and checks `dist/public/index.html`. Any build error or
+runs the package build, and checks index.html under `dist/public/`. Any build error or
 missing output is release-blocking.

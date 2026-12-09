@@ -5,7 +5,7 @@ license: MIT
 homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/elicitation-and-interview-facilitation
 repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: core
   version: "0.1.0"
   author: OverKill Hill P³
@@ -103,7 +103,7 @@ Generate a structured elicitation question plan and facilitate evidence-based pr
 
 ## Elicitation Notes Template
 
-The `elicitation-notes.md` output contains:
+The elicitation-notes.md output contains:
 - Session metadata (date, participants, facilitator, method)
 - Answers mapped to PIR sections
 - Verbatim quotes for business rules
@@ -114,7 +114,7 @@ The `elicitation-notes.md` output contains:
 
 ## Handoff Instruction
 
-After elicitation, update `pir.yaml` and re-run `process-intake-and-scope` scoring. When score ≥ 70, pass `pir.yaml` to `stakeholder-and-role-mapping` and then `process-narrative-authoring`.
+After elicitation, update pir.yaml and re-run `process-intake-and-scope` scoring. When score ≥ 70, pass pir.yaml to `stakeholder-and-role-mapping` and then `process-narrative-authoring`.
 
 ---
 

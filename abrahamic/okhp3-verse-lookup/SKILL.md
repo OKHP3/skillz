@@ -15,7 +15,7 @@ metadata:
   origin: okhp3/abrahamic-reference-engine
   homepage: https://overkillhill.com
   author-github: https://github.com/OKHP3
-  spec-version: "agentskills-1.0"
+  spec-version: agentskills-1.0
   reviewed: "2026-07-21"
   in_scope: "Reference, comparison, lookup, and observance work for the named in-scope Abrahamic traditions and sources."
   out_of_scope: "Theological adjudication, pastoral direction, invented scripture text, or unsupported doctrinal claims."
@@ -250,7 +250,7 @@ LDS scripture lookup splits across two sources depending on which volume of the 
 
 ### URL parameter: `denomination=lds`
 
-When a caller sets `denomination=lds` in the Verse Lookup URL (`/lookup?tradition=christianity&denomination=lds&ref=...`), the app activates LDS routing mode. The routing decision is made in `VerseLookup.tsx` (`doFetch`) using the exported helper `isLdsBibleRef` from `src/api/nephi.ts`:
+When a caller sets `denomination=lds` in the Verse Lookup URL (`/lookup?tradition=christianity&denomination=lds&ref=...`), the app activates LDS routing mode. The routing decision is made in VerseLookup.tsx (`doFetch`) using the exported helper `isLdsBibleRef` from nephi.ts under `src/api/`:
 
 ```
 if (tradition === 'christianity' && denomination === 'lds' && !isLdsBibleRef(ref))
@@ -259,7 +259,7 @@ else
   → fetchPassage({ tradition, reference, translationId })   // Bible path (kjv)
 ```
 
-### Routing entry points (src/api/nephi.ts)
+### Routing entry points (nephi.ts under `src/api/`)
 
 **`isLdsBibleRef(reference: string): boolean`**
 Returns `true` if the reference resolves to one of the 66 books of the Protestant Bible (the KJV used by the LDS church). Matching is prefix-based and case-insensitive. Any reference that is NOT a Bible book routes to scriptures.nephi.org.

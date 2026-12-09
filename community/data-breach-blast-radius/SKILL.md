@@ -55,7 +55,7 @@ Follow these steps **in order** every time:
 Determine what to analyze:
 - If a path was given (`/data-breach-blast-radius src/`), analyze that scope
 - If no path is given, analyze the **entire project**
-- Detect language(s) and frameworks (check `package.json`, `requirements.txt`, `go.mod`, `pom.xml`, `Cargo.toml`, `Gemfile`, `composer.json`, `.csproj`)
+- Detect language(s) and frameworks (check package.json, requirements.txt, `go.mod`, pom.xml, Cargo.toml, `Gemfile`, composer.json, `.csproj`)
 - Identify the database layer (ORM models, schema files, migrations, Prisma schema, Entity Framework, Hibernate, SQLAlchemy, ActiveRecord)
 - Identify API layer (REST controllers, GraphQL schemas, gRPC proto files, OpenAPI specs)
 - Identify infrastructure-as-code (Terraform, Bicep, CloudFormation, Pulumi) for storage resource exposure
@@ -82,9 +82,9 @@ Scan ALL files for sensitive data definitions:
 - Flag fields that expose sensitive data externally
 
 **Configuration & Secrets:**
-- Environment files (`.env`, `.env.*`), config files, `appsettings.json`, `application.yml`
+- Environment files (`.env`, `.env.*`), config files, appsettings.json, application.yml
 - Terraform/Bicep variable files and outputs
-- CI/CD pipeline files (`.github/workflows/`, `.gitlab-ci.yml`, `Jenkinsfile`, `azure-pipelines.yml`)
+- CI/CD pipeline files (`.github/workflows/`, .gitlab-ci.yml, `Jenkinsfile`, azure-pipelines.yml)
 - Docker/Kubernetes config maps and secrets
 
 **Log & Audit Layer:**

@@ -33,7 +33,7 @@ specific persona directly, that persona owns the request.
 
 ## Default roster
 
-Override from the deployment's workspace `AGENTS.md` when it defines its own.
+Override from the deployment's workspace AGENTS.md when it defines its own.
 
 | Persona | Owns | Route when |
 |---|---|---|

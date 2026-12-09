@@ -74,7 +74,7 @@ Target renderers      GitHub, Notion, Obsidian, M365/Loop, Confluence, Mermaid L
 
 **Stack principle:** This skill does not interpret process logic or business semantics. It governs visual output. When both process structure and visual governance are needed, apply `okhp3-mermaid-bpmn` first, then this skill.
 
-See `docs/okhp3-visual-language-stack.md` in the tool repository for the authoritative stack reference.
+See okhp3-visual-language-stack.md under `docs/` in the tool repository for the authoritative stack reference.
 
 ---
 

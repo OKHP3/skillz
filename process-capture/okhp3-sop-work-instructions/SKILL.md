@@ -4,7 +4,7 @@ description: "Generate Standard Operating Procedures (SOPs) and work instruction
 license: "MIT"
 compatibility: "Drafting and reviewing the SOP needs no special runtime. scripts/generate-sop.mjs needs a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If it cannot run, assemble sop.md and work-instructions.md by hand from the PNS following the nine-section structure in references/sop-structure-rules.md and say so in your output rather than presenting the result as machine-generated."
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: "core"
   version: "0.2.0"
   author: "OverKill Hill P³"
@@ -16,7 +16,7 @@ metadata:
   out_of_scope: "Unvalidated procedures, legal or regulatory certification, unrelated training content, or autonomous operational change."
   standards_refs: "ISO 9001:2015 §4.4.2 (Documented information); ISO 9001:2015 §7.5 (Documented information); BABOK v3 §10.45 (Use Cases and Scenarios); BPM CBOK v4 §9 (Process Documentation)"
   produces: "sop.md, work-instructions.md"
-  consumes: "pns.yaml"
+  consumes: pns.yaml
   depends_on: "okhp3-process-narrative-authoring"
   tags: "SOP, work-instructions, documented-information, ISO9001, procedure, process-document, work-instruction"
   triggers: "write an SOP; create work instructions; generate a procedure; SOP document; standard operating procedure; documented procedure; work instruction; ISO 9001 document"
@@ -64,7 +64,7 @@ Generate a Standard Operating Procedure (SOP) and role-specific work instruction
 
 One paragraph each:
 - **Purpose**: what this SOP achieves and why it exists (from `pns.process_box.trigger` and `babok_core_concepts.need`)
-- **Scope**: what is included and explicitly excluded (from `pns.process_box` inputs/outputs and `scope-statement.md`)
+- **Scope**: what is included and explicitly excluded (from `pns.process_box` inputs/outputs and scope-statement.md)
 
 ### 3. Definitions
 
@@ -106,7 +106,7 @@ Table of document changes. From `pns.revision_history[]`.
 
 ## Work Instructions (Role-Specific)
 
-When `work-instructions.md` is requested, generate one section per role:
+When work-instructions.md is requested, generate one section per role:
 - Header: role name, activities they own
 - Numbered steps scoped to that role only
 - Decision points where their judgement is required
@@ -116,7 +116,7 @@ When `work-instructions.md` is requested, generate one section per role:
 
 ## Generation Workflow
 
-`scripts/generate-sop.mjs` reads `pns.yaml` and:
+`scripts/generate-sop.mjs` reads pns.yaml and:
 1. Extracts header metadata from PNS frontmatter
 2. Generates Purpose from `babok_core_concepts.need` + `process_box.trigger`
 3. Generates Scope from `process_box.inputs[]` + `process_box.outputs[]`
@@ -131,7 +131,7 @@ When `work-instructions.md` is requested, generate one section per role:
 
 ## Handoff Instruction
 
-Pass `sop.md` and `work-instructions.md` to `okhp3-publication-handoff-packaging` for bundle assembly.
+Pass sop.md and work-instructions.md to `okhp3-publication-handoff-packaging` for bundle assembly.
 
 ---
 
@@ -162,7 +162,7 @@ Load on demand:
 
 ## Evaluation and release status
 
-No `evals/evals.json` exists for this skill yet, and none of the five root-level `evals/` categories cover SOP output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/sop-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
+No evals.json under `evals/` exists for this skill yet, and none of the five root-level `evals/` categories cover SOP output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/sop-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, the script fallback instruction, and a discovery-time boundary clarifying the relationship between this skill's embedded RACI summary and the standalone `okhp3-raci-governance-matrix` document. Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
 

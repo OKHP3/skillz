@@ -63,7 +63,7 @@ requires a separately authorized workflow and the site's existing permissions.
 
 ## Review Workflow
 
-1. Read the local schema source before giving advice: `schema/v2-build-cards.md`, `schema/schema-fields.md`, `schema/v2-build-runbook.md`, and any relevant ADRs.
+1. Read the local schema source before giving advice: v2-build-cards.md under `schema/`, schema-fields.md under `schema/`, v2-build-runbook.md under `schema/`, and any relevant ADRs.
 2. Classify the list's role: reference table, entity master, bridge list, evidence/audit list, hierarchy, or glossary.
 3. Check permanent-name risks first: list URL name, internal column names, and v1/v2 collision decisions.
 4. Check column types against SharePoint constraints. Pay special attention to multi-choice, multi-person, calculated, hyperlink, and multi-line fields because they limit indexing/filtering.
@@ -200,9 +200,9 @@ Use these rules as defaults unless the repo schema or an ADR says otherwise:
 
 For this repo:
 
-- Use `schema/v2-build-cards.md` as the field-level build reference.
-- Use `schema/v2-build-runbook.md` for sequence and gates.
-- Log actual SharePoint deviations in `schema/v2-delta.md`.
+- Use v2-build-cards.md under `schema/` as the field-level build reference.
+- Use v2-build-runbook.md under `schema/` for sequence and gates.
+- Log actual SharePoint deviations in v2-delta.md under `schema/`.
 - Preserve v1 source context and migration provenance with `SourceSystem` and `SourceRecordKey`.
 - Treat `ReferenceValues` as a governed reference table. It should favor single-value choice fields, indexed filters, attachments off, no folders, and limited casual editing.
 - Treat `BusinessCapabilities` as large-list sensitive. Required indexes must exist before the 6,652-row load.

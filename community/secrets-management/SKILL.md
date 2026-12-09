@@ -32,7 +32,7 @@ of habit. That is the single biggest available improvement.
 
 ## 2. Never let a secret near the repository
 
-- **Not in code, config, or a committed `.env`.** Commit a `.env.example` with empty values
+- **Not in code, config, or a committed `.env`.** Commit a .env.example with empty values
 - **Not in a Dockerfile `ARG` or `ENV`.** Layers are permanent and readable with
   `docker history`, even if a later layer deletes it
 - **Not in CI config**, only in the platform's secret store

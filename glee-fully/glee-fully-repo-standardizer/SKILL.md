@@ -85,7 +85,7 @@ Tier defaults if `--tone` is omitted:
 - `tool` → `GleeRich`
 - `toolette` → `GleeLite`
 
-**Auto-detection:** If `manifest.yaml` already exists in the repo, the script
+**Auto-detection:** If manifest.yaml already exists in the repo, the script
 reads `name`, `type`, and `chatgpt_url` from it automatically.
 
 ---
@@ -150,7 +150,7 @@ After running, tell the user:
 - How many folders were created
 - How many files were written (new) vs skipped (already existed)
 - Which files contain `[TODO]` placeholders that need filling
-- What the recommended next action is (fill `gpt/instructions.md` first)
+- What the recommended next action is (fill instructions.md under `gpt/` first)
 - That `assets/glee-fully-brand.json` was written with shared brand payload
   that all files in this repo reference for tone/persona consistency
 
@@ -202,11 +202,11 @@ archive/                     ← Retired or superseded content
 
 Same structure, except:
 - `gpt/knowledge/` is omitted (Tools route, they do not hold knowledge files)
-- `gpt/instructions.md` uses the router/branch instruction pattern
+- instructions.md under `gpt/` uses the router/branch instruction pattern
 
 ### Toolbox (1 repo — trunk)
 
-Same as Tool structure, with `gpt/instructions.md` using the trunk/concierge pattern.
+Same as Tool structure, with instructions.md under `gpt/` using the trunk/concierge pattern.
 
 ---
 
@@ -243,24 +243,24 @@ python3 $SCRIPT --tier toolette --name NAME --id ID --json
   exports there. Never edit files in `origin/` — always copy content out to
   `gpt/` or `docs/` for refinement.
 
-- **`gpt/instructions.md` is the most important file.** It becomes the actual
+- **instructions.md under `gpt/` is the most important file.** It becomes the actual
   ChatGPT Builder instruction payload. Fill it first after scaffolding.
 
-- **`pulsebook/pulsebook-v1-7.md` gates 1.0.** A repo is not 1.0 until the
-  PulseBook is filled and `manifest.yaml` has `pme_ready: true`.
+- **pulsebook-v1-7.md under `pulsebook/` gates 1.0.** A repo is not 1.0 until the
+  PulseBook is filled and manifest.yaml has `pme_ready: true`.
 
 ---
 
 ## After Scaffolding — Recommended Fill Order
 
-1. `gpt/instructions.md` — paste and refine the instruction payload
-2. `gpt/description.md` — 300-char GPT Builder description
-3. `gpt/starters.md` — 4 conversation starters
-4. `docs/overview.md` — plain-language explanation
-5. `docs/functions.md` — list all functions with descriptions
-6. `canon/registry-entry.md` — fill the !CLAUSE block
-7. `pulsebook/pulsebook-v1-7.md` — run evaluation, fill results
-8. Update `manifest.yaml` — set `lifecycle_status: active` and `pme_ready: true`
+1. instructions.md under `gpt/` — paste and refine the instruction payload
+2. description.md under `gpt/` — 300-char GPT Builder description
+3. starters.md under `gpt/` — 4 conversation starters
+4. overview.md under `docs/` — plain-language explanation
+5. functions.md under `docs/` — list all functions with descriptions
+6. registry-entry.md under `canon/` — fill the !CLAUSE block
+7. pulsebook-v1-7.md under `pulsebook/` — run evaluation, fill results
+8. Update manifest.yaml — set `lifecycle_status: active` and `pme_ready: true`
 
 ---
 
@@ -268,7 +268,7 @@ python3 $SCRIPT --tier toolette --name NAME --id ID --json
 
 - `assets/glee-fully-brand.json` — canonical brand/tone/persona payload
 - `OKHP3/Glee-fullyTools-FoundRy/vernacular/` — full vernacular reference
-- `OKHP3/Glee-fullyTools-FoundRy/evaluation/gpt-pulsebook-evaluation-v1-7.md` — PulseBook
+- gpt-pulsebook-evaluation-v1-7.md under `OKHP3/Glee-fullyTools-FoundRy/evaluation/` — PulseBook
 - `OKHP3/Glee-fullyTools-FoundRy/governance/glee-fully_project_governance_v3-0-1.md` — Governance Directive
 
 ---

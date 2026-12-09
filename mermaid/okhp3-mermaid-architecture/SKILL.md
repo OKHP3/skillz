@@ -21,7 +21,7 @@ System/solution architecture vocabulary, loaded after `okhp3-mermaid-core`.
 
 ## C4 Layering
 
-Context → Container → Component → Code. Each layer is typically a separate diagram (per core's splitting guidance), cross-referenced in `DIAGRAMS.md`. The same system at multiple zoom levels is a feature, not duplication - see `references/c4-patterns.md` for layer-by-layer guidance and what belongs at each zoom level.
+Context → Container → Component → Code. Each layer is typically a separate diagram (per core's splitting guidance), cross-referenced in DIAGRAMS.md. The same system at multiple zoom levels is a feature, not duplication - see `references/c4-patterns.md` for layer-by-layer guidance and what belongs at each zoom level.
 
 ## Architecture-beta Diagrams
 

@@ -54,22 +54,22 @@ or authorized. The rename preserves the existing list-build audit scope.
 | In scope | Out of scope |
 |----------|-------------|
 | Screenshot review for list settings, column settings, indexes, views, and content types | Making live SharePoint changes |
-| Matching UI evidence to `schema/v2-build-cards.md` | Replacing human site-owner approval |
+| Matching UI evidence to v2-build-cards.md under `schema/` | Replacing human site-owner approval |
 | Finding sticky-name, type, required, hidden, index, and delete-behavior issues | Optical perfection or image cleanup |
-| Producing build corrections and `v2-delta.md` notes | Full data migration validation |
+| Producing build corrections and v2-delta.md notes | Full data migration validation |
 
 ---
 
 ## Audit Workflow
 
 1. Inventory the screenshot folder. Preserve filename order and list every image reviewed.
-2. Read the matching build card from `schema/v2-build-cards.md`.
-3. Read the matching field section from `schema/schema-fields.md` if the card is ambiguous.
+2. Read the matching build card from v2-build-cards.md under `schema/`.
+3. Read the matching field section from schema-fields.md under `schema/` if the card is ambiguous.
 4. Read the beachhead CSV header for the list and confirm screenshots do not imply extra/missing columns.
 5. Inspect each screenshot visually. Pay attention to user arrows, brackets, circles, and highlighted options.
 6. For each visible setting, classify it as `matches build card`, `must fix before data load`, `should fix before broad use`, `acceptable deviation if logged`, or `needs another screenshot`.
 7. Produce a concise findings table with screenshot filename, UI evidence, expected setting, actual setting, severity, and action.
-8. If the finding changes schema intent, recommend an ADR or `v2-delta.md` note. If it only corrects execution, recommend a SharePoint UI fix.
+8. If the finding changes schema intent, recommend an ADR or v2-delta.md note. If it only corrects execution, recommend a SharePoint UI fix.
 
 ---
 
@@ -132,20 +132,20 @@ For column screenshots:
 
 ## ReferenceValues Confirmed Findings (2026-06-30 Screenshot Review)
 
-From the `analysis/artifacts/build-screenshots/01_ReferenceValues/` set reviewed in session `sp-build-findings.md`:
+From the `analysis/artifacts/build-screenshots/01_ReferenceValues/` set reviewed in session sp-build-findings.md:
 
 | Screenshot | Finding | Severity | Action |
 |---|---|---|---|
-| `ReferenceGroup.png` | Display choices using = **Checkboxes** (multi-select). Expected: Drop-Down Menu (single-select). | P1 fix before data load | Edit Column → Display choices using: Drop-Down Menu; Fill-in: No |
-| `SourceSystem.png` | Display choices using = **Checkboxes** (multi-select). Expected: Drop-Down Menu. | P1 fix before data load | Edit Column → Display choices using: Drop-Down Menu; Fill-in: No |
-| `SortOrder.png` | Number of decimal places = **Automatic**. Expected: 0. | P1 fix before data load | Edit Column → Decimal places: 0 |
-| `ValueLabel.png` | Description field empty. Max chars = 255 (correct for Single line of text). | P3 document | Add description text to column |
-| `Definition.png` | Text type = Plain text (correct). Description empty. | P3 document | Add description text |
-| `MapsFromValues.png` | Text type = Plain text (correct). Description empty. | P3 document | Add description text |
-| `adv-01.png` | Attachments = **Enabled**. Expected: Disabled. | P1 fix before data load | List Settings → Advanced Settings → Attachments: Disabled |
-| `adv-02.png` | Automatic Index Management = **Yes**. Expected: No for lists with manual index plan. | P1 fix before data load | List Settings → Advanced Settings → AIM: No |
-| `indexes.png` | Index being created on `Reference Code` (Single line of text). Build card listed `ReferenceGroup` as an index — but **ReferenceGroup is a Choice column and cannot be indexed**. The builder discovered this at build time. `ReferenceCode` is a valid substitute. `IsActive` should also be indexed. | Build card correction required | Remove `ReferenceGroup` from Card 01 index list; add `ReferenceCode` as deliberate index substitute; confirm `IsActive` is indexed |
-| `content-type.png` | Content type management appears enabled. Single content type "Item" present. `IsActive` shows Optional. | P3 document | IsActive is required per build card — verify required setting is confirmed in Edit Column, not only in content type view |
+| ReferenceGroup.png | Display choices using = **Checkboxes** (multi-select). Expected: Drop-Down Menu (single-select). | P1 fix before data load | Edit Column → Display choices using: Drop-Down Menu; Fill-in: No |
+| SourceSystem.png | Display choices using = **Checkboxes** (multi-select). Expected: Drop-Down Menu. | P1 fix before data load | Edit Column → Display choices using: Drop-Down Menu; Fill-in: No |
+| SortOrder.png | Number of decimal places = **Automatic**. Expected: 0. | P1 fix before data load | Edit Column → Decimal places: 0 |
+| ValueLabel.png | Description field empty. Max chars = 255 (correct for Single line of text). | P3 document | Add description text to column |
+| Definition.png | Text type = Plain text (correct). Description empty. | P3 document | Add description text |
+| MapsFromValues.png | Text type = Plain text (correct). Description empty. | P3 document | Add description text |
+| adv-01.png | Attachments = **Enabled**. Expected: Disabled. | P1 fix before data load | List Settings → Advanced Settings → Attachments: Disabled |
+| adv-02.png | Automatic Index Management = **Yes**. Expected: No for lists with manual index plan. | P1 fix before data load | List Settings → Advanced Settings → AIM: No |
+| indexes.png | Index being created on `Reference Code` (Single line of text). Build card listed `ReferenceGroup` as an index — but **ReferenceGroup is a Choice column and cannot be indexed**. The builder discovered this at build time. `ReferenceCode` is a valid substitute. `IsActive` should also be indexed. | Build card correction required | Remove `ReferenceGroup` from Card 01 index list; add `ReferenceCode` as deliberate index substitute; confirm `IsActive` is indexed |
+| content-type.png | Content type management appears enabled. Single content type "Item" present. `IsActive` shows Optional. | P3 document | IsActive is required per build card — verify required setting is confirmed in Edit Column, not only in content type view |
 
 ---
 

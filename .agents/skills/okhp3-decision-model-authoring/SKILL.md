@@ -5,7 +5,7 @@ license: MIT
 homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/decision-model-authoring
 repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: recommended-extension
   version: "0.1.0"
   author: OverKill Hill P³
@@ -16,7 +16,7 @@ metadata:
     - "BABOK v3 §10.11 (Business Rules Analysis)"
     - "BPM CBOK v4 §5.4 (Decision Modelling)"
   produces: "decision-model.yaml, dmn-table.md"
-  consumes: "pns.yaml"
+  consumes: pns.yaml
   depends_on: ["process-narrative-authoring"]
   tags: decision-model, DMN, business-rules, decision-table, gateways, rule-table, process-logic
   triggers:
@@ -126,9 +126,9 @@ Hit policy: **U** (Unique)
 
 ## Handoff Instruction
 
-Pass `decision-model.yaml` and `dmn-table.md` to `publication-and-handoff-packaging` for bundle assembly.
+Pass decision-model.yaml and dmn-table.md to `publication-and-handoff-packaging` for bundle assembly.
 
-Use `decision_id` values as gateway label annotations in the `bpmn-beta.mmd` diagram.
+Use `decision_id` values as gateway label annotations in the bpmn-beta.mmd diagram.
 
 ---
 

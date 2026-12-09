@@ -82,13 +82,13 @@ Don't read everything — start here, then follow imports.
 
 | Stack | Entry points to read first |
 |-------|---------------------------|
-| **Node.js / TS** | `index.js/ts`, `server.js`, `app.js`, `src/main.ts`, `package.json` (scripts) |
-| **Python** | `main.py`, `app.py`, `__main__.py`, `manage.py` (Django), `app/__init__.py` (Flask/FastAPI) |
-| **Go** | `main.go`, `cmd/<name>/main.go`, `internal/` |
-| **Rust** | `src/main.rs`, `src/lib.rs`, `Cargo.toml` |
-| **Java / Kotlin** | `*Application.java`, `src/main/java/.../Main.java`, `build.gradle` |
-| **Ruby** | `config/application.rb`, `config/routes.rb`, `app/controllers/application_controller.rb` |
-| **PHP** | `index.php`, `public/index.php`, `bootstrap/app.php` (Laravel) |
+| **Node.js / TS** | `index.js/ts`, server.js, app.js, main.ts under `src/`, package.json (scripts) |
+| **Python** | main.py, app.py, `__main__.py`, manage.py (Django), `app/__init__.py` (Flask/FastAPI) |
+| **Go** | main.go, `cmd/<name>/main.go`, `internal/` |
+| **Rust** | main.rs under `src/`, lib.rs under `src/`, Cargo.toml |
+| **Java / Kotlin** | `*Application.java`, `src/main/java/.../Main.java`, build.gradle |
+| **Ruby** | application.rb under `config/`, routes.rb under `config/`, `app/controllers/application_controller.rb` |
+| **PHP** | index.php, index.php under `public/`, app.php under `bootstrap/` (Laravel) |
 
 ### Repo type variants — adjust focus accordingly
 
@@ -161,7 +161,7 @@ For PR tours: set `"ref"` to the branch, open with a `uri` step for the PR, cove
 
 | User says | What to do |
 |-----------|-----------|
-| "cover `src/auth.ts` and `config/db.yml`" | Those files are required stops |
+| "cover auth.ts under `src/` and db.yml under `config/`" | Those files are required stops |
 | "pin to the `v2.3.0` tag" / "this commit: abc123" | Set `"ref": "v2.3.0"` |
 | "link to PR #456" / pastes a URL | Add a `uri` step at the right narrative moment |
 | "lead into the security tour when done" | Set `"nextTour": "Security Review"` |
@@ -401,7 +401,7 @@ The validator checks:
 
 If you can't run scripts, manually verify: step 1 has `file`/`directory`, all paths exist, all line numbers are in bounds, `nextTour` matches exactly.
 
-**Autoplay:** `isPrimary: true` + `.vscode/settings.json` with `{ "codetour.promptForPrimaryTour": true }` prompts on repo open. Omit `ref` for tours that should appear on any branch.
+**Autoplay:** `isPrimary: true` + settings.json under `.vscode/` with `{ "codetour.promptForPrimaryTour": true }` prompts on repo open. Omit `ref` for tours that should appear on any branch.
 
 **Share:** For public repos, users can open tours at `https://vscode.dev/github.com/<owner>/<repo>` with no install.
 

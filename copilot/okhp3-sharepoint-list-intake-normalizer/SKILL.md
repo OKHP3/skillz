@@ -87,7 +87,7 @@ connect to external systems. Respect existing permissions.
 - Do not create lists, columns, views, rules, or external integrations.
 - Do not replace a data steward's duplicate-resolution decision.
 - Do not silently write, delete, merge, assign ownership, or change status.
-- Do not treat `SHAREPOINT.md` or a community tool name as a guaranteed native
+- Do not treat SHAREPOINT.md or a community tool name as a guaranteed native
   capability.
 
 ## Capability evidence and untrusted content

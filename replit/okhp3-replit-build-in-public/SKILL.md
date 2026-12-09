@@ -146,17 +146,17 @@ For a Vite-based web artifact:
 
 1. Read the `okhp3-vite-github-pages` skill for the full runbook.
 2. The GitHub Actions deploy workflow triggers on every push to `main`.
-3. Set `base` in `vite.config.ts` to `/<repo-name>/` for the Pages subdirectory.
+3. Set `base` in vite.config.ts to `/<repo-name>/` for the Pages subdirectory.
 4. The Pages URL is `https://<github-username>.github.io/<repo-name>/`.
 
-**Keep both URLs in `README.md`.** Judges who browse the GitHub repo should be able to reach the live app in one click without going to Replit.
+**Keep both URLs in README.md.** Judges who browse the GitHub repo should be able to reach the live app in one click without going to Replit.
 
 ### Sync discipline
 
 After any feature is merged:
 1. Verify the GitHub Actions deploy completed successfully (green checkmark on the commit).
 2. Click Publish in Replit if the change is significant enough to warrant a production deploy.
-3. Update `README.md` if any measured figures (RTP, test count, decision count) changed.
+3. Update README.md if any measured figures (RTP, test count, decision count) changed.
 
 ---
 
@@ -166,7 +166,7 @@ A Designathon build runs across many sessions, potentially with different AI age
 
 ### What goes in a session handoff
 
-Write a handoff document (`<DATE>-HANDOFF.md` or append to an existing `HANDOFF.md`) that covers:
+Write a handoff document (`<DATE>-HANDOFF.md` or append to an existing HANDOFF.md) that covers:
 
 1. **What was accomplished** — features shipped, decisions made, measurements taken
 2. **Current state** — which workflows are running, what the git status is, what URL is live
@@ -236,13 +236,13 @@ Use this before any public review or Designathon submission.
 **Deployment:**
 - [ ] Replit Published URL is live
 - [ ] GitHub Pages URL is live
-- [ ] Both URLs are in `README.md`
+- [ ] Both URLs are in README.md
 - [ ] GitHub Actions deploy is green on the latest commit
 
 **Documentation:**
-- [ ] `README.md` figures (test count, RTP, decision count) match the latest measurements
+- [ ] README.md figures (test count, RTP, decision count) match the latest measurements
 - [ ] Session handoff written for continuity
-- [ ] `DECISION-LOG.md` is current (no open items that should be settled)
+- [ ] DECISION-LOG.md is current (no open items that should be settled)
 
 ---
 

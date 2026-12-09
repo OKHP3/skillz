@@ -69,7 +69,7 @@ If the user supplies a focus area (for example: "architecture only" or "testing 
 
 Use the scan output to answer questions for each of the seven templates. Load [`references/inquiry-checkpoints.md`](references/inquiry-checkpoints.md) for the full per-template question list.
 
-If the stack is ambiguous (multiple manifest files, unfamiliar file types, no `package.json`), load [`references/stack-detection.md`](references/stack-detection.md).
+If the stack is ambiguous (multiple manifest files, unfamiliar file types, no package.json), load [`references/stack-detection.md`](references/stack-detection.md).
 
 ### Phase 3: Populate Templates
 
@@ -109,15 +109,15 @@ Validation pass criteria:
 
 ## Gotchas
 
-**Monorepos:** Root `package.json` may have no source — check for `workspaces`, `packages/`, or `apps/` directories. Each workspace may have independent dependencies and conventions. Map each sub-package separately.
+**Monorepos:** Root package.json may have no source — check for `workspaces`, `packages/`, or `apps/` directories. Each workspace may have independent dependencies and conventions. Map each sub-package separately.
 
 **Outdated README:** README often describes intended architecture, not the current one. Cross-reference with actual file structure before treating any README claim as fact.
 
-**TypeScript path aliases:** `tsconfig.json` `paths` config means imports like `@/foo` don't map directly to the filesystem. Map aliases to real paths before documenting structure.
+**TypeScript path aliases:** tsconfig.json `paths` config means imports like `@/foo` don't map directly to the filesystem. Map aliases to real paths before documenting structure.
 
 **Generated/compiled output:** Never document patterns from `dist/`, `build/`, `generated/`, `.next/`, `out/`, or `__pycache__/`. These are artefacts — document source conventions only.
 
-**`.env.example` reveals required config:** Secrets are never committed. Read `.env.example`, `.env.template`, or `.env.sample` to discover required environment variables.
+**.env.example reveals required config:** Secrets are never committed. Read .env.example, `.env.template`, or `.env.sample` to discover required environment variables.
 
 **`devDependencies` ≠ production stack:** Only `dependencies` (or equivalent, e.g. `[tool.poetry.dependencies]`) runs in production. Document linters, formatters, and test frameworks separately as dev tooling.
 
@@ -132,7 +132,7 @@ Validation pass criteria:
 | ❌ Don't | ✅ Do instead |
 |---------|--------------|
 | "Uses Clean Architecture with Domain/Data layers." (when no such directories exist) | State only what directory structure actually shows. |
-| "This is a Next.js project." (without checking `package.json`) | Check `dependencies` first. State what's actually there. |
+| "This is a Next.js project." (without checking package.json) | Check `dependencies` first. State what's actually there. |
 | Guess the database from a variable name like `dbUrl` | Check manifest for `pg`, `mysql2`, `mongoose`, `prisma`, etc. |
 | Document `dist/` or `build/` naming patterns as conventions | Source files only. |
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-09: Bundle-reference wording for the security scan
+
+- The first full Skillz Shield scan found 175 packages where NVIDIA SkillSpector reported `reference_missing`: SKILL.md named a file the package does not ship, almost always a file in the user's project or one the skill writes at run time. Prose in 113 SKILL.md files now names those files in plain text or as a name under a code-formatted folder. Unquoted frontmatter values such as `consumes: pns.yaml` say the same thing in YAML.
+- Fix 12 cross-skill paths in the Mermaid and Outcome-modeling families to sibling-relative form (`../okhp3-mermaid-core/references/...`).
+- 59 packages now resolve every reference locally. The other 116 keep references that rewording would break or misstate: commands in fenced blocks, quoted prompt text, and dotted identifiers that the scanner mistakes for files (`Assert.Equal`, `en.asad`, version numbers). Those wait for line-level review records.
+- Packages whose current SKILL.md bytes are pinned by release or review evidence are left unchanged: `okhp3-project-compass`, `okhp3-github-notification-maintainer`, `okhp3-repository-janitor`, `okhp3-replit-task-executor`, `okhp3-skill-promotion`, `okhp3-universe-map`. Career Canon mirrors change only at the FoundRy source.
+- Wording only. No behavior, version or catalog count change.
+
 ## 2026-12-09: Job description decoder
 
 - Mirror `okhp3-job-description-decoder` 0.1.0 into Career Canon (43 packages; 399 distribution skills in 23 families). It was the first package on the family backlog. FoundRy Resume Representative remains canonical.

@@ -38,7 +38,7 @@ Later: Plugin Directory → Re-Hash Files → Compare Against INTEGRITY.json
 
 ## Pattern 1: Generate Integrity Manifest
 
-Create a deterministic `INTEGRITY.json` with SHA-256 hashes of all plugin files.
+Create a deterministic INTEGRITY.json with SHA-256 hashes of all plugin files.
 
 ```python
 import hashlib
@@ -96,7 +96,7 @@ print(f"Generated manifest: {manifest['file_count']} files, "
       f"hash: {manifest['manifest_hash'][:16]}...")
 ```
 
-**Output (`INTEGRITY.json`):**
+**Output (INTEGRITY.json):**
 ```json
 {
   "plugin_name": "my-plugin",

@@ -79,7 +79,7 @@ request, an npm package, or observatory-grade claims.
 
 ### 3. Execute
 
-1. Import the public functions from the app's existing `src/lib/celestial.ts`
+1. Import the public functions from the app's existing celestial.ts under `src/lib/`
    when working in Kieran's LifeTrkr; do not add a second celestial module.
 2. When building from scratch, use `references/celestial.ts` as the source of
    truth and adapt only import paths and local type names.

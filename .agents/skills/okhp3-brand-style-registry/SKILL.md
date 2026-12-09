@@ -98,7 +98,7 @@ Create one `<style-id>.yaml` file using the schema. Include at minimum:
 - accessible-use notes and target constraints
 - variants, conflicts, and confidence notes
 
-Add the profile to `registry.yaml` with its display name, path, status, and tags. Never replace an existing profile just because its palette shares colors with a new one. Version a changed profile and explain whether it reflects a source update or a corrected extraction.
+Add the profile to registry.yaml with its display name, path, status, and tags. Never replace an existing profile just because its palette shares colors with a new one. Version a changed profile and explain whether it reflects a source update or a corrected extraction.
 
 Use a transaction-like update: write the profile to a new or temporary path, validate its identity and required fields, then update the registry entry. If validation fails, leave the existing profile untouched. Preserve old profiles as `archived` when a new identity supersedes them.
 

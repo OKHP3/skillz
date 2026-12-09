@@ -64,7 +64,7 @@ Return these sections in order:
 5. **Phase and recovery map** when the source contains a chain or multi-step process.
 5. **Build handoff** when enough information exists, using the schema in `references/readiness-dossier-schema.md`.
 
-Use synthetic or public-safe examples. Do not request secrets, tokens, private customer data, or employer-confidential material. If the concept is actually an Agent Skill, MCP server, fine-tuned model, or ordinary prompt, explain the mismatch and route to the appropriate workflow. Use `custom-gpts/consolidated/EVIDENCE-REGISTER.md` as the repository's interpretation standard when it is available.
+Use synthetic or public-safe examples. Do not request secrets, tokens, private customer data, or employer-confidential material. If the concept is actually an Agent Skill, MCP server, fine-tuned model, or ordinary prompt, explain the mismatch and route to the appropriate workflow. Use EVIDENCE-REGISTER.md under `custom-gpts/consolidated/` as the repository's interpretation standard when it is available.
 
 ## Quality gates
 

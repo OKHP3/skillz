@@ -4,7 +4,7 @@ description: "Author and validate a Process Narrative Specification (PNS) from a
 license: "MIT"
 compatibility: "Drafting and reviewing the narrative needs no special runtime. scripts/validate-pns.mjs and scripts/score-pns-quality.mjs need a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If they cannot run, check the V1–V7 rules and the weighted score by hand against references/pns-schema.md and say so in your output rather than presenting the PNS as machine-validated."
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: "core"
   version: "0.2.0"
   author: "OverKill Hill P³"
@@ -153,7 +153,7 @@ Run: `node scripts/score-pns-quality.mjs <pns.yaml>`
 ## Authoring Workflow
 
 Execute in order:
-1. Load PIR: read `pir.yaml` and `stakeholder-register.yaml`
+1. Load PIR: read pir.yaml and stakeholder-register.yaml
 2. Map inputs: PIR actors → roles, steps → activities, rules → business_rules
 3. Draft process_box: trigger, inputs, outputs, criteria, responsibilities, risks
 4. Expand activities: enrich each step with preconditions, postconditions, system assignments
@@ -170,7 +170,7 @@ Execute in order:
 
 ## Handoff Instruction
 
-When validation passes and score ≥ 75, pass `pns.yaml` to:
+When validation passes and score ≥ 75, pass pns.yaml to:
 - `okhp3-visual-process-modeling`: for BPMN diagram generation
 - `okhp3-sop-work-instructions`: for SOP documents
 - `okhp3-raci-governance-matrix`: for standalone RACI matrix
@@ -206,9 +206,9 @@ Load on demand:
 
 ## Evaluation and release status
 
-Three root-level `evals/` categories target this skill's validator, `validatePns()`: `control-coverage` (weight tied to controls_and_compliance coverage), `narrative-completeness` (all-13-sections and not-applicable-with-rationale handling), and `role-consistency` (RACI role-dictionary alignment). **All three currently point `manifest.json`'s `validator_module` at `skills/okhp3-process-narrative/scripts/validate-pns.mjs`, a path that does not exist in this repository.** The real module is `skills/okhp3-process-narrative-authoring/scripts/validate-pns.mjs`. Verified by static path inspection in this session, not by a live run; `node scripts/run-eval-suite.mjs` would currently fail to load all three categories with `Module not found`. Fixing the `validator_module` string in each of those three `manifest.json` files is outside this task's scope (repo-root `evals/`, not `skills/*/SKILL.md`) but is the single highest-leverage follow-up for this skill, given it is the dependency hub every downstream skill relies on — flagged here rather than silently left implied as working.
+Three root-level `evals/` categories target this skill's validator, `validatePns()`: `control-coverage` (weight tied to controls_and_compliance coverage), `narrative-completeness` (all-13-sections and not-applicable-with-rationale handling), and `role-consistency` (RACI role-dictionary alignment). **All three currently point manifest.json's `validator_module` at validate-pns.mjs under `skills/okhp3-process-narrative/scripts/`, a path that does not exist in this repository.** The real module is validate-pns.mjs under `skills/okhp3-process-narrative-authoring/scripts/`. Verified by static path inspection in this session, not by a live run; `node scripts/run-eval-suite.mjs` would currently fail to load all three categories with `Module not found`. Fixing the `validator_module` string in each of those three manifest.json files is outside this task's scope (repo-root `evals/`, not `skills/*/SKILL.md`) but is the single highest-leverage follow-up for this skill, given it is the dependency hub every downstream skill relies on — flagged here rather than silently left implied as working.
 
-No dedicated `evals/evals.json` exists in this skill's own package. Evidence status: `not-run` (live) / `analytical` (the path-break above, verified statically) for task quality and skill uplift.
+No dedicated evals.json under `evals/` exists in this skill's own package. Evidence status: `not-run` (live) / `analytical` (the path-break above, verified statically) for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, per-script fallback instructions, and a sharper discovery-time boundary against `okhp3-visual-process-modeling` for quick-diagram requests. Classified minor per the versioning table, not patch. No live regression run backs this bump; that limitation is disclosed, not implied away.
 

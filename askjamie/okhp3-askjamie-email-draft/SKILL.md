@@ -28,7 +28,7 @@ promise before the owner makes it.
 
 Use for emails, direct messages, and replies the owner will send under their
 own name. Input is the thread (or the owner's request for a new message) plus
-any owner voice profile available in the runtime, such as a `USER.md`
+any owner voice profile available in the runtime, such as a USER.md
 directive list.
 
 Not for: public social posts (`social-posting/`), long-form articles

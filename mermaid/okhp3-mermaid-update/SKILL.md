@@ -73,7 +73,7 @@ Per `okhp3-mermaid-core` - all gates apply to updates, not just to new diagrams.
 
 Output the complete updated `.mmd` source (not a diff). The user receives a ready-to-use file.
 
-Update the `DIAGRAMS.md` registry entry for this diagram: increment the version (`v1` → `v2`), note the change summary. Per `okhp3-mermaid-core/references/naming-conventions.md`.
+Update the DIAGRAMS.md registry entry for this diagram: increment the version (`v1` → `v2`), note the change summary. Per `../okhp3-mermaid-core/references/naming-conventions.md`.
 
 If the diagram was previously published via Mermaid Chart MCP, note that a re-publish is needed and hand off to `okhp3-mermaid-publish`.
 

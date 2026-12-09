@@ -4,7 +4,7 @@ description: "Generate, validate, normalise, and explain Mermaid-native bpmn-bet
 license: "MIT"
 compatibility: "Reading a PNS and drafting the diagram by hand needs no special runtime. scripts/validate-bpmn-beta.mjs, scripts/normalize-bpmn-beta.mjs, scripts/repair-bpmn-beta.mjs, and scripts/lint-process-model.mjs need a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If they cannot run, check the diagram by hand against references/bpmn-beta-syntax.md and say so in your output rather than presenting an unrun validator's checks as passed."
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: "core"
   version: "0.2.0"
   author: "OverKill Hill P³"
@@ -16,7 +16,7 @@ metadata:
   out_of_scope: "Non-BPMN diagram authoring, unsupported renderer guarantees, production system changes, or unauthorized publication."
   standards_refs: "BPMN 2.0.2 Descriptive Conformance Sub-Class (OMG formal/2013-12-09); Mermaid 11.x External Diagram API; BPM CBOK v4 §6 (Process Modeling)"
   produces: "bpmn-beta.mmd, process-model.svg"
-  consumes: "pns.yaml"
+  consumes: pns.yaml
   depends_on: "okhp3-process-narrative-authoring"
   tags: "bpmn, mermaid, bpmn-beta, visual-modeling, process-flow, swimlane, gateways, pools, lanes, workflow"
   triggers: "create a BPMN diagram; draw a business process; convert process to mermaid; bpmn-beta; swimlane diagram; process flow with gateways; validate BPMN; pools and lanes; model this workflow"
@@ -138,7 +138,7 @@ Rules:
 
 ## Handoff Instruction
 
-Pass `bpmn-beta.mmd` to `okhp3-publication-handoff-packaging` for bundle assembly. If ≥3 gateways, also pass `pns.yaml` to `okhp3-decision-model-authoring`.
+Pass bpmn-beta.mmd to `okhp3-publication-handoff-packaging` for bundle assembly. If ≥3 gateways, also pass pns.yaml to `okhp3-decision-model-authoring`.
 
 ---
 
@@ -172,9 +172,9 @@ Load on demand:
 
 ## Evaluation and release status
 
-This skill's output format is the one root-level `evals/` category that is **not** broken: `evals/bpmn-traceability/` checks that every task/event node in a `bpmn-beta.mmd` diagram carries a `# pns:<activity-id>` trace comment on the preceding line, using an inline validator in `../../scripts/run-eval-suite.mjs` rather than an external module import (so it has no stale-path problem, unlike the four categories documented against `okhp3-process-intake-and-scope` and `okhp3-process-narrative-authoring`). It runs against two fixtures: `bpmn-all-steps-traced.bpmn-beta.mmd` (expected pass) and `bpmn-orphan-task.bpmn-beta.mmd` (expected fail). This was verified by static inspection of `../../scripts/run-eval-suite.mjs` in this session, not by an actual live run, so it is labeled `analytical`, not `live` — but it is real, working eval design, and the one bright spot in G-1 of the maturity assessment. Note that the `# pns:<activity-id>` trace-comment convention this eval enforces is not currently documented anywhere in this `SKILL.md` or in `references/bpmn-beta-syntax.md`; an agent following only this package would not know to add it. That gap is worth closing in a future pass once the eval is confirmed live.
+This skill's output format is the one root-level `evals/` category that is **not** broken: `evals/bpmn-traceability/` checks that every task/event node in a bpmn-beta.mmd diagram carries a `# pns:<activity-id>` trace comment on the preceding line, using an inline validator in `../../scripts/run-eval-suite.mjs` rather than an external module import (so it has no stale-path problem, unlike the four categories documented against `okhp3-process-intake-and-scope` and `okhp3-process-narrative-authoring`). It runs against two fixtures: bpmn-all-steps-traced.bpmn-beta.mmd (expected pass) and bpmn-orphan-task.bpmn-beta.mmd (expected fail). This was verified by static inspection of `../../scripts/run-eval-suite.mjs` in this session, not by an actual live run, so it is labeled `analytical`, not `live` — but it is real, working eval design, and the one bright spot in G-1 of the maturity assessment. Note that the `# pns:<activity-id>` trace-comment convention this eval enforces is not currently documented anywhere in this `SKILL.md` or in `references/bpmn-beta-syntax.md`; an agent following only this package would not know to add it. That gap is worth closing in a future pass once the eval is confirmed live.
 
-No dedicated `evals/evals.json` exists in this skill's own package. Evidence status: `not-run` (live) / `analytical` (the working-eval finding above, verified statically) for task quality and skill uplift.
+No dedicated evals.json under `evals/` exists in this skill's own package. Evidence status: `not-run` (live) / `analytical` (the working-eval finding above, verified statically) for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, per-script fallback instructions, and a sharper discovery-time boundary against non-BPMN diagram requests. Classified minor per the versioning table, not patch. No live regression run backs this bump; that limitation is disclosed, not implied away.
 

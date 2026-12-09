@@ -169,7 +169,7 @@ Each stencil in `<Borders>` is wrapped in `<a:KeyValueOfguidanyType>`:
 | `SE.P.TMCore.AzureAppServiceWebApp` | Azure App Service Web App |
 | `SE.P.TMCore.AzureEventHub` | Azure Event Hub |
 | `SE.P.TMCore.DynamicsCRM` | Dynamics CRM |
-| `SE.DS.TMCore.SQL` | SQL Database |
+| SE.DS.TMCore.SQL | SQL Database |
 | `SE.DS.TMCore.AzureSQLDB` | Azure SQL Database |
 | `SE.EI.TMCore.Browser` | Browser |
 | `SE.EI.TMCore.Mobile` | Mobile Client |

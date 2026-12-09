@@ -7,7 +7,7 @@ description: Check Forge route declarations and hash-anchor targets without requ
 
 ## Use when
 
-Run after changing `App.tsx`, FAQ anchors, route components, or static hosting
+Run after changing App.tsx, FAQ anchors, route components, or static hosting
 configuration. This is a deterministic source check and complements browser
 testing when a browser runner is available.
 
@@ -19,7 +19,7 @@ node .agents/skills/static-route-validation/run.mjs
 
 ## Inputs and outputs
 
-The command reads `artifacts/forge/src/App.tsx` and the FAQ data source,
+The command reads App.tsx under `artifacts/forge/src/` and the FAQ data source,
 checks the expected route/anchor contract, and exits non-zero for a missing
 route, malformed hash target, or missing focus handling. It does not need
 private credentials or network access.

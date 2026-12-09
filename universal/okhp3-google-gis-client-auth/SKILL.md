@@ -39,9 +39,9 @@ API read flows without inventing a backend or leaking a Client Secret.
 | Expiry buffer, silent re-auth, consent fallback, and reconnect UI | Provider-specific write logic or product data persistence |
 
 **LifeTrkr boundary:** This skill covers authentication and read flows. Keep
-repo-specific write operations in `src/lib/google.ts` when that integration
+repo-specific write operations in google.ts under `src/lib/` when that integration
 boundary exists; LifeTrkr currently splits the same boundary across
-`src/lib/googleCalendar.ts` and `src/lib/googleTasks.ts`. Do not move writes into
+googleCalendar.ts under `src/lib/` and googleTasks.ts under `src/lib/`. Do not move writes into
 the auth hook or invent a new backend.
 
 ## Workflow
@@ -68,7 +68,7 @@ one options object. Do not copy hard-coded `gal_*` names into an unrelated app.
 
 Check the target before implementing:
 
-1. Confirm `index.html` loads `https://accounts.google.com/gsi/client`.
+1. Confirm index.html loads `https://accounts.google.com/gsi/client`.
 2. Confirm the client ID is available as a public build-time value and no Client
    Secret, `.env` file, or token is being added to source control.
 3. Confirm GCP has the required APIs enabled and the exact deployed and local

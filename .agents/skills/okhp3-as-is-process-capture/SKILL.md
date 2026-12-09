@@ -5,7 +5,7 @@ license: MIT
 homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/as-is-process-capture
 repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: core
   version: "0.1.0"
   author: OverKill Hill P³
@@ -15,8 +15,8 @@ metadata:
     - "BPM CBOK v4 §4.2 (As-Is Process Modelling)"
     - "BABOK v3 §10.14 (Document Analysis)"
     - "ISO 9001:2015 §4.4 (Quality Management System and its processes)"
-  produces: "as-is-process.yaml"
-  consumes: "pir.yaml"
+  produces: as-is-process.yaml
+  consumes: pir.yaml
   depends_on: ["process-intake-and-scope"]
   tags: as-is-capture, current-state, baseline, process-documentation, step-normalisation, BPM-CBOK
   triggers:
@@ -102,7 +102,7 @@ Document:
 
 ## Output Schema
 
-The `as-is-process.yaml` contains:
+The as-is-process.yaml contains:
 - `process_id` — matches PIR `process_id`
 - `baseline_status` — draft | reviewed | approved
 - `captured_date`, `capture_method`, `process_version`
@@ -114,9 +114,9 @@ The `as-is-process.yaml` contains:
 
 ## Handoff Instruction
 
-Pass `as-is-process.yaml` to `process-gap-and-exception-analysis` to identify deviations, exception paths, and improvement opportunities.
+Pass as-is-process.yaml to `process-gap-and-exception-analysis` to identify deviations, exception paths, and improvement opportunities.
 
-Also pass `pir.yaml` to `process-narrative-authoring` when the as-is record is reviewed and approved.
+Also pass pir.yaml to `process-narrative-authoring` when the as-is record is reviewed and approved.
 
 ---
 

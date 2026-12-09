@@ -148,7 +148,7 @@ Apply `references/naming-conventions.md`:
 
 - default to kebab-case;
 - preserve PascalCase `.tsx`/`.jsx` components;
-- preserve camelCase `useFoo.ts` hooks;
+- preserve camelCase useFoo.ts hooks;
 - preserve root governance, tool-required, and web-standard filenames;
 - flag spaces, mixed case, underscores, and uppercase extensions when no
   exception applies.

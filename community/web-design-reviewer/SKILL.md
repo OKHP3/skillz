@@ -350,7 +350,7 @@ The same workflow can be implemented with these tools. As long as they provide t
 
 ### Problem: Style files not found
 
-1. Check dependencies in `package.json`
+1. Check dependencies in package.json
 2. Consider the possibility of CSS-in-JS
 3. Consider CSS generated at build time
 4. Ask user about styling method

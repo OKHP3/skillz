@@ -35,12 +35,12 @@ guessing.
    a `.git` folder (one level deep is enough; these mirrors are flat, not
    nested).
 2. For each repo, run, with `--no-optional-locks` on every read command so
-   you never create a `.git/index.lock` yourself:
+   you never create a index.lock under `.git/` yourself:
    - `git --no-optional-locks -C <repo> status --porcelain=v1 --branch`
    - `git --no-optional-locks -C <repo> log @{u}.. --oneline 2>/dev/null` (unpushed commits, if a tracking branch exists)
    - `git --no-optional-locks -C <repo> log ..@{u} --oneline 2>/dev/null` (behind-remote commits)
 3. Separately, check for stale lock files: `find <repo>/.git -maxdepth 1 -name "*.lock"`.
-   - If you find `index.lock` and no git process is actually running against
+   - If you find index.lock and no git process is actually running against
      that repo, self-clean it by renaming it onto one fixed reused filename
      rather than deleting it outright or minting a new unique name each
      time: `mv <repo>/.git/index.lock <repo>/.git/index.lock.openclaw-parked`

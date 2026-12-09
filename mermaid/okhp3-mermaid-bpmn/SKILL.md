@@ -49,7 +49,7 @@ User task, service task, script task, send/receive task. Distinct shapes per typ
 
 ## Subprocesses
 
-Collapsed (single node, expandable) vs. expanded (inline detail) vs. call activity (reference to a separate diagram). When a subprocess becomes its own diagram, register the cross-reference in `DIAGRAMS.md` (per core's naming-conventions.md) and note it on both diagrams. Patterns in `references/subprocess-patterns.md`.
+Collapsed (single node, expandable) vs. expanded (inline detail) vs. call activity (reference to a separate diagram). When a subprocess becomes its own diagram, register the cross-reference in DIAGRAMS.md (per core's naming-conventions.md) and note it on both diagrams. Patterns in `references/subprocess-patterns.md`.
 
 ## Annotations & Associations
 

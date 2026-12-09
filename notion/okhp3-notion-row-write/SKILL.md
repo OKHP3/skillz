@@ -123,7 +123,7 @@ python3 scripts/validate_row_payload.py --schema schema.json --payload payload.j
 python3 scripts/validate_row_payload.py --self-test
 ```
 
-`schema.json` accepts either a plain `{"PropertyName": "type"}` map or the raw `properties` object returned by `GET /v1/data_sources/:id`. Run this after fetching the schema (Step 2) and before sending the write - a nonzero exit means stop and fix the payload, not retry it unchanged.
+schema.json accepts either a plain `{"PropertyName": "type"}` map or the raw `properties` object returned by `GET /v1/data_sources/:id`. Run this after fetching the schema (Step 2) and before sending the write - a nonzero exit means stop and fix the payload, not retry it unchanged.
 
 ## Validation loop
 

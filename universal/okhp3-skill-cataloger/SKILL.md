@@ -33,8 +33,8 @@ without editing skill content or hiding validation failures.
 |---|---|
 | Discovering skills and reading their frontmatter | Rewriting, installing, deleting, or upgrading skills |
 | Validating names, descriptions, and duplicate names | Editing README prose outside generated markers |
-| Generating marked README catalogs and `.catalog-meta.json` | Claiming a benchmark, security audit, or live marketplace result |
-| Generating full-index `FAMILY.md` inventory sections | Running `--full` casually in an application repository |
+| Generating marked README catalogs and .catalog-meta.json | Claiming a benchmark, security audit, or live marketplace result |
+| Generating full-index FAMILY.md inventory sections | Running `--full` casually in an application repository |
 
 ## Mode contract
 
@@ -44,10 +44,10 @@ implementation and you have inspected it.
 
 | Operation | Command | Scans | Generated outputs |
 |---|---|---|---|
-| Catalog (default) | `python3 ${SCRIPT} --skills-dir .agents/skills` | Direct child skill folders | `.agents/skills/README.md` between catalog markers and `.agents/skills/.catalog-meta.json` |
+| Catalog (default) | `python3 ${SCRIPT} --skills-dir .agents/skills` | Direct child skill folders | README.md under `.agents/skills/` between catalog markers and .catalog-meta.json under `.agents/skills/` |
 | Catalog, flat | add `--mode project` | `.agents/skills/<skill>/SKILL.md` | One flat table: Skill, Description, Version, Category |
 | Catalog, categorized | add `--mode library` | `.agents/skills/<category>/<skill>/SKILL.md` | Category sections with skill counts |
-| Full index | `python3 ${SCRIPT} --full` | Root `<family>/<skill>/SKILL.md` folders; skips `.agents/`, `skills/` export mirrors, and tool directories | Root `README.md`, active-family `FAMILY.md`, root `.catalog-meta.json` |
+| Full index | `python3 ${SCRIPT} --full` | Root `<family>/<skill>/SKILL.md` folders; skips `.agents/`, `skills/` export mirrors, and tool directories | Root README.md, active-family FAMILY.md, root .catalog-meta.json |
 
 `--full` is a distinct distribution-surface operation and always uses library
 grouping. It does not catalog `.agents/skills/` or the root `skills/` publication
@@ -74,7 +74,7 @@ python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py \
 
 `--check` discovers skills, reports fatal metadata errors and warnings, and in
 catalog mode confirms that the output README has both markers. It never writes
-the README, `FAMILY.md`, or `.catalog-meta.json`; it does not prove the generated
+the README, FAMILY.md, or .catalog-meta.json; it does not prove the generated
 catalog is current.
 
 Resolve fatal errors before generation. A fatal error is a directory/frontmatter
@@ -103,9 +103,9 @@ python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py \
 ```
 
 `--dry-run` validates and previews the generated block without writing any file.
-It reports full-mode `FAMILY.md` creates/updates and any first-run family README
+It reports full-mode FAMILY.md creates/updates and any first-run family README
 that would be absorbed and deleted. A normal `--full` may delete a family
-`README.md` on first `FAMILY.md` creation; pass `--no-absorb-readme` to preserve
+README.md on first FAMILY.md creation; pass `--no-absorb-readme` to preserve
 it. Use `--no-family-md` to skip family files entirely.
 
 ### 4. Refresh a web search index when present
@@ -126,7 +126,7 @@ embedded in the dependency-free Python cataloger.
 ## Output contract
 
 Report the discovered count, explicit/effective mode, scan root, output path,
-whether the output changed, warnings, whether `.catalog-meta.json` was written,
+whether the output changed, warnings, whether .catalog-meta.json was written,
 and the result of any separately invoked web-index refresh. Explain that
 generated sections are delimited by:
 
@@ -163,7 +163,7 @@ catalog freshness or conformance check.
 ## References and script
 
 - `references/MODES.md` — layout detection, exact outputs, and mode selection.
-- `assets/catalog-meta-schema.json` — `.catalog-meta.json` schema and examples.
+- `assets/catalog-meta-schema.json` — .catalog-meta.json schema and examples.
 - `scripts/gen-skills-readme.py` — deterministic standard-library generator.
 
 ## About

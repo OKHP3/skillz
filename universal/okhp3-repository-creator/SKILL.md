@@ -33,7 +33,7 @@ Use this skill when the user wants to:
 - create a new FoundRy child repository
 - standardize a repository against FoundRy governance
 - convert a platform-specific AI artifact into a reusable capability package
-- generate scaffold files for `AGENTS.md`, `README.md`, `CHANGELOG.md`, `manifest.yaml`, `docs/`, `origin/`, `skill/`, `research/`, `tests/`, `schemas/`, `assets/`, `exports/`, and `archive/`
+- generate scaffold files for AGENTS.md, README.md, CHANGELOG.md, manifest.yaml, `docs/`, `origin/`, `skill/`, `research/`, `tests/`, `schemas/`, `assets/`, `exports/`, and `archive/`
 
 ## Required Output
 
@@ -64,7 +64,7 @@ archive/
 3. Preserve original platform artifacts in `origin/`.
 4. Convert refined deployable behavior into `skill/`.
 5. Put rationale and architecture in `docs/` and `research/`.
-6. Generate `manifest.yaml` from the repo manifest schema.
+6. Generate manifest.yaml from the repo manifest schema.
 7. Add the repo to the FoundRy registry.
 8. Flag private, client, employer, or public-source-only constraints.
 

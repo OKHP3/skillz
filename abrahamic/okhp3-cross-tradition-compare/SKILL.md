@@ -15,7 +15,7 @@ metadata:
   origin: okhp3/abrahamic-reference-engine
   homepage: https://overkillhill.com
   author-github: https://github.com/OKHP3
-  spec-version: "agentskills-1.0"
+  spec-version: agentskills-1.0
   reviewed: "2026-07-21"
   in_scope: "Reference, comparison, lookup, and observance work for the named in-scope Abrahamic traditions and sources."
   out_of_scope: "Theological adjudication, pastoral direction, invented scripture text, or unsupported doctrinal claims."
@@ -32,7 +32,7 @@ compatibility: Static Markdown and TypeScript data. No network access is require
 The 20 pre-seeded themes are embedded in this skill with static passage text. Use them immediately:
 
 1. Pick a theme ID from the index at the bottom of this file (e.g. `forgiveness`)
-2. Read the theme's three tradition objects from `compareThemes.ts` in the host project
+2. Read the theme's three tradition objects from compareThemes.ts in the host project
 3. Render each tradition's `staticText` and `translationName` in a three-panel layout; add provider attribution from the host data
 4. Display `bridgingNote` below the panels under "What Connects These?"
 

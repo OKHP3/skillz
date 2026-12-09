@@ -4,7 +4,7 @@ description: "Plan and facilitate structured elicitation sessions using BABOK v3
 license: "MIT"
 compatibility: "Facilitation and note-taking need no special runtime. scripts/generate-question-plan.mjs needs a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If it cannot run, build the question plan by hand from the PIR gaps using the technique tables in references/babok-elicitation-techniques.md and say so in your output rather than presenting the result as machine-generated."
 metadata:
-  bp_skill_version: "0.3.0"
+  bp_skill_version: 0.3.0
   status: "core"
   version: "0.2.0"
   author: "OverKill Hill P³"
@@ -92,7 +92,7 @@ Generate a structured elicitation question plan and facilitate evidence-based pr
 
 ## Elicitation Notes Template
 
-The `elicitation-notes.md` output contains:
+The elicitation-notes.md output contains:
 - Session metadata (date, participants, facilitator, method)
 - Answers mapped to PIR sections
 - Verbatim quotes for business rules
@@ -103,7 +103,7 @@ The `elicitation-notes.md` output contains:
 
 ## Handoff Instruction
 
-After elicitation, update `pir.yaml` and re-run `okhp3-process-intake-and-scope` scoring. When score ≥ 70, pass `pir.yaml` to `okhp3-stakeholder-and-role-mapping` and then `okhp3-process-narrative-authoring`.
+After elicitation, update pir.yaml and re-run `okhp3-process-intake-and-scope` scoring. When score ≥ 70, pass pir.yaml to `okhp3-stakeholder-and-role-mapping` and then `okhp3-process-narrative-authoring`.
 
 ---
 
@@ -134,7 +134,7 @@ Load on demand:
 
 ## Evaluation and release status
 
-No `evals/evals.json` exists for this skill yet, and none of the five root-level `evals/` categories cover elicitation output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/question-plan-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
+No evals.json under `evals/` exists for this skill yet, and none of the five root-level `evals/` categories cover elicitation output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/question-plan-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, the script fallback instruction, and a discovery-time boundary against `okhp3-process-intake-and-scope` (the two skills' triggers overlap on "help me ask about this process"). Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
 
