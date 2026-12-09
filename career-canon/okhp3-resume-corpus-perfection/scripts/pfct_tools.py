@@ -158,7 +158,8 @@ def check(path, jd=None, role="", allowed_disclosures=(), threshold=85, ledger_p
     text = G.any_text(path)
     jd_text = G.any_text(jd) if jd else None
     r = G.grade(text, G.docx_pages(path), ledger, allowed, jd_text, role,
-                allowed=G.allowed_disclosures(role, ledger, allowed_disclosures))
+                allowed=G.allowed_disclosures(role, ledger, allowed_disclosures),
+                target_ids=G.target_ids(os.path.dirname(path), path, jd))
     r["pass"] = r["grade"] != "Blocked" and r["total"] >= threshold
     keep = {k: r[k] for k in ("grade", "total", "pass", "fact", "evidence", "tailoring", "voice", "structure",
                                "gates", "findings", "metrics_found", "tailor_note", "jd_missing", "unverified_numbers", "words")}

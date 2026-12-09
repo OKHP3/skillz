@@ -147,7 +147,7 @@ def allowed_disclosures(target, ledger, explicit=()):
     return ok
 
 # ---------------------------------------------------------------- grading
-def grade(text, pages, ledger, allowed_numbers, jd_text=None, role_title="", allowed=None, is_master=False):
+def grade(text, pages, ledger, allowed_numbers, jd_text=None, role_title="", allowed=None, is_master=False, target_ids=()):
     findings, gates = [], []
     low = text.lower()
 
@@ -196,7 +196,7 @@ def grade(text, pages, ledger, allowed_numbers, jd_text=None, role_title="", all
         findings.append(f"{s['id']} {s['name']}" + (f" x{n}" if s.get("per_hit") else ""))
 
     nums = numbers_in(text)
-    unverified = sorted(n for n in nums if n not in allowed_numbers)
+    unverified = sorted(n for n in nums if n not in allowed_numbers and n not in set(target_ids))
     if unverified and not is_master:
         fact -= min(len(unverified), 8)
         findings.append("Numbers not found in master sources: " + ", ".join(unverified[:12]))
@@ -263,6 +263,11 @@ def grade(text, pages, ledger, allowed_numbers, jd_text=None, role_title="", all
     }
 
 # ---------------------------------------------------------------- corpus
+def target_ids(*names):
+    """Requisition and posting numbers carried by the target's folder or file name.
+    A footer such as "Name | Employer 1719897" repeats them; they are not claims."""
+    return {n for name in names for n in re.findall(r"\d{5,}", os.path.basename(str(name or "")))}
+
 def load_allowed_numbers(career_root, ledger):
     allowed = set(str(x) for x in ledger.get("owner_confirmed_numbers", []))
     for rel in ledger["allowed_number_sources"]:
@@ -316,7 +321,8 @@ def catalog(args):
             continue
         is_master = os.path.normpath(path) == master_abs
         r = grade(text, docx_pages(path), ledger, allowed, jd[1] if jd else None, title,
-                  allowed=allowed_disclosures(folder, ledger), is_master=is_master)
+                  allowed=allowed_disclosures(folder, ledger), is_master=is_master,
+                  target_ids=target_ids(folder, path))
         st = os.stat(path)
         r.update({
             "folder": folder, "file": os.path.basename(path), "path": rel,
@@ -416,7 +422,8 @@ def single(args):
     jd = any_text(args.jd) if args.jd else None
     pages = docx_pages(args.file) if args.file.lower().endswith(".docx") else None
     r = grade(text, pages, ledger, allowed, jd, args.role or "",
-              allowed=allowed_disclosures(args.role or "", ledger, args.allow_disclosure))
+              allowed=allowed_disclosures(args.role or "", ledger, args.allow_disclosure),
+              target_ids=target_ids(args.file, args.jd))
     r["threshold"] = args.threshold
     r["pass"] = (r["grade"] != "Blocked") and r["total"] >= args.threshold
     print(json.dumps(r, indent=1, ensure_ascii=False))

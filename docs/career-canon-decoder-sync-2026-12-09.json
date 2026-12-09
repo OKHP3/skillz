@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "canonical_repository": "OKHP3/askjamie-foundry",
   "canonical_branch": "feat/jd-decoder",
-  "canonical_commit": "7240b1331f1d7a8d69bc4a2d5a8976f588052a34",
+  "canonical_commit": "ca42905ce366be369527d242ce52fb6148df5e4a",
   "mirror_repository": "OKHP3/skillz",
   "mirror_base": "65bafe082f586fc5d480aa6a01d104fa7f8625cf",
   "authorization": "Owner approved building the job description decoder and aligning the résumé eval versions (2026-12-08).",
@@ -23,6 +23,23 @@
         "scripts/__pycache__/decode_posting.cpython-313.pyc": "5f4c4b78d43e050a99d0899456625526c0e959312dfc52c7d767231f6d354605",
         "evals/evals.json": "a12d868eb557f19264460c3e4b9e3669dc9dd63903197b77e68e85cf91d7ca03",
         "evals/fixtures/northwind-enterprise-architect.txt": "346f709cf15e2dcfc879ae02a8dcc8aebcf91bed3ccba8b57a81c5c44fc9ff8b"
+      },
+      "exact_match": true
+    },
+    "okhp3-resume-corpus-perfection": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-corpus-perfection",
+      "mirror_path": "career-canon/okhp3-resume-corpus-perfection",
+      "files": {
+        "SKILL.md": "a5ce8d2f7cae4a1c092dd64f038d257dcb3e50dceb46c019a036570f52f5c1f2",
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "references/playbook.md": "4abb2b22c36e6c9ac1bf80868184e34d377fbc1fb483339d6419996a63a8211c",
+        "references/worker-brief.md": "5d3a532698c0b0d2e316224d535dff13d873884e7571f9103a12ccc9bf9161a8",
+        "scripts/pfct_tools.py": "c32eb52fab3b94d0b1957c466a4bf6894712acdca40ff09267db56a8658f1fb0",
+        "scripts/grade_resumes.py": "e85da80a89998738c3fd21fcf1fd0c05dece4e2e7fe517c68dc3fc8a54b7e918",
+        "scripts/pfct_run.py": "ddb010bda8e7edff6932407f8a0d49fd2610096d7aba808a1a79e029ef1cdf21",
+        "scripts/__pycache__/grade_resumes.cpython-313.pyc": "5752ad17cd0dcc91a114573fc279c0bc59bea59b362ae9906d5de9ec5dc97d7d",
+        "evals/evals.json": "448c5815c3d776d688a4d81a61485101a4e6ad69ee5f782f7fc7f6941c562172"
       },
       "exact_match": true
     },
@@ -46,6 +63,23 @@
         "prompts/the-resume-that-earns-the-interview.md": "8f3593a9a9e060e5380fb452a6c12e71725fd33ab3273a220084ece68b6d3971",
         "evals/README.md": "2391ce0bff912d6f6ad56383611813731e4a32656ac8a2870439a0e8a63cba40",
         "evals/evals.json": "ea573278ac3ec553a4250a82bd5f8700a5824ad6c6165807434253ab0dce5289"
+      },
+      "exact_match": true
+    },
+    "okhp3-resume-quality-gate": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-quality-gate",
+      "mirror_path": "career-canon/okhp3-resume-quality-gate",
+      "files": {
+        "SKILL.md": "aad54d979c3b64c866c2824e80eb90a43d8443e0103c8578f763a6e5fba784da",
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "references/ledger-schema.md": "14ce78bb98b25c3aca0b76b5a6ac7769e012c1e134b095b2071166fa82cbc171",
+        "references/format-standard-2026.md": "6d789e6d8a6a6ba4b7758a581a87b0dbacae10f4c438e547fcd598275d971633",
+        "references/rubric.md": "8e37c34e3b263354d67d4859476edfeedddb884edf56b1aab45740b24b643956",
+        "scripts/grade_resumes.py": "e85da80a89998738c3fd21fcf1fd0c05dece4e2e7fe517c68dc3fc8a54b7e918",
+        "scripts/__pycache__/grade_resumes.cpython-313.pyc": "811b48747b3446005fc01e6337244940c43b542d02cdb40b7d958eb666ad5616",
+        "templates/fact-ledger.template.json": "e2ef167ea8e8ec18235be88545291f7bb2336d750fd4a442fc620df7441202e3",
+        "evals/evals.json": "99cb646972d6e64822c35a5f0e2de8b3eb9db4bf6464ad16e89d94a5eae1418d"
       },
       "exact_match": true
     },

@@ -4,6 +4,7 @@
 
 - Mirror `okhp3-job-description-decoder` 0.1.0 into Career Canon (43 packages; 399 distribution skills in 23 families). It was the first package on the family backlog. FoundRy Resume Representative remains canonical.
 - Re-mirror `okhp3-targeted-resume` and `okhp3-resume-generator`, whose eval sets now record their current versions and add a fact-ledger gate case.
+- Re-mirror the résumé quality gate and corpus perfection: a requisition number carried by the target's folder or file name is no longer counted as an unverified claim.
 
 ## 2026-12-08: Career Canon family
 
