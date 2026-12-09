@@ -44,22 +44,26 @@ def verify(a):
     allowed = G.load_allowed_numbers(a.career_root, ledger)
     changed = [p for p, h in hashes.items() if sha(os.path.join(a.root, p)) != h]
     missing = [p for p in hashes if not os.path.exists(os.path.join(a.root, pfct_of(p)))]
-    new_numbers, ratios = {}, []
+    new_numbers, ratios, unreadable = {}, [], []
     for p in hashes:
         q = os.path.join(a.root, pfct_of(p))
         if not os.path.exists(q):
             continue
         to, tp = G.docx_text(os.path.join(a.root, p)), G.docx_text(q)
+        if len(tp.split()) < 50:
+            unreadable.append(pfct_of(p))   # truncated, corrupt or empty output is a failure
+            continue
         extra = sorted(G.numbers_in(tp) - G.numbers_in(to) - allowed)
         if extra:
             new_numbers[pfct_of(p)] = extra
         ratios.append(len(tp.split()) / max(1, len(to.split())))
     report = {"originals": len(hashes), "originals_changed": changed, "missing_pfct": missing,
+              "pfct_unreadable_or_empty": unreadable,
               "pfct_numbers_not_in_original_or_master": new_numbers,
               "word_ratio_min": round(min(ratios), 2) if ratios else None,
               "word_ratio_max": round(max(ratios), 2) if ratios else None}
     print(json.dumps(report, indent=1, ensure_ascii=False))
-    ok = not changed and not missing and not new_numbers
+    ok = not changed and not missing and not unreadable and not new_numbers
     sys.exit(0 if ok else 1)
 
 if __name__ == "__main__":

@@ -424,6 +424,127 @@
       },
       "reason": "Consolidate overlapping instructions while retaining distinct useful guidance in the canonical package.",
       "context": "Use update mode; preserve existing specification identity in update mode."
+    },
+    {
+      "from": {
+        "family": "askjamie",
+        "name": "okhp3-role-master-resumes"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-role-master-resumes"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "askjamie",
+        "name": "okhp3-resume-generator"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-resume-generator"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "askjamie",
+        "name": "okhp3-professional-headshot"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-professional-headshot"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "askjamie",
+        "name": "okhp3-lifetime-career-reference"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-lifetime-career-reference"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "askjamie",
+        "name": "okhp3-job-application-completion"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-job-application-completion"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "askjamie",
+        "name": "okhp3-interview-questions"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-interview-questions"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "askjamie",
+        "name": "okhp3-interview-evidence-map"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-interview-evidence-map"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "askjamie",
+        "name": "okhp3-coaching-engagement"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-coaching-engagement"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "universal",
+        "name": "okhp3-career-addendum"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-career-addendum"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "universal",
+        "name": "okhp3-recruiter-legitimacy-check"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-recruiter-legitimacy-check"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "universal",
+        "name": "okhp3-network-referral-tracker"
+      },
+      "to": {
+        "family": "career-canon",
+        "name": "okhp3-network-referral-tracker"
+      },
+      "reason": "Gather career skills in the Career Canon family; location only."
     }
   ]
 }

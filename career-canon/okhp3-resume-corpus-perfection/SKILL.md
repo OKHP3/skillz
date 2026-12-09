@@ -72,8 +72,9 @@ belong to `okhp3-targeted-resume`.
    python3 scripts/pfct_run.py verify --root <resumes> --run-dir <private-run> \
      --ledger <ledger.json> --career-root <root>
    ```
-   Pass requires zero changed originals, zero missing siblings, and zero numbers
-   that appear in a -PFCT file but in neither its original nor the masters.
+   Pass requires zero changed originals, zero missing siblings, zero unreadable
+   or near-empty siblings, and zero numbers that appear in a -PFCT file but in
+   neither its original nor the masters.
 7. **Consistency pass and report.** Sweep for wording that workers resolved
    differently, fix the -PFCT files only, re-grade the corpus, and write a run
    summary: before and after grade counts, verification results, and one

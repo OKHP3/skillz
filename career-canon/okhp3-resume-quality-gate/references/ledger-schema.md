@@ -12,7 +12,7 @@ already decided. It is never the source of a new fact.
 | `restricted_disclosures` | list | Each item: `id`, `name`, `terms`, `allowed_target_patterns`, `why`. Terms block unless the target matches a pattern or the candidate approves the `id` for this application. |
 | `hard_gates` | list | `{id, name, pattern, why}` regex gates, plus the specials `restricted_disclosures` and `contact`. |
 | `soft_checks` | list | `{id, name, pattern, penalty}` with optional `context` (must match somewhere), `unless` (skip when it matches), `per_hit`, `cap`, and `dimension` (`fact` default, or `voice`). A penalty of 0 makes an info-only finding. |
-| `replacements` | list | Mechanical fixes used by corpus perfection: `{id, name, pattern, replacement}` with optional paragraph `context` and `unless_anywhere`. Only encode fixes the candidate has confirmed. |
+| `replacements` | list | Mechanical fixes used by corpus perfection: `{id, name, pattern, replacement}` with optional paragraph `context` and `unless_anywhere`. Only encode fixes the candidate has confirmed. A replacement must be idempotent: its pattern must not match its own output (use a lookbehind such as `(?<!formerly )`), or the fix is skipped and reported. |
 | `todo_patterns` | list | `{name, pattern}` prompts for a human-quality rewrite. |
 | `canonical_metrics` | list | `{id, label, pattern}` for the verified numbers the candidate wants to lead with. |
 | `honest_scoping_markers` | list | Phrases that keep maturity accurate (pilot, prototype, proposed, synthetic, read-only). |

@@ -20,7 +20,7 @@
   "hard_gates": [
     {"id": "G01", "name": "No em dashes", "pattern": "\u2014", "why": "Candidate style rule."},
     {"id": "G02", "name": "No unfinished second degree", "pattern": "(?i)master of science.{0,60}(in progress|expected)", "why": "Candidate rule: unfinished programs stay off."},
-    {"id": "G03", "name": "Retired employer alias", "pattern": "(?i)\\bOld Name Corp\\b", "why": "Known transcription error; use the correct employer name."},
+    {"id": "G03", "name": "Retired employer alias", "pattern": "(?i)(?<!formerly )\\bOld Name Corp\\b", "why": "Known transcription error; use the correct employer name."},
     {"id": "G05", "name": "Restricted disclosures", "special": "restricted_disclosures", "why": "See restricted_disclosures."},
     {"id": "G06", "name": "Never mix the private job with the main employer in one claim", "pattern": "(?i)example retail.{0,40}(and|&).{0,10}northwind", "why": "Candidate rule."},
     {"id": "G07", "name": "Correct contact details", "special": "contact", "why": "Phone and email must match the candidate's defaults."}
@@ -33,7 +33,7 @@
   ],
   "replacements": [
     {"id": "X01", "name": "Northwind end date (last day worked)", "pattern": "(?i)\\baug(ust)?\\.?\\s*2024", "replacement": "Jun 2024", "context": "(?i)northwind"},
-    {"id": "X02", "name": "Employer display form", "pattern": "(?i)\\bOld Name Corp\\b", "replacement": "New Name Corp (formerly Old Name Corp)"}
+    {"id": "X02", "name": "Employer display form", "pattern": "(?i)(?<!formerly )\\bOld Name Corp\\b", "replacement": "New Name Corp (formerly Old Name Corp)"}
   ],
   "todo_patterns": [
     {"name": "CHECK: claim mixes two employers; split it", "pattern": "(?i)at .{3,40} and .{3,40} combined"}

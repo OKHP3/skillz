@@ -83,6 +83,7 @@ def any_text(path):
         return ""
 
 # ---------------------------------------------------------------- helpers
+ID_CONTEXT = re.compile(r"(?i)(?:\b|#)(req(uisition)?|job|posting|position|opening|ref(erence)?|id|no\.?|number|#)\W{0,4}[A-Z]{0,3}-?$")
 NUM_RE = re.compile(r"(?<![\w/.-])\$?\d[\d,]*(?:\.\d+)?\+?%?(?![\w/])")
 
 def numbers_in(text):
@@ -98,8 +99,8 @@ def numbers_in(text):
             continue
         if v <= 10:                                 # small counts are too noisy to police
             continue
-        if "," not in raw and len(n) >= 6:          # requisition and posting IDs, not claims
-            continue
+        if "," not in raw and "$" not in raw and len(n) >= 6 and ID_CONTEXT.search(text[max(0, m.start() - 24):m.start()]):
+            continue                                # requisition and posting IDs, not claims
         out.add(n.rstrip("0").rstrip(".") if "." in n else n)
     return out
 
@@ -321,6 +322,7 @@ def catalog(args):
             "folder": folder, "file": os.path.basename(path), "path": rel,
             "employer": folder.split("-")[0], "role": title,
             "modified": datetime.datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d"),
+            "modified_ts": st.st_mtime,  # full timestamp for ordering same-day versions
             "jd_file": os.path.relpath(jd[0], args.root) if jd else "",
             "tier": "Master" if is_master else "Gold" if os.path.normpath(path) in gold_abs else "",
             "disclosures_allowed": sorted(allowed_disclosures(folder, ledger)),
@@ -331,7 +333,7 @@ def catalog(args):
     for r in rows:
         by_folder[r["folder"]].append(r)
     for lst in by_folder.values():
-        lst.sort(key=lambda r: r["modified"], reverse=True)
+        lst.sort(key=lambda r: r["modified_ts"], reverse=True)
         for i, r in enumerate(lst):
             r["latest_in_folder"] = (i == 0)
             r["versions_in_folder"] = len(lst)

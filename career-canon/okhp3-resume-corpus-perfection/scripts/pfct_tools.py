@@ -118,6 +118,9 @@ def standard_fixes(doc, allowed_disclosures=(), ledger_path=None):
                 continue
             if re.search(rep["pattern"], t):
                 new = re.sub(rep["pattern"], rep["replacement"], t)
+                if re.sub(rep["pattern"], rep["replacement"], new) != new:
+                    todos.append((i, f"LEDGER: replacement {rep.get('id', rep.get('name'))} is not idempotent; narrow its pattern", t))
+                    continue
                 if new != t:
                     set_text(p, new); changes.append((i, rep["name"], t, new)); t = new
         for g in ledger.get("hard_gates", []):
