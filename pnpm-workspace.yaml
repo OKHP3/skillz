@@ -53,7 +53,7 @@ catalog:
   class-variance-authority: ^0.7.1
   clsx: ^2.1.1
   drizzle-orm: ^0.45.4
-  framer-motion: ^14.14.0
+  framer-motion: ^15.0.1
   lucide-react: ^1.88.0
   # Must be this exact version because expo requires it
   react: 19.3.1
