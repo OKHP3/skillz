@@ -98,7 +98,7 @@ was corrected in the isolated environment; no repository code fix was needed.
 These are structural/governance results, not executed image/camera evaluations.
 
 Final package records:
-- [Portrait review](../../askjamie/okhp3-professional-headshot/benchmarks/equilibrium-review-2026-11-09.json)
+- [Portrait review](../../career-canon/okhp3-professional-headshot/benchmarks/equilibrium-review-2026-11-09.json)
 - [Capture review](../../universal/okhp3-guided-photo-session/benchmarks/equilibrium-review-2026-11-09.json)
 
 A protected unseen holdout, matched live comparison, trigger measurements, and

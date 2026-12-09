@@ -3,7 +3,7 @@ family: social-posting
 display_name: Social posting
 skill_count: 41
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-08T06:59:07Z
+generated_at: 2026-12-09T04:33:26Z
 ---
 
 # social-posting
@@ -20,7 +20,7 @@ approves the final wording.
 
 ## Portrait companions
 
-For profile images, use [Professional Headshot](../askjamie/okhp3-professional-headshot/SKILL.md).
+For profile images, use [Professional Headshot](../career-canon/okhp3-professional-headshot/SKILL.md).
 For fresh source stills, use [Guided Photo Session](../universal/okhp3-guided-photo-session/SKILL.md).
 These externally routed companions preserve this family's text-drafting boundary.
 They do not upload to social accounts.
@@ -119,7 +119,7 @@ Telegram.
 ## Skills (41)
 
 <!-- FAMILY_INVENTORY_START -->
-*41 skills &nbsp;·&nbsp; inventory last updated: **December 8, 2026 at 06:59 UTC***
+*41 skills &nbsp;·&nbsp; inventory last updated: **December 9, 2026 at 04:33 UTC***
 
 | Skill | Description | Version |
 |---|---|---|

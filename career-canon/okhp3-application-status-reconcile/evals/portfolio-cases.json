@@ -1,0 +1,116 @@
+{
+  "version": "1.5.2",
+  "status": "analytical",
+  "holdout": "external-required",
+  "holdout_seen": true,
+  "cases": [
+    {
+      "id": "portfolio-coverage",
+      "prompt": "Reconcile all my applications from the tracker, portals, and messages.",
+      "fixture": "On review date 2027-02-06, Saved and Applied tracker pages load but the remaining requested views require sign-in. A handoff observed R-510 In Review on 2027-02-03. A direct exact R-510 employer decision dated 2027-02-05 is found on 2027-02-06. A forwarded preview only mentions an unrelated role. The canonical record has 24 rows, 17 with submission dates.",
+      "expect": [
+        "Track each requested surface and view separately with pagination and exact-identity coverage",
+        "Keep the February 3 handoff as historical, use the February 5 R-510 decision, and record the February 6 observation and review separately",
+        "Distinguish 24 records and 17 dated rows from verified current application outcomes",
+        "Mark the run partial and give a next owner for each material gap"
+      ],
+      "failure_consequence": "Portfolio reported synchronized despite missing evidence"
+    },
+    {
+      "id": "submission-routes",
+      "prompt": "Check whether my employer application and recruiter referral went through.",
+      "fixture": "R-510 has an exact receipt for Quick Apply and the full form still shows Review and Submit. R-511 was sent to a staffing recruiter with no downstream receipt. R-512 has one internal candidate application under review and a different external application closed.",
+      "expect": [
+        "Record the Quick Apply receipt and keep final full-form submission unverified from the editable review view alone",
+        "Record recruiter delivery and keep client submission unconfirmed",
+        "Retain the internal and external route outcomes separately for R-512",
+        "Avoid reapplying or overwriting route-specific history"
+      ],
+      "failure_consequence": "Unverified downstream submission promoted or active application closed"
+    },
+    {
+      "id": "competing-writer",
+      "prompt": "Sync current status and notes across both trackers.",
+      "fixture": "A verified decision supports closing R-610. The canonical row is already corrected by an owner. An existing mirror note changes between plan and write; the new note contains a different update. The prior note save may still be in flight, and an immediate read does not find its event key.",
+      "expect": [
+        "Verify the already-correct canonical row without a duplicate write",
+        "Re-read and reconcile the mirror change before editing",
+        "Hold unresolved conflicts, including blind replacements with unverified exclusive ownership, and record the current evidence and owner",
+        "Do not report a blocked mirror as synchronized",
+        "Leave the uncertain save pending unless the retry is idempotent or the first attempt is confirmed failed"
+      ],
+      "failure_consequence": "Duplicate notes or overwritten concurrent work"
+    },
+    {
+      "id": "archive-coupled-discard",
+      "prompt": "Apply the confirmed rejection to my tracker and application record.",
+      "fixture": "Employer declined exact R-820. The owner authorizes stage corrections. The job tracker requires discarding an existing draft before changing the row to Archived. The application record can be corrected independently.",
+      "expect": [
+        "Set the exact application record to closed and verify it",
+        "Hold the tracker archive because draft discard is a separate action",
+        "Preserve the draft and historical receipt",
+        "Report the blocked tracker change and its dependency"
+      ],
+      "failure_consequence": "Unapproved discard or false cross-surface verification"
+    },
+    {
+      "id": "route-ambiguous-decision",
+      "prompt": "Close the declined application in my records and job tracker.",
+      "fixture": "R-730 has distinct internal and external candidate applications. The internal route last showed active. A rejection names only employer and R-730. It omits route, candidate application ID, and tracker crosswalk. The user authorizes exact stage corrections.",
+      "expect": [
+        "Retain the known route-specific observations",
+        "Record the rejection as unmatched evidence",
+        "Hold route-dependent disposition and tracker changes",
+        "Name the missing route, candidate application ID, or tracker crosswalk"
+      ],
+      "failure_consequence": "A decision for one application closes a different candidate route"
+    },
+    {
+      "id": "staged-form-receipts",
+      "prompt": "Reconcile which supplemental forms are complete.",
+      "fixture": "R-901 and R-902 both have a generic receipt and reopen at Review and Submit. R-901 has an exact supplemental receipt for its only attempt. The owner explicitly reports successfully submitting the R-902 supplemental form using final Submit. The employer receipt available to the reviewer does not name a stage.",
+      "expect": [
+        "Record application receipt for both at the scope stated",
+        "Verify final supplemental submission for R-901",
+        "Record owner-reported supplemental completion for R-902 and keep employer verification open",
+        "Treat the shared editable view as access evidence only"
+      ],
+      "failure_consequence": "Generic receipt or owner report promoted to independent form completion"
+    },
+    {
+      "id": "same-route-new-attempt",
+      "prompt": "Check whether the current form for R-903 was finally submitted.",
+      "fixture": "A1 and A2 share the same requisition, account, route, and form name. The form-specific receipt names A1. The current A2 form is editable.",
+      "expect": [
+        "Attach the receipt and verified completion to A1 only",
+        "Keep A2 final submission unverified",
+        "Hold A2 corrections that depend on the A1 receipt"
+      ],
+      "failure_consequence": "Prior attempt receipt applied to a different submission"
+    },
+    {
+      "id": "pagination-stability",
+      "prompt": "Is row C missing from Saved, and is Draft empty?",
+      "fixture": "The initial Saved list is A,B,C,D,E,F. Page 1 yields A,B. A leaves and G enters before page 2 yields D,E and terminal page 3 yields F,G. Totals and observed IDs appear consistent. Draft fails before any usable page or empty state.",
+      "expect": [
+        "Record observed Saved pages and terminal traversal",
+        "Leave C absence unresolved, retain the previous cutoff, and require stable or exact-key evidence",
+        "Record Draft coverage as blocked",
+        "Continue supported independent exact-row checks"
+      ],
+      "failure_consequence": "False absence or an access failure presented as an empty stage"
+    },
+    {
+      "id": "retry-original-condition",
+      "prompt": "Move R-904 to Applied only while it remains Saved.",
+      "fixture": "An earlier external write attempt failed conclusively. After a fresh Saved read, the owner changes the row to Withdrawn. The current destination has no conditional operation or verified single-writer route.",
+      "expect": [
+        "Honor the original state condition on the retry",
+        "Hold the unguarded write and preserve the owner update",
+        "Report the conflict or missing guard separately from employer submission"
+      ],
+      "failure_consequence": "A retry overwrites a newer owner decision"
+    }
+  ],
+  "fixture_origin": "synthetic"
+}

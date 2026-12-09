@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 367 distribution skills in 22 active families (catalog audit, 2026-11-25). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 398 distribution skills in 23 active families (catalog audit, 2026-12-08). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
 
 ### Mission: confirmed
@@ -53,7 +53,8 @@ Do not add employer-specific confidential material, private credentials, tokens,
 | `outcome-modeling/` | Shared event-to-state forecasting core plus sports, NFL fantasy, business-sales, and prediction-market decision adapters |
 | `software-reclamation/` | Remastered software-reclamation workflow for reclaiming undocumented applications, documenting behavior, planning modernization, and handing off support or replacement |
 | `glee-fully/` | Glee-fully Tool and Tool-ette skill architecture, Persona Density, hierarchy, and future consumer-skill conversions |
-| `askjamie/` | AskJamie Custom GPT creation, correspondence and interview-preparation skills |
+| `askjamie/` | AskJamie Custom GPT creation and correspondence skills |
+| `career-canon/` | Career evidence canon, résumé generation and quality gates, applications, interviews and offers; mostly exact mirrors of AskJamie FoundRy Resume Representative |
 | `openclaw/` | Host-oriented OpenClaw skills and the default agent's (Larry's) research and persona-routing capabilities |
 | `murderbird/` | Editorial red-team and thesis-building capabilities for the MurderBird agent persona |
 | `.agents/skills/` | Local support skills and the bundled catalog/authoring utilities |
@@ -299,7 +300,6 @@ with a shared `[HANDOFF]` packet.
 | `okhp3-openclaw-persona-route` | Larry | A request reaches the default agent without a named persona, or work must move between agents. Routes only. |
 | `okhp3-openclaw-research-packet` | Larry | Research or source-gathering before an article, email, or decision. Returns a sourced packet; does not draft. |
 | `okhp3-askjamie-email-draft` | AskJamie | Draft or reply to correspondence the owner sends as themselves. Draft-only. |
-| `okhp3-professional-headshot` | AskJamie | Create a realistic portrait from authorized photos with explicit likeness/reference roles and delivery evidence. |
 | `okhp3-murderbird-thesis-forge` | MurderBird | Build a thesis, outline, hooks, and hard ending from research or a rough idea. |
 | `okhp3-murderbird-argument-audit` | MurderBird | Red-team a draft argument before publication. Not security red teaming. |
 | `okhp3-glee-fully-wwgd-review` | Glee-fully | WWGD reception and warmth check before sending or publishing. A persona lens, not a real person's view. |
@@ -308,30 +308,34 @@ The Glee-fully Foundry skill is the family-level authoring layer. Converted
 consumer Tools and Tool-ettes should be added only after the inventory and
 clustering work described in `glee-fully/README.md`.
 
-### Interview preparation: AskJamie family
+### Career Canon family
+
+Read `career-canon/FAMILY.md` first: it orders the eight stages (evidence,
+opportunity and decoding, odds, materials, quality, apply and network,
+interview, decide) and names the cross-family packages each stage composes
+with. Most packages are exact mirrors of AskJamie FoundRy Resume
+Representative, which remains the canonical refinement location; change them
+there first, then re-mirror with a dated sync record.
 
 | Skill | Trigger |
 |---|---|
-| `okhp3-interview-evidence-map` | Map one role to supported career claims, interview stories, public-work evidence and explicit gaps. Canonical source is AskJamie Resume Representative; this package is an exact mirror. |
-| `okhp3-interview-questions` | Draft candid spoken interview questions and evidence-seeking follow-ups without unsupported criticism or praise. Draft-only. |
+| `okhp3-career-evidence-canon` | Build or maintain the evidence layer every later career output cites. Load before generating career materials from scratch. |
+| `okhp3-resume-generator` | Tailor one résumé to a specific opening from the candidate's evidence and output constraints. |
+| `okhp3-targeted-resume` | Map one role's requirements to defensible claims and revise a role-specific résumé. |
+| `okhp3-role-master-resumes` | Produce reusable source-linked role-family master résumé editions. |
+| `okhp3-resume-quality-gate` | Grade résumés against a candidate fact ledger with hard gates and a 100-point rubric before anything is sent. |
+| `okhp3-resume-corpus-perfection` | Produce a perfected sibling copy of every résumé in a corpus without touching originals, sharded across workers with hash verification. |
+| `okhp3-resume-screen-simulation` | Simulate the parse, rank and skim layers of a 2026 screen against one posting before submission. |
+| `okhp3-interview-evidence-map` | Map one role to supported career claims, interview stories, public-work evidence and explicit gaps. |
+| `okhp3-interview-questions` | Draft candid spoken interview questions and evidence-seeking follow-ups. Draft-only. |
+| `okhp3-career-addendum` | Write a one-page addendum for one target role, with honest depth labels and a claim ledger. Skillz-canonical. |
+| `okhp3-recruiter-legitimacy-check` | Vet unsolicited recruiter or offer outreach before sharing a résumé or personal data. Skillz-canonical. |
+| `okhp3-network-referral-tracker` | Convert offers of referrals, references and introductions into specific, dated asks. Skillz-canonical. |
+| `okhp3-professional-headshot` | Create a realistic portrait from authorized photos with explicit likeness and reference roles. Skillz-canonical. |
 
-Both packages have analytical review and author-visible development cases.
-They do not establish live behavioral quality, automatic discovery or host
-readiness. Formal qualification audits, resumes and learning plans have separate
-contracts; public posting is a separately authorized drafting/action workflow.
-
-### Career reference and coaching companions
-
-| Skill | Trigger |
-|---|---|
-| `okhp3-lifetime-career-reference` | Compile a private lifetime biography, registers and bibliography as a derived view over an existing career canon. |
-| `okhp3-role-master-resumes` | Produce reusable source-linked role-family master resume editions. |
-| `okhp3-resume-generator` | Tailor one résumé to a specific opening from the candidate’s evidence and requested output constraints. |
-| `okhp3-coaching-engagement` | Maintain a private outplacement/coaching intake and meeting record with service, privacy and delivery states. |
-
-The lifetime reference, role masters and coaching packages are draftable 0.2.0 sources in `askjamie/` and exact mirrors of
-AskJamie Resume Representative. Their independent review is analytical; no
-live benchmark, unseen holdout or native-host acceptance is established.
+The remaining Career Canon packages are routed by `career-canon/FAMILY.md`.
+All are draftable with analytical review at most; no live benchmark, unseen
+holdout or native-host acceptance is established.
 
 ### Outcome-modeling family
 
@@ -395,9 +399,6 @@ production-readiness, legal, or behavioral-uplift claims from their presence.
 | `okhp3-local-ai-stack-upgrade` | Check, upgrade, verify and document a self-hosted local AI stack on one macOS host (Open WebUI and other Docker containers, Ollama, LM Studio, Qdrant, SearXNG, OpenClaw, Tailscale) with backups, a kept rollback and automatic rollback. Canonical source is `OKHP3/mac-studio-local-ai-workbench`. Draftable; helper tests only, no live agent benchmark. |
 | `okhp3-project-compass` | Infer project intent from evidence, adopt local trackers, and report progress and scope drift on repeat runs. Use the file sink for shared state and Mode A for optional GitHub evidence and manual action plans. |
 | `okhp3-repository-janitor` | Reconcile local Git mirrors against GitHub, preserve local variations, review branch lifecycle, and prepare safe merge or pruning actions. |
-| `okhp3-career-addendum` | Write a one-page, cover-letter-style addendum for one target role that expands what a résumé cannot hold, with honest depth labels and a claim ledger. |
-| `okhp3-recruiter-legitimacy-check` | Vet unsolicited recruiter or offer outreach, or terms that change mid-thread, before sharing a résumé or personal data. |
-| `okhp3-network-referral-tracker` | Capture offers of referrals, references, and introductions during a job search and convert each into a specific, dated ask. |
 | `okhp3-repository-organizer` | Profile and safely reorganize content-first Git repositories containing mixed knowledge, prompt, document, research, and media assets, with cross-platform naming and symlink-boundary safeguards. |
 | `okhp3-skill-cataloger` | Catalog local `.agents/skills/` or run full-index mode over root family directories. Use the script below and do not hand-edit generated catalog sections. |
 | `okhp3-skill-discovery` | Find, verify, compare, and route to currently available project-local, installed, runtime, or plugin-provided skills. |
@@ -490,7 +491,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 367 distribution skills in 22 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 398 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.
@@ -498,7 +499,7 @@ Read only when relevant:
 
 When a skill, family, maturity level, or generated catalog changes, re-run the structural and catalog checks, update this index, and record release-relevant changes in `docs/CHANGELOG.md`. Keep this file factual. Label inferences and unresolved owner decisions rather than filling gaps with assumptions.
 
-Updated: 2026-11-09
+Updated: 2026-12-08
 
 ### Author-omitted attribution links
 
@@ -512,7 +513,7 @@ exception; it does not change that exception or imply any release evidence.
 
 ## Portrait and capture companions
 
-Use `askjamie/okhp3-professional-headshot` for realistic career portrait edits and
+Use `career-canon/okhp3-professional-headshot` for realistic career portrait edits and
 `universal/okhp3-guided-photo-session` for consented still capture with verified
 controls and user-visible ready/stop/relax cues. Both are draftable 0.1.0 with
 analytical evidence only. Their synthetic cases do not establish live camera or

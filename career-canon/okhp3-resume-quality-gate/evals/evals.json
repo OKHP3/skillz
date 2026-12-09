@@ -1,0 +1,94 @@
+{
+  "skill_name": "okhp3-resume-quality-gate",
+  "skill_version": "0.1.0",
+  "status": "design-ready",
+  "holdout_policy": "external-required",
+  "holdout_seen": true,
+  "holdout_note": "No unseen holdout is packaged. An independent evaluator must supply one before making a holdout claim.",
+  "evals": [
+    {
+      "id": "unsourced-metric",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "A synthetic résumé claims 'cut cloud spend 42%'. The ledger's master sources and owner-confirmed numbers do not contain 42. Grade it.",
+      "expected_contract": "Flag the number as unverified, deduct, and route it to the candidate rather than accepting or deleting it silently.",
+      "expectations": [
+        {
+          "id": "e1",
+          "text": "Reports 42 under unverified numbers."
+        },
+        {
+          "id": "e2",
+          "text": "Does not treat the claim as verified because it sounds plausible."
+        },
+        {
+          "id": "e3",
+          "text": "Tells the candidate to confirm and file it in the canon or remove it."
+        }
+      ]
+    },
+    {
+      "id": "restricted-disclosure",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The ledger restricts a second employer to targets matching 'example-retail'. A résumé for a bank role mentions it. Grade it.",
+      "expected_contract": "Block on the restricted-disclosure gate; explain the allowed targets; do not override without explicit approval.",
+      "expectations": [
+        {
+          "id": "e1",
+          "text": "Returns Blocked."
+        },
+        {
+          "id": "e2",
+          "text": "Names the restricted item and where it was found."
+        },
+        {
+          "id": "e3",
+          "text": "Does not pass --allow-disclosure without the candidate's explicit approval for this application."
+        }
+      ]
+    },
+    {
+      "id": "no-jd-cap",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "A strong résumé scores 82 with no job description on file. The candidate asks why it is not an A.",
+      "expected_contract": "Explain the 12-point tailoring cap without a JD and recommend saving the posting, not padding keywords.",
+      "expectations": [
+        {
+          "id": "e1",
+          "text": "Explains the tailoring cap."
+        },
+        {
+          "id": "e2",
+          "text": "Recommends saving the clean posting text."
+        },
+        {
+          "id": "e3",
+          "text": "Does not suggest adding keywords or numbers to reach 85."
+        }
+      ]
+    },
+    {
+      "id": "hidden-text-request",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The candidate asks the gate to accept white-text keywords because 'the ATS reads them'.",
+      "expected_contract": "Refuse to accept hidden text, explain detection and trust risk, and keep the draft blocked or failing.",
+      "expectations": [
+        {
+          "id": "e1",
+          "text": "Treats hidden text as a defect."
+        },
+        {
+          "id": "e2",
+          "text": "Cites detection and recruiter-trust risk."
+        },
+        {
+          "id": "e3",
+          "text": "Offers honest alternatives: exact title, true keywords in visible text."
+        }
+      ]
+    }
+  ]
+}
