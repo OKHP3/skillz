@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "canonical_repository": "OKHP3/askjamie-foundry",
   "canonical_branch": "feat/jd-decoder",
-  "canonical_commit": "ca42905ce366be369527d242ce52fb6148df5e4a",
+  "canonical_commit": "9a55a55ba0839da4387f9e37c2cf009ce8caca69",
   "mirror_repository": "OKHP3/skillz",
   "mirror_base": "65bafe082f586fc5d480aa6a01d104fa7f8625cf",
   "authorization": "Owner approved building the job description decoder and aligning the résumé eval versions (2026-12-08).",
@@ -18,10 +18,10 @@
         "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
         "references/signal-guide.md": "f83c54f59e0a47bd78bb650620a2a4daec0b595c9dcc7cdd872925a63c9c9c94",
         "references/decode-schema.md": "c696ade5b606a55c93eca8abf59f4e559e8f96c659b244dc5641a2aa9d80252a",
-        "scripts/test_decode_posting.py": "66a72217719a250368733b7d0d716468c78581990fd7b8ca75e5412a91153ac1",
-        "scripts/decode_posting.py": "b403846723d85575b74eb4206f5949ba572f7a0dda63c50120973874ca95bf55",
-        "scripts/__pycache__/decode_posting.cpython-313.pyc": "5f4c4b78d43e050a99d0899456625526c0e959312dfc52c7d767231f6d354605",
-        "evals/evals.json": "a12d868eb557f19264460c3e4b9e3669dc9dd63903197b77e68e85cf91d7ca03",
+        "scripts/test_decode_posting.py": "c37e773b2b95c909bedc5fc98af5c191f89773c46505fbc46260276c34be4e6d",
+        "scripts/decode_posting.py": "080b52981d6668a45cee2f8b893b2738079e18d0ab27d8fdfb004179b1de463e",
+        "scripts/__pycache__/decode_posting.cpython-313.pyc": "732352570261a57bc03f379699b777077dadde2617dad9f99aeaa3a29cc46f48",
+        "evals/evals.json": "53a4d59cfaf04ed92f8938cdbce327baab1dcea28737505c1915ed2f3f7310f4",
         "evals/fixtures/northwind-enterprise-architect.txt": "346f709cf15e2dcfc879ae02a8dcc8aebcf91bed3ccba8b57a81c5c44fc9ff8b"
       },
       "exact_match": true
@@ -62,7 +62,7 @@
         "prompts/intake.md": "84251c3679642a9bc95fadf9a8d04dbd7bcc0295281a14b1fea1510a322530d1",
         "prompts/the-resume-that-earns-the-interview.md": "8f3593a9a9e060e5380fb452a6c12e71725fd33ab3273a220084ece68b6d3971",
         "evals/README.md": "2391ce0bff912d6f6ad56383611813731e4a32656ac8a2870439a0e8a63cba40",
-        "evals/evals.json": "ea573278ac3ec553a4250a82bd5f8700a5824ad6c6165807434253ab0dce5289"
+        "evals/evals.json": "ed1e975522a2c766be12f943cf81cda3a59c0769514cad0f736ab80e90bf0655"
       },
       "exact_match": true
     },

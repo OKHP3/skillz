@@ -42,6 +42,18 @@ class DecodeTests(unittest.TestCase):
             self.assertIn(tool, x["tools"])
         self.assertNotIn("R204518", x["tools"])
 
+    def test_requirements_that_start_with_heading_cues_are_kept(self):
+        text = ("Data Analyst\n" + "Filler sentence about the team and its mission. " * 8 + "\n"
+                "Requirements\n- Must have Python experience\n- Experience with SQL databases\n"
+                "- Must have a valid license.\n- Nice to have Tableau.\n"
+                "Preferred qualifications (nice to have):\n- Looker\n")
+        d = D.decode(text)
+        kept = {r["text"]: r for r in d["requirements"]}
+        for line in ("Must have Python experience", "Experience with SQL databases",
+                     "Must have a valid license.", "Nice to have Tableau."):
+            self.assertIn(line, kept)
+        self.assertEqual("preferred", kept["Nice to have Tableau."]["class"])
+
     def test_boilerplate_and_short_input(self):
         self.assertEqual("boilerplate", self.find("equal opportunity")["class"])
         with tempfile.TemporaryDirectory() as tmp:

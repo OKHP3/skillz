@@ -83,8 +83,11 @@ def sections(text):
         if not line:
             continue
         bare = line.rstrip(":").lower()
-        head = next((name for name, pat in SECTION_HEADS.items()
-                     if len(bare) <= 60 and re.fullmatch(r"[\W\d]*(" + pat + r")[\W\w]{0,20}", bare)), None)
+        bullet = re.match(r"\s*(?:[-*•·●▪◦]|\d{1,2}[.)])\s", raw) is not None
+        # A heading is a short, unbulleted line that is only the heading phrase,
+        # optionally with a parenthetical; text after the phrase means content.
+        head = None if bullet else next((name for name, pat in SECTION_HEADS.items()
+                     if len(bare) <= 60 and re.fullmatch(r"[^\w]*(" + pat + r")\s*(\([^)]{0,40}\))?[^\w]*", bare)), None)
         if head:
             current = head
             continue
