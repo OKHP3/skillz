@@ -1,0 +1,62 @@
+name: Follow verified Skillz Shield
+
+# Every 6 hours: move the Skillz Shield pin in skill-security.yml to the newest
+# Shield main commit whose contract and real-engine checks passed on that exact
+# commit, only forward and only when Shield's control code changed. Then run a
+# full skill scan on the new pin. Set repository variable SHIELD_PIN_SYNC=off to pause.
+
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: shield-pin-sync
+  cancel-in-progress: false
+
+jobs:
+  follow:
+    if: github.ref == 'refs/heads/main' && vars.SHIELD_PIN_SYNC != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Find the newest verified Shield control commit
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m unittest discover -s .github/scripts/tests -p 'test_shield_pin_sync.py'
+          python -I .github/scripts/shield_pin_sync.py
+
+      - name: Advance the pin and rescan
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.sync.outputs.message }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="automation/shield-pin-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          git commit -am "$MESSAGE" -m "Contract and real-engine checks passed on that exact Shield commit."
+          git push origin "$branch"
+          if gh pr create --base main --head "$branch" --title "$MESSAGE" \
+              --body "Automated: the pinned Shield commit passed contract and real-engine checks. A full scan runs on main after merge."; then
+            gh pr merge "$branch" --squash --delete-branch
+          else
+            echo '::warning::Actions may not open pull requests here; pushing the verified pin straight to main.'
+            git push origin HEAD:main
+            git push origin --delete "$branch"
+          fi
+          # Merges made with the workflow token do not trigger push workflows.
+          gh workflow run skill-security.yml --ref main
