@@ -20,7 +20,7 @@ Configure with RESUME_GATE_LEDGER, RESUME_GATE_ROOT and RESUME_GATE_EVIDENCE, th
     T.check(out, jd="<job description file or None>", role="<target title>")
     T.pages(out)                          # real page count via LibreOffice
 """
-import copy, os, re, shutil, subprocess, sys, tempfile
+import copy, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GATE = os.path.dirname(HERE)
@@ -158,7 +158,8 @@ def check(path, jd=None, role="", allowed_disclosures=(), threshold=85, ledger_p
     text = G.any_text(path)
     jd_text = G.any_text(jd) if jd else None
     r = G.grade(text, G.docx_pages(path), ledger, allowed, jd_text, role,
-                allowed=G.allowed_disclosures(role, ledger, allowed_disclosures))
+                allowed=G.allowed_disclosures(role, ledger, allowed_disclosures),
+                target_ids=G.target_ids(os.path.dirname(path), path, jd))
     r["pass"] = r["grade"] != "Blocked" and r["total"] >= threshold
     keep = {k: r[k] for k in ("grade", "total", "pass", "fact", "evidence", "tailoring", "voice", "structure",
                                "gates", "findings", "metrics_found", "tailor_note", "jd_missing", "unverified_numbers", "words")}
@@ -167,12 +168,16 @@ def check(path, jd=None, role="", allowed_disclosures=(), threshold=85, ledger_p
 
 def pages(path):
     """Render with LibreOffice into a scratch folder outside OneDrive and count PDF pages."""
+    source = os.path.abspath(path)  # absolute, so a file name can never be read as an option
+    if not (os.path.isfile(source) and source.lower().endswith(".docx")):
+        raise ValueError("pages: expected an existing .docx file")
     tmp = tempfile.mkdtemp(prefix="pfct-")
     try:
-        profile = "file://" + os.path.join(tmp, "lo-profile").replace(os.sep, "/")  # private profile: parallel runs don't collide
+        # Private LibreOffice profile in the scratch folder so parallel runs don't collide.
+        profile_arg = "-env:UserInstallation=" + pathlib.Path(tmp, "lo-profile").as_uri()
+        argv = ["soffice", profile_arg, "--headless", "--convert-to", "pdf", "--outdir", tmp, source]
         for _ in range(3):
-            subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", "pdf",
-                            "--outdir", tmp, path], capture_output=True, timeout=150)
+            subprocess.run(argv, capture_output=True, timeout=150, shell=False)
             if any(f.endswith(".pdf") for f in os.listdir(tmp)):
                 break
         pdfs = [f for f in os.listdir(tmp) if f.endswith(".pdf")]
