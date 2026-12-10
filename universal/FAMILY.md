@@ -1,9 +1,9 @@
 ---
 family: universal
 display_name: Universal
-skill_count: 23
+skill_count: 24
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-09T04:33:26Z
+generated_at: 2026-12-10T02:05:21Z
 ---
 
 # universal
@@ -12,10 +12,10 @@ generated_at: 2026-12-09T04:33:26Z
 Cross-project skills for repository maintenance, evidence-led review, integrations, and reusable agent workflows.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (23)
+## Skills (24)
 
 <!-- FAMILY_INVENTORY_START -->
-*23 skills &nbsp;·&nbsp; inventory last updated: **December 9, 2026 at 04:33 UTC***
+*24 skills &nbsp;·&nbsp; inventory last updated: **December 10, 2026 at 02:05 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -41,5 +41,6 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-skill-foundry](okhp3-skill-foundry/SKILL.md) | Create, audit, test, and improve portable Agent Skills with evidence-backed instructions, progres... | 3.1.1 |
 | [okhp3-skill-promotion](okhp3-skill-promotion/SKILL.md) | Promote and synchronize a project-local Agent Skill into a portable, reviewable distribution pack... | 0.1.0 |
 | [okhp3-task-resumption](okhp3-task-resumption/SKILL.md) | Find and resume an interrupted task in its original conversation. Use when restarting an archived... | 0.2.0 |
+| [okhp3-token-aware-routing](okhp3-token-aware-routing/SKILL.md) | Plan which AI tool does which step of a build so that cheap or expiring token capacity reduces am... | 0.1.0 |
 | [okhp3-vite-github-pages](okhp3-vite-github-pages/SKILL.md) | OverKill Hill P³ Vite-to-GitHub-Pages deployment runbook. Use when deploying or troubleshooting t... | 1.1.0 |
 <!-- FAMILY_INVENTORY_END -->

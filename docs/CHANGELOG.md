@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10: Four prompts promoted from private working notes
+
+- Add `okhp3-critical-review-mode` to `knowledge-operations/`: a skeptical pre-promotion review with a five-level severity dial, typed defects and exact fixes.
+- Add `okhp3-human-ideation-distillation` to `context-extraction/`: human-only ideation with a per-turn truth gate and a closeout that excludes assistant content from the canonical artifact.
+- Add `okhp3-caricature-brief` to `career-canon/` as a Skillz-canonical package: a privacy-safe illustrated caricature prompt. The original subject's personal details are replaced with placeholders.
+- Add `okhp3-token-aware-routing` to `universal/`: routing across AI tools so cheap capacity reduces ambiguity before execution. Partial promotion: the source's maturity model, build-agent directive and prompt library were not recovered and are not reconstructed.
+- Inventory: 403 distribution skills in 23 active families. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
+- Evidence: structural validation only. No live benchmark, unseen holdout or native-host acceptance.
+
 ## 2026-12-09: Bundle-reference wording for the security scan
 
 - The first full Skillz Shield scan found 175 packages where NVIDIA SkillSpector reported `reference_missing`: SKILL.md named a file the package does not ship, almost always a file in the user's project or one the skill writes at run time. Prose in 113 SKILL.md files now names those files in plain text or as a name under a code-formatted folder. Unquoted frontmatter values such as `consumes: pns.yaml` say the same thing in YAML.

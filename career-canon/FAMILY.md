@@ -1,9 +1,9 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 43
+skill_count: 44
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-09T05:30:02Z
+generated_at: 2026-12-10T02:05:21Z
 ---
 
 # career-canon
@@ -16,9 +16,9 @@ Most packages here are **exact distribution mirrors**. Their canonical, refined
 source is [AskJamie FoundRy: Resume Representative](https://github.com/OKHP3/askjamie-foundry/tree/main/capabilities/resume-representative/skills).
 Change those packages there first, then re-mirror and record hashes (see
 [the 2026-12-08 sync record](../docs/career-canon-family-sync-2026-12-08.json)).
-Four packages are canonical in Skillz: `okhp3-professional-headshot`,
-`okhp3-career-addendum`, `okhp3-recruiter-legitimacy-check` and
-`okhp3-network-referral-tracker`.
+Five packages are canonical in Skillz: `okhp3-professional-headshot`,
+`okhp3-caricature-brief`, `okhp3-career-addendum`,
+`okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
 
 `okhp3-application-status-reconcile` and `okhp3-application-submission-proof`
 were renamed at the source on 2026-12-08 (formerly
@@ -34,7 +34,7 @@ limit.
 | 1. Evidence | `okhp3-career-source-intake`, `okhp3-career-evidence-canon`, `resume-evidence-reconciliation`, `okhp3-lifetime-career-reference`, `okhp3-career-artifact-audit`, `okhp3-career-file-routing`, `okhp3-qualifying-experience-audit` | `context-extraction` to recover career facts from old AI threads; `knowledge-operations/okhp3-evidence-standard`, `okhp3-capture-intake`, `okhp3-record-location-reconciliation`; `notion/okhp3-notion-row-write` for tracker records |
 | 2. Opportunity and decoding | `okhp3-job-description-decoder`, `okhp3-saved-opportunity-triage`, `okhp3-credential-opportunity-scout`, `okhp3-role-success-discovery` | `process-capture/okhp3-process-intake-and-scope` and `okhp3-stakeholder-and-role-mapping` to treat a posting as a requirements spec and map the hiring team; `software-reclamation/okhp3-reclamation-replacement-spec` for requirement-to-evidence traceability; `knowledge-operations/okhp3-source-backed-research`, `openclaw/okhp3-openclaw-research-packet` and `copilot/okhp3-cowork-research-evidence-log` for company, people and role research |
 | 3. Odds | (none yet) | `outcome-modeling/okhp3-outcome-modeling-core`, with `okhp3-outcome-modeling-sales` as the nearest funnel analog |
-| 4. Materials | `okhp3-role-master-resumes`, `okhp3-targeted-resume`, `okhp3-resume-generator`, `okhp3-career-addendum`, `okhp3-career-profile-alignment`, `okhp3-career-portfolio-curation`, `okhp3-professional-headshot`, `resume-representative` | `murderbird/okhp3-murderbird-argument-audit` to red-team the narrative; `social-posting/okhp3-linkedin-voice` for profile copy |
+| 4. Materials | `okhp3-role-master-resumes`, `okhp3-targeted-resume`, `okhp3-resume-generator`, `okhp3-career-addendum`, `okhp3-career-profile-alignment`, `okhp3-career-portfolio-curation`, `okhp3-professional-headshot`, `okhp3-caricature-brief`, `resume-representative` | `murderbird/okhp3-murderbird-argument-audit` to red-team the narrative; `social-posting/okhp3-linkedin-voice` for profile copy |
 | 5. Quality | `okhp3-resume-quality-gate`, `okhp3-resume-corpus-perfection`, `okhp3-resume-screen-simulation` | `universal/okhp3-equilibrium-review` for an independent second read |
 | 6. Apply and network | `okhp3-application-action-gates`, `okhp3-job-application-completion`, `okhp3-application-submission-proof`, `okhp3-application-status-reconcile`, `okhp3-application-inventory-audit`, `okhp3-work-search-evidence`, `okhp3-job-search-workspace-intake`, `okhp3-recruiter-legitimacy-check`, `okhp3-network-referral-tracker`, `referral-follow-up`, `concept-first-outreach` | `social-posting/okhp3-linkedin-message` and `okhp3-linkedin-dm-reconcile`; `knowledge-operations/okhp3-activity-reconciliation` |
 | 7. Interview | `okhp3-job-screening-handoff`, `okhp3-interview-intelligence`, `okhp3-interview-evidence-map`, `okhp3-interview-questions`, `okhp3-interview-cue-cards`, `okhp3-role-to-practice`, `okhp3-interview-follow-up-draft` | `copilot/okhp3-cowork-meeting-closeout` for debrief notes |
@@ -59,10 +59,10 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (43)
+## Skills (44)
 
 <!-- FAMILY_INVENTORY_START -->
-*43 skills &nbsp;·&nbsp; inventory last updated: **December 9, 2026 at 05:30 UTC***
+*44 skills &nbsp;·&nbsp; inventory last updated: **December 10, 2026 at 02:05 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -79,6 +79,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-career-portfolio-curation](okhp3-career-portfolio-curation/SKILL.md) | Draft an individual career portfolio case study from authorized project evidence and review a sep... | 1.0.0 |
 | [okhp3-career-profile-alignment](okhp3-career-profile-alignment/SKILL.md) | Audit career claims across professional profiles, bios, portfolio pages and credential listings a... | 1.0.0 |
 | [okhp3-career-source-intake](okhp3-career-source-intake/SKILL.md) | Plan a private career workspace and inventory LinkedIn archives, old résumés, employment, educati... | 1.0.0 |
+| [okhp3-caricature-brief](okhp3-caricature-brief/SKILL.md) | Write a privacy-safe image brief for a friendly professional caricature, such as a LinkedIn profi... | 0.1.0 |
 | [okhp3-coaching-engagement](okhp3-coaching-engagement/SKILL.md) | Set up or refresh a private career-coaching engagement brief from provider correspondence, intake... | 0.2.0 |
 | [okhp3-credential-opportunity-scout](okhp3-credential-opportunity-scout/SKILL.md) | Find and evaluate learning, badges, certification exams, and free or discounted exam offers again... | 0.6.0 |
 | [okhp3-interview-cue-cards](okhp3-interview-cue-cards/SKILL.md) | Coach interview answers and turn a candidate's real experience, assessment responses, and role re... | 0.1.0 |
