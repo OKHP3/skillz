@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12: ZipRecruiter job board
+
+- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (54 packages; 414 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
+- `career-canon/FAMILY.md` names it beside the Snagajob, Indeed and Monster adapters. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
+- Evidence: twelve synthetic development cases, not run, in the job-board eval schema, and structural validation only. No live-account run, benchmark or unseen holdout.
+
 ## 2026-12-12: Monster job board adapter
 
 - Add `okhp3-monster-job-board` 0.1.0 to Career Canon (53 packages; 413 distribution skills in 23 families) as an exact mirror of AskJamie FoundRy Resume Representative. It adapts the career skills to Monster in four lanes (profile and visibility, résumé upload, search and saved searches, applying) and keeps a dated facts ledger that labels every platform fact sourced, observed or unverified. Every upload, alert, application and attestation stays behind the user's yes. Hashes are in `docs/career-canon-monster-sync-2026-12-12.json`.

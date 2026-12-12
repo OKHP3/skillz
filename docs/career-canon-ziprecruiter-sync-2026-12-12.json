@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-12",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "ziprecruiter-job-board-skill",
+  "canonical_commit": "ff22cde61e087b059d5f455b6b6efac3dd4dda52",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "dbe1277bdd6127dd74d8a32e528419937e9213d2",
+  "authorization": "Owner asked to capture ZipRecruiter profile, résumé, search and apply know-how as agent-neutral skills in both repositories (2026-12-12). Merge is the owner's.",
+  "evidence_limit": "Structural and hash verification only. Platform facts come from help articles and connector tool descriptions read 2026-12-12 and one signed-out search test. No live-account run, benchmark, unseen holdout or native-host acceptance.",
+  "packages": {
+    "okhp3-ziprecruiter-job-board": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-ziprecruiter-job-board",
+      "mirror_path": "career-canon/okhp3-ziprecruiter-job-board",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "e39b5111a65718a2c3d8647ce60c17c5500137ef6355d11359513b0ef9629b31",
+        "evals/evals.json": "9a7644951c702cad0f868f92dd1f3a1e7c7d1562bfdeb8ce85e87091821e3878",
+        "references/connector-rules.md": "b817fc95dd6dee5e829c914d864cd7dc17735259c404104298ba651e7df17379",
+        "references/platform-facts.md": "66ccaf24c425a90fb7b122e17acfbb66824b6cfc5b793934710f097a32bd6a45",
+        "references/search-criteria.md": "e8d9f81ab4b727d28201dae97c8bfae5de3a11680dc7fcbaed2283266b51763e"
+      },
+      "exact_match": true
+    }
+  }
+}
