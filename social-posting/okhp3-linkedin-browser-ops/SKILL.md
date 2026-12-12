@@ -16,7 +16,7 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.1.1"
+  version: "1.1.2"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Approval-gated execution and verification of LinkedIn messaging, comment, and field-edit actions in a browser pane."

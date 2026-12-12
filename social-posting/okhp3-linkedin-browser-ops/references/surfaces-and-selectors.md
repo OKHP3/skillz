@@ -22,6 +22,18 @@ the page.
 - Identifiers: a post can be addressed as an activity or a share URN. If one
   form shows "Post not found," try the other.
 - Posting from a signed-out public view shows only a sign-in prompt; sign in first.
+- Observed 2026-12: the editor also matches `div[contenteditable=true][role=textbox]`.
+  A coordinate click can miss it when the box sits near the viewport edge.
+  Call `scrollIntoView`, `click()` and `focus()` on the element, and confirm it
+  is `document.activeElement` before typing.
+- Type with keyboard input rather than a scripted insert, then read
+  `innerText` back. Click submit only when the opening and closing phrases
+  match the approved text.
+- Submit is the button whose visible text is exactly `Comment` (sometimes
+  `Post`). Class names are hashed and change. After clicking, wait a few
+  seconds and confirm the closing phrase appears on the page and the editor is
+  empty. Reload once to confirm the comment persisted.
+- Group posts open at the activity URL form, the same as feed posts.
 
 ## Mentions
 
