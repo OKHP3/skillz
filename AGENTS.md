@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 413 distribution skills in 23 active families (catalog audit, 2026-12-12). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 414 distribution skills in 23 active families (catalog audit, 2026-12-12). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
 
 ### Mission: confirmed
@@ -183,6 +183,7 @@ community-originated packages and may evolve independently.
 | `okhp3-activity-reconciliation` | Reconcile existing follow-ups or refresh an activity log using bounded source evidence, exact event identities, and authorized readback. |
 | `okhp3-artifact-validation` | Validate a named project change, draft, research packet, skill, promotion package, or handoff before reliance or handoff. |
 | `okhp3-capture-intake` | Preserve one raw idea, file, link, transcript, or request before interpretation or triage. |
+| `okhp3-client-firewall` | Gate an intake item that may belong to an employer, client, or partner: classify by party, refuse restricted content, split mixed items, route each slice, and retire a party lane by archive when an engagement ends. |
 | `okhp3-critical-review-mode` | Stress-test one artifact as a skeptical reviewer at a chosen severity level before promotion, publication, or reuse; returns typed defects with exact fixes. |
 | `okhp3-idea-label` | Draft one recoverable idea label in conversation without development or a false persistence claim; compose with capture-intake for requested storage. |
 | `okhp3-evidence-standard` | Classify consequential claims as confirmed, inferred, proposal, or unknown with traceable evidence. |
@@ -506,7 +507,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 413 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 414 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.
@@ -514,7 +515,7 @@ Read only when relevant:
 
 When a skill, family, maturity level, or generated catalog changes, re-run the structural and catalog checks, update this index, and record release-relevant changes in `docs/CHANGELOG.md`. Keep this file factual. Label inferences and unresolved owner decisions rather than filling gaps with assumptions.
 
-Updated: 2026-12-10
+Updated: 2026-12-12
 
 ### Author-omitted attribution links
 

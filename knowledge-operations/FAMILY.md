@@ -1,9 +1,9 @@
 ---
 family: knowledge-operations
 display_name: Knowledge Operations
-skill_count: 13
+skill_count: 14
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-10T02:05:21Z
+generated_at: 2026-12-12T21:05:55Z
 ---
 
 # knowledge-operations
@@ -17,6 +17,7 @@ owner-approved formalization.
 
 In scope:
 
+- classifying an intake item by owning party (employer, client, or personal), refusing restricted content, and routing each slice;
 - provenance-preserving capture of one raw item;
 - minimal idea-label drafting before optional source-preserving capture;
 - recorded triage and lifecycle disposition;
@@ -115,16 +116,17 @@ recurring job and a distinct output justify it.
 Portable lifecycle skills for capturing, classifying, researching, reconciling, validating, and promoting information or exploratory work with provenance and owner approval.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (13)
+## Skills (14)
 
 <!-- FAMILY_INVENTORY_START -->
-*13 skills &nbsp;·&nbsp; inventory last updated: **December 10, 2026 at 02:05 UTC***
+*14 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 21:05 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [okhp3-activity-reconciliation](okhp3-activity-reconciliation/SKILL.md) | Reconcile open follow-ups or refresh an activity log from Sent Items, inbox, calendar, and suppli... | 0.1.0 |
 | [okhp3-artifact-validation](okhp3-artifact-validation/SKILL.md) | Validate a project change, draft, research packet, skill, promotion package, or handoff before it... | 0.2.0 |
 | [okhp3-capture-intake](okhp3-capture-intake/SKILL.md) | Preserve one raw idea, file, link, transcript, or request in a project inbox with provenance and ... | 0.2.1 |
+| [okhp3-client-firewall](okhp3-client-firewall/SKILL.md) | Keep one party's material (an employer, a client, a partner) out of a personal knowledge canon, a... | 0.1.0 |
 | [okhp3-critical-review-mode](okhp3-critical-review-mode/SKILL.md) | Stress-test one artifact as a skeptical reviewer before it is promoted, published, or reused. Use... | 0.1.0 |
 | [okhp3-evidence-standard](okhp3-evidence-standard/SKILL.md) | Classify consequential claims as confirmed, inferred, proposal, or unknown and keep those tiers v... | 0.2.0 |
 | [okhp3-graduation-gate](okhp3-graduation-gate/SKILL.md) | Decide whether an active exploratory effort is ready to become formal, should remain active, shou... | 0.2.0 |

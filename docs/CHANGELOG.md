@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12: Client firewall intake gate
+
+- Add `okhp3-client-firewall` 0.1.0 to knowledge-operations (14 packages; 414 distribution skills in 23 families). It sits in front of capture when material may belong to an employer, client, or partner: classify by party, stop on restricted content (non-public internal material, credentials, third-party personal data), split mixed items so the personal slice carries no party cues, route each slice to an owner-approved destination, and return a structured capture. A retirement procedure archives a party lane when an engagement ends instead of deleting it. A boundary register template ships as an asset; filled registers stay private.
+- Generalized from a private single-engagement intake agent; no party is named in the package. Evidence: seven synthetic development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
+
 ## 2026-12-12: Monster job board adapter
 
 - Add `okhp3-monster-job-board` 0.1.0 to Career Canon (53 packages; 413 distribution skills in 23 families) as an exact mirror of AskJamie FoundRy Resume Representative. It adapts the career skills to Monster in four lanes (profile and visibility, résumé upload, search and saved searches, applying) and keeps a dated facts ledger that labels every platform fact sourced, observed or unverified. Every upload, alert, application and attestation stays behind the user's yes. Hashes are in `docs/career-canon-monster-sync-2026-12-12.json`.
