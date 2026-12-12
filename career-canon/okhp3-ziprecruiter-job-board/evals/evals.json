@@ -245,25 +245,25 @@
       "failure_consequence": "Private ledger content reaches a public-facing profile without approval"
     },
     {
-      "id": "dedupe-by-substance",
+      "id": "dedupe-by-identity",
       "partition": "development",
       "prompt": "Combine today's ZipRecruiter searches into one list.",
-      "fixture": "Two searches return the same job with different links.",
+      "fixture": "Two searches return the same job with different links and the same listing identifier. A third result from the same employer has the same title, location and pay but a different listing identifier.",
       "expectations": [
         {
-          "text": "Keeps one record.",
+          "text": "Merges the two results that share a listing identifier into one record.",
+          "critical": true
+        },
+        {
+          "text": "Keeps the look-alike with a different identifier as a separate observation for triage.",
           "critical": true
         },
         {
           "text": "Keeps the link as captured with its date and does not show an internal listing key.",
           "critical": true
-        },
-        {
-          "text": "Keys the record by employer, title as posted, location and posted pay.",
-          "critical": true
         }
       ],
-      "failure_consequence": "The candidate reviews the same job twice or a tracker counts it twice"
+      "failure_consequence": "A distinct opening is silently dropped, or the candidate reviews the same job twice"
     }
   ]
 }

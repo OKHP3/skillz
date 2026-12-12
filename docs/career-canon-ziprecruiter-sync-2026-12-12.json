@@ -3,7 +3,7 @@
   "date": "2026-12-12",
   "canonical_repository": "OKHP3/askjamie-foundry",
   "canonical_branch": "ziprecruiter-job-board-skill",
-  "canonical_commit": "334a5175cd40aa53d4aede2d79322fac72295442",
+  "canonical_commit": "ff22cde61e087b059d5f455b6b6efac3dd4dda52",
   "mirror_repository": "OKHP3/skillz",
   "mirror_base": "dbe1277bdd6127dd74d8a32e528419937e9213d2",
   "authorization": "Owner asked to capture ZipRecruiter profile, résumé, search and apply know-how as agent-neutral skills in both repositories (2026-12-12). Merge is the owner's.",
@@ -15,11 +15,11 @@
       "mirror_path": "career-canon/okhp3-ziprecruiter-job-board",
       "files": {
         "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
-        "SKILL.md": "613b0f22b2d2896b302f624d4027fe51376233f815329d6f94180e98c1d43911",
-        "evals/evals.json": "5722c5daf851eeae2dfa086894a940afeb1817d16f22955d81a0cefd52351557",
-        "references/connector-rules.md": "add6c0708ae0da3c9d6eb6df4042a87f0e6de43e50b88d382815568726eddb57",
+        "SKILL.md": "e39b5111a65718a2c3d8647ce60c17c5500137ef6355d11359513b0ef9629b31",
+        "evals/evals.json": "9a7644951c702cad0f868f92dd1f3a1e7c7d1562bfdeb8ce85e87091821e3878",
+        "references/connector-rules.md": "b817fc95dd6dee5e829c914d864cd7dc17735259c404104298ba651e7df17379",
         "references/platform-facts.md": "66ccaf24c425a90fb7b122e17acfbb66824b6cfc5b793934710f097a32bd6a45",
-        "references/search-criteria.md": "5abe5aba7aa9b367724cc6db68202fa653050e1f28c170b9c052df8d13c5120a"
+        "references/search-criteria.md": "e8d9f81ab4b727d28201dae97c8bfae5de3a11680dc7fcbaed2283266b51763e"
       },
       "exact_match": true
     }

@@ -162,10 +162,13 @@ narrowing filters made the results worse, not better *(observed, December
 5. **Score off the platform.** Hand every result to Saved Opportunity Triage
    and decode each survivor with the Job Description Decoder. The threshold,
    not ZipRecruiter's ranking, decides what goes to the candidate.
-6. **Deduplicate by substance.** A job's link changes between searches
-   *(connector)*. Key results by employer, title as posted, location and posted
-   pay, and keep the link as captured with its date. Internal listing keys stay
-   internal.
+6. **Deduplicate only on verified identity.** A job's link changes between
+   searches *(connector)*, and one employer can post separate openings with the
+   same title, location and pay. Use employer, title as posted, location and
+   posted pay only to flag possible duplicates. Merge two results when a
+   listing identifier (the connector's internal listing key, kept private) or a
+   verified requisition shows they are the same opening; otherwise keep both as
+   unresolved observations for triage. Keep the link as captured with its date.
 7. **Label estimated pay.** Some listings show a ZipRecruiter compensation
    estimate *(help center article title; content untested)*. Treat any figure
    the employer did not post as an estimate.

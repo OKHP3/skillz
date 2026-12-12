@@ -34,7 +34,9 @@ exclusions:               # employers, industries or terms the candidate rules o
 2. Collect results with employer, title as posted, location, posted pay or
    "not posted", estimated pay labeled as an estimate, link as captured and
    capture date.
-3. Deduplicate on employer, title, location and pay.
+3. Flag possible duplicates on employer, title, location and pay, and merge
+   only when a listing identifier or verified requisition matches. Keep
+   unmatched look-alikes as separate, unresolved observations.
 4. Hand the list to Saved Opportunity Triage with this file. Only results at or
    above the fit bar go to the candidate, each with its decode.
 5. Note the date the file last changed. When the candidate changes a rule,

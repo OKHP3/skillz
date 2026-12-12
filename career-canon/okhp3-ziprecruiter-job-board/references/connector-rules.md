@@ -24,9 +24,10 @@ the descriptions again when the connector updates; they are the contract.
 - Pay range is an overlap filter. Record the posted range for every result and
   compare it with the floor yourself.
 - Echo the conversation identifier the tool returns on the next call.
-- Never show or store the internal listing key as a user-facing identifier.
-  Store employer, title as posted, location, posted pay, the link as captured
-  and the capture date.
+- Never show the internal listing key as a user-facing identifier. Keep it
+  privately as the listing's identity for deduplication, beside employer,
+  title as posted, location, posted pay, the link as captured and the capture
+  date.
 
 ## Profile writes
 
