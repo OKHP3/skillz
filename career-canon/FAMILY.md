@@ -1,9 +1,9 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 45
+skill_count: 46
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-12T06:59:34Z
+generated_at: 2026-12-12T16:33:31Z
 ---
 
 # career-canon
@@ -34,20 +34,24 @@ limit.
 | Stage | Career Canon packages | Compose with (other families) |
 |---|---|---|
 | 1. Evidence | `okhp3-career-source-intake`, `okhp3-career-evidence-canon`, `resume-evidence-reconciliation`, `okhp3-lifetime-career-reference`, `okhp3-career-artifact-audit`, `okhp3-career-file-routing`, `okhp3-qualifying-experience-audit` | `context-extraction` to recover career facts from old AI threads; `knowledge-operations/okhp3-evidence-standard`, `okhp3-capture-intake`, `okhp3-record-location-reconciliation`; `notion/okhp3-notion-row-write` for tracker records |
-| 2. Opportunity and decoding | `okhp3-job-description-decoder`, `okhp3-saved-opportunity-triage`, `okhp3-credential-opportunity-scout`, `okhp3-role-success-discovery`, `okhp3-monster-job-board` (search lane) | `process-capture/okhp3-process-intake-and-scope` and `okhp3-stakeholder-and-role-mapping` to treat a posting as a requirements spec and map the hiring team; `software-reclamation/okhp3-reclamation-replacement-spec` for requirement-to-evidence traceability; `knowledge-operations/okhp3-source-backed-research`, `openclaw/okhp3-openclaw-research-packet` and `copilot/okhp3-cowork-research-evidence-log` for company, people and role research |
+| 2. Opportunity and decoding | `okhp3-job-description-decoder`, `okhp3-saved-opportunity-triage`, `okhp3-credential-opportunity-scout`, `okhp3-role-success-discovery` | `process-capture/okhp3-process-intake-and-scope` and `okhp3-stakeholder-and-role-mapping` to treat a posting as a requirements spec and map the hiring team; `software-reclamation/okhp3-reclamation-replacement-spec` for requirement-to-evidence traceability; `knowledge-operations/okhp3-source-backed-research`, `openclaw/okhp3-openclaw-research-packet` and `copilot/okhp3-cowork-research-evidence-log` for company, people and role research |
 | 3. Odds | (none yet) | `outcome-modeling/okhp3-outcome-modeling-core`, with `okhp3-outcome-modeling-sales` as the nearest funnel analog |
 | 4. Materials | `okhp3-role-master-resumes`, `okhp3-targeted-resume`, `okhp3-resume-generator`, `okhp3-career-addendum`, `okhp3-career-profile-alignment`, `okhp3-career-portfolio-curation`, `okhp3-professional-headshot`, `okhp3-caricature-brief`, `resume-representative` | `murderbird/okhp3-murderbird-argument-audit` to red-team the narrative; `social-posting/okhp3-linkedin-voice` for profile copy |
 | 5. Quality | `okhp3-resume-quality-gate`, `okhp3-resume-corpus-perfection`, `okhp3-resume-screen-simulation` | `universal/okhp3-equilibrium-review` for an independent second read |
-| 6. Apply and network | `okhp3-monster-job-board` (apply lane, when the opening is on Monster), `okhp3-application-action-gates`, `okhp3-job-application-completion`, `okhp3-application-submission-proof`, `okhp3-application-status-reconcile`, `okhp3-application-inventory-audit`, `okhp3-work-search-evidence`, `okhp3-job-search-workspace-intake`, `okhp3-recruiter-legitimacy-check`, `okhp3-network-referral-tracker`, `referral-follow-up`, `concept-first-outreach` | `social-posting/okhp3-linkedin-message` and `okhp3-linkedin-dm-reconcile`; `knowledge-operations/okhp3-activity-reconciliation` |
+| 6. Apply and network | `okhp3-application-action-gates`, `okhp3-job-application-completion`, `okhp3-application-submission-proof`, `okhp3-application-status-reconcile`, `okhp3-application-inventory-audit`, `okhp3-work-search-evidence`, `okhp3-job-search-workspace-intake`, `okhp3-recruiter-legitimacy-check`, `okhp3-network-referral-tracker`, `referral-follow-up`, `concept-first-outreach` | `social-posting/okhp3-linkedin-message` and `okhp3-linkedin-dm-reconcile`; `knowledge-operations/okhp3-activity-reconciliation` |
 | 7. Interview | `okhp3-job-screening-handoff`, `okhp3-interview-intelligence`, `okhp3-interview-evidence-map`, `okhp3-interview-questions`, `okhp3-interview-cue-cards`, `okhp3-role-to-practice`, `okhp3-interview-follow-up-draft` | `copilot/okhp3-cowork-meeting-closeout` for debrief notes |
 | 8. Decide and sustain | `okhp3-offer-decision`, `okhp3-career-ai-resilience`, `okhp3-coaching-engagement` | `copilot/okhp3-cowork-decision-record` |
 
 Load the narrowest package. Cross-family packages are referenced, never copied.
 
-`okhp3-monster-job-board` is a platform adapter, not a stage: it adds what
-Monster changes about profile, résumé, search and apply work and routes the work
-itself to the packages above. Its platform facts are dated and labeled sourced,
-observed or unverified.
+## Job-board adapters
+
+A job-board adapter carries one board's quirks (search behavior, field
+reliability, apply paths) and routes every method step to the stage packages
+above. `okhp3-snagajob-job-board` and `okhp3-monster-job-board` are two, each an
+exact mirror of its AskJamie FoundRy source. Snagajob's calibration probes are board-neutral; other
+boards follow the `okhp3-<board>-job-board` shape and keep their facts in their
+own package.
 
 ## Proposed next packages (backlog, not built)
 
@@ -66,10 +70,10 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (45)
+## Skills (46)
 
 <!-- FAMILY_INVENTORY_START -->
-*45 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 06:59 UTC***
+*46 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 16:33 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -113,6 +117,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-role-success-discovery](okhp3-role-success-discovery/SKILL.md) | Prepare hiring-manager questions about role expectations, authority, AI tools, compute, budgets, ... | 1.0.0 |
 | [okhp3-role-to-practice](okhp3-role-to-practice/SKILL.md) | >- | 1.0.0 |
 | [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.1.0 |
+| [okhp3-snagajob-job-board](okhp3-snagajob-job-board/SKILL.md) | Run a candidate's job search on Snagajob, an hourly-first US job board: profile setup, résumé fit... | 0.1.0 |
 | [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.2.1 |
 | [okhp3-work-search-evidence](okhp3-work-search-evidence/SKILL.md) | Build an evidence-backed work-search activity log from actual dated actions. Use for unemployment... | 1.0.0 |
 | [referral-follow-up](referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.0 |
