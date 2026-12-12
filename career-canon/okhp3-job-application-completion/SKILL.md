@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.2.0
+  version: 0.3.0
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -50,7 +50,10 @@ tracker schema or credential. Obtain those from the authorized task context.
    before starting or resuming. Preserve confirmed submissions and their dates.
    Search absence, a saved listing, upload or Clicked apply is not proof of a
    submission or of its failure. If identity or route is ambiguous, hold dependent
-   writes and ask for the missing discriminator.
+   writes and ask for the missing discriminator. Before building on an alert,
+   listing or recruiter mention, confirm the opening is live at the employer's
+   own source with `okhp3-posting-verification`; a role can close while a saved
+   draft waits.
 3. **Prepare truthful materials.** Reuse the available résumé drafting workflow
    when appropriate, or map approved evidence to the current requirements directly.
    Separate enterprise employment from independent AI projects. Never convert a
@@ -67,12 +70,16 @@ tracker schema or credential. Obtain those from the authorized task context.
    dates, employers and duplicate entries against the approved record. Use only
    supported personal answers for this candidate and their applicable scope; do
    not infer work authorization, sponsorship, salary choices, demographics,
-   disability, export-control answers or legal acceptance. Present genuinely
+   disability, export-control answers or legal acceptance. Take stated personal
+   answers from `okhp3-application-answer-bank` when available. Present genuinely
    missing required answers or a new agreement for the user. Do not ask again for
    a verified answer or the same consent already authorized within scope. Leave
    passwords, MFA and access challenges to supported user authentication. While
    sign-in or an answer is pending, finish independent materials and evidence
-   records. Do not mark the whole role complete.
+   records. Do not mark the whole role complete. Portal accounts are per
+   employer tenant and persist for years; see
+   [portal patterns](references/portal-patterns.md) for sign-in methods, entry
+   paths, saved drafts, uploads and handoffs.
 5. **Submit with a recoverable checkpoint.** Establish one active owner for the
    exact candidate, requisition and route, or a portal-enforced idempotency guard.
    Do not have multiple workers submit the same draft. If exclusive ownership
@@ -108,7 +115,8 @@ tracker schema or credential. Obtain those from the authorized task context.
    milestone; a prepared résumé or restarted worker is partial progress.
 
 Use [the application record](references/application-record.md) for state and
-receipt fields. Companion résumé, triage and reconciliation capabilities are
+receipt fields, and [portal patterns](references/portal-patterns.md) for
+employer-portal behavior that recurs across vendors. Companion résumé, triage and reconciliation capabilities are
 optional methods, not bundled tools or access grants. Status-only requests belong
 in reconciliation; saved-job comparisons belong in triage. No recruiter messages
 are implied by an application request.
@@ -122,6 +130,8 @@ design. The portable workflow can prepare from supplied evidence; direct portal
 work needs authenticated browser/upload capabilities and document rendering.
 If absent, return the prepared artifacts and precise blocker. There is no unseen
 holdout, live ATS integration certification or automatic-activation claim.
+The files in `benchmarks/` review version 0.2.0; 0.3.0 adds portal patterns
+and development cases A9 to A12 without a new benchmark run.
 
 ## About
 

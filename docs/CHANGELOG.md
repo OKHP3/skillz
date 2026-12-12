@@ -2,9 +2,16 @@
 
 ## 2026-12-12: ZipRecruiter job board
 
-- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (49 packages; 409 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
+- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (52 packages; 412 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
 - `career-canon/FAMILY.md` names it beside the Snagajob adapter. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
 - Evidence: twelve synthetic development cases, not run, in the job-board eval schema, and structural validation only. No live-account run, benchmark or unseen holdout.
+
+## 2026-12-12: Direct-apply career skills
+
+- Mirror three new AskJamie FoundRy packages into Career Canon (51 packages with the Snagajob and LinkedIn adapters; 411 distribution skills in 23 families), drawn from a live direct-apply search and written vendor-neutral: `okhp3-posting-verification` (stage 2: confirm an opening at the employer's own source before tailoring or applying), `okhp3-agency-representation-gate` (stage 6: screen a staffing agency's role, keep a written no-submission line, check for duplicate representation) and `okhp3-application-answer-bank` (stage 6: the candidate's own answers to recurring form questions with sensitivity classes).
+- Re-mirror `okhp3-job-application-completion` 0.3.0: a portal-patterns reference and development cases A9 to A12.
+- `okhp3-recruiter-legitimacy-check` 1.1.0 (Skillz-canonical): mass-blast and recalled-version signals, an `Intent` field, routing to the representation gate and posting verification, and two development cases.
+- Hashes are in `docs/career-canon-direct-apply-sync-2026-12-12.json`. Evidence: structural validation only. No benchmark, unseen holdout or live acceptance run.
 
 ## 2026-12-12: LinkedIn job-search adapters for Career Canon
 
