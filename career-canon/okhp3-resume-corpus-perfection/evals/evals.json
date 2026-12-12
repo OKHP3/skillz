@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-resume-corpus-perfection",
-  "skill_version": "0.1.0",
+  "skill_version": "0.2.1",
   "status": "design-ready",
   "holdout_policy": "external-required",
   "holdout_seen": true,
