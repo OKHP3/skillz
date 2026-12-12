@@ -44,6 +44,7 @@ Platform details change frequently. Before stating limits, feature availability,
 | `references/quality-tiers.md` | Poor/acceptable/good/exemplary rubric and triage model | High |
 | `references/taxonomy.md` | Mapping across GPTs, Projects, chats, prompts, RAG, MCP, agents, skills, etc. | Medium |
 | `references/eval-and-redteam.md` | Test prompt strategy, adversarial cases, and test logging | High |
+| `references/mega-vs-meta-prompts.md` | Mega-prompt vs meta-prompt comparison and migration recipe | Medium |
 | `evals/evals.json` | Assertion-graded eval cases for regression testing | High |
 
 ## Governance notes
