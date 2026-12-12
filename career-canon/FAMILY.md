@@ -1,14 +1,14 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 45
+skill_count: 46
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-12T07:01:08Z
+generated_at: 2026-12-12T16:34:07Z
 ---
 
 # career-canon
 
-**Status: draftable career operations.** One installable home for evidence-grounded career work: building a candidate's career canon, decoding openings, producing and grading résumés, working job boards, applying, interviewing and deciding. Every package is a draft with analytical review; no live benchmark, unseen holdout or native-host acceptance is claimed.
+**Status: draftable career operations.** One installable home for evidence-grounded career work: building a candidate's career canon, decoding openings, producing and grading résumés, applying, interviewing and deciding. Every package is a draft with analytical review; no live benchmark, unseen holdout or native-host acceptance is claimed.
 
 ## Canonical source and mirrors
 
@@ -46,13 +46,12 @@ Load the narrowest package. Cross-family packages are referenced, never copied.
 
 ## Job-board adapters
 
-A job-board package wraps stages 2, 4 and 6 for one platform. It holds that
-board's rules (how its profile, résumé slot, search and apply buttons behave)
-and routes every judgment back to the packages above.
-
-| Board | Package | Lanes |
-|---|---|---|
-| ZipRecruiter | `okhp3-ziprecruiter-job-board` | Profile, résumé, search, apply |
+A job-board adapter carries one board's quirks (search behavior, field
+reliability, apply paths) and routes every method step to the stage packages
+above. `okhp3-snagajob-job-board` and `okhp3-ziprecruiter-job-board` are
+exact mirrors of their AskJamie FoundRy sources. Its board calibration probes are board-neutral; other
+boards follow the `okhp3-<board>-job-board` shape and keep their facts in their
+own package.
 
 ## Proposed next packages (backlog, not built)
 
@@ -71,10 +70,10 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (45)
+## Skills (46)
 
 <!-- FAMILY_INVENTORY_START -->
-*45 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 07:01 UTC***
+*46 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 16:34 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -117,6 +116,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-role-success-discovery](okhp3-role-success-discovery/SKILL.md) | Prepare hiring-manager questions about role expectations, authority, AI tools, compute, budgets, ... | 1.0.0 |
 | [okhp3-role-to-practice](okhp3-role-to-practice/SKILL.md) | >- | 1.0.0 |
 | [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.1.0 |
+| [okhp3-snagajob-job-board](okhp3-snagajob-job-board/SKILL.md) | Run a candidate's job search on Snagajob, an hourly-first US job board: profile setup, résumé fit... | 0.1.0 |
 | [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.2.1 |
 | [okhp3-work-search-evidence](okhp3-work-search-evidence/SKILL.md) | Build an evidence-backed work-search activity log from actual dated actions. Use for unemployment... | 1.0.0 |
 | [okhp3-ziprecruiter-job-board](okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.0 |

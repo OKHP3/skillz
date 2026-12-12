@@ -39,13 +39,13 @@ Own the ZipRecruiter mechanics of four lanes. Route the rest:
 
 | Need | Owner |
 |---|---|
-| What the profile should say | [Career Profile Alignment](../okhp3-career-profile-alignment/SKILL.md) |
-| Ranking jobs and the fit bar | [Saved Opportunity Triage](../okhp3-saved-opportunity-triage/SKILL.md), with [Job Description Decoder](../okhp3-job-description-decoder/SKILL.md) per posting |
-| Which résumé, and is it good enough | [Role Master Resumes](../okhp3-role-master-resumes/SKILL.md), then [Résumé Quality Gate](../okhp3-resume-quality-gate/SKILL.md) and [Résumé Screen Simulation](../okhp3-resume-screen-simulation/SKILL.md) |
-| Permission for each action | [Application Action Gates](../okhp3-application-action-gates/SKILL.md) |
-| Filling and finishing a form | [Job Application Completion](../okhp3-job-application-completion/SKILL.md) |
-| Proof that it went | [Application Submission Proof](../okhp3-application-submission-proof/SKILL.md) |
-| Where each application stands | [Application Status Reconcile](../okhp3-application-status-reconcile/SKILL.md) |
+| What the profile should say | `okhp3-career-profile-alignment` |
+| Ranking jobs and the fit bar | `okhp3-saved-opportunity-triage`, with `okhp3-job-description-decoder` per posting |
+| Which résumé, and is it good enough | `okhp3-role-master-resumes`, then `okhp3-resume-quality-gate` and `okhp3-resume-screen-simulation` |
+| Permission for each action | `okhp3-application-action-gates` |
+| Filling and finishing a form | `okhp3-job-application-completion` |
+| Proof that it went | `okhp3-application-submission-proof` |
+| Where each application stands | `okhp3-application-status-reconcile` |
 
 Every platform fact below carries an evidence label from
 [references/platform-facts.md](references/platform-facts.md): *help center*

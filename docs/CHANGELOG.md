@@ -2,9 +2,15 @@
 
 ## 2026-12-12: ZipRecruiter job board
 
-- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (45 packages; 405 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
-- `career-canon/FAMILY.md` adds a job-board adapters section. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
-- Evidence: twelve design-ready development evals and structural validation only. No live-account run, benchmark or unseen holdout.
+- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (46 packages; 406 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
+- `career-canon/FAMILY.md` names it beside the Snagajob adapter. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
+- Evidence: twelve synthetic development cases, not run, in the job-board eval schema, and structural validation only. No live-account run, benchmark or unseen holdout.
+
+## 2026-12-12: Snagajob job-board adapter
+
+- Add `okhp3-snagajob-job-board` 0.1.0 to Career Canon as an exact mirror of AskJamie FoundRy Resume Representative (405 distribution skills in 23 families). It covers profile setup, the board résumé, calibrated search, read-only scheduled scans and supervised applying on Snagajob, and routes each method step to existing Career Canon packages. Snagajob facts are dated and labeled by evidence (public page, partner docs, connector observation, unknown). A board-neutral calibration probe set and a search criteria template ship with it. Upload, screening answers, attestation and submit each wait for the candidate's yes for that opening. Hashes are in `docs/career-canon-snagajob-sync-2026-12-12.json`.
+- Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
+- Evidence: eight synthetic development cases, not run, and structural validation only. No benchmark, unseen holdout or live acceptance.
 
 ## 2026-12-11: LinkedIn group sweep
 
