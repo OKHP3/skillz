@@ -8,27 +8,13 @@ Source: private Notion capture record (title only): "Claude MCP Tool Inventory +
 
 ## Inventory as recorded on 2026-06-15
 
-Eleven MCP servers were connected in that session. This is a point-in-time snapshot of one account, not a recommendation or a current list.
-
-| Server | Endpoint in the private record |
-|---|---|
-| Microsoft 365 | Recorded privately |
-| Microsoft Learn | Recorded privately |
-| Google Drive | Recorded privately |
-| Google Calendar | Recorded privately |
-| Gmail | Recorded privately |
-| Notion | Recorded privately |
-| GitHub | None exposed; reached through the deferred tool registry |
-| Mermaid Chart | Recorded privately |
-| Cloudflare Developer Platform | Recorded privately |
-| PayPal | Recorded privately |
-| Indeed | Recorded privately |
+Eleven MCP servers were connected in that session: office and mail suites, documentation, a notes workspace, source control, diagramming, a developer platform and a few consumer services. This is a point-in-time snapshot of one account, not a recommendation or a current list. Vendor names are left out on purpose, because a personal connector list says more about the account owner than the pattern needs.
 
 Context notes from the record, generalized:
 
-- The Microsoft 365 connector was on the personal account. Work tenants stay separate under a strict personal and work boundary.
-- The Notion connection was live and pointed at the personal workspace.
-- GitHub had no endpoint exposed in session context. Its tools came through the deferred tool registry.
+- The office-suite connector was on the personal account. Work tenants stay separate under a strict personal and work boundary.
+- The notes-workspace connection was live and pointed at the personal workspace.
+- Source control had no endpoint exposed in session context. Its tools came through the deferred tool registry.
 - The deferred catalog held 16 Notion tools and 41 GitHub tools, all loadable on demand through tool search.
 
 ## Operational notes
