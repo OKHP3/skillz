@@ -179,6 +179,10 @@ Owner decisions needed: <list or none>
 
 - `references/source-manifest-schema.md` -- capture manifest, normalized
   transcript, and reconciliation record contracts.
+- `references/ai-conversation-export-vault.md` -- handling multi-gigabyte account
+  exports with lineage-preserving ETL; local-first archive tool concept.
+- `references/history-salvage-refinery-memory.md` -- whole-history salvage: inventory
+  manifest, salvage tiers, local refinery, lifecycle states for governed memory.
 - README.md under `custom-gpts/ingestion/` -- local staging boundary for source files.
 - CORPUS-LEDGER.md under `custom-gpts/consolidated/` -- existing evidence-ledger model.
 - EVIDENCE-REGISTER.md under `custom-gpts/consolidated/` -- claim classification and

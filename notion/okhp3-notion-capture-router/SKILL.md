@@ -216,6 +216,8 @@ Load only what the request needs:
 - `references/output-contract.md`: capture report and row-level output shape.
 - `references/platform-variants.md`: normalize source material from common AI platforms and files.
 - `references/final-check.md`: verification checklist before reporting completion.
+- `references/capture-and-route-protocol.md`: the canonical intake protocol behind this skill (seven steps, Boundary Gate, dual-domain routing, version lineage).
+- `references/concept-foundry-intake-funnel.md`: the idea-maturation layer between Extracts and Projects.
 - `assets/report-template.md`: reusable report scaffold.
 - `assets/trigger-eval-queries.json`: trigger and non-trigger examples for description testing.
 
