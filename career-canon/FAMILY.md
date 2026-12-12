@@ -1,9 +1,9 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 45
+skill_count: 46
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-12T06:59:23Z
+generated_at: 2026-12-12T16:33:36Z
 ---
 
 # career-canon
@@ -44,13 +44,15 @@ limit.
 
 Load the narrowest package. Cross-family packages are referenced, never copied.
 
-## Job board adapters
+## Job-board adapters
 
-A board adapter carries one job board's documented limits and observed quirks
-(profile visibility, résumé file handling, search syntax, alerts, apply routes,
-status tracking) and routes each step to the board-neutral packages above. It
-owns no step those packages already own. `okhp3-indeed-job-board` is the first;
-its saved-search method is written board-neutral so other boards can reuse it.
+A job-board adapter carries one board's quirks (search behavior, field
+reliability, apply paths) and routes every method step to the stage packages
+above. `okhp3-snagajob-job-board` and `okhp3-indeed-job-board` are exact
+mirrors of their AskJamie FoundRy sources. Snagajob's board calibration probes
+and Indeed's saved-search and alert method are board-neutral; other
+boards follow the `okhp3-<board>-job-board` shape and keep their facts in their
+own package.
 
 ## Proposed next packages (backlog, not built)
 
@@ -69,10 +71,10 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (45)
+## Skills (46)
 
 <!-- FAMILY_INVENTORY_START -->
-*45 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 06:59 UTC***
+*46 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 16:33 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -116,6 +118,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-role-success-discovery](okhp3-role-success-discovery/SKILL.md) | Prepare hiring-manager questions about role expectations, authority, AI tools, compute, budgets, ... | 1.0.0 |
 | [okhp3-role-to-practice](okhp3-role-to-practice/SKILL.md) | >- | 1.0.0 |
 | [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.1.0 |
+| [okhp3-snagajob-job-board](okhp3-snagajob-job-board/SKILL.md) | Run a candidate's job search on Snagajob, an hourly-first US job board: profile setup, résumé fit... | 0.1.0 |
 | [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.2.1 |
 | [okhp3-work-search-evidence](okhp3-work-search-evidence/SKILL.md) | Build an evidence-backed work-search activity log from actual dated actions. Use for unemployment... | 1.0.0 |
 | [referral-follow-up](referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.0 |
