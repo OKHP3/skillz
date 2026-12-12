@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-12",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "feat/indeed-job-board",
+  "canonical_commit": "ea3d1da05c1adbb0546ca817f6a517d8530efbd9",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "006b2170033ffec958cd5bbe2f2b92c152f23f5f",
+  "authorization": "Owner asked to capture Indeed profile, résumé, search and apply lessons as reusable agent skills in both repositories (2026-12-12).",
+  "evidence_limit": "Structural validation and hash verification only. No live benchmark, unseen holdout or native-host acceptance.",
+  "packages": {
+    "okhp3-indeed-job-board": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-indeed-job-board",
+      "mirror_path": "career-canon/okhp3-indeed-job-board",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "cff5503674bcf59c9cf2139b43ae3ac83597f0e628168ef27e4566ea481c7d63",
+        "evals/evals.json": "3ce4c41f8fb84c11354879d410edc8909855f63701ee9812021a0d54a0e7edec",
+        "references/apply-and-track.md": "f1b113de4c11aebd26ca055940367d7be6d7165a1603cecf4631fb49f40269dd",
+        "references/capability-matrix.md": "852d3f43eda05eee3b53e08b953865d684c93be83e2f22f48d0e19a718afbe79",
+        "references/profile-and-resume.md": "bbe387eb62c15c068b9642fba6d1ee7ee97101180048326f4207fc2f5a87a900",
+        "references/search-and-alerts.md": "adef44d5a58e10c8e29b4d4c54f24605337024058016b249b38fb2162a97729b",
+        "references/sources.md": "1858e112f6380fb28b8a0a698ea248ddb77a234237d61b325c17338f95751361"
+      },
+      "exact_match": true
+    }
+  }
+}

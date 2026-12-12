@@ -1,9 +1,9 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 52
+skill_count: 53
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-12T20:09:11Z
+generated_at: 2026-12-12T20:13:21Z
 ---
 
 # career-canon
@@ -42,7 +42,7 @@ here; profile editing mechanics stay in `social-posting/okhp3-linkedin-browser-o
 | 3. Odds | (none yet) | `outcome-modeling/okhp3-outcome-modeling-core`, with `okhp3-outcome-modeling-sales` as the nearest funnel analog |
 | 4. Materials | `okhp3-role-master-resumes`, `okhp3-targeted-resume`, `okhp3-resume-generator`, `okhp3-career-addendum`, `okhp3-career-profile-alignment`, `okhp3-linkedin-candidate-profile`, `okhp3-career-portfolio-curation`, `okhp3-professional-headshot`, `okhp3-caricature-brief`, `resume-representative` | `murderbird/okhp3-murderbird-argument-audit` to red-team the narrative; `social-posting/okhp3-linkedin-voice` for profile copy |
 | 5. Quality | `okhp3-resume-quality-gate`, `okhp3-resume-corpus-perfection`, `okhp3-resume-screen-simulation` | `universal/okhp3-equilibrium-review` for an independent second read |
-| 6. Apply and network | `okhp3-application-action-gates`, `okhp3-linkedin-application-route`, `okhp3-job-application-completion`, `okhp3-application-submission-proof`, `okhp3-application-status-reconcile`, `okhp3-application-inventory-audit`, `okhp3-work-search-evidence`, `okhp3-job-search-workspace-intake`, `okhp3-recruiter-legitimacy-check`, `okhp3-agency-representation-gate`, `okhp3-application-answer-bank`, `okhp3-network-referral-tracker`, `referral-follow-up`, `concept-first-outreach` | `social-posting/okhp3-linkedin-message` and `okhp3-linkedin-dm-reconcile`; `knowledge-operations/okhp3-activity-reconciliation` |
+| 6. Apply and network | `okhp3-application-action-gates`, `okhp3-linkedin-application-route`, `okhp3-job-application-completion`, `okhp3-application-submission-proof`, `okhp3-application-status-reconcile`, `okhp3-application-inventory-audit`, `okhp3-work-search-evidence`, `okhp3-job-search-workspace-intake`, `okhp3-recruiter-legitimacy-check`, `okhp3-agency-representation-gate`, `okhp3-application-answer-bank`, `okhp3-network-referral-tracker`, `referral-follow-up`, `concept-first-outreach`, `okhp3-indeed-job-board` | `social-posting/okhp3-linkedin-message` and `okhp3-linkedin-dm-reconcile`; `knowledge-operations/okhp3-activity-reconciliation` |
 | 7. Interview | `okhp3-job-screening-handoff`, `okhp3-interview-intelligence`, `okhp3-interview-evidence-map`, `okhp3-interview-questions`, `okhp3-interview-cue-cards`, `okhp3-role-to-practice`, `okhp3-interview-follow-up-draft` | `copilot/okhp3-cowork-meeting-closeout` for debrief notes |
 | 8. Decide and sustain | `okhp3-offer-decision`, `okhp3-career-ai-resilience`, `okhp3-coaching-engagement` | `copilot/okhp3-cowork-decision-record` |
 
@@ -52,9 +52,10 @@ Load the narrowest package. Cross-family packages are referenced, never copied.
 
 A job-board adapter carries one board's quirks (search behavior, field
 reliability, apply paths) and routes every method step to the stage packages
-above. `okhp3-snagajob-job-board` and `okhp3-monster-job-board` are two, each an
-exact mirror of its AskJamie FoundRy source. Snagajob's calibration probes are board-neutral; other
-boards follow the `okhp3-<board>-job-board` shape and keep their facts in their
+above. `okhp3-snagajob-job-board`, `okhp3-indeed-job-board` and
+`okhp3-monster-job-board` are exact mirrors of their AskJamie FoundRy sources.
+Snagajob's board calibration probes and Indeed's saved-search and alert method
+are board-neutral; other boards follow the `okhp3-<board>-job-board` shape and keep their facts in their
 own package.
 
 ## Proposed next packages (backlog, not built)
@@ -74,10 +75,10 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (52)
+## Skills (53)
 
 <!-- FAMILY_INVENTORY_START -->
-*52 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 20:09 UTC***
+*53 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 20:13 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -99,6 +100,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-caricature-brief](okhp3-caricature-brief/SKILL.md) | Write a privacy-safe image brief for a friendly professional caricature, such as a LinkedIn profi... | 0.1.0 |
 | [okhp3-coaching-engagement](okhp3-coaching-engagement/SKILL.md) | Set up or refresh a private career-coaching engagement brief from provider correspondence, intake... | 0.2.0 |
 | [okhp3-credential-opportunity-scout](okhp3-credential-opportunity-scout/SKILL.md) | Find and evaluate learning, badges, certification exams, and free or discounted exam offers again... | 0.6.0 |
+| [okhp3-indeed-job-board](okhp3-indeed-job-board/SKILL.md) | Run a candidate's job search on Indeed (profile and preferences, résumé file, saved searches and ... | 0.1.0 |
 | [okhp3-interview-cue-cards](okhp3-interview-cue-cards/SKILL.md) | Coach interview answers and turn a candidate's real experience, assessment responses, and role re... | 0.1.0 |
 | [okhp3-interview-evidence-map](okhp3-interview-evidence-map/SKILL.md) | Map a specific interview role to a person's supplied career evidence and choose defensible storie... | 1.0.0 |
 | [okhp3-interview-follow-up-draft](okhp3-interview-follow-up-draft/SKILL.md) | Draft a candidate's interview thank-you or next-step follow-up and, when asked, save it as an uns... | 1.0.0 |
