@@ -333,7 +333,7 @@ there first, then re-mirror with a dated sync record.
 | `okhp3-interview-evidence-map` | Map one role to supported career claims, interview stories, public-work evidence and explicit gaps. |
 | `okhp3-interview-questions` | Draft candid spoken interview questions and evidence-seeking follow-ups. Draft-only. |
 | `okhp3-career-addendum` | Write a one-page addendum for one target role, with honest depth labels and a claim ledger. Skillz-canonical. |
-| `okhp3-job-board-snagajob` | Run profile setup, board résumé choice, calibrated search, read-only scans and gated applying on Snagajob; routes method to the stage packages. |
+| `okhp3-snagajob-job-board` | Run profile setup, board résumé choice, calibrated search, read-only scans and gated applying on Snagajob; routes method to the stage packages. |
 | `okhp3-recruiter-legitimacy-check` | Vet unsolicited recruiter or offer outreach before sharing a résumé or personal data. Skillz-canonical. |
 | `okhp3-network-referral-tracker` | Convert offers of referrals, references and introductions into specific, dated asks. Skillz-canonical. |
 | `okhp3-professional-headshot` | Create a realistic portrait from authorized photos with explicit likeness and reference roles. Skillz-canonical. |

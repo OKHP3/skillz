@@ -2,7 +2,7 @@
 
 ## 2026-12-12: Snagajob job-board adapter
 
-- Add `okhp3-job-board-snagajob` 0.1.0 to Career Canon as an exact mirror of AskJamie FoundRy Resume Representative (405 distribution skills in 23 families). It covers profile setup, the board résumé, calibrated search, read-only scheduled scans and supervised applying on Snagajob, and routes each method step to existing Career Canon packages. Snagajob facts are dated and labeled by evidence (public page, partner docs, connector observation, unknown). A board-neutral calibration probe set and a search criteria template ship with it. Upload, screening answers, attestation and submit each wait for the candidate's yes for that opening. Hashes are in `docs/career-canon-job-board-snagajob-sync-2026-12-12.json`.
+- Add `okhp3-snagajob-job-board` 0.1.0 to Career Canon as an exact mirror of AskJamie FoundRy Resume Representative (405 distribution skills in 23 families). It covers profile setup, the board résumé, calibrated search, read-only scheduled scans and supervised applying on Snagajob, and routes each method step to existing Career Canon packages. Snagajob facts are dated and labeled by evidence (public page, partner docs, connector observation, unknown). A board-neutral calibration probe set and a search criteria template ship with it. Upload, screening answers, attestation and submit each wait for the candidate's yes for that opening. Hashes are in `docs/career-canon-snagajob-sync-2026-12-12.json`.
 - Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
 - Evidence: eight synthetic development cases, not run, and structural validation only. No benchmark, unseen holdout or live acceptance.
 

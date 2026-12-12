@@ -95,7 +95,6 @@
         "okhp3-interview-intelligence",
         "okhp3-interview-questions",
         "okhp3-job-application-completion",
-        "okhp3-job-board-snagajob",
         "okhp3-job-description-decoder",
         "okhp3-job-screening-handoff",
         "okhp3-job-search-workspace-intake",
@@ -113,6 +112,7 @@
         "okhp3-role-success-discovery",
         "okhp3-role-to-practice",
         "okhp3-saved-opportunity-triage",
+        "okhp3-snagajob-job-board",
         "okhp3-targeted-resume",
         "okhp3-work-search-evidence",
         "referral-follow-up",
@@ -595,6 +595,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-12T06:59:31.200Z",
+  "countsGeneratedAt": "2026-12-12T07:04:46.929Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

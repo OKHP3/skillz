@@ -1,5 +1,5 @@
 ---
-name: okhp3-job-board-snagajob
+name: okhp3-snagajob-job-board
 description: >
   Run a candidate's job search on Snagajob, an hourly-first US job board:
   profile setup, résumé fit for the board, calibrated search, daily scans and
@@ -21,7 +21,7 @@ metadata:
   out_of_scope: "Account creation or deletion, sign-in, unattended uploads or submissions, attestations, screening answers the candidate has not confirmed, contacting employers, and treating headline pay or listed location as verified."
 ---
 
-# okhp3-job-board-snagajob
+# okhp3-snagajob-job-board
 
 **OverKill Hill P³** · [overkillhill.com](https://overkillhill.com) · [github.com/OKHP3](https://github.com/OKHP3)
 
