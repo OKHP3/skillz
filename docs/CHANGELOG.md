@@ -2,9 +2,16 @@
 
 ## 2026-12-12: ZipRecruiter job board
 
-- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (52 packages; 412 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
-- `career-canon/FAMILY.md` names it beside the Snagajob adapter. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
+- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (53 packages; 413 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
+- `career-canon/FAMILY.md` names it beside the Snagajob and Indeed adapters. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
 - Evidence: twelve synthetic development cases, not run, in the job-board eval schema, and structural validation only. No live-account run, benchmark or unseen holdout.
+
+## 2026-12-12: Indeed job board adapter
+
+- Add `okhp3-indeed-job-board` 0.1.0 to Career Canon as an exact mirror of its FoundRy source (52 packages; 412 distribution skills in 23 families). It is a board adapter: it records Indeed's documented limits and observed quirks for profile visibility, the single uploaded résumé file, search syntax, job alerts, apply routes and status tracking, and routes each step to the existing board-neutral Career Canon packages. The saved-search and alert method is written board-neutral so other boards can reuse it.
+- Authority stays a hard gate: the adapter reads by default, and uploading, consenting, attesting or submitting needs the candidate's explicit yes for that opening and action. An "apply automatically" instruction is a scope, not an approval.
+- Facts are labeled documented (cited Indeed help pages, copy dates in `references/sources.md`), observed or unverified. No candidate data ships with the package. Hashes are in `docs/career-canon-indeed-sync-2026-12-12.json`.
+- Evidence: eight design-ready development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
 
 ## 2026-12-12: Direct-apply career skills
 
