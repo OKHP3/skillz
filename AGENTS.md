@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 399 distribution skills in 23 active families (catalog audit, 2026-12-08). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 403 distribution skills in 23 active families (catalog audit, 2026-12-10). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
 
 ### Mission: confirmed
@@ -182,6 +182,7 @@ community-originated packages and may evolve independently.
 | `okhp3-activity-reconciliation` | Reconcile existing follow-ups or refresh an activity log using bounded source evidence, exact event identities, and authorized readback. |
 | `okhp3-artifact-validation` | Validate a named project change, draft, research packet, skill, promotion package, or handoff before reliance or handoff. |
 | `okhp3-capture-intake` | Preserve one raw idea, file, link, transcript, or request before interpretation or triage. |
+| `okhp3-critical-review-mode` | Stress-test one artifact as a skeptical reviewer at a chosen severity level before promotion, publication, or reuse; returns typed defects with exact fixes. |
 | `okhp3-idea-label` | Draft one recoverable idea label in conversation without development or a false persistence claim; compose with capture-intake for requested storage. |
 | `okhp3-evidence-standard` | Classify consequential claims as confirmed, inferred, proposal, or unknown with traceable evidence. |
 | `okhp3-graduation-gate` | Decide whether an exploratory effort is ready for formalization, should remain active, should archive, or is blocked. |
@@ -194,7 +195,7 @@ community-originated packages and may evolve independently.
 
 ### Context-extraction family
 
-The `context-extraction/` family contains eleven distribution skills for extracting durable, actionable context from manually supplied AI conversations, verifying staged conceptual transfers, creating continuation records, and migrating ChatGPT project material. Load the narrowest platform adapter first when one exists, then the shared extraction contract or migration skill, then the downstream destination or artifact skill.
+The `context-extraction/` family contains twelve distribution skills for extracting durable, actionable context from manually supplied AI conversations, distilling human-only ideation sessions, verifying staged conceptual transfers, creating continuation records, and migrating ChatGPT project material. Load the narrowest platform adapter first when one exists, then the shared extraction contract or migration skill, then the downstream destination or artifact skill.
 
 | Skill | Trigger |
 |---|---|
@@ -209,6 +210,7 @@ The `context-extraction/` family contains eleven distribution skills for extract
 | `okhp3-thread-extract-mistral-vibe` | Manually supplied Mistral Vibe or former Le Chat captures. |
 | `okhp3-thread-extract-perplexity` | Manually supplied Perplexity threads, Research, or source-rich captures. |
 | `okhp3-chatgpt-project-migration` | ChatGPT project migration, lossless archives, provenance ledgers, and repository reconciliation. |
+| `okhp3-human-ideation-distillation` | Run human-only ideation with a per-turn truth gate, then distill a canonical artifact from the human's turns alone with a labeled non-canonical appendix. |
 
 ### Abrahamic family
 
@@ -333,6 +335,7 @@ there first, then re-mirror with a dated sync record.
 | `okhp3-recruiter-legitimacy-check` | Vet unsolicited recruiter or offer outreach before sharing a résumé or personal data. Skillz-canonical. |
 | `okhp3-network-referral-tracker` | Convert offers of referrals, references and introductions into specific, dated asks. Skillz-canonical. |
 | `okhp3-professional-headshot` | Create a realistic portrait from authorized photos with explicit likeness and reference roles. Skillz-canonical. |
+| `okhp3-caricature-brief` | Write a privacy-safe prompt for an illustrated role-and-hobbies caricature with no fabricated details, employer marks, or identifying family details. Skillz-canonical. |
 
 The remaining Career Canon packages are routed by `career-canon/FAMILY.md`.
 All are draftable with analytical review at most; no live benchmark, unseen
@@ -403,6 +406,7 @@ production-readiness, legal, or behavioral-uplift claims from their presence.
 | `okhp3-repository-organizer` | Profile and safely reorganize content-first Git repositories containing mixed knowledge, prompt, document, research, and media assets, with cross-platform naming and symlink-boundary safeguards. |
 | `okhp3-skill-cataloger` | Catalog local `.agents/skills/` or run full-index mode over root family directories. Use the script below and do not hand-edit generated catalog sections. |
 | `okhp3-skill-discovery` | Find, verify, compare, and route to currently available project-local, installed, runtime, or plugin-provided skills. |
+| `okhp3-token-aware-routing` | Route ideation, consolidation, requirements, execution, and validation across the user's own AI tools so cheap capacity resolves ambiguity before execution. Partial promotion; see its Known gaps. |
 | `okhp3-task-resumption` | Find and restore the exact original interrupted task, preserve completed work, and verify continuation outcomes. Requires supported host capabilities for direct restart. |
 | `okhp3-job-application-completion` | Resume and complete authorized job applications from approved facts and reviewed materials; canonical source is AskJamie FoundRy, distributed under `askjamie/`. |
 | `okhp3-skill-foundry` | Create, hone, evaluate, benchmark, brand, or polish a production-quality Agent Skill using the eight-phase Foundry method, evidence ledger, conditional dissent review, and enforced current-state evidence integrity for material releases. |
@@ -493,7 +497,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 399 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 403 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.
@@ -501,7 +505,7 @@ Read only when relevant:
 
 When a skill, family, maturity level, or generated catalog changes, re-run the structural and catalog checks, update this index, and record release-relevant changes in `docs/CHANGELOG.md`. Keep this file factual. Label inferences and unresolved owner decisions rather than filling gaps with assumptions.
 
-Updated: 2026-12-08
+Updated: 2026-12-10
 
 ### Author-omitted attribution links
 

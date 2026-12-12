@@ -1,9 +1,9 @@
 ---
 family: knowledge-operations
 display_name: Knowledge Operations
-skill_count: 12
+skill_count: 13
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-11-09T23:36:36Z
+generated_at: 2026-12-10T02:05:21Z
 ---
 
 # knowledge-operations
@@ -59,6 +59,7 @@ domain-specific validation skills where the artifact requires them.
 |---|---|---|
 | `okhp3-activity-reconciliation` | Follow-up decisions, activity deltas, and verified coverage | Application disposition or platform-specific operations are needed |
 | `okhp3-capture-intake` | One raw item, source preservation, receipt | A disposition decision is needed |
+| `okhp3-critical-review-mode` | Skeptical defect review of one artifact before promotion or publication | A pass or fail validation or a readiness decision is needed |
 | `okhp3-triage-and-file` | Item disposition and approved lifecycle updates | Readiness assessment is needed |
 | `okhp3-evidence-standard` | Claim tiers and evidence locators | New source retrieval or domain adjudication is needed |
 | `okhp3-source-backed-research` | Source acquisition, freshness, support, recommendations | An artifact must be reviewed or acted upon |
@@ -114,16 +115,17 @@ recurring job and a distinct output justify it.
 Portable lifecycle skills for capturing, classifying, researching, reconciling, validating, and promoting information or exploratory work with provenance and owner approval.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (12)
+## Skills (13)
 
 <!-- FAMILY_INVENTORY_START -->
-*12 skills &nbsp;·&nbsp; inventory last updated: **November 9, 2026 at 23:36 UTC***
+*13 skills &nbsp;·&nbsp; inventory last updated: **December 10, 2026 at 02:05 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [okhp3-activity-reconciliation](okhp3-activity-reconciliation/SKILL.md) | Reconcile open follow-ups or refresh an activity log from Sent Items, inbox, calendar, and suppli... | 0.1.0 |
 | [okhp3-artifact-validation](okhp3-artifact-validation/SKILL.md) | Validate a project change, draft, research packet, skill, promotion package, or handoff before it... | 0.2.0 |
 | [okhp3-capture-intake](okhp3-capture-intake/SKILL.md) | Preserve one raw idea, file, link, transcript, or request in a project inbox with provenance and ... | 0.2.1 |
+| [okhp3-critical-review-mode](okhp3-critical-review-mode/SKILL.md) | Stress-test one artifact as a skeptical reviewer before it is promoted, published, or reused. Use... | 0.1.0 |
 | [okhp3-evidence-standard](okhp3-evidence-standard/SKILL.md) | Classify consequential claims as confirmed, inferred, proposal, or unknown and keep those tiers v... | 0.2.0 |
 | [okhp3-graduation-gate](okhp3-graduation-gate/SKILL.md) | Decide whether an active exploratory effort is ready to become formal, should remain active, shou... | 0.2.0 |
 | [okhp3-idea-label](okhp3-idea-label/SKILL.md) | Turn one raw idea into a short recoverable label without developing it. Use for "park this idea",... | 0.1.0 |
