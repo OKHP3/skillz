@@ -1,9 +1,9 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 53
+skill_count: 54
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-12T20:15:42Z
+generated_at: 2026-12-12T20:36:38Z
 ---
 
 # career-canon
@@ -17,6 +17,8 @@ source is [AskJamie FoundRy: Resume Representative](https://github.com/OKHP3/ask
 Change those packages there first, then re-mirror and record hashes (see
 [the 2026-12-08 sync record](../docs/career-canon-family-sync-2026-12-08.json); later
 re-mirrors have their own records, most recently
+[the LinkedIn job-search sync](../docs/career-canon-linkedin-sync-2026-12-12.json),
+[the Monster job board sync](../docs/career-canon-monster-sync-2026-12-12.json) and
 [the ZipRecruiter job board sync](../docs/career-canon-ziprecruiter-sync-2026-12-12.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
@@ -51,11 +53,11 @@ Load the narrowest package. Cross-family packages are referenced, never copied.
 
 A job-board adapter carries one board's quirks (search behavior, field
 reliability, apply paths) and routes every method step to the stage packages
-above. `okhp3-snagajob-job-board`, `okhp3-indeed-job-board` and
-`okhp3-ziprecruiter-job-board` are exact mirrors of their AskJamie FoundRy
-sources. Snagajob's board calibration probes
-and Indeed's saved-search and alert method are board-neutral; other
-boards follow the `okhp3-<board>-job-board` shape and keep their facts in their
+above. `okhp3-snagajob-job-board`, `okhp3-indeed-job-board`,
+`okhp3-monster-job-board` and `okhp3-ziprecruiter-job-board` are exact mirrors
+of their AskJamie FoundRy sources.
+Snagajob's board calibration probes and Indeed's saved-search and alert method
+are board-neutral; other boards follow the `okhp3-<board>-job-board` shape and keep their facts in their
 own package.
 
 ## Proposed next packages (backlog, not built)
@@ -75,10 +77,10 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (53)
+## Skills (54)
 
 <!-- FAMILY_INVENTORY_START -->
-*53 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 20:15 UTC***
+*54 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 20:36 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -114,6 +116,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-linkedin-application-route](okhp3-linkedin-application-route/SKILL.md) | Classify a LinkedIn job's apply route and run the LinkedIn-specific part of an approved applicati... | 0.1.0 |
 | [okhp3-linkedin-candidate-profile](okhp3-linkedin-candidate-profile/SKILL.md) | Line up a job seeker's LinkedIn profile, master résumés and search criteria so that the titles re... | 0.1.0 |
 | [okhp3-linkedin-job-search](okhp3-linkedin-job-search/SKILL.md) | Turn a candidate's target criteria into LinkedIn job searches and alert specs, then turn alert em... | 0.1.0 |
+| [okhp3-monster-job-board](okhp3-monster-job-board/SKILL.md) | Run a candidate's job search on Monster (monster.com) with the platform's own rules in view: prof... | 0.1.0 |
 | [okhp3-network-referral-tracker](okhp3-network-referral-tracker/SKILL.md) | Track people who offered a referral, reference, introduction, comment, or call during a job searc... | 1.0.0 |
 | [okhp3-offer-decision](okhp3-offer-decision/SKILL.md) | Compare job offers and prepare negotiation priorities using salary, benefits, flexibility, role f... | 1.0.0 |
 | [okhp3-posting-verification](okhp3-posting-verification/SKILL.md) | Verify one job opening at the employer's own source before tailoring a résumé, asking for a refer... | 0.1.0 |
