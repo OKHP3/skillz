@@ -20,18 +20,18 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 400,
+  "distributionSkillCount": 404,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 55,
   "maturityCounts": {
-    "draftable": 309,
+    "draftable": 313,
     "skeleton": 86,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 7,
-    "not-run": 217,
+    "not-run": 221,
     "none": 118,
     "analytical": 12,
     "local-checks": 36,
@@ -86,6 +86,7 @@
         "okhp3-career-portfolio-curation",
         "okhp3-career-profile-alignment",
         "okhp3-career-source-intake",
+        "okhp3-caricature-brief",
         "okhp3-coaching-engagement",
         "okhp3-credential-opportunity-scout",
         "okhp3-interview-cue-cards",
@@ -227,6 +228,7 @@
       "skills": [
         "okhp3-chatgpt-project-migration",
         "okhp3-context-transfer",
+        "okhp3-human-ideation-distillation",
         "okhp3-session-handoff",
         "okhp3-thread-context-extraction",
         "okhp3-thread-extract-chatgpt",
@@ -304,6 +306,7 @@
         "okhp3-activity-reconciliation",
         "okhp3-artifact-validation",
         "okhp3-capture-intake",
+        "okhp3-critical-review-mode",
         "okhp3-evidence-standard",
         "okhp3-graduation-gate",
         "okhp3-idea-label",
@@ -568,6 +571,7 @@
         "okhp3-skill-foundry",
         "okhp3-skill-promotion",
         "okhp3-task-resumption",
+        "okhp3-token-aware-routing",
         "okhp3-vite-github-pages"
       ]
     }
@@ -590,6 +594,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-12T02:09:39.588Z",
+  "countsGeneratedAt": "2026-12-12T05:14:37.707Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

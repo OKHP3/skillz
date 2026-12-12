@@ -2,9 +2,18 @@
 
 ## 2026-12-11: LinkedIn group sweep
 
-- Add `okhp3-linkedin-group-sweep` 0.1.0 to Social posting (42 packages; 400 distribution skills in 23 families). It reads one group's recent feed, scores each post for fit with a runtime-supplied experience packet before checking author reach, and returns a ranked, paced comment plan. Drafting stays with `okhp3-linkedin-comment` and `okhp3-linkedin-voice`. Approved posting stays with `okhp3-linkedin-browser-ops`. Packet-only fact-lock, per-item approval, capped profile reads, and theme diversification are part of the contract.
+- Add `okhp3-linkedin-group-sweep` 0.1.0 to Social posting (42 packages; 404 distribution skills in 23 families). It reads one group's recent feed, scores each post for fit with a runtime-supplied experience packet before checking author reach, and returns a ranked, paced comment plan. Drafting stays with `okhp3-linkedin-comment` and `okhp3-linkedin-voice`. Approved posting stays with `okhp3-linkedin-browser-ops`. Packet-only fact-lock, per-item approval, capped profile reads, and theme diversification are part of the contract.
 - `okhp3-linkedin-browser-ops` 1.1.2 records December comment-editor observations: focus the `role=textbox` editor by element rather than by coordinate, type with keyboard input, read the text back before submitting, and confirm the closing phrase renders and persists.
 - Evidence: six design-ready development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
+
+## 2026-12-10: Four prompts promoted from private working notes
+
+- Add `okhp3-critical-review-mode` to `knowledge-operations/`: a skeptical pre-promotion review with a five-level severity dial, typed defects and exact fixes.
+- Add `okhp3-human-ideation-distillation` to `context-extraction/`: human-only ideation with a per-turn truth gate and a closeout that excludes assistant content from the canonical artifact.
+- Add `okhp3-caricature-brief` to `career-canon/` as a Skillz-canonical package: a privacy-safe illustrated caricature prompt. The original subject's personal details are replaced with placeholders.
+- Add `okhp3-token-aware-routing` to `universal/`: routing across AI tools so cheap capacity reduces ambiguity before execution. Partial promotion: the source's maturity model, build-agent directive and prompt library were not recovered and are not reconstructed.
+- Inventory: 403 distribution skills in 23 active families. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
+- Evidence: structural validation only. No live benchmark, unseen holdout or native-host acceptance.
 
 ## 2026-12-09: Résumé template and provenance stamp
 
