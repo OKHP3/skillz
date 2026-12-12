@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-12",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "feat/monster-job-board",
+  "canonical_commit": "e9a55a294c1419703587aebf1935a19e674f7686",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "006b2170033ffec958cd5bbe2f2b92c152f23f5f",
+  "authorization": "Owner asked to capture Monster profile, résumé, search and apply behavior as agent skills stored in both repositories (2026-12-12).",
+  "evidence_limit": "Structural, validator and hash verification only. No live benchmark, unseen holdout or native-host acceptance.",
+  "packages": {
+    "okhp3-monster-job-board": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-monster-job-board",
+      "mirror_path": "career-canon/okhp3-monster-job-board",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "ad066a42b3c6381b4957e032e300c167adc1a5c4149fea157f4bcfd326b3c17c",
+        "evals/evals.json": "9806257c67b5a14ec2e2b30c771dc09a1cc9c126970572ec3e234f083fb89a35",
+        "references/apply-paths.md": "312611df0afab91ad5b1d51011f8f99386e30d4431203325d486e990b81a9340",
+        "references/platform-facts.md": "7d6c261800aedb127ee6769dfa0965c54bfcdb5265c7e307631b868fcba43ad1",
+        "references/profile-and-resume.md": "6bfb1487596faa891d5674b0fe83ea1c985083b02c61646e2e9b4cfe2cee838c",
+        "references/search-recipes.md": "c9e04e8b3445e9719c1a9293668a40ee6f5c2a1f4cea676f200777cf7839e348"
+      },
+      "exact_match": true
+    }
+  }
+}

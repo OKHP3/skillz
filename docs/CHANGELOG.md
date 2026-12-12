@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12: Monster job board adapter
+
+- Add `okhp3-monster-job-board` 0.1.0 to Career Canon (53 packages; 413 distribution skills in 23 families) as an exact mirror of AskJamie FoundRy Resume Representative. It adapts the career skills to Monster in four lanes (profile and visibility, résumé upload, search and saved searches, applying) and keeps a dated facts ledger that labels every platform fact sourced, observed or unverified. Every upload, alert, application and attestation stays behind the user's yes. Hashes are in `docs/career-canon-monster-sync-2026-12-12.json`.
+- Evidence: eight synthetic development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
+
 ## 2026-12-12: Indeed job board adapter
 
 - Add `okhp3-indeed-job-board` 0.1.0 to Career Canon as an exact mirror of its FoundRy source (52 packages; 412 distribution skills in 23 families). It is a board adapter: it records Indeed's documented limits and observed quirks for profile visibility, the single uploaded résumé file, search syntax, job alerts, apply routes and status tracking, and routes each step to the existing board-neutral Career Canon packages. The saved-search and alert method is written board-neutral so other boards can reuse it.
