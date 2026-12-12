@@ -1,14 +1,14 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 44
+skill_count: 45
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-12T05:14:21Z
+generated_at: 2026-12-12T07:01:08Z
 ---
 
 # career-canon
 
-**Status: draftable career operations.** One installable home for evidence-grounded career work: building a candidate's career canon, decoding openings, producing and grading résumés, applying, interviewing and deciding. Every package is a draft with analytical review; no live benchmark, unseen holdout or native-host acceptance is claimed.
+**Status: draftable career operations.** One installable home for evidence-grounded career work: building a candidate's career canon, decoding openings, producing and grading résumés, working job boards, applying, interviewing and deciding. Every package is a draft with analytical review; no live benchmark, unseen holdout or native-host acceptance is claimed.
 
 ## Canonical source and mirrors
 
@@ -17,7 +17,7 @@ source is [AskJamie FoundRy: Resume Representative](https://github.com/OKHP3/ask
 Change those packages there first, then re-mirror and record hashes (see
 [the 2026-12-08 sync record](../docs/career-canon-family-sync-2026-12-08.json); later
 re-mirrors have their own records, most recently
-[the résumé stamp sync](../docs/career-canon-stamp-sync-2026-12-09.json)).
+[the ZipRecruiter job board sync](../docs/career-canon-ziprecruiter-sync-2026-12-12.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
@@ -44,6 +44,16 @@ limit.
 
 Load the narrowest package. Cross-family packages are referenced, never copied.
 
+## Job-board adapters
+
+A job-board package wraps stages 2, 4 and 6 for one platform. It holds that
+board's rules (how its profile, résumé slot, search and apply buttons behave)
+and routes every judgment back to the packages above.
+
+| Board | Package | Lanes |
+|---|---|---|
+| ZipRecruiter | `okhp3-ziprecruiter-job-board` | Profile, résumé, search, apply |
+
 ## Proposed next packages (backlog, not built)
 
 | Candidate | Purpose | Likely home |
@@ -61,10 +71,10 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (44)
+## Skills (45)
 
 <!-- FAMILY_INVENTORY_START -->
-*44 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 05:14 UTC***
+*45 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 07:01 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -109,6 +119,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.1.0 |
 | [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.2.1 |
 | [okhp3-work-search-evidence](okhp3-work-search-evidence/SKILL.md) | Build an evidence-backed work-search activity log from actual dated actions. Use for unemployment... | 1.0.0 |
+| [okhp3-ziprecruiter-job-board](okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.0 |
 | [referral-follow-up](referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.0 |
 | [resume-evidence-reconciliation](resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.0.0 |
 | [resume-representative](resume-representative/SKILL.md) | >- | 0.1.1-candidate.2 |

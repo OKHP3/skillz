@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12: ZipRecruiter job board
+
+- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (45 packages; 405 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
+- `career-canon/FAMILY.md` adds a job-board adapters section. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
+- Evidence: twelve design-ready development evals and structural validation only. No live-account run, benchmark or unseen holdout.
+
 ## 2026-12-11: LinkedIn group sweep
 
 - Add `okhp3-linkedin-group-sweep` 0.1.0 to Social posting (42 packages; 404 distribution skills in 23 families). It reads one group's recent feed, scores each post for fit with a runtime-supplied experience packet before checking author reach, and returns a ranked, paced comment plan. Drafting stays with `okhp3-linkedin-comment` and `okhp3-linkedin-voice`. Approved posting stays with `okhp3-linkedin-browser-ops`. Packet-only fact-lock, per-item approval, capped profile reads, and theme diversification are part of the contract.
