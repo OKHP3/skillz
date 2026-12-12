@@ -13,6 +13,8 @@
 | Engagement type | Unwilling to say retained or contingent with the client |
 | Terms drift | Rate, on-site days, location, or term change after interest |
 | Address | A supplied address that does not resolve to the named client or agency |
+| Mass blast | Real firm, but no client, posting, pay or location; role far from the user's background; sent to a mailbox the user does not use for job search |
+| Edited or recalled versions | A message recalled and resent with details removed or changed; keep every version with its time |
 
 ## Scoring
 
@@ -25,7 +27,11 @@
   impersonator can copy both.
 - Anything else, including a failed search with no evidence either way: `unclear`.
 
-Terms drift alone does not lower the score; it changes the reply.
+Terms drift alone does not lower the score; it changes the reply. A mass blast
+from a confirmed firm does not lower the score either; it marks the outreach as
+low-intent so the user can decide whether a screening reply is worth sending.
+A recalled version that named a client counts as evidence for the posting
+check, not as proof that the client engaged the agency.
 
 ## Verification reply template
 

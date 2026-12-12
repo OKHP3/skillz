@@ -2,10 +2,17 @@
 
 ## 2026-12-12: Indeed job board adapter
 
-- Add `okhp3-indeed-job-board` 0.1.0 to Career Canon as an exact mirror of its FoundRy source (49 packages; 409 distribution skills in 23 families). It is a board adapter: it records Indeed's documented limits and observed quirks for profile visibility, the single uploaded résumé file, search syntax, job alerts, apply routes and status tracking, and routes each step to the existing board-neutral Career Canon packages. The saved-search and alert method is written board-neutral so other boards can reuse it.
+- Add `okhp3-indeed-job-board` 0.1.0 to Career Canon as an exact mirror of its FoundRy source (52 packages; 412 distribution skills in 23 families). It is a board adapter: it records Indeed's documented limits and observed quirks for profile visibility, the single uploaded résumé file, search syntax, job alerts, apply routes and status tracking, and routes each step to the existing board-neutral Career Canon packages. The saved-search and alert method is written board-neutral so other boards can reuse it.
 - Authority stays a hard gate: the adapter reads by default, and uploading, consenting, attesting or submitting needs the candidate's explicit yes for that opening and action. An "apply automatically" instruction is a scope, not an approval.
 - Facts are labeled documented (cited Indeed help pages, copy dates in `references/sources.md`), observed or unverified. No candidate data ships with the package. Hashes are in `docs/career-canon-indeed-sync-2026-12-12.json`.
 - Evidence: eight design-ready development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
+
+## 2026-12-12: Direct-apply career skills
+
+- Mirror three new AskJamie FoundRy packages into Career Canon (51 packages with the Snagajob and LinkedIn adapters; 411 distribution skills in 23 families), drawn from a live direct-apply search and written vendor-neutral: `okhp3-posting-verification` (stage 2: confirm an opening at the employer's own source before tailoring or applying), `okhp3-agency-representation-gate` (stage 6: screen a staffing agency's role, keep a written no-submission line, check for duplicate representation) and `okhp3-application-answer-bank` (stage 6: the candidate's own answers to recurring form questions with sensitivity classes).
+- Re-mirror `okhp3-job-application-completion` 0.3.0: a portal-patterns reference and development cases A9 to A12.
+- `okhp3-recruiter-legitimacy-check` 1.1.0 (Skillz-canonical): mass-blast and recalled-version signals, an `Intent` field, routing to the representation gate and posting verification, and two development cases.
+- Hashes are in `docs/career-canon-direct-apply-sync-2026-12-12.json`. Evidence: structural validation only. No benchmark, unseen holdout or live acceptance run.
 
 ## 2026-12-12: LinkedIn job-search adapters for Career Canon
 
