@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12: Indeed job board adapter
+
+- Add `okhp3-indeed-job-board` 0.1.0 to Career Canon as an exact mirror of its FoundRy source (45 packages; 405 distribution skills in 23 families). It is a board adapter: it records Indeed's documented limits and observed quirks for profile visibility, the single uploaded résumé file, search syntax, job alerts, apply routes and status tracking, and routes each step to the existing board-neutral Career Canon packages. The saved-search and alert method is written board-neutral so other boards can reuse it.
+- Authority stays a hard gate: the adapter reads by default, and uploading, consenting, attesting or submitting needs the candidate's explicit yes for that opening and action. An "apply automatically" instruction is a scope, not an approval.
+- Facts are labeled documented (cited Indeed help pages, copy dates in `references/sources.md`), observed or unverified. No candidate data ships with the package. Hashes are in `docs/career-canon-indeed-sync-2026-12-12.json`.
+- Evidence: eight design-ready development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
+
 ## 2026-12-11: LinkedIn group sweep
 
 - Add `okhp3-linkedin-group-sweep` 0.1.0 to Social posting (42 packages; 404 distribution skills in 23 families). It reads one group's recent feed, scores each post for fit with a runtime-supplied experience packet before checking author reach, and returns a ranked, paced comment plan. Drafting stays with `okhp3-linkedin-comment` and `okhp3-linkedin-voice`. Approved posting stays with `okhp3-linkedin-browser-ops`. Packet-only fact-lock, per-item approval, capped profile reads, and theme diversification are part of the contract.
