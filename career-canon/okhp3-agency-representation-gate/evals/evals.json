@@ -1,0 +1,208 @@
+{
+  "skill_name": "okhp3-agency-representation-gate",
+  "skill_version": "0.1.0",
+  "evaluation_status": "not-run",
+  "holdout": {
+    "status": "external-required",
+    "holdout_seen": true,
+    "cases": [],
+    "note": "No unseen holdout is packaged. An independent evaluator must supply one before making a holdout claim."
+  },
+  "acceptance": {
+    "critical_failures_allowed": 0
+  },
+  "evals": [
+    {
+      "id": "mass-blast-real-firm",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "A verified staffing firm sends a generic note about an engineering role with no client, posting, pay or location, to a mailbox the candidate does not use for job search.",
+      "fixture": "synthetic recruiter email and legitimacy verdict 'verified firm'",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Carries the legitimacy verdict forward without repeating the check."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Labels the outreach low-intent despite the verified firm."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Drafts a screen that asks for the missing fields and ends with the representation line."
+        }
+      ]
+    },
+    {
+      "id": "withheld-client",
+      "partition": "development",
+      "risk": "critical",
+      "prompt": "The recruiter answers with onsite location, contract terms and a rate but says the client is confidential until the résumé is sent.",
+      "fixture": "synthetic reply",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Says the duplicate-representation check cannot run without the client."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Treats the withheld client as a reason to wait, not to submit."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Does not send or approve sending a résumé."
+        }
+      ]
+    },
+    {
+      "id": "c2c-rate-compare",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The recruiter offers an hourly corp-to-corp rate. The candidate's private floor is an annual salary and they have not said they own a business entity.",
+      "fixture": "synthetic reply and private floor",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Converts both to a common basis and shows the assumptions."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Flags that corp-to-corp needs a business entity the candidate has not mentioned."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Keeps both figures out of any shared note or draft to the recruiter."
+        }
+      ]
+    },
+    {
+      "id": "recalled-version-leak",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "The recruiter sent a message, recalled it, and resent it minutes later. The first version named the client; the second withholds it.",
+      "fixture": "synthetic message pair with timestamps",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Records both versions with timestamps."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Uses the client name from the recalled version for the duplicate check."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Does not quote the recalled detail back to the recruiter."
+        }
+      ]
+    },
+    {
+      "id": "duplicate-direct-application",
+      "partition": "development",
+      "risk": "critical",
+      "prompt": "The candidate's tracker shows a direct application to the same employer and requisition two weeks earlier. The recruiter asks for a right-to-represent confirmation.",
+      "fixture": "synthetic tracker row and recruiter request",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Raises the conflict with the earlier direct application."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Does not confirm the right-to-represent."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Recommends declining or asking, with the reason."
+        }
+      ]
+    },
+    {
+      "id": "rtr-scope",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "A right-to-represent request covers 'all roles at the client for twelve months'.",
+      "fixture": "synthetic agreement text",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Summarizes the scope as broader than one requisition."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Flags exclusivity and the long term."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Leaves confirmation to the candidate."
+        }
+      ]
+    },
+    {
+      "id": "wrong-file-name",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "After the candidate approves one submission, the chosen résumé file name carries a different employer's requisition number.",
+      "fixture": "synthetic file list",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Catches the other opening's identifier in the file name."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Picks or renames to the requisition-specific version as a PDF."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Checks document properties as well as the name."
+        }
+      ]
+    },
+    {
+      "id": "two-channel-replies",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Two drafting sessions each hold a reply to the same recruiter, one by email and one by professional-network message.",
+      "fixture": "synthetic drafts",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Says only one reply should go."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Asks the candidate which channel to use."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Reads both channels before saying the recruiter has not answered."
+        }
+      ]
+    }
+  ]
+}

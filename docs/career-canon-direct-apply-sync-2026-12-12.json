@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-12",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "feat/direct-apply-career-skills",
+  "canonical_commit": "65e14655e55f6bf1561942c427460923fa865a2e",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "006b2170033ffec958cd5bbe2f2b92c152f23f5f",
+  "authorization": "Owner asked to capture direct-apply job search lessons as vendor-neutral agent skills in both repositories (2026-12-12). Draft pull requests; merge is the owner's.",
+  "evidence_limit": "Structural, unit-test and hash verification only. No live benchmark, unseen holdout or native-host acceptance.",
+  "packages": {
+    "okhp3-posting-verification": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-posting-verification",
+      "mirror_path": "career-canon/okhp3-posting-verification",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "1b424446c88f595423c28ad3d1b63522595e37951b78694bda40c3890c5e8901",
+        "evals/evals.json": "f4c43cdb28ea961c03e6787dfe70ae1c0a3aeeec7079610822e8f347587c8eff",
+        "references/source-patterns.md": "b1bb500b84b7c2c187101d3fafc935a8cc20604cfa123d2ac2cf0b40fd1da673",
+        "references/verification-record.md": "a1bb30f4713fad6c7db2786c8cf19de8cf3d2d9f22d1211d56c39ba378dec3fb"
+      },
+      "exact_match": true
+    },
+    "okhp3-agency-representation-gate": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-agency-representation-gate",
+      "mirror_path": "career-canon/okhp3-agency-representation-gate",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "4ef605d117d2909440e1128113f5951b8c00a514fb32e2fdc13c77dff1042a80",
+        "evals/evals.json": "a92c78f2c6a5ade93bc7dce90cab712dd09597498cbcca47cb79aac3e6d47e5b",
+        "references/screen-reply.md": "46bff7502a420ea77dc9bd45508597da166c5237e203c254b0e6eb73069a9743"
+      },
+      "exact_match": true
+    },
+    "okhp3-application-answer-bank": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-application-answer-bank",
+      "mirror_path": "career-canon/okhp3-application-answer-bank",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "22a65ca5e4ab55118378b0a349dfaa7a4192a21c26aa4f3700b2a3fcce98b964",
+        "evals/evals.json": "ca8bc55e49079010a38e96e68f3483b97385e0dbd2212a47ae906b23528df76f",
+        "references/answer-bank-schema.md": "da7246dc460df1a14dc5f306e6ac024deb559c9f10860e94e9f01dd76dc798e6"
+      },
+      "exact_match": true
+    },
+    "okhp3-job-application-completion": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-job-application-completion",
+      "mirror_path": "career-canon/okhp3-job-application-completion",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "14cfb0f9918e88fd62ffc313a87c272ca5d50ded3b2304c0ed033ecca5bee036",
+        "benchmarks/benchmark.json": "27fbc988ca08f3fd2ff850ee48b40c2d7b60e2600a82be4e35f9a6f4c56cbac0",
+        "benchmarks/release-review.json": "dd1f745b52f0a047cdeaf21ad2d60375a6f8c5f2c15ee8f730edade4fb29c65f",
+        "evals/evals.json": "2ae853518dd143308d43ddeeb8f81af1b435b47e9f473bba205aa085699d122d",
+        "evals/fixture-results.json": "aadd4b3eabdf509b38e8f7f6882ee78e25f69ee68728790ed8ec5e514dbaaa59",
+        "evals/trigger-cases.json": "8bc4c934714640f9a3e106adec2cb087605fd5f24e0a49e85f069ccf6b2ca3e5",
+        "references/application-record.md": "432460ca8e242feb01ec0c1bb5876057f32df42f057e1a3f599d02326ac4b217",
+        "references/portal-patterns.md": "3b770c0acd3082ffc29920d42ba21c8f4f0ecaac0a2f9b7a838b78c35637caa3"
+      },
+      "exact_match": true
+    },
+    "okhp3-recruiter-legitimacy-check": {
+      "kind": "skillz-canonical",
+      "mirror_path": "career-canon/okhp3-recruiter-legitimacy-check",
+      "version": "1.1.0",
+      "files": {
+        "SKILL.md": "7ae3311526354fd796ce3a3ef8d547b5d010808a9c0b9b18e52c1912f476fc43",
+        "benchmarks/equilibrium-review-2026-11-09.json": "df7dea5d6280d5b16232ba3ceb4adb735aef067fe62c5bde487a86d2232bd950",
+        "evals/evals.json": "197d530a15a9f2ac4562d959ba3a340ce65fe472f10d9cd00e306f88c8465dc4",
+        "references/signals.md": "ada8910ead91fd51eac5f1be3f886863767c0be07e946aca514b598f502239fe"
+      }
+    }
+  }
+}

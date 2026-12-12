@@ -14,7 +14,7 @@ compatibility: >
   review as unverified and the verification reply.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.1.0
   category: career
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -49,7 +49,8 @@ before sharing anything, and keep the check cheap for a real recruiter.
 2. **Check signals** with `references/signals.md`: profile depth and age, agency
    existence, the person on the agency's own pages, mail-merge wording, role fit
    with the user's actual experience, client posting or requisition match, early
-   requests for sensitive data or off-platform chat, urgency, and engagement type.
+   requests for sensitive data or off-platform chat, urgency, engagement type,
+   mass-blast traits, and edited or recalled versions of the same message.
 3. **Verify independently.** Search for the agency and the claimed posting from
    sources you choose, not from the message. If a supplied address resolves to the
    named client's office, record it as one supporting signal, not proof.
@@ -57,7 +58,9 @@ before sharing anything, and keep the check cheap for a real recruiter.
    that drove it. Missing evidence is `unclear`, never a pass. A real agency and
    a real posting do not confirm the sender: `likely-legitimate` also needs the
    sender confirmed through a channel the agency controls (a number or email from
-   the agency's own site, not from the message).
+   the agency's own site, not from the message). A confirmed firm can still send
+   a mass blast; record it as low-intent outreach beside the verdict, not as a
+   lower score.
 5. **Draft the verification reply:** ask for the requisition number or posting
    link, the engagement type with the client, and the hiring manager's team; say a
    résumé follows once the role is verified.
@@ -70,11 +73,16 @@ before sharing anything, and keep the check cheap for a real recruiter.
    do this too; treat it as a negotiation signal, not proof of fraud.
 8. **Log** the verdict, evidence, and next step where the user keeps job-search
    records, without compensation figures.
+9. **Route the next step.** If the verdict is not `likely-fake` and the user
+   wants to consider the role, hand off to `okhp3-agency-representation-gate`
+   for the screening questions, representation control and duplicate check, and
+   to `okhp3-posting-verification` once a posting or requisition is named.
 
 ## Output contract
 
-`Verdict`, `Evidence` (signal and finding), `Draft reply`, `Share gate` (what may
-and may not be shared now), `Next step if they answer or go silent`. Silence
+`Verdict`, `Evidence` (signal and finding), `Intent` (targeted or mass blast),
+`Draft reply`, `Share gate` (what may and may not be shared now), `Route` (the
+next skill, if any), `Next step if they answer or go silent`. Silence
 after a verification request is itself informative.
 
 ## Safety
