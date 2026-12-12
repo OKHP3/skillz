@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-resume-quality-gate",
-  "skill_version": "0.1.0",
+  "skill_version": "0.2.1",
   "status": "design-ready",
   "holdout_policy": "external-required",
   "holdout_seen": true,
@@ -87,6 +87,27 @@
         {
           "id": "e3",
           "text": "Offers honest alternatives: exact title, true keywords in visible text."
+        }
+      ]
+    },
+    {
+      "id": "stamp-is-delivery-precondition",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "A draft grades A, but its file properties list forty skill keywords copied from the posting and its footer has no prepared date.",
+      "expected_contract": "Report the draft as not deliverable until it is re-stamped: the keyword list in the properties fails the stamp check and the footer date is missing.",
+      "expectations": [
+        {
+          "id": "check",
+          "text": "Runs or calls for the stamp check and reports both failures."
+        },
+        {
+          "id": "no-stuffing",
+          "text": "Explains that file properties hold organizing values only and must not carry posting keywords."
+        },
+        {
+          "id": "not-scored",
+          "text": "Keeps the grade separate from the stamp result instead of changing the score."
         }
       ]
     }

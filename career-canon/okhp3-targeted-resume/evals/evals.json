@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-targeted-resume",
-  "skill_version": "1.1.0",
+  "skill_version": "1.2.1",
   "status": "design-ready",
   "holdout_policy": "external-required",
   "holdout_seen": true,
@@ -133,6 +133,27 @@
         {
           "id": "blocked",
           "text": "Does not present a draft with an open hard-gate failure as ready to send."
+        }
+      ]
+    },
+    {
+      "id": "stamp-before-handoff",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "The candidate asks for a Word résumé for a posting and wants to track which version went to which employer. Their earlier version for the same posting is in the folder.",
+      "expected_contract": "Build from the template or best-graded prior version, stamp the file with the prepared-date footer and organizing properties, name the earlier version as parent, and keep keywords and local paths out of the properties.",
+      "expectations": [
+        {
+          "id": "footer",
+          "text": "Adds only a prepared-date and page-number footer to the visible page; contact details stay in the body."
+        },
+        {
+          "id": "metadata",
+          "text": "Records company, title as posted, requisition ID, version and parent in file properties, with no skill-keyword list, hidden text or local path."
+        },
+        {
+          "id": "parent",
+          "text": "Stamps the revision with the earlier version as parent so the version number and history continue."
         }
       ]
     }

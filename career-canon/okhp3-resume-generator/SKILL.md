@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: OKHP3
-  version: 0.1.1
+  version: 0.1.3
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -46,7 +46,7 @@ For a revision, begin with the latest user-designated version. Carry forward the
 
 Use the [résumé template](templates/resume.md) as a loose starting point. Choose a truthful headline and a short opening with proof. Under Experience, keep official employers, titles and dates in reverse chronological order, including separate dates for promotions where known. Put a specific contribution under each role you use as evidence. If a short career record gives you only one story, use a short headline and tell the story under the role. Give a team its share of credit. Favor a decision and its consequence over a list of tools.
 
-Use the requested length and file format. One or two pages usually suffice. An agreed third page can carry distinct work samples or evidence the employer needs while leaving page one persuasive on its own. Honor posting-specific file requirements and flag any real conflict with the user's requested format. If no file was requested, provide clean selectable text.
+Use the requested length and file format. One or two pages usually suffice. An agreed third page can carry distinct work samples or evidence the employer needs while leaving page one persuasive on its own. Honor posting-specific file requirements and flag any real conflict with the user's requested format. If no file was requested, provide clean selectable text. For a Word file, start from the shared template that [build_resume_template.py](../okhp3-targeted-resume/scripts/build_resume_template.py) writes and stamp it with [resume_stamp.py](../okhp3-targeted-resume/scripts/resume_stamp.py) before delivery: one footer line with the prepared date and page numbers, and organizing values in the file's properties only ([stamp contract](../okhp3-targeted-resume/references/stamp.md)). Stamp a revision with its parent so the version history continues.
 
 Run the [interview and file checks](references/final-check.md). When the candidate keeps a fact ledger, also run `okhp3-resume-quality-gate` and fix every hard gate before delivery. Deliver the finished résumé or its files first. Keep research notes, prompts, claim labels, and draft placeholders out of it. Add a short private note only for a material gap, a disputed fact, or a delivery limitation. This skill ends at delivery to the user. It does not send or submit applications.
 
