@@ -20,18 +20,18 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 403,
+  "distributionSkillCount": 404,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 55,
   "maturityCounts": {
-    "draftable": 312,
+    "draftable": 313,
     "skeleton": 86,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 7,
-    "not-run": 220,
+    "not-run": 221,
     "none": 118,
     "analytical": 12,
     "local-checks": 36,
@@ -496,6 +496,7 @@
         "okhp3-linkedin-comment",
         "okhp3-linkedin-connection-note",
         "okhp3-linkedin-dm-reconcile",
+        "okhp3-linkedin-group-sweep",
         "okhp3-linkedin-inbox-triage",
         "okhp3-linkedin-message",
         "okhp3-linkedin-network-plan",
@@ -593,6 +594,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-10T02:05:41.226Z",
+  "countsGeneratedAt": "2026-12-12T05:14:37.707Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

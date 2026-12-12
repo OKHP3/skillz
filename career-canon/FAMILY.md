@@ -3,7 +3,7 @@ family: career-canon
 display_name: Career Canon
 skill_count: 44
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-10T02:05:21Z
+generated_at: 2026-12-12T05:14:21Z
 ---
 
 # career-canon
@@ -64,7 +64,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 ## Skills (44)
 
 <!-- FAMILY_INVENTORY_START -->
-*44 skills &nbsp;·&nbsp; inventory last updated: **December 10, 2026 at 02:05 UTC***
+*44 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 05:14 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -99,15 +99,15 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-professional-headshot](okhp3-professional-headshot/SKILL.md) | Create or refine a realistic professional headshot from supplied or explicitly authorized recent ... | 0.1.0 |
 | [okhp3-qualifying-experience-audit](okhp3-qualifying-experience-audit/SKILL.md) | Audit whether documented experience meets a job's minimum years or a requirement that combines a ... | 1.0.0 |
 | [okhp3-recruiter-legitimacy-check](okhp3-recruiter-legitimacy-check/SKILL.md) | Vet unsolicited recruiter or job-offer outreach for scam, mail-merge, and bait-and-switch signals... | 1.0.0 |
-| [okhp3-resume-corpus-perfection](okhp3-resume-corpus-perfection/SKILL.md) | Upgrade every role-specific résumé in a folder to its best honest version by writing a -PFCT sibl... | 0.1.0 |
-| [okhp3-resume-generator](okhp3-resume-generator/SKILL.md) | Write or revise one interview-focused résumé for one opening from a job posting and the candidate... | 0.1.1 |
-| [okhp3-resume-quality-gate](okhp3-resume-quality-gate/SKILL.md) | Grade one résumé or a whole folder of role-specific résumés against the candidate's fact ledger, ... | 0.1.0 |
+| [okhp3-resume-corpus-perfection](okhp3-resume-corpus-perfection/SKILL.md) | Upgrade every role-specific résumé in a folder to its best honest version by writing a -PFCT sibl... | 0.2.1 |
+| [okhp3-resume-generator](okhp3-resume-generator/SKILL.md) | Write or revise one interview-focused résumé for one opening from a job posting and the candidate... | 0.1.3 |
+| [okhp3-resume-quality-gate](okhp3-resume-quality-gate/SKILL.md) | Grade one résumé or a whole folder of role-specific résumés against the candidate's fact ledger, ... | 0.2.1 |
 | [okhp3-resume-screen-simulation](okhp3-resume-screen-simulation/SKILL.md) | Simulate how an employer's AI ranking layer might read one tailored résumé against one posting: p... | 0.1.0 |
-| [okhp3-role-master-resumes](okhp3-role-master-resumes/SKILL.md) | Create reusable role-family master resumes from an existing career evidence library. Use for seve... | 0.2.0 |
+| [okhp3-role-master-resumes](okhp3-role-master-resumes/SKILL.md) | Create reusable role-family master resumes from an existing career evidence library. Use for seve... | 0.3.1 |
 | [okhp3-role-success-discovery](okhp3-role-success-discovery/SKILL.md) | Prepare hiring-manager questions about role expectations, authority, AI tools, compute, budgets, ... | 1.0.0 |
 | [okhp3-role-to-practice](okhp3-role-to-practice/SKILL.md) | >- | 1.0.0 |
 | [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.1.0 |
-| [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.1.0 |
+| [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.2.1 |
 | [okhp3-work-search-evidence](okhp3-work-search-evidence/SKILL.md) | Build an evidence-backed work-search activity log from actual dated actions. Use for unemployment... | 1.0.0 |
 | [referral-follow-up](referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.0 |
 | [resume-evidence-reconciliation](resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.0.0 |
