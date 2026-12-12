@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12: Direct-apply career skills
+
+- Mirror three new AskJamie FoundRy packages into Career Canon (47 packages; 407 distribution skills in 23 families), drawn from a live direct-apply search and written vendor-neutral: `okhp3-posting-verification` (stage 2: confirm an opening at the employer's own source before tailoring or applying), `okhp3-agency-representation-gate` (stage 6: screen a staffing agency's role, keep a written no-submission line, check for duplicate representation) and `okhp3-application-answer-bank` (stage 6: the candidate's own answers to recurring form questions with sensitivity classes).
+- Re-mirror `okhp3-job-application-completion` 0.3.0: a portal-patterns reference and development cases A9 to A12.
+- `okhp3-recruiter-legitimacy-check` 1.1.0 (Skillz-canonical): mass-blast and recalled-version signals, an `Intent` field, routing to the representation gate and posting verification, and two development cases.
+- Hashes are in `docs/career-canon-direct-apply-sync-2026-12-12.json`. Evidence: structural validation only. No benchmark, unseen holdout or live acceptance run.
+
 ## 2026-12-11: LinkedIn group sweep
 
 - Add `okhp3-linkedin-group-sweep` 0.1.0 to Social posting (42 packages; 404 distribution skills in 23 families). It reads one group's recent feed, scores each post for fit with a runtime-supplied experience packet before checking author reach, and returns a ranked, paced comment plan. Drafting stays with `okhp3-linkedin-comment` and `okhp3-linkedin-voice`. Approved posting stays with `okhp3-linkedin-browser-ops`. Packet-only fact-lock, per-item approval, capped profile reads, and theme diversification are part of the contract.

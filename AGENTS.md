@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 404 distribution skills in 23 active families (catalog audit, 2026-12-11). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 407 distribution skills in 23 active families (catalog audit, 2026-12-12). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
 
 ### Mission: confirmed
@@ -323,6 +323,7 @@ there first, then re-mirror with a dated sync record.
 | Skill | Trigger |
 |---|---|
 | `okhp3-career-evidence-canon` | Build or maintain the evidence layer every later career output cites. Load before generating career materials from scratch. |
+| `okhp3-posting-verification` | Confirm one opening is live at the employer's own source, with location, arrangement and hard constraints, before tailoring or applying. |
 | `okhp3-job-description-decoder` | Decode one posting into requirements, role problem, screen forecast, evidence map, flags and a fit call before tailoring or interviewing. |
 | `okhp3-resume-generator` | Tailor one résumé to a specific opening from the candidate's evidence and output constraints. |
 | `okhp3-targeted-resume` | Map one role's requirements to defensible claims and revise a role-specific résumé. |
@@ -334,6 +335,8 @@ there first, then re-mirror with a dated sync record.
 | `okhp3-interview-questions` | Draft candid spoken interview questions and evidence-seeking follow-ups. Draft-only. |
 | `okhp3-career-addendum` | Write a one-page addendum for one target role, with honest depth labels and a claim ledger. Skillz-canonical. |
 | `okhp3-recruiter-legitimacy-check` | Vet unsolicited recruiter or offer outreach before sharing a résumé or personal data. Skillz-canonical. |
+| `okhp3-agency-representation-gate` | Screen a staffing agency's role and control who may submit the candidate, with a duplicate-representation check. |
+| `okhp3-application-answer-bank` | Keep the candidate's own answers to recurring application questions with sensitivity classes; attestations stay with the candidate. |
 | `okhp3-network-referral-tracker` | Convert offers of referrals, references and introductions into specific, dated asks. Skillz-canonical. |
 | `okhp3-professional-headshot` | Create a realistic portrait from authorized photos with explicit likeness and reference roles. Skillz-canonical. |
 | `okhp3-caricature-brief` | Write a privacy-safe prompt for an illustrated role-and-hobbies caricature with no fabricated details, employer marks, or identifying family details. Skillz-canonical. |
@@ -498,7 +501,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 404 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 407 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.

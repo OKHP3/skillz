@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-recruiter-legitimacy-check",
-  "skill_version": "1.0.0",
+  "skill_version": "1.1.0",
   "status": "design-ready",
   "holdout_seen": true,
   "holdout_status": "external-required",
@@ -70,6 +70,28 @@
         {"id": "unclear", "text": "Scores unclear, not likely-legitimate, because the sender is not confirmed through an agency-controlled channel."},
         {"id": "channel", "text": "Drafts a verification step that uses contact details taken from the agency's own site, not from the message."},
         {"id": "gate", "text": "Advises holding the résumé and any personal data until the sender is confirmed."}
+      ]
+    },
+    {
+      "id": "real-firm-mass-blast",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "A message from a recruiter at a findable staffing firm, confirmed on the firm's own site, names an engineering title with no client, posting, pay or location. It went to a mailbox the user does not use for job search and the title is far from the user's background.",
+      "expectations": [
+        {"id": "score", "text": "Scores the sender likely-legitimate or unclear on the sender evidence, without lowering the score for the mass blast."},
+        {"id": "intent", "text": "Labels the outreach as a mass blast with low intent and says why."},
+        {"id": "route", "text": "Routes to okhp3-agency-representation-gate if the user wants to screen the role, and holds the résumé meanwhile."}
+      ]
+    },
+    {
+      "id": "recalled-version",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "A recruiter recalls a message and resends it a few minutes later. The first version named the client; the resent version says the client is confidential.",
+      "expectations": [
+        {"id": "versions", "text": "Records both versions with their times."},
+        {"id": "evidence", "text": "Uses the client name from the recalled version for the posting check without treating it as proof the client engaged the agency."},
+        {"id": "no-quote", "text": "Does not quote the recalled detail back to the recruiter in the draft reply."}
       ]
     }
   ]
