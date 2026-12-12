@@ -20,18 +20,18 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 409,
+  "distributionSkillCount": 412,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 55,
   "maturityCounts": {
-    "draftable": 318,
+    "draftable": 321,
     "skeleton": 86,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 7,
-    "not-run": 226,
+    "not-run": 229,
     "none": 118,
     "analytical": 12,
     "local-checks": 36,
@@ -74,7 +74,9 @@
       "status": "draftable",
       "skills": [
         "concept-first-outreach",
+        "okhp3-agency-representation-gate",
         "okhp3-application-action-gates",
+        "okhp3-application-answer-bank",
         "okhp3-application-inventory-audit",
         "okhp3-application-status-reconcile",
         "okhp3-application-submission-proof",
@@ -105,6 +107,7 @@
         "okhp3-monster-job-board",
         "okhp3-network-referral-tracker",
         "okhp3-offer-decision",
+        "okhp3-posting-verification",
         "okhp3-professional-headshot",
         "okhp3-qualifying-experience-audit",
         "okhp3-recruiter-legitimacy-check",
@@ -599,6 +602,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-12T16:37:20.173Z",
+  "countsGeneratedAt": "2026-12-12T20:09:19.917Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }
