@@ -1,0 +1,26 @@
+{
+ "schema_version": "1.0",
+ "date": "2026-12-12",
+ "canonical_repository": "OKHP3/askjamie-foundry",
+ "canonical_branch": "feat/job-board-snagajob",
+ "canonical_commit": "94eaa04d2804378c71f4b2d99076edc6a94cfb61",
+ "mirror_repository": "OKHP3/skillz",
+ "mirror_base": "006b2170033ffec958cd5bbe2f2b92c152f23f5f",
+ "authorization": "Owner asked for Snagajob profile, résumé, search and apply lessons captured as agent-neutral reusable skills in Career Canon and Resume Representative, with no personal data (2026-12-12).",
+ "evidence_limit": "Structural validation and hash verification only. Eight synthetic development cases, not run. No live benchmark, unseen holdout or native-host acceptance.",
+ "packages": {
+  "okhp3-job-board-snagajob": {
+   "kind": "exact-mirror",
+   "canonical_path": "capabilities/resume-representative/skills/okhp3-job-board-snagajob",
+   "mirror_path": "career-canon/okhp3-job-board-snagajob",
+   "files": {
+    "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+    "SKILL.md": "bfceb1ae567450556573ad02fa4f10d2a96d807ae543f465f983f6ed8e03955d",
+    "evals/evals.json": "11f6361f7f21e333e93f81f76d096dc2d8faeaece711fb2c902e8151453c5940",
+    "references/board-calibration.md": "3e5a3dd28d3088fc375b3a54de1b703e09f3fbee8d0ed34a7b200d2bdac81568",
+    "references/board-facts.md": "e618984d9a8768cfd388b1ca7aa05635201372bc9547ca47d4e45e4ed5221331",
+    "references/search-criteria-template.md": "6a78c702b5a83782ce2f9a980a24f20e36bba87116ef5d4a546a086b9f101756"
+   }
+  }
+ }
+}
