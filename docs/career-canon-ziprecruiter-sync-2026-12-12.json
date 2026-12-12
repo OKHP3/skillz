@@ -3,9 +3,9 @@
   "date": "2026-12-12",
   "canonical_repository": "OKHP3/askjamie-foundry",
   "canonical_branch": "ziprecruiter-job-board-skill",
-  "canonical_commit": "ec054d4213b140c9a9b33adff045d49124c5e6c1",
+  "canonical_commit": "334a5175cd40aa53d4aede2d79322fac72295442",
   "mirror_repository": "OKHP3/skillz",
-  "mirror_base": "3d6964151023dac289e03f0588b11023a507063b",
+  "mirror_base": "dbe1277bdd6127dd74d8a32e528419937e9213d2",
   "authorization": "Owner asked to capture ZipRecruiter profile, résumé, search and apply know-how as agent-neutral skills in both repositories (2026-12-12). Merge is the owner's.",
   "evidence_limit": "Structural and hash verification only. Platform facts come from help articles and connector tool descriptions read 2026-12-12 and one signed-out search test. No live-account run, benchmark, unseen holdout or native-host acceptance.",
   "packages": {

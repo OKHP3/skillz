@@ -2,9 +2,14 @@
 
 ## 2026-12-12: ZipRecruiter job board
 
-- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (46 packages; 406 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
+- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (49 packages; 409 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
 - `career-canon/FAMILY.md` names it beside the Snagajob adapter. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
 - Evidence: twelve synthetic development cases, not run, in the job-board eval schema, and structural validation only. No live-account run, benchmark or unseen holdout.
+
+## 2026-12-12: LinkedIn job-search adapters for Career Canon
+
+- Mirror three new packages from AskJamie FoundRy Resume Representative into `career-canon/` (48 packages; 408 distribution skills in 23 families): `okhp3-linkedin-candidate-profile`, `okhp3-linkedin-job-search` and `okhp3-linkedin-application-route`, all 0.1.0. They carry LinkedIn-specific rules (refused hosted browsers, job IDs and reposts, alert emails as the feed, source verification at the employer, Open to Work title limits, Easy Apply versus company-site routes, stop at the review screen, what the Applied label proves) and route to the platform-neutral Career Canon packages and `social-posting/okhp3-linkedin-browser-ops` instead of copying them. Platform notes are tagged field or platform. FoundRy remains canonical. Hashes are in `docs/career-canon-linkedin-sync-2026-12-12.json`.
+- Evidence: synthetic author-visible cases marked not-run and structural hash verification only. No benchmark, unseen holdout or live acceptance run.
 
 ## 2026-12-12: Snagajob job-board adapter
 
