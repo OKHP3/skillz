@@ -333,6 +333,7 @@ there first, then re-mirror with a dated sync record.
 | `okhp3-interview-evidence-map` | Map one role to supported career claims, interview stories, public-work evidence and explicit gaps. |
 | `okhp3-interview-questions` | Draft candid spoken interview questions and evidence-seeking follow-ups. Draft-only. |
 | `okhp3-career-addendum` | Write a one-page addendum for one target role, with honest depth labels and a claim ledger. Skillz-canonical. |
+| `okhp3-snagajob-job-board` | Run profile setup, board résumé choice, calibrated search, read-only scans and gated applying on Snagajob; routes method to the stage packages. |
 | `okhp3-recruiter-legitimacy-check` | Vet unsolicited recruiter or offer outreach before sharing a résumé or personal data. Skillz-canonical. |
 | `okhp3-network-referral-tracker` | Convert offers of referrals, references and introductions into specific, dated asks. Skillz-canonical. |
 | `okhp3-professional-headshot` | Create a realistic portrait from authorized photos with explicit likeness and reference roles. Skillz-canonical. |
@@ -498,7 +499,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 404 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 405 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.
