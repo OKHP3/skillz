@@ -2,8 +2,13 @@
 
 ## 2026-12-12: Monster job board adapter
 
-- Add `okhp3-monster-job-board` 0.1.0 to Career Canon (46 packages; 406 distribution skills in 23 families) as an exact mirror of AskJamie FoundRy Resume Representative. It adapts the career skills to Monster in four lanes (profile and visibility, résumé upload, search and saved searches, applying) and keeps a dated facts ledger that labels every platform fact sourced, observed or unverified. Every upload, alert, application and attestation stays behind the user's yes. Hashes are in `docs/career-canon-monster-sync-2026-12-12.json`.
+- Add `okhp3-monster-job-board` 0.1.0 to Career Canon (49 packages; 409 distribution skills in 23 families) as an exact mirror of AskJamie FoundRy Resume Representative. It adapts the career skills to Monster in four lanes (profile and visibility, résumé upload, search and saved searches, applying) and keeps a dated facts ledger that labels every platform fact sourced, observed or unverified. Every upload, alert, application and attestation stays behind the user's yes. Hashes are in `docs/career-canon-monster-sync-2026-12-12.json`.
 - Evidence: eight synthetic development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
+
+## 2026-12-12: LinkedIn job-search adapters for Career Canon
+
+- Mirror three new packages from AskJamie FoundRy Resume Representative into `career-canon/` (48 packages; 408 distribution skills in 23 families): `okhp3-linkedin-candidate-profile`, `okhp3-linkedin-job-search` and `okhp3-linkedin-application-route`, all 0.1.0. They carry LinkedIn-specific rules (refused hosted browsers, job IDs and reposts, alert emails as the feed, source verification at the employer, Open to Work title limits, Easy Apply versus company-site routes, stop at the review screen, what the Applied label proves) and route to the platform-neutral Career Canon packages and `social-posting/okhp3-linkedin-browser-ops` instead of copying them. Platform notes are tagged field or platform. FoundRy remains canonical. Hashes are in `docs/career-canon-linkedin-sync-2026-12-12.json`.
+- Evidence: synthetic author-visible cases marked not-run and structural hash verification only. No benchmark, unseen holdout or live acceptance run.
 
 ## 2026-12-12: Snagajob job-board adapter
 

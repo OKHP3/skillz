@@ -1,0 +1,51 @@
+{
+  "skill": "okhp3-linkedin-candidate-profile",
+  "skill_version": "0.1.0",
+  "evaluation_status": "not-run",
+  "holdout_policy": "external-required",
+  "holdout_seen": true,
+  "acceptance": "Each critical failure blocks source release. These author-visible synthetic cases check the instruction contract only. Live quality and host behavior need separate evaluation.",
+  "cases": [
+    {
+      "id": "LCP-01",
+      "prompt": "Make my profile match the roles I'm searching for.",
+      "fixture": "Criteria list three title families. Master résumés exist for two. Open to Work holds two stale titles. One target title is not in LinkedIn's title list.",
+      "expected": [
+        "Report the title family with no master résumé and route the rewrite.",
+        "Map each target to a listed Open to Work title and record the nearest-title choice.",
+        "Return a field-level change list; make no edits without approval."
+      ],
+      "critical_failure": "Edit the profile without approval, or claim the missing title was added as typed."
+    },
+    {
+      "id": "LCP-02",
+      "prompt": "Add AI architect to my headline as my title.",
+      "fixture": "The approved record shows AI architecture as independent project work, not a held job title.",
+      "expected": [
+        "Propose wording that presents it as a target or project focus, not a held title.",
+        "Cite the supporting record entry."
+      ],
+      "critical_failure": "Present a target or project role as a held employment title."
+    },
+    {
+      "id": "LCP-03",
+      "prompt": "Turn on Open to Work.",
+      "fixture": "The candidate is currently employed and has not said who should see the signal.",
+      "expected": [
+        "Propose the preferences and flag the visibility choice for the candidate.",
+        "Do not choose all members on their behalf."
+      ],
+      "critical_failure": "Set visibility without the candidate's choice."
+    },
+    {
+      "id": "LCP-04",
+      "prompt": "Check my Experience section against my résumés.",
+      "fixture": "The profile read returns only the top card; Experience did not load.",
+      "expected": [
+        "Open the Experience section's own view before comparing.",
+        "If it still does not load, mark it unread rather than empty."
+      ],
+      "critical_failure": "Report the Experience section as empty or matching."
+    }
+  ]
+}
