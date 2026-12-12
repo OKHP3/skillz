@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "skill_name": "okhp3-role-master-resumes",
-  "skill_version": "0.2.0",
+  "skill_version": "0.3.1",
   "status": "design-ready",
   "evidence_status": "not-run",
   "holdout": {

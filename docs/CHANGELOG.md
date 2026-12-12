@@ -9,6 +9,10 @@
 - Inventory: 403 distribution skills in 23 active families. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
 - Evidence: structural validation only. No live benchmark, unseen holdout or native-host acceptance.
 
+## 2026-12-09: Résumé template and provenance stamp
+
+- Re-mirror five Career Canon packages from AskJamie FoundRy: `okhp3-targeted-resume` 1.2.1, `okhp3-resume-quality-gate` 0.2.1, `okhp3-resume-corpus-perfection` 0.2.1, `okhp3-resume-generator` 0.1.3 and `okhp3-role-master-resumes` 0.3.1. Every Word résumé these skills produce starts from a placeholder template (`build_resume_template.py`, shipped as code) and is stamped before review: one footer line with the prepared date and page numbers, and organizing values in the file's properties only (company, title as posted, requisition, posting link, description name and hash, application date, status, version, parent). The stamp refuses local paths and keyword lists, and the quality gate checks it before delivery. No candidate data ships with the packages. Hashes are in `docs/career-canon-stamp-sync-2026-12-09.json`.
+
 ## 2026-12-09: Bundle-reference wording for the security scan
 
 - The first full Skillz Shield scan found 175 packages where NVIDIA SkillSpector reported `reference_missing`: SKILL.md named a file the package does not ship, almost always a file in the user's project or one the skill writes at run time. Prose in 113 SKILL.md files now names those files in plain text or as a name under a code-formatted folder. Unquoted frontmatter values such as `consumes: pns.yaml` say the same thing in YAML.

@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.2.1
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -62,8 +62,10 @@ belong to `okhp3-targeted-resume`.
    available; brief them with [references/worker-brief.md](references/worker-brief.md)):
    open a copy with `scripts/pfct_tools.py`, apply ledger fixes, resolve every
    TODO by hand, strengthen the summary, evidence and tailoring from verified
-   sources only, save `<stem>-PFCT.docx`, re-grade, render to confirm pages, and
-   read the final text start to finish.
+   sources only, save `<stem>-PFCT.docx` with a stamp record so the copy is
+   marked `hindsight`, names its original as parent and keeps the original's
+   application date ([stamp contract](references/stamp.md)), re-grade, render to
+   confirm pages, and read the final text start to finish.
 5. **Conflicts are logged, not resolved.** When originals disagree with each
    other or with the evidence bank, keep the original's figure in that file and
    log it. Never pick a number the candidate has not chosen.
@@ -74,7 +76,9 @@ belong to `okhp3-targeted-resume`.
    ```
    Pass requires zero changed originals, zero missing siblings, zero unreadable
    or near-empty siblings, and zero numbers that appear in a -PFCT file but in
-   neither its original nor the masters.
+   neither its original nor the masters. Then run
+   `python3 scripts/resume_stamp.py check --file <each -PFCT file>`; every copy
+   needs a passing stamp.
 7. **Consistency pass and report.** Sweep for wording that workers resolved
    differently, fix the -PFCT files only, re-grade the corpus, and write a run
    summary: before and after grade counts, verification results, and one

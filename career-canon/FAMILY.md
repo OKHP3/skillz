@@ -15,7 +15,9 @@ generated_at: 2026-12-10T02:05:21Z
 Most packages here are **exact distribution mirrors**. Their canonical, refined
 source is [AskJamie FoundRy: Resume Representative](https://github.com/OKHP3/askjamie-foundry/tree/main/capabilities/resume-representative/skills).
 Change those packages there first, then re-mirror and record hashes (see
-[the 2026-12-08 sync record](../docs/career-canon-family-sync-2026-12-08.json)).
+[the 2026-12-08 sync record](../docs/career-canon-family-sync-2026-12-08.json); later
+re-mirrors have their own records, most recently
+[the résumé stamp sync](../docs/career-canon-stamp-sync-2026-12-09.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
