@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12: Notion capture preservation, batch 2
+
+- Promote thirteen private Notion captures into nine `references/` files inside six existing packages; no new packages, inventory unchanged (413 distribution skills in 23 families). `okhp3-notion-capture-router` gains the canonical capture-and-route protocol (four protocol captures consolidated: seven steps, Boundary Gate, V3 dual-domain routing and multi-relation schema, version lineage) and the Concept Foundry intake funnel. `okhp3-notion-core` gains the connector container boundary and an MCP connector inventory pattern with every endpoint, host and identifier removed. `okhp3-custom-gpt-builder` gains a merged mega-versus-meta prompt comparison (two duplicate captures). `okhp3-copilot-studio-skill-foundry` gains the Custom GPT incubator and eval-portability reference. `okhp3-chatgpt-project-migration` gains the AI conversation export vault and the history salvage, local refinery and governed-memory reference. `okhp3-research-file-renewal` gains the RAG file publication standard.
+- Each touched SKILL.md gets a one-line pointer; the Custom GPT builder MANIFEST inventory gets a row. Sources are cited by capture title only. Employer and personal details were generalized or removed; inferred lines are labeled.
+- Evidence: structural validation only. No benchmark, unseen holdout or live acceptance run.
+
 ## 2026-12-12: Monster job board adapter
 
 - Add `okhp3-monster-job-board` 0.1.0 to Career Canon (53 packages; 413 distribution skills in 23 families) as an exact mirror of AskJamie FoundRy Resume Representative. It adapts the career skills to Monster in four lanes (profile and visibility, résumé upload, search and saved searches, applying) and keeps a dated facts ledger that labels every platform fact sourced, observed or unverified. Every upload, alert, application and attestation stays behind the user's yes. Hashes are in `docs/career-canon-monster-sync-2026-12-12.json`.

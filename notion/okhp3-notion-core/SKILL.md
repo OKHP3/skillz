@@ -119,6 +119,8 @@ Every skill in this family inherits these two rules from `okhp3-notion-capture-r
 
 - `references/data-model-and-limits.md` - full 2025-09-03 data-source mechanics, rate and size limits, the block-limit enforcement, and what the API genuinely cannot do. Load whenever a downstream skill is about to touch schema, properties, relations, or a bulk operation.
 - `references/instruction-venues.md` - the Notion Agent vs Custom Agent vs Notion Skill vs Agent Skill disambiguation table. Load when a request is about *where a workflow should live* rather than a direct CRUDq operation; hand off to `okhp3-notion-agent-boundary` for the full routing decision.
+- `references/connector-container-boundary.md` - container creation versus content mutation, the Connector Scope Test, and Notion-first routing. Load before assigning a tool work that needs a new top-level page, database or repository.
+- `references/mcp-connector-inventory-pattern.md` - registry pattern for the MCP servers a session can reach, with endpoints kept private.
 
 ## About
 
