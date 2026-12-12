@@ -205,6 +205,7 @@ not a claim of working tool integration.
 ## References
 
 - [references/copilot-studio-host-contract.md](references/copilot-studio-host-contract.md) — Studio skill, package, and component evidence.
+- [references/custom-gpt-incubator-eval-portability.md](references/custom-gpt-incubator-eval-portability.md): Custom GPT as incubator, prompt kernel and platform adapters, golden prompt pack, migration checklist.
 - [benchmarks/maturation-2026-09-01.md](benchmarks/maturation-2026-09-01.md) — v1.1.0 evidence, review, and limits.
 - [Agent Skills creation best practices](https://agentskills.io/skill-creation/best-practices) — portable baseline used by this host adapter.
 

@@ -103,6 +103,8 @@ source-limited; the chatbot guide does not complete the research paper.
 
 See [evaluation design](evals/evals.json). These are cases to run, not results.
 
+For RAG packaging (header and footer fields, AI disclosure, chunk acceptance test), see [RAG file publication standard](references/rag-file-publication-standard.md).
+
 ## About
 
 Built by [Jamie Hill](https://overkillhill.com) · [OverKill Hill P³](https://overkillhill.com)
