@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 404 distribution skills in 23 active families (catalog audit, 2026-12-11). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 407 distribution skills in 23 active families (catalog audit, 2026-12-12). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
 
 ### Mission: confirmed
@@ -337,6 +337,9 @@ there first, then re-mirror with a dated sync record.
 | `okhp3-network-referral-tracker` | Convert offers of referrals, references and introductions into specific, dated asks. Skillz-canonical. |
 | `okhp3-professional-headshot` | Create a realistic portrait from authorized photos with explicit likeness and reference roles. Skillz-canonical. |
 | `okhp3-caricature-brief` | Write a privacy-safe prompt for an illustrated role-and-hobbies caricature with no fabricated details, employer marks, or identifying family details. Skillz-canonical. |
+| `okhp3-linkedin-candidate-profile` | Align search criteria, the LinkedIn profile and master résumés; map Open to Work titles; return a field-level change list for approval. |
+| `okhp3-linkedin-job-search` | Turn criteria into LinkedIn search and alert specs and alert emails into a verified lead list keyed by job ID. |
+| `okhp3-linkedin-application-route` | Classify Easy Apply versus company-site apply, stop at the review screen, and read LinkedIn's Applied label correctly. |
 
 The remaining Career Canon packages are routed by `career-canon/FAMILY.md`.
 All are draftable with analytical review at most; no live benchmark, unseen

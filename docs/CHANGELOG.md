@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12: LinkedIn job-search adapters for Career Canon
+
+- Mirror three new packages from AskJamie FoundRy Resume Representative into `career-canon/` (47 packages; 407 distribution skills in 23 families): `okhp3-linkedin-candidate-profile`, `okhp3-linkedin-job-search` and `okhp3-linkedin-application-route`, all 0.1.0. They carry LinkedIn-specific rules (refused hosted browsers, job IDs and reposts, alert emails as the feed, source verification at the employer, Open to Work title limits, Easy Apply versus company-site routes, stop at the review screen, what the Applied label proves) and route to the platform-neutral Career Canon packages and `social-posting/okhp3-linkedin-browser-ops` instead of copying them. Platform notes are tagged field or platform. FoundRy remains canonical. Hashes are in `docs/career-canon-linkedin-sync-2026-12-12.json`.
+- Evidence: synthetic author-visible cases marked not-run and structural hash verification only. No benchmark, unseen holdout or live acceptance run.
+
 ## 2026-12-11: LinkedIn group sweep
 
 - Add `okhp3-linkedin-group-sweep` 0.1.0 to Social posting (42 packages; 404 distribution skills in 23 families). It reads one group's recent feed, scores each post for fit with a runtime-supplied experience packet before checking author reach, and returns a ranked, paced comment plan. Drafting stays with `okhp3-linkedin-comment` and `okhp3-linkedin-voice`. Approved posting stays with `okhp3-linkedin-browser-ops`. Packet-only fact-lock, per-item approval, capped profile reads, and theme diversification are part of the contract.

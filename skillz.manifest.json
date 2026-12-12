@@ -20,18 +20,18 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 404,
+  "distributionSkillCount": 407,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 55,
   "maturityCounts": {
-    "draftable": 313,
+    "draftable": 316,
     "skeleton": 86,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 7,
-    "not-run": 221,
+    "not-run": 224,
     "none": 118,
     "analytical": 12,
     "local-checks": 36,
@@ -99,6 +99,9 @@
         "okhp3-job-screening-handoff",
         "okhp3-job-search-workspace-intake",
         "okhp3-lifetime-career-reference",
+        "okhp3-linkedin-application-route",
+        "okhp3-linkedin-candidate-profile",
+        "okhp3-linkedin-job-search",
         "okhp3-network-referral-tracker",
         "okhp3-offer-decision",
         "okhp3-professional-headshot",
@@ -594,6 +597,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-12T05:14:37.707Z",
+  "countsGeneratedAt": "2026-12-12T07:00:43.588Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

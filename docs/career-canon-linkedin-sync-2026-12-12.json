@@ -1,0 +1,49 @@
+{
+ "schema_version": "1.0",
+ "date": "2026-12-12",
+ "canonical_repository": "OKHP3/askjamie-foundry",
+ "canonical_branch": "feat/linkedin-job-search-skills",
+ "canonical_commit": "cf9b63ca68f6ab35ac3dca743dabdfc6e904e382",
+ "mirror_repository": "OKHP3/skillz",
+ "mirror_base": "006b2170033ffec958cd5bbe2f2b92c152f23f5f",
+ "authorization": "Owner asked for LinkedIn profile, résumé, search and apply lessons captured as reusable agent skills in career-canon and Resume Representative, with no personal data in the payload (2026-12-12).",
+ "evidence_limit": "Structural and hash verification only. Synthetic author-visible cases marked not-run. No live benchmark, unseen holdout, equilibrium review or native-host acceptance.",
+ "packages": {
+  "okhp3-linkedin-candidate-profile": {
+   "kind": "exact-mirror",
+   "canonical_path": "capabilities/resume-representative/skills/okhp3-linkedin-candidate-profile",
+   "mirror_path": "career-canon/okhp3-linkedin-candidate-profile",
+   "files": {
+    "LICENSE.md": "a02f07635b4700bc3d121806e6475e418d4a123ae46e1d21bf24665500f22984",
+    "SKILL.md": "3c5801c960bbd2cc059a895ebecf6f76375ee48dd36ada95622bccc3120eabda",
+    "evals/evals.json": "37ff95326ce8ccde9945999d771c6d3272511cc7cc9204d674fdb695d25abd17",
+    "references/change-list.md": "d2a0401e8617c8685b49011e7c9f9f8fd670bcad07781a39c6f87361d634f602",
+    "references/profile-notes.md": "d2a37a808cb261a4eeb62c6e31a8a636554d5e4873b67cfa11c0e5c91c9f2116"
+   }
+  },
+  "okhp3-linkedin-job-search": {
+   "kind": "exact-mirror",
+   "canonical_path": "capabilities/resume-representative/skills/okhp3-linkedin-job-search",
+   "mirror_path": "career-canon/okhp3-linkedin-job-search",
+   "files": {
+    "LICENSE.md": "a02f07635b4700bc3d121806e6475e418d4a123ae46e1d21bf24665500f22984",
+    "SKILL.md": "db602b630ace94f7e0c012746e7b51e3b0742671c4c69d79a7b3f4713e334c9b",
+    "evals/evals.json": "c1e2fcb99b0ac23cbfb102dba99ebe1315065e7a5ca7c5c839a018305ab70484",
+    "references/lead-record.md": "c1abd150e8bd26bfc988be722baf574ea3634c88b13550b7ee5c496004e0363b",
+    "references/search-and-alerts.md": "4cf687f5c84a664e54308446cb9e25d59680120036c4954821f6174696d3c4e9"
+   }
+  },
+  "okhp3-linkedin-application-route": {
+   "kind": "exact-mirror",
+   "canonical_path": "capabilities/resume-representative/skills/okhp3-linkedin-application-route",
+   "mirror_path": "career-canon/okhp3-linkedin-application-route",
+   "files": {
+    "LICENSE.md": "a02f07635b4700bc3d121806e6475e418d4a123ae46e1d21bf24665500f22984",
+    "SKILL.md": "1b37ba5485a8ec3aef3b9387028a2351d75e6ac89da05b0c06b8ee73ee019e53",
+    "evals/evals.json": "7b07d24a3768a33eed7254f1cd042e4d62186284638be5645a1265417ff90edb",
+    "references/easy-apply.md": "f317eeb8c21d446a7d1d2124aa8870a309ef52749efcb6b9d11891b0dc9c1bdd",
+    "references/route-record.md": "31941c992bb8ce4f7edcba6451b30f898a1a18822431f2f54e9193928a06b9de"
+   }
+  }
+ }
+}
