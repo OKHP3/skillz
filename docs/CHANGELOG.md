@@ -2,10 +2,15 @@
 
 ## 2026-12-12: Indeed job board adapter
 
-- Add `okhp3-indeed-job-board` 0.1.0 to Career Canon as an exact mirror of its FoundRy source (46 packages; 406 distribution skills in 23 families). It is a board adapter: it records Indeed's documented limits and observed quirks for profile visibility, the single uploaded résumé file, search syntax, job alerts, apply routes and status tracking, and routes each step to the existing board-neutral Career Canon packages. The saved-search and alert method is written board-neutral so other boards can reuse it.
+- Add `okhp3-indeed-job-board` 0.1.0 to Career Canon as an exact mirror of its FoundRy source (49 packages; 409 distribution skills in 23 families). It is a board adapter: it records Indeed's documented limits and observed quirks for profile visibility, the single uploaded résumé file, search syntax, job alerts, apply routes and status tracking, and routes each step to the existing board-neutral Career Canon packages. The saved-search and alert method is written board-neutral so other boards can reuse it.
 - Authority stays a hard gate: the adapter reads by default, and uploading, consenting, attesting or submitting needs the candidate's explicit yes for that opening and action. An "apply automatically" instruction is a scope, not an approval.
 - Facts are labeled documented (cited Indeed help pages, copy dates in `references/sources.md`), observed or unverified. No candidate data ships with the package. Hashes are in `docs/career-canon-indeed-sync-2026-12-12.json`.
 - Evidence: eight design-ready development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
+
+## 2026-12-12: LinkedIn job-search adapters for Career Canon
+
+- Mirror three new packages from AskJamie FoundRy Resume Representative into `career-canon/` (48 packages; 408 distribution skills in 23 families): `okhp3-linkedin-candidate-profile`, `okhp3-linkedin-job-search` and `okhp3-linkedin-application-route`, all 0.1.0. They carry LinkedIn-specific rules (refused hosted browsers, job IDs and reposts, alert emails as the feed, source verification at the employer, Open to Work title limits, Easy Apply versus company-site routes, stop at the review screen, what the Applied label proves) and route to the platform-neutral Career Canon packages and `social-posting/okhp3-linkedin-browser-ops` instead of copying them. Platform notes are tagged field or platform. FoundRy remains canonical. Hashes are in `docs/career-canon-linkedin-sync-2026-12-12.json`.
+- Evidence: synthetic author-visible cases marked not-run and structural hash verification only. No benchmark, unseen holdout or live acceptance run.
 
 ## 2026-12-12: Snagajob job-board adapter
 

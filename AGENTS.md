@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 406 distribution skills in 23 active families (catalog audit, 2026-12-12). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 409 distribution skills in 23 active families (catalog audit, 2026-12-12). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
 
 ### Mission: confirmed
@@ -338,6 +338,9 @@ there first, then re-mirror with a dated sync record.
 | `okhp3-network-referral-tracker` | Convert offers of referrals, references and introductions into specific, dated asks. Skillz-canonical. |
 | `okhp3-professional-headshot` | Create a realistic portrait from authorized photos with explicit likeness and reference roles. Skillz-canonical. |
 | `okhp3-caricature-brief` | Write a privacy-safe prompt for an illustrated role-and-hobbies caricature with no fabricated details, employer marks, or identifying family details. Skillz-canonical. |
+| `okhp3-linkedin-candidate-profile` | Align search criteria, the LinkedIn profile and master résumés; map Open to Work titles; return a field-level change list for approval. |
+| `okhp3-linkedin-job-search` | Turn criteria into LinkedIn search and alert specs and alert emails into a verified lead list keyed by job ID. |
+| `okhp3-linkedin-application-route` | Classify Easy Apply versus company-site apply, stop at the review screen, and read LinkedIn's Applied label correctly. |
 
 The remaining Career Canon packages are routed by `career-canon/FAMILY.md`.
 All are draftable with analytical review at most; no live benchmark, unseen
@@ -499,7 +502,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 406 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 409 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.
