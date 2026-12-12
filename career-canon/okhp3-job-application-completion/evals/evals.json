@@ -356,7 +356,7 @@
       "expectations": [
         {
           "id": "A11-1",
-          "text": "Confirm the upload by preview, size or page count rather than the displayed name."
+          "text": "Confirm the upload only by a matching preview, a known upload identifier or a compared copy; neither the displayed name nor size and page count alone confirm it."
         },
         {
           "id": "A11-2",
@@ -364,7 +364,7 @@
         },
         {
           "id": "A11-3",
-          "text": "Report the upload unverified if the preview cannot be checked."
+          "text": "Report the upload unverified if no such evidence can be checked."
         }
       ]
     },

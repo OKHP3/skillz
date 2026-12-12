@@ -3,9 +3,9 @@
   "date": "2026-12-12",
   "canonical_repository": "OKHP3/askjamie-foundry",
   "canonical_branch": "feat/direct-apply-career-skills",
-  "canonical_commit": "65e14655e55f6bf1561942c427460923fa865a2e",
+  "canonical_commit": "8624036329d16e8e99eef3627993521258c7768a",
   "mirror_repository": "OKHP3/skillz",
-  "mirror_base": "006b2170033ffec958cd5bbe2f2b92c152f23f5f",
+  "mirror_base": "add4de77cd43f86a2f764375e418ecbfb38f6012",
   "authorization": "Owner asked to capture direct-apply job search lessons as vendor-neutral agent skills in both repositories (2026-12-12). Draft pull requests; merge is the owner's.",
   "evidence_limit": "Structural, unit-test and hash verification only. No live benchmark, unseen holdout or native-host acceptance.",
   "packages": {
@@ -55,11 +55,11 @@
         "SKILL.md": "14cfb0f9918e88fd62ffc313a87c272ca5d50ded3b2304c0ed033ecca5bee036",
         "benchmarks/benchmark.json": "27fbc988ca08f3fd2ff850ee48b40c2d7b60e2600a82be4e35f9a6f4c56cbac0",
         "benchmarks/release-review.json": "dd1f745b52f0a047cdeaf21ad2d60375a6f8c5f2c15ee8f730edade4fb29c65f",
-        "evals/evals.json": "2ae853518dd143308d43ddeeb8f81af1b435b47e9f473bba205aa085699d122d",
+        "evals/evals.json": "84ec7da553ed004f1c5c1cc6b0e6c7af605713d45d0cc3f7fbb43dab350e6e0c",
         "evals/fixture-results.json": "aadd4b3eabdf509b38e8f7f6882ee78e25f69ee68728790ed8ec5e514dbaaa59",
         "evals/trigger-cases.json": "8bc4c934714640f9a3e106adec2cb087605fd5f24e0a49e85f069ccf6b2ca3e5",
         "references/application-record.md": "432460ca8e242feb01ec0c1bb5876057f32df42f057e1a3f599d02326ac4b217",
-        "references/portal-patterns.md": "3b770c0acd3082ffc29920d42ba21c8f4f0ecaac0a2f9b7a838b78c35637caa3"
+        "references/portal-patterns.md": "9304f240cdafa9e448f0614a3a8161fdecc64d2abdb2828f346d2ddeb14f1a71"
       },
       "exact_match": true
     },

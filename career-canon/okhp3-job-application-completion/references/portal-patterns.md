@@ -48,8 +48,11 @@ against the approved record.
 
 - Upload the reviewed PDF unless the posting asks for another format.
 - Some browser automation shows a placeholder file name after upload. Confirm
-  the file by the portal's preview or by its size and page count, not by the
-  displayed name.
+  the file by evidence that ties it to the reviewed version: a portal preview
+  whose content matches it, a known upload identifier, or a copy that can be
+  downloaded and compared. Size and page count can rule a file out but never
+  confirm it, because two role-specific versions can share both. Without that
+  evidence, report the upload unverified; never by the displayed name.
 - A connector that returns a document's extracted text has not returned the
   file. Do not upload re-created text in place of the reviewed bytes.
 - File names and document properties should name only this opening.
