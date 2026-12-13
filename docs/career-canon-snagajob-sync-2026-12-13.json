@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-13",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "main",
+  "canonical_commit": "4441c78330cddfecd47f5e6e8b33e70b6f67fa17",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "af2230522b69c91b6012c239ed9114382aa351f5",
+  "mirror_commit": "af2230522b69c91b6012c239ed9114382aa351f5",
+  "previous_record": "docs/career-canon-snagajob-sync-2026-12-12.json",
+  "provenance": "The earlier record covers okhp3-job-board-snagajob before the rename. AskJamie FoundRy PR #255 and Skillz PR #304 shipped okhp3-snagajob-job-board. The rename changed the package paths and the contents of SKILL.md and evals/evals.json.",
+  "evidence_limit": "Verified relative paths, file modes and SHA-256 hashes of all six Git blobs at both pinned revisions. No live benchmark, holdout evaluation or native-host acceptance was performed.",
+  "packages": {
+    "okhp3-snagajob-job-board": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-snagajob-job-board",
+      "mirror_path": "career-canon/okhp3-snagajob-job-board",
+      "git_tree": "370ab2e24641c71e721825d541efa7376ba6627c",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "cdbafc59d0e723710c8ca03ce07ea67f5bb931abb6985f9431340ceb2d31d65e",
+        "evals/evals.json": "96ccfae9395d15688e3ca8c8b75725fc54328356c8252c7bf13af4c0962c2421",
+        "references/board-calibration.md": "3e5a3dd28d3088fc375b3a54de1b703e09f3fbee8d0ed34a7b200d2bdac81568",
+        "references/board-facts.md": "e618984d9a8768cfd388b1ca7aa05635201372bc9547ca47d4e45e4ed5221331",
+        "references/search-criteria-template.md": "6a78c702b5a83782ce2f9a980a24f20e36bba87116ef5d4a546a086b9f101756"
+      }
+    }
+  }
+}
