@@ -325,6 +325,7 @@ there first, then re-mirror with a dated sync record.
 | `okhp3-career-evidence-canon` | Build or maintain the evidence layer every later career output cites. Load before generating career materials from scratch. |
 | `okhp3-posting-verification` | Confirm one opening is live at the employer's own source, with location, arrangement and hard constraints, before tailoring or applying. |
 | `okhp3-job-description-decoder` | Decode one posting into requirements, role problem, screen forecast, evidence map, flags and a fit call before tailoring or interviewing. |
+| `okhp3-ziprecruiter-job-board` | Work a ZipRecruiter profile, résumé, search or application with the platform's rules (one active résumé, list fields that replace, wide search, 1-Click Apply as submission). |
 | `okhp3-monster-job-board` | Search, keep a profile or résumé, or apply on Monster: account check, visibility, upload format, queries without salary filters, saved searches, apply paths and Quick Apply data. |
 | `okhp3-resume-generator` | Tailor one résumé to a specific opening from the candidate's evidence and output constraints. |
 | `okhp3-targeted-resume` | Map one role's requirements to defensible claims and revise a role-specific résumé. |

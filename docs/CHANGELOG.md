@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12: ZipRecruiter job board
+
+- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (54 packages; 414 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
+- `career-canon/FAMILY.md` names it beside the Snagajob, Indeed and Monster adapters. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
+- Evidence: twelve synthetic development cases, not run, in the job-board eval schema, and structural validation only. No live-account run, benchmark or unseen holdout.
+
 ## 2026-12-12: Notion capture preservation, batch 2
 
 - Promote thirteen private Notion captures into nine `references/` files inside six existing packages; no new packages, inventory unchanged (413 distribution skills in 23 families). `okhp3-notion-capture-router` gains the canonical capture-and-route protocol (four protocol captures consolidated: seven steps, Boundary Gate, V3 dual-domain routing and multi-relation schema, version lineage) and the Concept Foundry intake funnel. `okhp3-notion-core` gains the connector container boundary and an MCP connector inventory pattern with every endpoint, host and identifier removed. `okhp3-custom-gpt-builder` gains a merged mega-versus-meta prompt comparison (two duplicate captures). `okhp3-copilot-studio-skill-foundry` gains the Custom GPT incubator and eval-portability reference. `okhp3-chatgpt-project-migration` gains the AI conversation export vault and the history salvage, local refinery and governed-memory reference. `okhp3-research-file-renewal` gains the RAG file publication standard.
