@@ -56,6 +56,25 @@ record the result. A missing label is a stop, not a guess.
 - A scheduled post cannot take a document. Recreate it (Step 3 approvals
   apply), verify the new entry, then ask before deleting the old one.
 
+## Group posts with images
+
+- Open the composer from the group page (see the group composer notes in
+  `okhp3-linkedin-browser-ops`) and confirm the dialog names the group.
+- Attach media before typing. Observed 2026-12: attaching or re-attaching an
+  image after typing can restore an earlier draft state and silently drop
+  text. If media changes after text exists, read the full editor text back and
+  repair it before posting.
+- Upload images only when the browser tool has a file-upload action for a
+  file input and the file is one the user approved. The page may create the
+  input only when **Add media** is activated, and activating it normally opens
+  the operating system's picker. A page script can capture the created input
+  so the upload action can target it without the picker. If the tool has no
+  upload action, hand the step to the user.
+- Upload all images of a set in one selection. Adding one later inserts it
+  after the selected thumbnail, which can scramble the order.
+- After **Post**, read the toast: "Post successful" means live; "submitted to
+  the group admin for approval" means pending. Record which.
+
 ## Scheduling
 
 - Clock icon, then the date and time fields. Use the field's own format (it

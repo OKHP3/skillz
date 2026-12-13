@@ -35,6 +35,23 @@ Identity-agnostic. Placeholders only.
 - **Swap two posts:** modify each schedule in turn, then confirm both entries
   in the list.
 
+## Post to a group (one kit per post)
+
+Give the user one kit per group post: the group name and link, `<POST_TEXT>`
+in its own file, the images in upload order (`<IMAGE_1>`, `<IMAGE_2>`, ...),
+and the planned day.
+
+1. Open `<GROUP_URL>` and select **Start a post in this group** (public
+   groups say **Start a public post**). Confirm the composer says "Post to
+   `<GROUP_NAME>`".
+2. Select **Add media** first and choose all the images in order in one
+   selection. Check the order in the editor, then select **Next**.
+3. Paste or type `<POST_TEXT>`. Attaching media after typing has reverted the
+   text to an earlier state, which is why the images go first.
+4. Read the whole text once more, then select **Post**.
+5. Note which message appears: "Post successful" (live) or "submitted to the
+   group admin for approval" (pending). Tell the agent which.
+
 ## Post the first comment at go-live
 
 1. Open the live post and select **Comment**.

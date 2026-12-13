@@ -16,7 +16,7 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.1.2"
+  version: "1.1.3"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Approval-gated execution and verification of LinkedIn messaging, comment, and field-edit actions in a browser pane."
@@ -111,6 +111,11 @@ with the time, plus anything notable such as a new inbound reply, quoted.
   user has authorized sharing for that person.
 - Mention typeahead returning stale results. Retype the last letter and confirm
   the mention element rendered.
+- Swapping a word by counting Backspace presses. A miscount deletes the space
+  before it and runs two words together. Select the exact range through the
+  DOM, or retype the passage, then read it back.
+- Querying the wrong editor. A messaging overlay is also a dialog with an
+  editor; scope the query to the dialog that names the destination.
 - Native file pickers and OS modals cannot be driven. Hand uploads to the user
   with the file name and page, and ask them to dismiss modals that pause scripts.
 

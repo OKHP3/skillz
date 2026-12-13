@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-13: LinkedIn group run lessons
+
+- Fold lessons from a 20-group posting run into five Social Posting packages; inventory unchanged (415 distribution skills in 23 families).
+- `okhp3-linkedin-group-sweep` 0.2.0 adds:
+  - a many-group mode that plans comments or original group posts across days;
+  - language, commercial, and region filters;
+  - a claim-trace table before approval, with the claim patterns that slipped past review (chronology, self-contradicting counts, unreported effects and habits, whole-versus-part, stale relative dates);
+  - live-versus-pending status tracking and archiving.
+  It also states that randomized timing, staged typing, and media re-attach meant to make automation look manual are declined. Three development evals cover these.
+- `okhp3-linkedin-publish-ops` 1.1.0 covers group posts with images: attach media before typing (attaching after typing reverted drafts twice), upload a set in one selection, and read the live or pending toast. It adds a group-post kit to the manual handoff and a rule that many-group work is separate approvals over days.
+- `okhp3-linkedin-browser-ops` 1.1.3 adds group composer selectors and two failure modes: Backspace-count word swaps that delete a space, and querying a messaging overlay instead of the composer.
+- `okhp3-linkedin-post` 2.5.0 calibrates length and shape to the author's recent posts, varies a batch, and adds a claim check.
+- `okhp3-linkedin-carousel` 1.1.0 notes that group composers take images, not documents, and to keep the local renderer when an external image tool fails.
+- Evidence: one observed live run (operator mode, per-item text approval) and structural validation only. No benchmark or holdout.
+
 ## 2026-12-12: Client firewall intake gate
 
 - Add `okhp3-client-firewall` 0.1.0 to knowledge-operations (14 packages; 415 distribution skills in 23 families). It sits in front of capture when material may belong to an employer, client, or partner: classify by party, stop on restricted content (non-public internal material, credentials, third-party personal data), split mixed items so the personal slice carries no party cues, route each slice to an owner-approved destination, and return a structured capture. A retirement procedure archives a party lane when an engagement ends instead of deleting it. A boundary register template ships as an asset; filled registers stay private.

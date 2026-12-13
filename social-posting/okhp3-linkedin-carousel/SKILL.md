@@ -15,7 +15,7 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.0.0"
+  version: "1.1.0"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Page planning, a JSON page spec, and local rendering of a LinkedIn document carousel with accessibility and source checks."
@@ -89,6 +89,8 @@ the missing items.
 |---|---|
 | Portrait 1080x1350 pages | Convention for feed readability, not a platform requirement. Change `WIDTH` and `HEIGHT` only with a reason. |
 | Document title | Observed: LinkedIn asks for a document title when the PDF is attached. Keep it short so it is not truncated. |
+| Group posts | Observed 2026-12: group composers offered images, video, and polls but no document option. For a group, return the rendered page images in order as well as the PDF, and keep the set short (a cover, the core idea, and a close) so it works as an image post. |
+| Image generators | If an external image tool is unavailable or fails, keep to this renderer: a typeset page in the supplied theme is better than a delayed or off-brand illustration. |
 | File limits | Not verified by this package. LinkedIn Help publishes the accepted document types and size and page limits; a search for them on 2026-11-09 returned [LinkedIn Help answer 97459](https://www.linkedin.com/help/linkedin/answer/97459), but the help site blocks automated retrieval. Confirm the page and the current limits in a browser before quoting a number. |
 
 ## Safety
