@@ -5,7 +5,7 @@ license: MIT
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "2.4.0"
+  version: "2.5.0"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "The named LinkedIn content ideation, drafting, or voice-filtering workflow."
@@ -33,11 +33,22 @@ comments, or create content for another platform.
 ## Process
 
 1. **Input.** A chosen angle (core insight + evidence + category, from `okhp3-linkedin-angles`' registry) or a directly-named topic. For repository activity, require the public ref, bounded observation window, timezone, retrieval time, and source locations before making a count or “since yesterday” claim.
-2. **Draft.** Write the post. Lead with the angle's core insight. Do not use throat-clearing or a generic hook such as “Ever wondered...”. Keep a pending contest, award, or launch outcome pending; never write hope, preparation, or audience voting as a win.
-3. **CTA and links.** Choose one primary destination. If the user supplied multiple public surfaces, include secondary links only when each has a distinct named role and the post remains scannable. Do not replace supplied URLs, invent destinations, or turn a comment-shaped request into a standalone campaign post.
-4. **Voice pass.** Hand the draft to `okhp3-linkedin-voice` for the brand-rule pass (em dashes, paragraph consolidation, ROY density, link routing, uncertainty, and requested hashtag count).
-5. **Public-context scrub - final gate, hard, non-negotiable.** Run `references/public-context-scrub-checklist.md` against the voice-polished draft. This runs LAST, after voice, because voice polish can itself introduce specifics. No draft leaves this skill without passing this gate, regardless of how confident earlier steps were.
-6. **Output.** Return the finished draft, evidence note, primary CTA, secondary-link roles, and gate report. If anything was caught and removed at step 5, note only its category. State that publication remains a separate, explicitly authorized host action.
+2. **Calibrate to the author.** When the user has recent posts available, read
+   several and note their length range, paragraph count, how they open, and how
+   they close. Draft inside that range. Do not shrink a post to a generic
+   single paragraph because it is going to a group: a group post is still the
+   author's post. Two group shapes match how people actually post: a short
+   framing note above a re-share of the author's own post, or a standalone post
+   at the author's usual length.
+3. **Batches.** When drafting several posts at once, vary length, opening, and
+   paragraph count across the set. A set of drafts with the same length and the
+   same shape reads as generated even when each one is good. Pair each with a
+   visual only where it adds a fact, a picture, or a sequence the text cannot.
+4. **Draft.** Write the post. Lead with the angle's core insight. Do not use throat-clearing or a generic hook such as “Ever wondered...”. Keep a pending contest, award, or launch outcome pending; never write hope, preparation, or audience voting as a win.
+5. **CTA and links.** Choose one primary destination. If the user supplied multiple public surfaces, include secondary links only when each has a distinct named role and the post remains scannable. Do not replace supplied URLs, invent destinations, or turn a comment-shaped request into a standalone campaign post.
+6. **Voice pass.** Hand the draft to `okhp3-linkedin-voice` for the brand-rule pass (em dashes, paragraph consolidation, ROY density, link routing, uncertainty, and requested hashtag count).
+7. **Public-context scrub - final gate, hard, non-negotiable.** Run `references/public-context-scrub-checklist.md` against the voice-polished draft. This runs LAST, after voice, because voice polish can itself introduce specifics. No draft leaves this skill without passing this gate, regardless of how confident earlier steps were.
+8. **Output.** Return the finished draft, evidence note, primary CTA, secondary-link roles, and gate report. If anything was caught and removed at step 7, note only its category. State that publication remains a separate, explicitly authorized host action.
 
 ## Author first comment (optional)
 
@@ -73,6 +84,13 @@ Draft -> CTA/link check -> Voice -> public-context scrub -> output. Not scrub-th
 ## Relationship to angles
 
 If no angle was provided and the user just says "write a post about X" with no prior `okhp3-linkedin-angles` pass, that's fine. Angles is for triage of EXISTING work, not a mandatory gate before every post. Direct topic requests skip straight to drafting.
+
+## Claim check
+
+Before output, list each factual claim and the supplied fact behind it. Cut or
+generalize any claim without one. Check chronology words ("first", "before",
+"since") against dated history, counts against the rest of the draft, and
+relative dates ("just", "last week") against the posting day.
 
 ## Output contract
 

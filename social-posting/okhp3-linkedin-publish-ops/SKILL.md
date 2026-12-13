@@ -2,7 +2,7 @@
 name: okhp3-linkedin-publish-ops
 description: >
   Get an approved LinkedIn post live: package it with its document and first
-  comment, then schedule it, change or swap a scheduled post, attach a PDF to
+  comment, then schedule it, publish it to a group with its images, change or swap a scheduled post, attach a PDF to
   an already-scheduled post, or post the author's first comment at go-live,
   each with explicit approval and rendered-text verification. Use after the
   text is final. Defaults to a step-by-step handoff the user clicks through;
@@ -16,7 +16,7 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.0.0"
+  version: "1.1.0"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Packaging, scheduling, scheduled-queue changes, document attach, and the author's first comment for an already-approved LinkedIn post, with per-action approval and verification."
@@ -39,8 +39,8 @@ action, and it checks the result on the page, not on a screenshot.
 
 ## Scope
 
-In scope: assemble a publish bundle; schedule a post; change, edit, swap, or
-delete a scheduled post; attach a document by recreating a scheduled post; post
+In scope: assemble a publish bundle; schedule a post; publish an approved
+post with images to a group; change, edit, swap, or delete a scheduled post; attach a document by recreating a scheduled post; post
 the author's first comment at go-live; verify each result. Out of scope:
 wording (route to `okhp3-linkedin-post`, `okhp3-linkedin-voice`, or
 `okhp3-linkedin-comment`), documents (`okhp3-linkedin-carousel` builds them),
@@ -109,6 +109,9 @@ and only after the user confirms which copy to delete.
 ## Step 4: act and verify
 
 - One action, then verify, then the next. No loops, no batches across posts.
+  A run across many groups is a series of separate approvals spread over
+  days, not one unattended session, and its timing is never randomized or its
+  typing staged to look manual.
 - Verify from the page's text or DOM: the scheduled list shows one entry with
   the right date and time, the post text matches the bundle hash, the document
   is attached with the right page count, and the comment renders in full.
@@ -131,6 +134,9 @@ them when the adapter's `revalidate_after` date passes or a label is missing.
 | The document upload uses the operating system's file picker. | The user picks the file; the agent can then enter the title and finish. |
 | A bare domain in the body can create a link-preview card that remains after an edit. | Remove bare domains before scheduling, or recreate the post. |
 | In the post composer, Enter starts a new paragraph. In a comment box, Enter submits. | Comments use Shift+Enter for line breaks. A plain Enter in a comment can post a partial comment. |
+| Observed 2026-12: group composers offer images, video, and polls but no document. | Post a carousel to a group as its page images, uploaded in one selection. |
+| Observed 2026-12: attaching media after typing can revert the editor to an earlier draft. | Attach media first, then type. After any media change, read the full text back before posting. |
+| Observed 2026-12: many groups hold new posts for admin approval. | Log the post as pending, not live, and recheck later on the group feed. |
 
 ## Output contract
 

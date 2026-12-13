@@ -5,9 +5,11 @@ description: >
   posts by authors above a follower floor, on subjects where the user has real,
   supplied experience. Use when a group admin asks members to join other
   conversations, or when the user wants visibility with a group's audience. It
-  returns a ranked shortlist and a comment plan, then routes drafting and
-  approved posting to sibling skills. Do not use to draft standalone posts, to
-  comment without per-item approval, or to automate engagement.
+  returns a ranked shortlist and a comment plan, and for many-group requests a
+  multi-day group plan that says where a comment or an original group post
+  fits. It routes drafting and approved posting to sibling skills. Do not use
+  to draft standalone posts, to post without per-item approval, or to automate
+  engagement on a timer.
 license: MIT
 compatibility: >
   Needs a signed-in browser pane that can read page DOM and run page scripts.
@@ -15,11 +17,11 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "0.1.0"
+  version: "0.2.0"
   category: social-posting
   origin: portable-agent-skills
-  in_scope: "Reading one LinkedIn group's recent feed, scoring posts for author reach and user relevance, and returning a ranked, paced comment plan."
-  out_of_scope: "Drafting final comment text, posting without per-item approval, bulk or timed engagement, scraping beyond one group window, and joining or leaving groups."
+  in_scope: "Reading LinkedIn group feeds one group at a time, scoring posts for author reach and user relevance, returning a ranked, paced comment plan, and planning where an original group post fits across several groups over several days."
+  out_of_scope: "Drafting final comment or post text, posting without per-item approval, timed or disguised engagement, simulated human behavior, and joining or leaving groups."
 ---
 
 # okhp3-linkedin-group-sweep
@@ -57,6 +59,11 @@ return `NEEDS INPUT`.
 | Comments per day | 3 to 4 |
 | Admin ask, if any (for example, "join three other posts") | None |
 | Exclusions: names, employers, or topics the user will not mention | None |
+| Language: drop posts not written in the user's language, and machine-translated posts | User's language |
+| Author region preference | None |
+| Commercial filter: drop posts that sell a product, service, event seat, or assessment | On |
+| Surface: comments, original group posts, or both | Comments |
+| Archive destination for drafts, visuals, and the posting log | None |
 
 ## Process
 
@@ -67,6 +74,10 @@ return `NEEDS INPUT`.
    excerpt. Use `references/feed-harvest.md`.
 2. **Filter.** Drop posts outside the window, link-only posts, vendor pitches,
    lead-generation offers, fundraising appeals, and posts the user authored.
+   With the commercial filter on, also drop product demos, vendor case
+   studies, sponsored podcasts or newsletters, free assessments that lead to a
+   sale, referral programs, and event sign-ups. Drop posts flagged as
+   translated or not written in the user's language.
    Keep posts by the group's admins: they are visible, and admins notice who
    joins them.
 3. **Score relevance first.** Match each remaining post against the experience
@@ -89,12 +100,53 @@ return `NEEDS INPUT`.
    the one-sentence contribution, and the specific proof points from the packet
    that it may use. Require a fact-lock: every factual detail must trace to the
    packet. Vivid but unsupplied specifics are cut and listed for the user.
-7. **Present for approval.** Return the drafts with a compact gate table and at
-   most one question about a fact or timing the user should confirm.
-8. **Post only on approval.** On an explicit approval naming all or specific
+7. **Trace every claim before approval.** Split each draft into its factual
+   claims and map each one to a packet line in a claim table. Unmapped claims
+   are cut before the user sees the draft, not discovered while posting. Check
+   these patterns hardest, because they slip past a read-through:
+   - chronology ("my first job in", "before I worked in", "since"), checked
+     against the dated career history;
+   - counts that a later sentence contradicts (for example "three" followed
+     by two named items);
+   - effects the user never reported ("it caught things neither of us would
+     have"), habits ("every night"), and other people's outcomes ("the
+     leaders who did best");
+   - whole-versus-part claims ("workflows somebody else built" when the user
+     said many, not all, were inherited);
+   - relative dates ("just", "last week") that will be stale by posting day.
+8. **Present for approval.** Return the drafts with the claim table, a compact
+   gate table and at most one question about a fact or timing the user should
+   confirm.
+9. **Post only on approval.** On an explicit approval naming all or specific
    items, route each to `okhp3-linkedin-browser-ops`. It confirms the target post
    from page text, reads the typed text back before clicking, and verifies the
    rendered comment afterward.
+10. **Track status and archive.** Record each item as live, pending admin
+    approval, or failed, using the platform's own confirmation. Many groups
+    moderate new posts. Recheck pending items after one to two days on the
+    group's feed. Save the as-posted text, visuals, and the log to the archive
+    destination when one is given.
+
+## Many-group requests
+
+A request to cover many groups (for example "at least one post or two comments
+in every group") is planned, not run as one sitting.
+
+1. Harvest each group separately and trim groups with no fit; say which were
+   trimmed and why.
+2. For each remaining group choose the surface: a comment where a qualifying
+   post exists, otherwise an original group post drafted by
+   `okhp3-linkedin-post` from the user's own material.
+3. Spread the work across days. Keep the comment cap per day and limit
+   original group posts to a handful per day. Twenty posts in one evening reads
+   as a campaign however the timing is varied.
+4. Publishing uses `okhp3-linkedin-publish-ops`, whose default is a handoff the
+   user clicks through. Operator mode stays one approved item at a time with
+   the user present.
+5. Never randomize gaps, type in bursts, add deliberate typos, or remove and
+   re-attach media to make an automated run look manual. That is disguised
+   automation. If asked, decline that part, explain why in one line, and offer
+   the handoff kit instead.
 
 ## Output contract
 
@@ -121,13 +173,19 @@ Before return, verify the following:
 - No draft contains a fact absent from the packet.
 - The daily plan respects the comment cap.
 - Nothing was posted without item-level approval.
+- Every draft claim maps to a packet line in the claim table.
+- A many-group plan spans more than one day and contains no timer.
+- Every posted item is labeled live, pending, or failed from the platform's
+  own confirmation, not assumed.
 
 ## Platform boundary
 
 LinkedIn limits excessive commenting and prohibits bots and automated methods
-that post or message. This package reads one group window per run and leaves
-every comment to a per-item human approval. Decline requests to comment on a
-timer, to post unapproved text, or to sweep many groups in one pass.
+that post or message. This package reads one group window at a time, plans
+many-group work across days, and leaves every comment or post to a per-item
+human approval. Decline requests to post or comment on a timer, to post
+unapproved text, to work through many groups in one unattended pass, or to
+make automated activity look manual.
 
 ## Current platform reference
 

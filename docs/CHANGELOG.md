@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-13: LinkedIn group run lessons
+
+- Fold lessons from a 20-group posting run into five Social Posting packages; inventory unchanged (414 distribution skills in 23 families).
+- `okhp3-linkedin-group-sweep` 0.2.0 adds:
+  - a many-group mode that plans comments or original group posts across days;
+  - language, commercial, and region filters;
+  - a claim-trace table before approval, with the claim patterns that slipped past review (chronology, self-contradicting counts, unreported effects and habits, whole-versus-part, stale relative dates);
+  - live-versus-pending status tracking and archiving.
+  It also states that randomized timing, staged typing, and media re-attach meant to make automation look manual are declined. Three development evals cover these.
+- `okhp3-linkedin-publish-ops` 1.1.0 covers group posts with images: attach media before typing (attaching after typing reverted drafts twice), upload a set in one selection, and read the live or pending toast. It adds a group-post kit to the manual handoff and a rule that many-group work is separate approvals over days.
+- `okhp3-linkedin-browser-ops` 1.1.3 adds group composer selectors and two failure modes: Backspace-count word swaps that delete a space, and querying a messaging overlay instead of the composer.
+- `okhp3-linkedin-post` 2.5.0 calibrates length and shape to the author's recent posts, varies a batch, and adds a claim check.
+- `okhp3-linkedin-carousel` 1.1.0 notes that group composers take images, not documents, and to keep the local renderer when an external image tool fails.
+- Evidence: one observed live run (operator mode, per-item text approval) and structural validation only. No benchmark or holdout.
+
 ## 2026-12-12: ZipRecruiter job board
 
 - Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (54 packages; 414 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.

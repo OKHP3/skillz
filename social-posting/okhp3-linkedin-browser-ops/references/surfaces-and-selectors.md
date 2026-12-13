@@ -35,6 +35,22 @@ the page.
   empty. Reload once to confirm the comment persisted.
 - Group posts open at the activity URL form, the same as feed posts.
 
+## Group post composer
+
+Observed 2026-12. Mechanics for an approved group post belong to
+`okhp3-linkedin-publish-ops`; these are the selectors it relies on.
+
+- Opener: a button reading "Start a post in this group" in private groups and
+  "Start a public post" in public groups. Match both.
+- More than one dialog can hold an editor: a messaging overlay is also a
+  dialog. Scope every query to the dialog whose text contains "Post to", and
+  confirm that line names the intended group before typing.
+- Media: the composer's "Add media" control takes images or one video. Group
+  composers showed no document option, so a carousel goes up as several
+  images.
+- Outcome: a toast reads "Post successful" when the post is live, or "submitted
+  to the group admin for approval" when the group moderates posts.
+
 ## Mentions
 
 Type the at-sign and name, wait about three seconds, screenshot the dropdown,
