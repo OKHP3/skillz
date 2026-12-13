@@ -2,8 +2,14 @@
 
 ## 2026-12-12: Client firewall intake gate
 
-- Add `okhp3-client-firewall` 0.1.0 to knowledge-operations (14 packages; 414 distribution skills in 23 families). It sits in front of capture when material may belong to an employer, client, or partner: classify by party, stop on restricted content (non-public internal material, credentials, third-party personal data), split mixed items so the personal slice carries no party cues, route each slice to an owner-approved destination, and return a structured capture. A retirement procedure archives a party lane when an engagement ends instead of deleting it. A boundary register template ships as an asset; filled registers stay private.
+- Add `okhp3-client-firewall` 0.1.0 to knowledge-operations (14 packages; 415 distribution skills in 23 families). It sits in front of capture when material may belong to an employer, client, or partner: classify by party, stop on restricted content (non-public internal material, credentials, third-party personal data), split mixed items so the personal slice carries no party cues, route each slice to an owner-approved destination, and return a structured capture. A retirement procedure archives a party lane when an engagement ends instead of deleting it. A boundary register template ships as an asset; filled registers stay private.
 - Generalized from a private single-engagement intake agent; no party is named in the package. Evidence: seven synthetic development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
+
+## 2026-12-12: ZipRecruiter job board
+
+- Mirror `okhp3-ziprecruiter-job-board` 0.1.0 into Career Canon (54 packages; 414 distribution skills in 23 families). One package with profile, résumé, search and apply lanes for ZipRecruiter: one active résumé that every application and the résumé database receive (swap, apply, restore), profile lists that replace rather than merge, a wide search scored off the platform, 1-Click Apply treated as the submission, and external applies the platform does not track. Every platform fact carries an evidence label. FoundRy Resume Representative remains canonical. Hashes are in `docs/career-canon-ziprecruiter-sync-2026-12-12.json`.
+- `career-canon/FAMILY.md` names it beside the Snagajob, Indeed and Monster adapters. Manifest counts regenerated with `build-catalog.js`; Forge public catalog data is left to the publishing workflow.
+- Evidence: twelve synthetic development cases, not run, in the job-board eval schema, and structural validation only. No live-account run, benchmark or unseen holdout.
 
 ## 2026-12-12: Notion capture preservation, batch 2
 
