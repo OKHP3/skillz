@@ -2,7 +2,7 @@
 
 ## 2026-12-13: LinkedIn group run lessons
 
-- Fold lessons from a 20-group posting run into five Social Posting packages; inventory unchanged (414 distribution skills in 23 families).
+- Fold lessons from a 20-group posting run into five Social Posting packages; inventory unchanged (415 distribution skills in 23 families).
 - `okhp3-linkedin-group-sweep` 0.2.0 adds:
   - a many-group mode that plans comments or original group posts across days;
   - language, commercial, and region filters;
@@ -14,6 +14,11 @@
 - `okhp3-linkedin-post` 2.5.0 calibrates length and shape to the author's recent posts, varies a batch, and adds a claim check.
 - `okhp3-linkedin-carousel` 1.1.0 notes that group composers take images, not documents, and to keep the local renderer when an external image tool fails.
 - Evidence: one observed live run (operator mode, per-item text approval) and structural validation only. No benchmark or holdout.
+
+## 2026-12-12: Client firewall intake gate
+
+- Add `okhp3-client-firewall` 0.1.0 to knowledge-operations (14 packages; 415 distribution skills in 23 families). It sits in front of capture when material may belong to an employer, client, or partner: classify by party, stop on restricted content (non-public internal material, credentials, third-party personal data), split mixed items so the personal slice carries no party cues, route each slice to an owner-approved destination, and return a structured capture. A retirement procedure archives a party lane when an engagement ends instead of deleting it. A boundary register template ships as an asset; filled registers stay private.
+- Generalized from a private single-engagement intake agent; no party is named in the package. Evidence: seven synthetic development evals and structural validation only. No benchmark, unseen holdout or live acceptance run.
 
 ## 2026-12-12: ZipRecruiter job board
 
