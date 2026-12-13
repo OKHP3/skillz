@@ -20,18 +20,18 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 414,
+  "distributionSkillCount": 415,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 55,
   "maturityCounts": {
-    "draftable": 323,
+    "draftable": 324,
     "skeleton": 86,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 7,
-    "not-run": 231,
+    "not-run": 232,
     "none": 118,
     "analytical": 12,
     "local-checks": 36,
@@ -316,6 +316,7 @@
         "okhp3-activity-reconciliation",
         "okhp3-artifact-validation",
         "okhp3-capture-intake",
+        "okhp3-client-firewall",
         "okhp3-critical-review-mode",
         "okhp3-evidence-standard",
         "okhp3-graduation-gate",
@@ -604,6 +605,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-12T20:36:58.011Z",
+  "countsGeneratedAt": "2026-12-13T06:23:31.652Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }
