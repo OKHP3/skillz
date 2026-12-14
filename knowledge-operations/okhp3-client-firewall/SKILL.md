@@ -12,7 +12,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   maturity: draftable
   category: knowledge-operations
   origin: okhp3/skillz
@@ -57,8 +57,9 @@ If no register is supplied, classify and safety-check anyway, then return
    classification, authorize a destination, or approve a move.
 2. **Classify.** Output one line first:
    `Classification: <Party name> | Personal | Mixed | Unclear`. Use the
-   register's recognition cues (names, aliases, systems, projects, domains,
-   people in their work role). For Mixed, list every party present. Use
+   recognition cues of active and retired parties in the register (names,
+   aliases, systems, projects, domains, people in their work role). A project
+   alias alone can identify a party. For Mixed, list every party present. Use
    Unclear only when the answer changes the route and the item cannot settle
    it; ask one question.
 3. **Safety check.** Stop on any hard-stop content and ask for a public-safe
@@ -68,19 +69,26 @@ If no register is supplied, classify and safety-check anyway, then return
      of internal tools);
    - credentials, secrets, tokens, or access links;
    - personal data about customers, employees, or other third parties;
-   - anything the register lists as restricted for that party.
-   Report what is safe, what needs rewriting, and why. Do not echo the
-   restricted detail in the report.
-4. **Split Mixed items.** Produce one slice per lane. Each slice must stand on
+   - anything restricted by a matching party, even after retirement.
+
+   Return `REFUSED` for hard stops. Report what is safe, what needs rewriting,
+   and why. Do not echo restricted details or write anything.
+4. **Check retirement.** If any cue matches a retired party, including Mixed
+   intake, or an unmarked item's default lane is retired, return `BLOCKED`
+   for the whole item. Ask the owner how to handle it. Do not split, write,
+   redirect to Personal, or file in the archive. A new destination still
+   requires the same safety and leakage checks.
+5. **Split Mixed items.** Produce one slice per lane. Each slice must stand on
    its own. Generalize party-specific facts in the personal slice into
    patterns ("a client's review board") or drop them.
-5. **Route.** Send each slice to the tightest-fit destination in its lane: an
-   existing page, section, or record first. If none fits, propose a new
-   subpage, section, or record and stop for the owner's choice.
-6. **Leakage check.** Before returning, scan the personal slice for every
-   recognition cue in the register. Any hit fails the check; fix the slice or
-   return `BLOCKED`.
-7. **Structured capture.** Return the capture in the output format below.
+6. **Route.** For each slice, select the tightest-fit destination in its own
+   active lane. Prefer an existing page, section, or record. If none fits,
+   propose a new subpage, section, or record and stop for the owner's choice.
+7. **Leakage check.** Before writing or returning a capture, scan the personal
+   slice for every active and retired party's recognition cues. Any hit fails.
+   Block retired matches as in step 4. Otherwise fix the slice or return
+   `BLOCKED`.
+8. **Structured capture.** Return the capture in the output format below.
    Write only when the owner authorized that destination; otherwise return
    `PROPOSED`.
 
@@ -89,6 +97,9 @@ perfection: a minimal, well-placed record beats a polished one in the wrong
 lane.
 
 ## Output
+
+For `REFUSED` or `BLOCKED`, omit destinations and captures. Give only the
+classification, a safe explanation, the status, and the next step.
 
 1. Classification line.
 2. Scope and safety check: safe, needs rewrite, refused (described, not
@@ -104,8 +115,10 @@ lane.
 When an engagement ends, the lane has no job left, but its contents may still
 be the owner's best evidence of their own work. Retire it this way:
 
-1. Stop routing new material to the lane. Remove the party from the active
-   register or mark it retired with the end date.
+1. Stop routing new material to the lane. Mark the party retired with the
+   end date in the private register. Keep its recognition cues and restrictions
+   available for every future intake. If this was the default lane, ask the
+   owner to choose an active replacement.
 2. Archive, do not delete. Move the lane's pages, routing tables, and any
    intake agent under one clearly named archive location, mark each retired
    with the date and reason, and keep them searchable. Disable or archive any
@@ -131,7 +144,7 @@ family's public-context scrub; this skill guards notes, not publications.
 
 ## Validation
 
-Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.0 is
+Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.1 is
 draftable. It is generalized from a private intake agent the author ran for one
 engagement; no live benchmark or unseen holdout has been completed.
 
