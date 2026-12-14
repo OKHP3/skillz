@@ -20,21 +20,21 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 415,
+  "distributionSkillCount": 416,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 55,
   "maturityCounts": {
-    "draftable": 324,
+    "draftable": 325,
     "skeleton": 86,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 7,
-    "not-run": 232,
-    "none": 118,
+    "not-run": 233,
+    "none": 117,
     "analytical": 12,
-    "local-checks": 36,
+    "local-checks": 37,
     "live": 10
   },
   "evidencePolicy": "Evidence status is separate from maturity. Historical or design-only records do not validate a newer package version; validated maturity requires fresh version-matched evaluation and a protected holdout.",
@@ -120,6 +120,7 @@
         "okhp3-role-success-discovery",
         "okhp3-role-to-practice",
         "okhp3-saved-opportunity-triage",
+        "okhp3-shared-application-files",
         "okhp3-snagajob-job-board",
         "okhp3-targeted-resume",
         "okhp3-work-search-evidence",
@@ -605,6 +606,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-13T06:23:31.652Z",
+  "countsGeneratedAt": "2026-12-14T06:07:28.980Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }
