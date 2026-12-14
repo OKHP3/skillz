@@ -11,8 +11,8 @@ belong to the candidate.
 - Accounts persist for years. An account the candidate forgot can hold an old
   résumé, old answers and old parsed history. Check for an existing account
   before creating one, and review the stored profile before reusing it.
-- Creating an account is the candidate's step. So is accepting the privacy
-  notice or terms that come with it.
+- Route account creation to the candidate. Separate the decision to accept
+  a notice from who can operate the control. Check the actor rules below.
 
 ## Sign-in
 
@@ -36,6 +36,25 @@ belong to the candidate.
 Pick the path that leaves the least to correct, and inspect every parsed field
 against the approved record.
 
+## Dynamic fields
+
+1. Bind repeated rows to stable evidence such as employer, role and interval.
+   Capture the intended value and the controlling question. If identity is
+   ambiguous, resolve it before editing. Row numbers and coordinates can move.
+2. After a change settles, find the labelled control again. Compare the
+   selected option or displayed value with the intended meaning on that row.
+   Check dependent controls and adjacent rows after defaults, imports,
+   reordered entries or conditional sections change. A valid option can
+   still be the wrong one.
+3. Read back material values on the saved page or final review, including
+   dates, current-role flags, education, language, optional choices and
+   attachments. Compare row identities and values, not just row counts.
+   Recheck affected fields after corrections. An omitted field remains
+   unverified unless another supported view confirms it.
+4. If a mismatch persists, preserve the last verified step and return the
+   precise field and next check. Hold dependent actions. Never probe a save
+   by submitting or use an unapproved disclosure as a test value.
+
 ## Saved drafts
 
 - A saved draft is not a submission. It can sit for weeks while the
@@ -45,6 +64,15 @@ against the approved record.
   current answer bank before continuing.
 
 ## Uploads
+
+When a default, inherited document or full file library could affect another
+opening, assess shared dependencies before transfer. Use
+`okhp3-shared-application-files` when available. Otherwise identify affected
+drafts, prior submissions and future visibility. Preserve uncertain shared
+files. If Apply can send the default immediately, verify the packet and all
+submission gates before that control. A later profile update cannot establish
+which file a previous submission included.
+
 
 - Upload the reviewed PDF unless the posting asks for another format.
 - Some browser automation shows a placeholder file name after upload. Confirm
@@ -62,9 +90,8 @@ against the approved record.
 - Portal sessions expire, and cloud browsers can reset between steps,
   dropping a page the candidate was about to complete. Save progress at each
   page, note the step reached, and do not assume a page survived a pause.
-- Hand-off steps, such as sign-in, attestation, signature and the final
-  Submit, need the candidate present. Do not stage them for a run with no one
-  there to act.
+- For candidate-only controls, arrange a handoff. Recheck the account,
+  opening and saved answers after control returns.
 - Some sites block automated browsers. When one does, stop and report the
   step; do not route around the block.
 
@@ -83,9 +110,11 @@ decision.
 - A confirmation email can arrive late or land in another mailbox. Its
   absence alone is not proof the submission failed.
 
-## Steps that stay with the candidate
+## Actor rules
 
-Account creation, privacy or terms acceptance, electronic signature,
-attestations such as work authorization or prior employment, voluntary
-self-identification, and the final Submit unless the candidate authorized
-submission for that exact requisition and route.
+Leave account creation, personal attestations, voluntary self-identification
+and applicant-only actions to the candidate. For a notice, signature or
+Submit, verify both explicit authority for that exact action and the portal
+and host rules about who can act. Hand off any personal certification or
+unsupported action. Approval of terms alone never authorizes submission.
+Keep a single submitting actor for the exact requisition and route.

@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 415 distribution skills in 23 active families (catalog audit, 2026-12-12). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 416 distribution skills in 23 active families (catalog audit, 2026-12-14). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
 
 ### Mission: confirmed
@@ -326,6 +326,8 @@ there first, then re-mirror with a dated sync record.
 | `okhp3-career-evidence-canon` | Build or maintain the evidence layer every later career output cites. Load before generating career materials from scratch. |
 | `okhp3-posting-verification` | Confirm one opening is live at the employer's own source, with location, arrangement and hard constraints, before tailoring or applying. |
 | `okhp3-job-description-decoder` | Decode one posting into requirements, role problem, screen forecast, evidence map, flags and a fit call before tailoring or interviewing. |
+| `okhp3-shared-application-files` | Assess how a shared default, inherited letter or full file library can affect other roles before changing any documents. Read-only. |
+| `okhp3-job-application-completion` | Resume an authorized application, verify saved fields and distinguish a draft save from an uncertain submission. |
 | `okhp3-ziprecruiter-job-board` | Work a ZipRecruiter profile, résumé, search or application with the platform's rules (one active résumé, list fields that replace, wide search, 1-Click Apply as submission). |
 | `okhp3-monster-job-board` | Search, keep a profile or résumé, or apply on Monster: account check, visibility, upload format, queries without salary filters, saved searches, apply paths and Quick Apply data. |
 | `okhp3-resume-generator` | Tailor one résumé to a specific opening from the candidate's evidence and output constraints. |
@@ -419,7 +421,6 @@ production-readiness, legal, or behavioral-uplift claims from their presence.
 | `okhp3-skill-discovery` | Find, verify, compare, and route to currently available project-local, installed, runtime, or plugin-provided skills. |
 | `okhp3-token-aware-routing` | Route ideation, consolidation, requirements, execution, and validation across the user's own AI tools so cheap capacity resolves ambiguity before execution. Partial promotion; see its Known gaps. |
 | `okhp3-task-resumption` | Find and restore the exact original interrupted task, preserve completed work, and verify continuation outcomes. Requires supported host capabilities for direct restart. |
-| `okhp3-job-application-completion` | Resume and complete authorized job applications from approved facts and reviewed materials; canonical source is AskJamie FoundRy, distributed under `askjamie/`. |
 | `okhp3-skill-foundry` | Create, hone, evaluate, benchmark, brand, or polish a production-quality Agent Skill using the eight-phase Foundry method, evidence ledger, conditional dissent review, and enforced current-state evidence integrity for material releases. |
 | `okhp3-skill-promotion` | Promote and synchronize a project-local skill into a verified `skills/` publication mirror and a reviewable canonical `skillz` handoff without blind overwrites or autonomous publication. |
 | `okhp3-vite-github-pages` | Deploy or repair a React or Vue Vite SPA on GitHub Pages, especially base path, router, and gh-pages issues. |
@@ -475,7 +476,7 @@ node .agents/skills/okhp3-skill-foundry/scripts/validate-skill-suite.cjs --root 
 (cd mermaid/okhp3-mermaid-theme-builder && node --test tests/*.test.mjs)
 ```
 
-The full-index check discovers the root distribution skills in 22 active families. The project cataloger indexes the project-local support skills separately. Structural validators establish package integrity only, not task-quality uplift or production readiness; preserve their warnings and known test gaps in validation reports rather than treating them as release evidence.
+The full-index check discovers the root distribution skills in 23 active families. The project cataloger indexes the project-local support skills separately. Structural validators establish package integrity only, not task-quality uplift or production readiness; preserve their warnings and known test gaps in validation reports rather than treating them as release evidence.
 
 For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.agents/skills/README.md` and full-index mode for root `README.md` plus family inventories. Do not hand-edit generated sections. The technology refresh script is read-only by default and makes official metadata requests. Use `--discover-only` for a local-only inventory, `--write` for report output, and `--write --update-runtimes` for bounded runtime proposals in a review branch. See `docs/TECHNOLOGY-UPDATE-PLAN.md`.
 
@@ -508,7 +509,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 415 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 416 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.
@@ -516,7 +517,7 @@ Read only when relevant:
 
 When a skill, family, maturity level, or generated catalog changes, re-run the structural and catalog checks, update this index, and record release-relevant changes in `docs/CHANGELOG.md`. Keep this file factual. Label inferences and unresolved owner decisions rather than filling gaps with assumptions.
 
-Updated: 2026-12-12
+Updated: 2026-12-14
 
 ### Author-omitted attribution links
 

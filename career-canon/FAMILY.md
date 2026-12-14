@@ -1,9 +1,9 @@
 ---
 family: career-canon
 display_name: Career Canon
-skill_count: 54
+skill_count: 55
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-12T20:36:38Z
+generated_at: 2026-12-14T06:04:29Z
 ---
 
 # career-canon
@@ -18,8 +18,9 @@ Change those packages there first, then re-mirror and record hashes (see
 [the 2026-12-08 sync record](../docs/career-canon-family-sync-2026-12-08.json); later
 re-mirrors have their own records, most recently
 [the LinkedIn job-search sync](../docs/career-canon-linkedin-sync-2026-12-12.json),
-[the Monster job board sync](../docs/career-canon-monster-sync-2026-12-12.json) and
-[the ZipRecruiter job board sync](../docs/career-canon-ziprecruiter-sync-2026-12-12.json)).
+[the Monster job board sync](../docs/career-canon-monster-sync-2026-12-12.json),
+[the ZipRecruiter job board sync](../docs/career-canon-ziprecruiter-sync-2026-12-12.json),
+and [the portal workflow sync](../docs/career-canon-portal-sync-2026-12-14.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
@@ -43,7 +44,7 @@ here; profile editing mechanics stay in `social-posting/okhp3-linkedin-browser-o
 | 3. Odds | (none yet) | `outcome-modeling/okhp3-outcome-modeling-core`, with `okhp3-outcome-modeling-sales` as the nearest funnel analog |
 | 4. Materials | `okhp3-role-master-resumes`, `okhp3-targeted-resume`, `okhp3-resume-generator`, `okhp3-career-addendum`, `okhp3-career-profile-alignment`, `okhp3-linkedin-candidate-profile`, `okhp3-career-portfolio-curation`, `okhp3-professional-headshot`, `okhp3-caricature-brief`, `resume-representative` | `murderbird/okhp3-murderbird-argument-audit` to red-team the narrative; `social-posting/okhp3-linkedin-voice` for profile copy |
 | 5. Quality | `okhp3-resume-quality-gate`, `okhp3-resume-corpus-perfection`, `okhp3-resume-screen-simulation` | `universal/okhp3-equilibrium-review` for an independent second read |
-| 6. Apply and network | `okhp3-application-action-gates`, `okhp3-linkedin-application-route`, `okhp3-job-application-completion`, `okhp3-application-submission-proof`, `okhp3-application-status-reconcile`, `okhp3-application-inventory-audit`, `okhp3-work-search-evidence`, `okhp3-job-search-workspace-intake`, `okhp3-recruiter-legitimacy-check`, `okhp3-agency-representation-gate`, `okhp3-application-answer-bank`, `okhp3-network-referral-tracker`, `referral-follow-up`, `concept-first-outreach`, `okhp3-indeed-job-board` | `social-posting/okhp3-linkedin-message` and `okhp3-linkedin-dm-reconcile`; `knowledge-operations/okhp3-activity-reconciliation` |
+| 6. Apply and network | `okhp3-application-action-gates`, `okhp3-shared-application-files`, `okhp3-linkedin-application-route`, `okhp3-job-application-completion`, `okhp3-application-submission-proof`, `okhp3-application-status-reconcile`, `okhp3-application-inventory-audit`, `okhp3-work-search-evidence`, `okhp3-job-search-workspace-intake`, `okhp3-recruiter-legitimacy-check`, `okhp3-agency-representation-gate`, `okhp3-application-answer-bank`, `okhp3-network-referral-tracker`, `referral-follow-up`, `concept-first-outreach`, `okhp3-indeed-job-board` | `social-posting/okhp3-linkedin-message` and `okhp3-linkedin-dm-reconcile`; `knowledge-operations/okhp3-activity-reconciliation` |
 | 7. Interview | `okhp3-job-screening-handoff`, `okhp3-interview-intelligence`, `okhp3-interview-evidence-map`, `okhp3-interview-questions`, `okhp3-interview-cue-cards`, `okhp3-role-to-practice`, `okhp3-interview-follow-up-draft` | `copilot/okhp3-cowork-meeting-closeout` for debrief notes |
 | 8. Decide and sustain | `okhp3-offer-decision`, `okhp3-career-ai-resilience`, `okhp3-coaching-engagement` | `copilot/okhp3-cowork-decision-record` |
 
@@ -77,19 +78,19 @@ this repository.
 Evidence-grounded career work: canon, résumés, quality gates, applications and interviews.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (54)
+## Skills (55)
 
 <!-- FAMILY_INVENTORY_START -->
-*54 skills &nbsp;·&nbsp; inventory last updated: **December 12, 2026 at 20:36 UTC***
+*55 skills &nbsp;·&nbsp; inventory last updated: **December 14, 2026 at 06:04 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [concept-first-outreach](concept-first-outreach/SKILL.md) | >- | 1.0.0 |
 | [okhp3-agency-representation-gate](okhp3-agency-representation-gate/SKILL.md) | Decide whether a staffing agency, contract firm or third-party recruiter may represent a candidat... | 0.1.0 |
-| [okhp3-application-action-gates](okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.0.0 |
-| [okhp3-application-answer-bank](okhp3-application-answer-bank/SKILL.md) | Keep a private bank of the candidate's own answers to recurring application and profile questions... | 0.1.0 |
+| [okhp3-application-action-gates](okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.1.0 |
+| [okhp3-application-answer-bank](okhp3-application-answer-bank/SKILL.md) | Keep a private bank of the candidate's own answers to recurring application and profile questions... | 0.2.0 |
 | [okhp3-application-inventory-audit](okhp3-application-inventory-audit/SKILL.md) | Audit a candidate's submitted applications across an employer or defined group. Use for “anything... | 1.0.0 |
-| [okhp3-application-status-reconcile](okhp3-application-status-reconcile/SKILL.md) | Reconcile job application status across candidate portals, recruiter email, job trackers, and app... | 1.6.0 |
+| [okhp3-application-status-reconcile](okhp3-application-status-reconcile/SKILL.md) | Reconcile job application status across candidate portals, recruiter email, job trackers, and app... | 1.7.0 |
 | [okhp3-application-submission-proof](okhp3-application-submission-proof/SKILL.md) | Verify the final selected résumé and exact requisition for a specific job application attempt. Us... | 1.1.0 |
 | [okhp3-career-addendum](okhp3-career-addendum/SKILL.md) | Write a role-specific career addendum: a one-page, cover-letter-style document that expands what ... | 1.0.0 |
 | [okhp3-career-ai-resilience](okhp3-career-ai-resilience/SKILL.md) | Evaluate career resilience and earning-capacity scenarios under AI-driven task change. Use when c... | 0.2.0 |
@@ -108,7 +109,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-interview-follow-up-draft](okhp3-interview-follow-up-draft/SKILL.md) | Draft a candidate's interview thank-you or next-step follow-up and, when asked, save it as an uns... | 1.0.0 |
 | [okhp3-interview-intelligence](okhp3-interview-intelligence/SKILL.md) | Prepare an evidence-grounded interview briefing from recruiter guidance, a job posting, candidate... | 0.1.0 |
 | [okhp3-interview-questions](okhp3-interview-questions/SKILL.md) | Draft candid interview questions that test role fit without loading the premise. Use to reframe a... | 1.0.0 |
-| [okhp3-job-application-completion](okhp3-job-application-completion/SKILL.md) | Complete or resume job applications from approved career evidence, tailored materials and saved p... | 0.3.0 |
+| [okhp3-job-application-completion](okhp3-job-application-completion/SKILL.md) | Complete or resume job applications from approved career evidence, tailored materials and saved p... | 0.4.0 |
 | [okhp3-job-description-decoder](okhp3-job-description-decoder/SKILL.md) | Reverse-engineer one job posting into a reusable decode file: exact title and level, must-have ve... | 0.1.0 |
 | [okhp3-job-screening-handoff](okhp3-job-screening-handoff/SKILL.md) | Triage job screening invitations and reminders into a candidate-owned handoff. Use for recruiter ... | 1.1.0 |
 | [okhp3-job-search-workspace-intake](okhp3-job-search-workspace-intake/SKILL.md) | Map an existing job search workspace during setup, recovery, or handoff. Identify the application... | 1.0.0 |
@@ -130,7 +131,8 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-role-master-resumes](okhp3-role-master-resumes/SKILL.md) | Create reusable role-family master resumes from an existing career evidence library. Use for seve... | 0.3.1 |
 | [okhp3-role-success-discovery](okhp3-role-success-discovery/SKILL.md) | Prepare hiring-manager questions about role expectations, authority, AI tools, compute, budgets, ... | 1.0.0 |
 | [okhp3-role-to-practice](okhp3-role-to-practice/SKILL.md) | >- | 1.0.0 |
-| [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.1.0 |
+| [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.2.0 |
+| [okhp3-shared-application-files](okhp3-shared-application-files/SKILL.md) | Assess how a shared résumé, profile default, copied cover letter or full attachment library affec... | 0.1.0 |
 | [okhp3-snagajob-job-board](okhp3-snagajob-job-board/SKILL.md) | Run a candidate's job search on Snagajob, an hourly-first US job board: profile setup, résumé fit... | 0.1.0 |
 | [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.2.1 |
 | [okhp3-work-search-evidence](okhp3-work-search-evidence/SKILL.md) | Build an evidence-backed work-search activity log from actual dated actions. Use for unemployment... | 1.0.0 |
