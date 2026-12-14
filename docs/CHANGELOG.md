@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 Client firewall retirement checks
+
+- Update `okhp3-client-firewall` to 0.1.1. A retired party's aliases and restrictions remain in the private register. Restricted items are refused. Other retired matches and retired default destinations require owner review before any write.
+- Add four synthetic development cases covering an alias alone, a party-specific restriction, a mixed note, and a retired default lane. The eleven cases are design examples. Live behavior and unseen holdouts remain untested.
+
 ## 2026-12-13: LinkedIn group run lessons
 
 - Fold lessons from a 20-group posting run into five Social Posting packages; inventory unchanged (415 distribution skills in 23 families).

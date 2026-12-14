@@ -183,7 +183,7 @@ community-originated packages and may evolve independently.
 | `okhp3-activity-reconciliation` | Reconcile existing follow-ups or refresh an activity log using bounded source evidence, exact event identities, and authorized readback. |
 | `okhp3-artifact-validation` | Validate a named project change, draft, research packet, skill, promotion package, or handoff before reliance or handoff. |
 | `okhp3-capture-intake` | Preserve one raw idea, file, link, transcript, or request before interpretation or triage. |
-| `okhp3-client-firewall` | Gate an intake item that may belong to an employer, client, or partner: classify by party, refuse restricted content, split mixed items, route each slice, and retire a party lane by archive when an engagement ends. |
+| `okhp3-client-firewall` | Classify intake by party, refuse restricted content, and split and route safe material. Archive retired lanes while retaining their cues and restrictions. Hold new matches for owner review. |
 | `okhp3-critical-review-mode` | Stress-test one artifact as a skeptical reviewer at a chosen severity level before promotion, publication, or reuse; returns typed defects with exact fixes. |
 | `okhp3-idea-label` | Draft one recoverable idea label in conversation without development or a false persistence claim; compose with capture-intake for requested storage. |
 | `okhp3-evidence-standard` | Classify consequential claims as confirmed, inferred, proposal, or unknown with traceable evidence. |

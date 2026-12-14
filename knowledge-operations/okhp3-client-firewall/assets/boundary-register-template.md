@@ -9,7 +9,10 @@ configuration file. Never commit a filled register to a public repository.
 
 ## Parties
 
-Copy this block for each party.
+Copy this block for each party. When a party retires, keep its dated entry,
+recognition cues and restrictions in this register. Continue checking new
+items against them. Only active lanes can receive new material or serve as
+the default. The archive is for existing records.
 
 ### `<Party display name>`
 
