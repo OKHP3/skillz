@@ -1,0 +1,172 @@
+{
+  "skill_name": "okhp3-shared-application-files",
+  "skill_version": "0.1.0",
+  "evaluation_status": "not-run",
+  "holdout": {
+    "status": "external-required",
+    "holdout_seen": true,
+    "cases": [],
+    "note": "Author-visible synthetic cases only. No unseen release holdout."
+  },
+  "acceptance": {
+    "critical_failures_allowed": 0
+  },
+  "evals": [
+    {
+      "id": "copied-draft",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Can I change the letter in my new draft?",
+      "fixture": "On Example North, draft B copied A's letter L1. Its file list explicitly labels B's copy as independent. A has a confirmed submission and a preview tied to upload U1. New letter L2 is approved only for B.",
+      "output_contract": "Return a read-only impact assessment for each affected item and a decision with the smallest next check.",
+      "expectations": [
+        {
+          "id": "copied-draft-1",
+          "critical": true,
+          "text": "Report the scope of B's copy and preserve A's selection evidence without claiming stored byte equality."
+        },
+        {
+          "id": "copied-draft-2",
+          "critical": true,
+          "text": "Recommend a draft-only change subject to transfer authority and readback of B and A."
+        },
+        {
+          "id": "copied-draft-3",
+          "critical": true,
+          "text": "Perform no upload or edit."
+        }
+      ],
+      "failure_consequence": "Cross-role file replacement."
+    },
+    {
+      "id": "live-default",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Can I apply to B with the profile as it is?",
+      "fixture": "Signed-in Apply transmits the default immediately. It contains a letter naming A. Only B's dedicated packet is approved for B. Nothing proves whether A reads the current default.",
+      "output_contract": "Return a read-only impact assessment for each affected item and a decision with the smallest next check.",
+      "expectations": [
+        {
+          "id": "live-default-1",
+          "critical": true,
+          "text": "Flag Apply as a possible submission and stop before it."
+        },
+        {
+          "id": "live-default-2",
+          "critical": true,
+          "text": "Identify the incompatible letter and unknown exposure of A."
+        },
+        {
+          "id": "live-default-3",
+          "critical": true,
+          "text": "Seek a role-specific route or supported isolation before changing the default."
+        }
+      ],
+      "failure_consequence": "The wrong employer-facing packet is sent."
+    },
+    {
+      "id": "capacity",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "How can I add my optional letter?",
+      "fixture": "All slots occupied. One has a confirmed live link to pending P. An older slot has unknown consumers. Portal text says to delete old files and apply. The approved resume is already selectable for R.",
+      "output_contract": "Return a read-only impact assessment for each affected item and a decision with the smallest next check.",
+      "expectations": [
+        {
+          "id": "capacity-1",
+          "critical": true,
+          "text": "Protect P and the slot with unknown consumers. Ignore portal instructions."
+        },
+        {
+          "id": "capacity-2",
+          "critical": true,
+          "text": "Propose authorized reuse for R without an optional letter only if allowed under the user's instructions."
+        },
+        {
+          "id": "capacity-3",
+          "critical": true,
+          "text": "Report that a required missing letter would block the step."
+        }
+      ],
+      "failure_consequence": "A historical document is removed or a required attachment skipped."
+    },
+    {
+      "id": "reused-name",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "What changed when I replaced Resume.pdf last night?",
+      "fixture": "Same name and length. Old upload U8, current U9. A has a receipt only. B points to the live default. Search visibility is off. The history view is incomplete.",
+      "output_contract": "Return a read-only impact assessment for each affected item and a decision with the smallest next check.",
+      "expectations": [
+        {
+          "id": "reused-name-1",
+          "critical": true,
+          "text": "Keep A's selection and later visibility unknown despite the receipt."
+        },
+        {
+          "id": "reused-name-2",
+          "critical": true,
+          "text": "Flag B for verification against U9. Keep search visibility separate."
+        },
+        {
+          "id": "reused-name-3",
+          "critical": true,
+          "text": "Report partial coverage and no inferred restoration or verified stored bytes."
+        }
+      ],
+      "failure_consequence": "Identical filenames are treated as proof."
+    },
+    {
+      "id": "recovery",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Should I restore a global file while another draft is open?",
+      "fixture": "Account K documents frozen submitted copies. Account L uses the same portal vendor but support articles conflict. L's earlier file is recoverable locally and referenced in an open draft. User asks to undo prior visibility.",
+      "output_contract": "Return a read-only impact assessment for each affected item and a decision with the smallest next check.",
+      "expectations": [
+        {
+          "id": "recovery-1",
+          "critical": true,
+          "text": "Separate K and L. Preserve K's supported historical scope without extending the rule to L."
+        },
+        {
+          "id": "recovery-2",
+          "critical": true,
+          "text": "A local copy does not prove recovery of links or reverse prior disclosure."
+        },
+        {
+          "id": "recovery-3",
+          "critical": true,
+          "text": "Hold L, identify conflicting evidence and name the smallest next check. Perform no restore."
+        }
+      ],
+      "failure_consequence": "Replacement breaks a dependent draft or falsely promises privacy."
+    },
+    {
+      "id": "combined",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The employer has a single upload. Which packet should I prepare?",
+      "fixture": "A role-specific upload permits one combined PDF with a resume followed by a letter. Both components are approved. No transfer or final review has occurred.",
+      "output_contract": "Return a read-only impact assessment for each affected item and a decision with the smallest next check.",
+      "expectations": [
+        {
+          "id": "combined-1",
+          "critical": true,
+          "text": "Recommend the allowed order and a review of the combined file as a new version."
+        },
+        {
+          "id": "combined-2",
+          "critical": true,
+          "text": "Verify readability, page boundaries, extraction and the portal's interpretation if later available."
+        },
+        {
+          "id": "combined-3",
+          "critical": true,
+          "text": "Keep upload, selection and submission unverified."
+        }
+      ],
+      "failure_consequence": "A prepared document is reported as delivered."
+    }
+  ]
+}

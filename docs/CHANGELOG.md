@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 Career Canon application workflows
+
+- Mirror [six packages](career-canon-portal-sync-2026-12-14.json) from Resume Representative. Career Canon now contains 55 skills, with 416 distribution skills in 23 families.
+- Extend action gates 1.1.0, answer bank 0.2.0 and completion 0.4.0 with scoped decisions, event-specific dates and verification of dynamic fields after saving.
+- Extend status reconciliation 1.7.0 and saved opportunity triage 1.2.0 with structured checkpoints, separate listing and role counts, and an optional local JSON queue checker.
+- Add shared application files 0.1.0 for read-only assessment of shared defaults, exposure and file capacity. Development cases and local validation do not establish live portal behavior or performance.
+
 ## 2026-12-13 Client firewall retirement checks
 
 - Update `okhp3-client-firewall` to 0.1.1. A retired party's aliases and restrictions remain in the private register. Restricted items are refused. Other retired matches and retired default destinations require owner review before any write.

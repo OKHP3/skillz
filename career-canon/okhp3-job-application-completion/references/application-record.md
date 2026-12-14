@@ -12,6 +12,9 @@ Sources: approved career evidence, version and provenance
 Exclusions: permitted audience and content restrictions
 Materials: file locator, hash/version, factual check, rendered inspection, review state
 Portal: current access, exact route, parsed-work-history validation
+Checkpoint: last verified step and time | pending save | return condition
+Field checks: row key | field | private source reference | immediate result |
+              persisted result | affected controls to recheck
 Missing material answers and required agreement decisions:
 
 Application state:

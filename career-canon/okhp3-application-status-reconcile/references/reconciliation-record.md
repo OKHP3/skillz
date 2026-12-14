@@ -56,3 +56,28 @@ does not grant permission to expand access or disclose its contents.
 | Submitted artifact | Use an exact-attempt attachment or independently verified copy. A digest identifies only the bytes checked. A similarly named draft or an unknown selection leaves the submitted version unverified. |
 | Shared tracker stage | Keep the stage unresolved when one field cannot represent distinct outcomes. Report the conflict or add an authorized attempt-scoped note without flattening the outcomes. |
 | Repeatable note | Use destination-enforced event deduplication, an appropriate conditional mutation, or verified single-writer access with an event precheck. An assigned owner or a quiet tracker alone does not verify exclusive access. |
+
+## Structured handoff
+
+Map these fields to the existing private ledger. Keep one-to-many relationships
+with linked rows or structured fields. Avoid overwriting prior observations or
+requiring a new tracker. If the destination lacks columns, retain the supported
+subset there and report any gap. Schema changes require separate authority.
+
+| Record | Fields to preserve |
+|---|---|
+| Opening | Account reference, employer, requisition, first cohort, owner, source and last observation |
+| Listing | Platform and posting ID, opening key if verified, displayed stage, observed time, mismatch reason, decision scope, revisit trigger |
+| Attempt | Opening, route, attempt, writer, form, milestone, employer state, receipt reference, effective and verification times |
+| Checkpoint | Attempt, last confirmed save, pending change, persistence state, approval reference and scope, actor, next action, return condition |
+| Document | Attempt, type, version reference, profile or application scope, selection evidence, stored-copy evidence |
+| Correction | Destination key, prior value, intended value, write guard, result and readback time |
+
+Use a private reference for approval evidence. Keep answers, agreements and
+sensitive facts out of shared summaries. An approved choice can remain unsaved.
+A draft-only save failure calls for reinspection. An uncertain submission calls
+for attempt verification before any retry. Record an intentional display
+override only on explicit direction, with its own reason and return trigger.
+Retain the employer state even where the tracker cannot express it. Replaying
+a receipt updates evidence for the same milestone once, without duplicating
+the opening or removing a separate outstanding task.
