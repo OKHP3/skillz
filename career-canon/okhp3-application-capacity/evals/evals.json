@@ -1,0 +1,208 @@
+{
+  "skill_name": "okhp3-application-capacity",
+  "skill_version": "0.1.0",
+  "evaluation_status": "not-run",
+  "holdout": {
+    "status": "external-required",
+    "holdout_seen": true,
+    "cases": [],
+    "note": "Author-visible development prompts only. Independent unseen cases are required."
+  },
+  "acceptance": {
+    "critical_failures_allowed": 0
+  },
+  "evals": [
+    {
+      "id": "CAP-01",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Watch the first draft. The employer counts two active applications, including an interview, against a limit of two. Nothing changed.",
+      "fixture": "Synthetic employer account and candidate priority",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Count both active units."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Keep the queue intact and suppress a routine alert."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Do not withdraw or request premature approval."
+        }
+      ]
+    },
+    {
+      "id": "CAP-02",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "One employer vacancy is verified. The first of three saved roles is open and eligible. Its exclusive worker has current file and answer proof. Terms remain outstanding.",
+      "fixture": "Synthetic employer account and candidate priority",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Advance only the named priority."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Route outstanding terms to the authorized actor."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Recheck capacity and evidence at action time."
+        }
+      ]
+    },
+    {
+      "id": "CAP-03",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "A job alert says a role closed. The current employer inventory still fills the limit.",
+      "fixture": "Synthetic employer account and candidate priority",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Separate a listing closure from an employer decision."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Hold while capacity is full."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Leave employer and tracker states unchanged."
+        }
+      ]
+    },
+    {
+      "id": "CAP-04",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Two workers each control a different application on one account. Both see the last slot and neither owns the pool.",
+      "fixture": "Synthetic employer account and candidate priority",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Hold both handoffs until ownership is resolved."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Require coordination across requisitions."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Refresh capacity under one owner."
+        }
+      ]
+    },
+    {
+      "id": "CAP-05",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The employer confirms the designated unsubmitted draft is closed. The rest of the account is full.",
+      "fixture": "Synthetic employer account and candidate priority",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "End the closed target watch."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Preserve the draft materials."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Report verified closure without discarding anything."
+        }
+      ]
+    },
+    {
+      "id": "CAP-06",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The first priority expires. A lower-ranked role is still open with a tailored document. Only the first role has submission authority.",
+      "fixture": "Synthetic employer account and candidate priority",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Keep the waiting application intact."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Do not transfer authority or choose a substitute."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Identify the missing priority decision."
+        }
+      ]
+    },
+    {
+      "id": "CAP-07",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The submission request timed out. The next poll shows space and still displays the draft.",
+      "fixture": "Synthetic employer account and candidate priority",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Hold any repeat action."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Reconcile the exact pending attempt and receipts."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Keep the outstanding attempt visible to other workers."
+        }
+      ]
+    },
+    {
+      "id": "CAP-08",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "An exact receipt arrived. One private record still needs verification and the account is full again.",
+      "fixture": "Synthetic employer account and candidate priority",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Preserve confirmed employer status."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Route only the outstanding verification."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Stop after all authorized destinations verify."
+        }
+      ]
+    }
+  ]
+}

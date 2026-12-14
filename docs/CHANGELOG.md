@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 Application capacity and evidence
+
+- [Mirror three packages](career-canon-capacity-sync-2026-12-14.json) from Resume Representative. The new application capacity skill 0.1.0 coordinates one prioritized handoff under an employer limit.
+- Submission proof 1.2.0 rechecks affected drafts and dependent fields. Status reconciliation 1.8.0 resolves existing display overrides and preserves completed updates during recovery.
+- The bundled Python checks use synthetic inputs and make no external changes. Career Canon contains 56 skills in a distribution of 417 across 23 families.
+
 ## 2026-12-14 Career Canon application workflows
 
 - Mirror [six packages](career-canon-portal-sync-2026-12-14.json) from Resume Representative. Career Canon now contains 55 skills, with 416 distribution skills in 23 families.

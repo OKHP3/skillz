@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-14",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "codex/application-capacity-p0",
+  "canonical_commit": "974083f4030859b32b07970b77139336b0fdb10a",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "2d3aa474a50a2a79cbb99a813fa2dc4db14d03eb",
+  "source_review": "https://github.com/OKHP3/askjamie-foundry/pull/262",
+  "evidence_limit": "Tree identity and synthetic offline decision tests only. No native host, model quality, deployment or live application claims.",
+  "packages": {
+    "okhp3-application-capacity": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-application-capacity",
+      "mirror_path": "career-canon/okhp3-application-capacity",
+      "tree": "fa3e8725461764e7b18cdec234dd9cf6fc0d2423",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "2359b2d03597b387c5c09bbd6fc8b55156d41582afcbe41562ac8bf46a3a92bb",
+        "evals/evals.json": "a4ef94b02b503d21053a72d5dac8219c59a2dcad50a4865850f6c69daf29beaa",
+        "evals/test_capacity.py": "7b41dfb1f9ca7d3b90e3b7f7f3cea5ecdfb5d9e439462e55ad7baee9061ee515",
+        "references/checkpoint.md": "4b32e908264777e0f564b59971021dbaf271ba27635ee9c3a2acf78c16b161e9",
+        "scripts/capacity.py": "bfbfd907f27b31ba302ae6795319315874c2e68f3356367720ae2555ec7bc978"
+      }
+    },
+    "okhp3-application-submission-proof": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-application-submission-proof",
+      "mirror_path": "career-canon/okhp3-application-submission-proof",
+      "tree": "c5c0ce39223c91a72b0ab0761506c85f5f8410e9",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "ef0ed761c6cc5201eba75253a39d64b566346cb278041240aab0e810b89e91ff",
+        "evals/cases.json": "e6c3e0067ef7358730dcb375b6ca01c5341c07781306ea455e5f00250ec47644",
+        "evals/review.json": "5942bb49a54fa45e7bcff67b7280a187e964fce410bb775af204cfaa21547903",
+        "evals/review.md": "3aab66a7e84f6d41885e274da488b282e75a0476f06aa6860e55cbd67a9d4059",
+        "evals/test_attachment_check.py": "df257ad948cd11a1c69c3056773640c05b57220ce4fcde9f99e97fd59ef30cc4",
+        "references/submission-record.md": "fbd2319937cc6d077bb9ec5e0e9bb6a4312eb0b867b0faf84f322526a9d11c2d",
+        "scripts/attachment_check.py": "6acf949f06ffd01e60a1ca510c326814c6ae10d217d343e6cffb4a2c54f3cf9a"
+      }
+    },
+    "okhp3-application-status-reconcile": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-application-status-reconcile",
+      "mirror_path": "career-canon/okhp3-application-status-reconcile",
+      "tree": "ba0f841fac598164a060b803da1a70c232a893e7",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "5f50034d32b91581c46423b8d004bceb0d1430c8b756f29ddb21473c2efb7b19",
+        "evals/attempt-detail-cases.json": "f6229f0f6913a14fc008386b2ffff916b534bba1395f2d78b94126fbc720f971",
+        "evals/cases.json": "9afd4c5353f7c20ddeac5c86dcadf8756a33574ac56b12ccd36e772a24571b63",
+        "evals/checkpoint-cases.json": "d662d89beb7231c1857deafc4bdb09376078cd468cb66659c4f18f871d979b45",
+        "evals/destination-verification-cases.json": "de22adc9ab5c3ac93b593d11bc6152fa0b119bcf3348bf764cc33e7c5c418564",
+        "evals/portfolio-cases.json": "7c7b9395204a0ef8f5378ab2a9b864ca7302ac99eb120b860980977a9abf1190",
+        "evals/review-1.1.0.json": "b37a043ee71f2bfffb2d5b708d05536514d8fcd1cb8fd2011850de31e530028e",
+        "evals/review-1.2.0.json": "54b8e521b5056dba513ce9ce5d6e802d6bcc3f19241d9fb60ed5195861a58b2a",
+        "evals/review-1.3.1.md": "91546adf6b3180bfb9de2441ee299e0579617fdcbfadde165973602f719f6ff8",
+        "evals/review-1.4.0-staffing-agency.json": "4bc3b096ab559ce284c3ed86827fe954b5cb189ba00bc3f3621c0e200ea193dc",
+        "evals/review-1.4.0-staged-forms-history.json": "347b2d0f747388860c74e86a5354fa12783cd213b2a61c22d5a9004348794d79",
+        "evals/review-1.4.0.json": "f6624a4eb6efa68fed938460bc8aeab7490a7493fbf90acdc77cf0b6e044ab47",
+        "evals/review-1.5.0-integration.json": "ccd3955da2820eddbb0040dc244050adf14588d58802f2d8045e6c5b26bb02a4",
+        "evals/review-1.5.1-integration.json": "af32c9f14db70468e9a32df3bc685fafbacb52af1e367a85e1e9f318552020c7",
+        "evals/review-1.5.2-integration.json": "43fdf9b2d07e1b8a27442deab1a77ce4b2b8f17bfa4e1faf60cd4422ff8a971f",
+        "evals/review.md": "8a7052dc904b64e34797ac816100f64d2d90b2e557714fe53735201383abcebc",
+        "evals/test_tracker_exception.py": "f82e3c04601a329383dde262b11e29d651d3871552f0b8663d0a6442fdf44452",
+        "references/reconciliation-record.md": "a4d94ac9b3b41ab4f4b097658205c3fd0fc6ff25ac1ecc21f6fd9e902cbefaeb",
+        "references/tracker-exceptions.md": "6c03e2e05dd6d9a3983404ba71e9c6cf4c8c32505f2760d41737cd2148ac8bdb",
+        "scripts/tracker_exception.py": "e9564d87d592cbb1127a6db058470db9608c44e2b314d507de48e5915d1634b6"
+      }
+    }
+  }
+}

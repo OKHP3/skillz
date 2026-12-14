@@ -4,11 +4,11 @@ description: >
   Reconcile job application status across candidate portals, recruiter email,
   job trackers, and application records. Use to verify a staffing-agency handoff
   to an end client, a receipt, an interview, a rejection, a stale tracker stage,
-  or owner closeout. Verify authorized corrections. Excludes applying and outreach.
+  an intentional display override, or owner closeout. Verify authorized corrections. Excludes applying and outreach.
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.7.0
+  version: 1.8.0
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -46,6 +46,10 @@ Review candidate-side application evidence and apply authorized record correctio
 
 For a queue or interrupted application, use the [structured handoff](references/reconciliation-record.md#structured-handoff).
 Keep display overrides, last verified saves and employer milestones distinct.
+When a local label intentionally precedes the employer milestone, apply
+[tracker exceptions](references/tracker-exceptions.md). Resolve the current
+warning even when the stage already matches. Verify each destination
+independently and resume only outstanding work.
 Return matched results to saved-opportunity triage for outstanding-work counts.
 [Checkpoint cases](evals/checkpoint-cases.json) cover exceptions and timeouts.
 
