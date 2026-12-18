@@ -37,8 +37,12 @@ Identity-agnostic. Placeholders only.
   schedule it for the same time, confirm it is in the list, then delete the old
   copy with **...**, **Delete post**.
 - **Change who can see it:** **Edit post**, open the visibility control. If
-  the post has an image or document, LinkedIn asks to remove it first; remove
-  it, pick the audience, add the same file back, check the text, and save.
+  the post has an image or video, LinkedIn asks to remove it first; remove it,
+  pick the audience, add the same file back, check the text, and save. If the
+  post has a document, don't remove it: a scheduled post can't take a
+  document back. Recreate the post with the new audience and the document
+  instead (see **Add a document**), then delete the old copy only after you
+  approve that separately.
 - **Swap two posts:** modify each schedule in turn, then confirm both entries
   in the list.
 

@@ -60,9 +60,12 @@ record the result. A missing label is a stop, not a guess.
   "Add collaborators" is disabled. Signs of Anyone: a plain avatar and an
   enabled "Add collaborators". Use these only as hints; the menu is the proof.
 - On a scheduled post that has media, opening the menu asks to remove the
-  media first. Cancel if you are only checking. To change the audience,
-  remove the media, set the audience, confirm it, re-attach the same files
-  and alt text, read the text back, then save.
+  media first. Cancel if you are only checking. To change the audience of a
+  post with images or video, remove the media, set the audience, confirm it,
+  re-attach the same files and alt text, read the text back, then save. Never
+  remove a document this way: a scheduled post cannot take it back. Recreate
+  the post with the new audience and the document, verify it, then delete the
+  old copy only with separate approval.
 - In the scheduled list, a globe icon marks Anyone and a people icon marks a
   group.
 
