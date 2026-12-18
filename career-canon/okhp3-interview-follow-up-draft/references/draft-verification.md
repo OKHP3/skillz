@@ -13,6 +13,12 @@ connector methods vary by host.
 | Persisted draft | Reopen by draft ID or an unambiguous Drafts entry. Verify the unsent flag or folder, exact headers and body. Use the persisted parent ID when the host exposes it. A conflicting ID fails verification even if the quote matches. When the host omits that ID, require a recorded reply action on the exact message plus a matching distinctive quote or reply header in the reopened draft. | Generic conversation association or an autosave label is insufficient. If exact linkage or persistence remains unverified, report the attempt as unverified. |
 | Concurrency and recovery | Search for an existing draft first. Use create-if-absent, an idempotency key that the host enforces across writers for the same logical draft, a conditional edit of the exact draft, or a verified single-writer route as applicable. After a timeout, look up the original attempt before retrying. | A pre-read plus readback does not guard the write. Return text only when a guard is unavailable. If a write already occurred and its outcome is unclear, report it as unverified and avoid creating a duplicate. |
 
+For a revision, check the new passages and the destinations of any added
+links against the persisted body. If the composer shows a saved revision but
+readback returns earlier text, report the change as unverified. Reconcile
+the same draft and check for intervening edits before any guarded recovery.
+Never create a second copy to resolve a stale read.
+
 In Outlook, a sent thank-you may already have the intended To/Cc fields.
 If the reply path passes the first-write and concurrency checks, invoke it on
 that exact message and verify the composer before entering the follow-up. Use
