@@ -51,6 +51,22 @@ Observed 2026-12. Mechanics for an approved group post belong to
 - Outcome: a toast reads "Post successful" when the post is live, or "submitted
   to the group admin for approval" when the group moderates posts.
 
+## Post composer audience
+
+Observed 2026-12 in the feed composer.
+
+- The visibility control under the author name opens "Who can see your
+  post?" with Anyone, Connections only, and Group. The composer remembers the
+  last group posted to, and the button label can still read "Post to Anyone".
+  The selected radio option in the open menu is the only reliable readout.
+- Hints only: with a group selected the avatar shows a small group badge and
+  "Add collaborators" is disabled; with Anyone the avatar is plain and the
+  control is enabled.
+- Close the menu by selecting the intended option again. Escape can close the
+  whole composer.
+- Scheduled list entries show a globe icon for Anyone and a people icon for a
+  group. A past-due entry with a people icon may be waiting on the group admin.
+
 ## Mentions
 
 Type the at-sign and name, wait about three seconds, screenshot the dropdown,

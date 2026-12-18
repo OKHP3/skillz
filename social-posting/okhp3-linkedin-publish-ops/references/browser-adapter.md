@@ -35,7 +35,8 @@ record the result. A missing label is a stop, not a guess.
    (or use the DOM to select its contents), delete, type, then read the value
    back. Never rely on a fixed number of Backspace presses.
 4. **Read back before confirming.** Compare editor `innerText` with the bundle
-   text and the dialog's "posting at" text with the bundle schedule.
+   text, the dialog's "posting at" text with the bundle schedule, and the
+   visibility menu's selected option with the bundle audience.
 5. **Verify after acting** from the DOM: the scheduled list, the post body, or
    the rendered comment's full text (expand "more" or read the node's text).
 
@@ -47,6 +48,35 @@ record the result. A missing label is a stop, not a guess.
   through the DOM, press Backspace, then type. Read back the result.
 - Typing a hashtag or `@` opens a suggestion list. Finish the token with a
   space and check the read-back so a suggestion did not replace it.
+
+## Audience (who can see the post)
+
+- The visibility control sits under the author name. Its label can be wrong:
+  observed 2026-12, it read "Post to Anyone" while the menu had the last-used
+  group selected. Open the menu and read the selected radio option. Close the
+  menu by selecting the intended option again, not with Escape, which can
+  close the composer.
+- Signs a group is selected: the avatar carries a small group badge and
+  "Add collaborators" is disabled. Signs of Anyone: a plain avatar and an
+  enabled "Add collaborators". Use these only as hints; the menu is the proof.
+- On a scheduled post that has media, opening the menu asks to remove the
+  media first. Cancel if you are only checking. To change the audience,
+  remove the media, set the audience, confirm it, re-attach the same files
+  and alt text, read the text back, then save.
+- In the scheduled list, a globe icon marks Anyone and a people icon marks a
+  group.
+
+## Feed post with an image
+
+- Attach the image first, then type. The page creates its file input only
+  when **Media** is activated, which normally opens the operating system's
+  picker. A page script that intercepts the file input's click, keeps the
+  input in the page, and skips the picker lets a browser tool's file-upload
+  action target it. If the browser tool has no upload action (some embedded
+  browser panes do not), use a browser tool that has one or hand the step to
+  the user.
+- Add alt text in the image editor (the "Alternative text" control) before
+  selecting **Next**.
 
 ## Document attach
 
@@ -77,11 +107,16 @@ record the result. A missing label is a stop, not a guess.
 
 ## Scheduling
 
-- Clock icon, then the date and time fields. Use the field's own format (it
+- Confirm the audience first (see Audience). Then the clock icon and the date
+  and time fields. Use the field's own format (it
   can be locale-dependent; en-US showed `mm/dd/yyyy` and `h:mm AM`). Close any
   open time list by moving focus, then read the "posting at" line.
 - Scheduled list: composer, clock icon, the "Scheduled" tab. Each entry's
   "..." menu offers Post now, Modify schedule, Edit post, and Delete post.
+  Each entry also shows an **Edit post** link.
+- Right after scheduling, the list can still show the old count. Reload the
+  page and reopen the list before deciding an entry is missing. Never
+  reschedule to "fix" a missing entry until the reloaded list proves it.
 
 ## First comment
 
