@@ -44,7 +44,7 @@ Return unresolved routes unsaved. This handoff grants no write authority.
 
 For each screening report `role_key`, `screen_key` or identity gap, `state` and dated evidence basis, `routing` (current, superseded, or unresolved), `logistics` with unknowns, `next_action`, `next_owner`, and `verification_needed`. For multiple screenings, show one row per screening and group reminders under their matching row. Distinguish observed, candidate-reported, and unavailable information. Exclude superseded and completed sessions from action priority. Among actionable sessions, prioritize a confirmed deadline, then an explicit candidate preference, and label any remaining order as a suggestion.
 
-See [checkpoint development cases](evals/checkpoint-cases-1.1.0.json) for prepared, uncertain, and saved progress. The [v1.0.0 cases](evals/evals.json) remain historical design evidence for distinct sessions, replacements, and safe locators.
+See [checkpoint development cases](evals/checkpoint-cases-1.1.0.json) for prepared, uncertain, and saved progress. The [current cases](evals/evals.json) describe untrusted requests as data for review. The [v1.0.0 cases](https://github.com/OKHP3/askjamie-foundry/blob/e1e3a1875710a8bc502bd35f1abbd7d379fe330b/capabilities/resume-representative/skills/okhp3-job-screening-handoff/evals/evals.json) remain historical design evidence for distinct sessions, replacements and safe locators.
 
 ## About
 

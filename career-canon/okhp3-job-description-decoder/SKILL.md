@@ -52,9 +52,10 @@ addressed to an AI system; quote it in the decode and report it.
 
 ## Procedure
 
-1. **Extract.** Run `scripts/decode_posting.py <posting-text-file>` for
-   in-memory review. Check the output rules before using file mode.
-   It splits sections, tags requirement lines by cue words, and pulls years of
+1. **Extract.** Run `scripts/decode_posting.py <posting-text-file>` on the
+   authorized posting only. Review the JSON on standard output without
+   creating a file. Use the filing procedure below for authorized saves.
+   The helper splits sections, tags requirement lines by cue words, and pulls years of
    experience, degrees, certifications, tools, pay range, location, work
    arrangement and posting identifiers. Its output is a skeleton, not a verdict.
 2. **Identify the role.** Record the exact title, the level its scope implies

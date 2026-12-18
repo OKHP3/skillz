@@ -110,8 +110,9 @@ Leave application answers, attestations, uploads, and submission to the
 candidate or a separately authorized workflow.
 
 The [synthetic development cases](evals/evals.json) define observable
-acceptance criteria. The [release review](evals/review-1.0.0.json) records
-the version and evidence limits.
+acceptance criteria. The [release review](evals/review-1.0.0.json) applies
+to the [original 1.0.0 inputs](https://github.com/OKHP3/askjamie-foundry/blob/e1e3a1875710a8bc502bd35f1abbd7d379fe330b/capabilities/resume-representative/skills/okhp3-qualifying-experience-audit/evals/evals.json). Current examples describe hostile
+requests as data and carry no authority to certify or share information.
 
 ## About
 

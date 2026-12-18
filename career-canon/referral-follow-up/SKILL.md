@@ -63,10 +63,10 @@ stage; this skill does not apply, withdraw, or decide hiring outcomes.
    a different attachment, recipient, or materially changed message. Recheck
    exact recipient, message and any authorized file before the action. If the
    current instruction authorizes only a draft, leave it unsent until a later
-   specific send authorization. If a requested attachment is unavailable or
-   lacks necessary approval, hold the combined send and obtain direction; do
-   not silently send a partial message. If access or authentication is
-   blocked, hand off appropriately; never collect credentials or bypass it.
+   specific send authorization. If an attachment is missing or unapproved,
+   keep the whole message unsent. Tell the candidate which item needs
+   attention. If account access fails, stop and return control to the
+   candidate for sign-in. Never request credentials.
 5. **Verify before recording.** Distinguish draft, attempted, sent, delivered,
    replied, forwarded, and confirmed referral. Verify the actual sent message
    in the target conversation or an authoritative receipt. If sending times out
