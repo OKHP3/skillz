@@ -6,7 +6,7 @@ counts repetition across sections, and extracts years, degrees, certifications,
 tools, pay, location, work arrangement and posting identifiers. The agent
 completes classification and judgment; see references/decode-schema.md.
 
-Usage: decode_posting.py posting.txt [--out decode.json] [--url URL] [--employer NAME]
+Usage: decode_posting.py posting.txt [--role-dir ROLE --out decode.json] [--url URL] [--employer NAME]
 """
 import argparse
 import datetime as dt
@@ -157,13 +157,34 @@ def decode(text, url="", employer=""):
     }
 
 
+def save_skeleton(role, name, data):
+    """Write only under an externally verified, exclusively controlled role."""
+    if not re.fullmatch(r"[\w-][\w. -]*\.json", name, re.IGNORECASE):
+        raise ValueError("Use a plain JSON filename without a path.")
+    role = role.resolve(strict=True)
+    child = role / "supporting-details"
+    if any(p.name.casefold() == child.name for p in (role, *role.parents)):
+        raise ValueError("Provide the role folder, not a preparation folder.")
+    if not child.is_dir() or child.resolve(strict=True) != child:
+        raise ValueError("Verify an existing direct supporting-details folder first.")
+    target = child / name
+    with target.open("x", encoding="utf-8") as stream:
+        stream.write(data)
+    if target.resolve(strict=True).parent != child or target.read_text(encoding="utf-8") != data:
+        raise OSError("Unverified save. Inspect the destination before retrying.")
+    return target
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("posting", type=Path)
-    ap.add_argument("--out", type=Path)
+    ap.add_argument("--role-dir", type=Path, help="Verified private role folder")
+    ap.add_argument("--out", help="New JSON filename inside the existing supporting-details child")
     ap.add_argument("--url", default="")
     ap.add_argument("--employer", default="")
     a = ap.parse_args()
+    if (a.role_dir is None) != (a.out is None):
+        ap.error("Provide both --role-dir and --out, or neither for stdout.")
     text = a.posting.read_text(encoding="utf-8", errors="replace")
     if len(text.split()) < 40:
         print("Posting text is too short to decode; capture the full posting.", file=sys.stderr)
@@ -173,9 +194,12 @@ def main():
         result["flags"].append({"level": "red", "signal": "instructions addressed to AI systems",
                                 "evidence": result["embedded_instructions"][0][:120]})
     data = json.dumps(result, indent=2, ensure_ascii=False)
-    if a.out:
-        a.out.write_text(data + "\n", encoding="utf-8")
-        print(f"{len(result['requirements'])} requirements drafted -> {a.out}")
+    if a.out is not None:
+        try:
+            target = save_skeleton(a.role_dir, a.out, data + "\n")
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
+        print(f"{len(result['requirements'])} requirements drafted -> {target}")
     else:
         print(data)
     return 0

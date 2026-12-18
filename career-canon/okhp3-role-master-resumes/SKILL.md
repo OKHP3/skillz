@@ -7,7 +7,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.3.1
+  version: 0.3.2
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -91,6 +91,12 @@ draft and hold the write. After an uncertain save, inspect the exact target
 before retrying; blocked readback leaves it unverified and prevents blind retry.
 Keep source IDs and ordinary token-free links in manifests. Do not persist
 signed download URLs, activation links or credentials in files or receipts.
+
+**Filing handoff.** Keep reusable masters and their approval history in the master collection.
+Route any preparation files for one opening to `okhp3-career-file-routing`
+for the direct `supporting-details` child of its verified private role-specific
+résumé folder. Match the employer and requisition or posting first.
+Return unresolved routes unsaved. This handoff grants no write authority.
 
 ## Use and revision rules
 

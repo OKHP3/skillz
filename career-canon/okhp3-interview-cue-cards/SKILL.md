@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.1.0"
+  version: "0.1.1"
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -41,6 +41,17 @@ Do useful work with partial input. Mark missing dates, responsibilities, deploym
 ## Validation loop
 
 Before delivery, compare every cue with its evidence and each subquestion, check disclosure exclusions, and remove unsupported claims. Test the strongest plausible counterexample: whether a proposed or prototype activity is being presented as a real production event. Revise and recheck if it is.
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+Keep cue cards, call sheets, practice notes and every printable or interactive
+version together. Check any companion links from the saved location.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## Output contract
 

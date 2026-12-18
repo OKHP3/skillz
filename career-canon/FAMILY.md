@@ -3,7 +3,7 @@ family: career-canon
 display_name: Career Canon
 skill_count: 55
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-18T04:42:34Z
+generated_at: 2026-12-18T15:18:12Z
 ---
 
 # career-canon
@@ -21,7 +21,8 @@ re-mirrors have their own records, most recently
 [the Monster job board sync](../docs/career-canon-monster-sync-2026-12-12.json),
 [the ZipRecruiter job board sync](../docs/career-canon-ziprecruiter-sync-2026-12-12.json),
 [the portal workflow sync](../docs/career-canon-portal-sync-2026-12-14.json),
-and [the interview follow-up sync](../docs/career-canon-interview-sync-2026-12-17.json)).
+[the interview follow-up sync](../docs/career-canon-interview-sync-2026-12-17.json),
+and [the preparation filing sync](../docs/career-canon-prep-sync-2026-12-18.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
@@ -35,6 +36,22 @@ limit.
 The three `okhp3-linkedin-*` career packages (candidate profile, job search,
 application route) are LinkedIn adapters over the platform-neutral packages
 here; profile editing mechanics stay in `social-posting/okhp3-linkedin-browser-ops`.
+
+## Where preparation files belong
+
+For each opening, use [career file routing](okhp3-career-file-routing/SKILL.md)
+before saving. Resolve the candidate's private Role-Specific Résumés home
+and the exact employer and requisition or verified posting. Keep final
+tailored résumés at the role root. File **all role, application and interview
+preparation** in its direct `supporting-details` child. This includes research,
+working drafts, screening notes, call sheets, interactive guides, 30-60-90
+day plans and compensation calculators in every format.
+
+Reuse the folder. Create missing levels only for an authorized save with
+material ready. If identity or access is uncertain, return the work unsaved.
+Verify content and parentage before linking files. Preserve shared masters,
+cross-role records, native drafts and submitted history in place. Read-only
+workflows hand off the destination without writing.
 
 ## How the work flows
 
@@ -87,63 +104,63 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 ## Skills (55)
 
 <!-- FAMILY_INVENTORY_START -->
-*55 skills &nbsp;·&nbsp; inventory last updated: **December 18, 2026 at 04:42 UTC***
+*55 skills &nbsp;·&nbsp; inventory last updated: **December 18, 2026 at 15:18 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
-| [concept-first-outreach](concept-first-outreach/SKILL.md) | >- | 1.0.0 |
-| [okhp3-agency-representation-gate](okhp3-agency-representation-gate/SKILL.md) | Decide whether a staffing agency, contract firm or third-party recruiter may represent a candidat... | 0.1.0 |
-| [okhp3-application-action-gates](okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.1.0 |
-| [okhp3-application-answer-bank](okhp3-application-answer-bank/SKILL.md) | Keep a private bank of the candidate's own answers to recurring application and profile questions... | 0.2.0 |
+| [concept-first-outreach](concept-first-outreach/SKILL.md) | >- | 1.0.1 |
+| [okhp3-agency-representation-gate](okhp3-agency-representation-gate/SKILL.md) | Decide whether a staffing agency, contract firm or third-party recruiter may represent a candidat... | 0.1.1 |
+| [okhp3-application-action-gates](okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.1.1 |
+| [okhp3-application-answer-bank](okhp3-application-answer-bank/SKILL.md) | Keep a private bank of the candidate's own answers to recurring application and profile questions... | 0.2.1 |
 | [okhp3-application-inventory-audit](okhp3-application-inventory-audit/SKILL.md) | Audit a candidate's submitted applications across an employer or defined group. Use for “anything... | 1.0.0 |
 | [okhp3-application-status-reconcile](okhp3-application-status-reconcile/SKILL.md) | Reconcile job application status across candidate portals, recruiter email, job trackers, and app... | 1.7.0 |
 | [okhp3-application-submission-proof](okhp3-application-submission-proof/SKILL.md) | Verify the final selected résumé and exact requisition for a specific job application attempt. Us... | 1.1.0 |
-| [okhp3-career-addendum](okhp3-career-addendum/SKILL.md) | Write a role-specific career addendum: a one-page, cover-letter-style document that expands what ... | 1.0.0 |
+| [okhp3-career-addendum](okhp3-career-addendum/SKILL.md) | Write a role-specific career addendum: a one-page, cover-letter-style document that expands what ... | 1.0.1 |
 | [okhp3-career-ai-resilience](okhp3-career-ai-resilience/SKILL.md) | Evaluate career resilience and earning-capacity scenarios under AI-driven task change. Use when c... | 0.2.0 |
 | [okhp3-career-artifact-audit](okhp3-career-artifact-audit/SKILL.md) | Audit career files, role folders and tracker links across local and cloud storage. Use for legacy... | 1.0.0 |
 | [okhp3-career-evidence-canon](okhp3-career-evidence-canon/SKILL.md) | Build or update a private career claim ledger across employment, education, and credential record... | 1.0.0 |
-| [okhp3-career-file-routing](okhp3-career-file-routing/SKILL.md) | Verify where to file career documents and reuse the correct opening folder. Use for career filing... | 1.0.0 |
-| [okhp3-career-portfolio-curation](okhp3-career-portfolio-curation/SKILL.md) | Draft an individual career portfolio case study from authorized project evidence and review a sep... | 1.0.0 |
+| [okhp3-career-file-routing](okhp3-career-file-routing/SKILL.md) | Verify where to file career documents and reuse the correct opening folder. Use for career filing... | 1.1.0 |
+| [okhp3-career-portfolio-curation](okhp3-career-portfolio-curation/SKILL.md) | Draft an individual career portfolio case study from authorized project evidence and review a sep... | 1.0.1 |
 | [okhp3-career-profile-alignment](okhp3-career-profile-alignment/SKILL.md) | Audit career claims across professional profiles, bios, portfolio pages and credential listings a... | 1.0.0 |
-| [okhp3-career-source-intake](okhp3-career-source-intake/SKILL.md) | Plan a private career workspace and inventory LinkedIn archives, old résumés, employment, educati... | 1.0.0 |
+| [okhp3-career-source-intake](okhp3-career-source-intake/SKILL.md) | Plan a private career workspace and inventory LinkedIn archives, old résumés, employment, educati... | 1.0.1 |
 | [okhp3-caricature-brief](okhp3-caricature-brief/SKILL.md) | Write a privacy-safe image brief for a friendly professional caricature, such as a LinkedIn profi... | 0.1.0 |
 | [okhp3-coaching-engagement](okhp3-coaching-engagement/SKILL.md) | Set up or refresh a private career-coaching engagement brief from provider correspondence, intake... | 0.2.0 |
 | [okhp3-credential-opportunity-scout](okhp3-credential-opportunity-scout/SKILL.md) | Find and evaluate learning, badges, certification exams, and free or discounted exam offers again... | 0.6.0 |
-| [okhp3-indeed-job-board](okhp3-indeed-job-board/SKILL.md) | Run a candidate's job search on Indeed (profile and preferences, résumé file, saved searches and ... | 0.1.0 |
-| [okhp3-interview-cue-cards](okhp3-interview-cue-cards/SKILL.md) | Coach interview answers and turn a candidate's real experience, assessment responses, and role re... | 0.1.0 |
-| [okhp3-interview-evidence-map](okhp3-interview-evidence-map/SKILL.md) | Map a specific interview role to a person's supplied career evidence and choose defensible storie... | 1.0.0 |
-| [okhp3-interview-follow-up-draft](okhp3-interview-follow-up-draft/SKILL.md) | Draft an interview thank-you connecting a takeaway, evidence of past work and value to the team. ... | 1.1.0 |
-| [okhp3-interview-intelligence](okhp3-interview-intelligence/SKILL.md) | Prepare an evidence-grounded interview briefing from recruiter guidance, a job posting, candidate... | 0.1.0 |
-| [okhp3-interview-questions](okhp3-interview-questions/SKILL.md) | Draft candid interview questions that test role fit without loading the premise. Use to reframe a... | 1.0.0 |
-| [okhp3-job-application-completion](okhp3-job-application-completion/SKILL.md) | Complete or resume job applications from approved career evidence, tailored materials and saved p... | 0.4.0 |
-| [okhp3-job-description-decoder](okhp3-job-description-decoder/SKILL.md) | Reverse-engineer one job posting into a reusable decode file: exact title and level, must-have ve... | 0.1.0 |
-| [okhp3-job-screening-handoff](okhp3-job-screening-handoff/SKILL.md) | Triage job screening invitations and reminders into a candidate-owned handoff. Use for recruiter ... | 1.1.0 |
-| [okhp3-job-search-workspace-intake](okhp3-job-search-workspace-intake/SKILL.md) | Map an existing job search workspace during setup, recovery, or handoff. Identify the application... | 1.0.0 |
+| [okhp3-indeed-job-board](okhp3-indeed-job-board/SKILL.md) | Run a candidate's job search on Indeed (profile and preferences, résumé file, saved searches and ... | 0.1.1 |
+| [okhp3-interview-cue-cards](okhp3-interview-cue-cards/SKILL.md) | Coach interview answers and turn a candidate's real experience, assessment responses, and role re... | 0.1.1 |
+| [okhp3-interview-evidence-map](okhp3-interview-evidence-map/SKILL.md) | Map a specific interview role to a person's supplied career evidence and choose defensible storie... | 1.0.1 |
+| [okhp3-interview-follow-up-draft](okhp3-interview-follow-up-draft/SKILL.md) | Draft an interview thank-you connecting a takeaway, evidence of past work and value to the team. ... | 1.1.1 |
+| [okhp3-interview-intelligence](okhp3-interview-intelligence/SKILL.md) | Prepare an evidence-grounded interview briefing from recruiter guidance, a job posting, candidate... | 0.1.1 |
+| [okhp3-interview-questions](okhp3-interview-questions/SKILL.md) | Draft candid interview questions that test role fit without loading the premise. Use to reframe a... | 1.0.1 |
+| [okhp3-job-application-completion](okhp3-job-application-completion/SKILL.md) | Complete or resume job applications from approved career evidence, tailored materials and saved p... | 0.4.1 |
+| [okhp3-job-description-decoder](okhp3-job-description-decoder/SKILL.md) | Reverse-engineer one job posting into a reusable decode file: exact title and level, must-have ve... | 0.2.0 |
+| [okhp3-job-screening-handoff](okhp3-job-screening-handoff/SKILL.md) | Triage job screening invitations and reminders into a candidate-owned handoff. Use for recruiter ... | 1.1.1 |
+| [okhp3-job-search-workspace-intake](okhp3-job-search-workspace-intake/SKILL.md) | Map an existing job search workspace during setup, recovery, or handoff. Identify the application... | 1.0.1 |
 | [okhp3-lifetime-career-reference](okhp3-lifetime-career-reference/SKILL.md) | Compile a private lifetime career reference or super master from an existing career claim ledger.... | 0.2.0 |
-| [okhp3-linkedin-application-route](okhp3-linkedin-application-route/SKILL.md) | Classify a LinkedIn job's apply route and run the LinkedIn-specific part of an approved applicati... | 0.1.0 |
+| [okhp3-linkedin-application-route](okhp3-linkedin-application-route/SKILL.md) | Classify a LinkedIn job's apply route and run the LinkedIn-specific part of an approved applicati... | 0.1.1 |
 | [okhp3-linkedin-candidate-profile](okhp3-linkedin-candidate-profile/SKILL.md) | Line up a job seeker's LinkedIn profile, master résumés and search criteria so that the titles re... | 0.1.0 |
-| [okhp3-linkedin-job-search](okhp3-linkedin-job-search/SKILL.md) | Turn a candidate's target criteria into LinkedIn job searches and alert specs, then turn alert em... | 0.1.0 |
-| [okhp3-monster-job-board](okhp3-monster-job-board/SKILL.md) | Run a candidate's job search on Monster (monster.com) with the platform's own rules in view: prof... | 0.1.0 |
-| [okhp3-network-referral-tracker](okhp3-network-referral-tracker/SKILL.md) | Track people who offered a referral, reference, introduction, comment, or call during a job searc... | 1.0.0 |
-| [okhp3-offer-decision](okhp3-offer-decision/SKILL.md) | Compare job offers and prepare negotiation priorities using salary, benefits, flexibility, role f... | 1.0.0 |
-| [okhp3-posting-verification](okhp3-posting-verification/SKILL.md) | Verify one job opening at the employer's own source before tailoring a résumé, asking for a refer... | 0.1.0 |
+| [okhp3-linkedin-job-search](okhp3-linkedin-job-search/SKILL.md) | Turn a candidate's target criteria into LinkedIn job searches and alert specs, then turn alert em... | 0.1.1 |
+| [okhp3-monster-job-board](okhp3-monster-job-board/SKILL.md) | Run a candidate's job search on Monster (monster.com) with the platform's own rules in view: prof... | 0.1.1 |
+| [okhp3-network-referral-tracker](okhp3-network-referral-tracker/SKILL.md) | Track people who offered a referral, reference, introduction, comment, or call during a job searc... | 1.0.1 |
+| [okhp3-offer-decision](okhp3-offer-decision/SKILL.md) | Compare job offers and prepare negotiation priorities using salary, benefits, flexibility, role f... | 1.0.1 |
+| [okhp3-posting-verification](okhp3-posting-verification/SKILL.md) | Verify one job opening at the employer's own source before tailoring a résumé, asking for a refer... | 0.1.1 |
 | [okhp3-professional-headshot](okhp3-professional-headshot/SKILL.md) | Create or refine a realistic professional headshot from supplied or explicitly authorized recent ... | 0.1.0 |
-| [okhp3-qualifying-experience-audit](okhp3-qualifying-experience-audit/SKILL.md) | Audit whether documented experience meets a job's minimum years or a requirement that combines a ... | 1.0.0 |
-| [okhp3-recruiter-legitimacy-check](okhp3-recruiter-legitimacy-check/SKILL.md) | Vet unsolicited recruiter or job-offer outreach for scam, mail-merge, and bait-and-switch signals... | 1.1.0 |
-| [okhp3-resume-corpus-perfection](okhp3-resume-corpus-perfection/SKILL.md) | Upgrade every role-specific résumé in a folder to its best honest version by writing a -PFCT sibl... | 0.2.1 |
-| [okhp3-resume-generator](okhp3-resume-generator/SKILL.md) | Write or revise one interview-focused résumé for one opening from a job posting and the candidate... | 0.1.3 |
-| [okhp3-resume-quality-gate](okhp3-resume-quality-gate/SKILL.md) | Grade one résumé or a whole folder of role-specific résumés against the candidate's fact ledger, ... | 0.2.1 |
-| [okhp3-resume-screen-simulation](okhp3-resume-screen-simulation/SKILL.md) | Simulate how an employer's AI ranking layer might read one tailored résumé against one posting: p... | 0.1.0 |
-| [okhp3-role-master-resumes](okhp3-role-master-resumes/SKILL.md) | Create reusable role-family master resumes from an existing career evidence library. Use for seve... | 0.3.1 |
-| [okhp3-role-success-discovery](okhp3-role-success-discovery/SKILL.md) | Prepare hiring-manager questions about role expectations, authority, AI tools, compute, budgets, ... | 1.0.0 |
-| [okhp3-role-to-practice](okhp3-role-to-practice/SKILL.md) | >- | 1.0.0 |
-| [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.2.0 |
+| [okhp3-qualifying-experience-audit](okhp3-qualifying-experience-audit/SKILL.md) | Audit whether documented experience meets a job's minimum years or a requirement that combines a ... | 1.0.1 |
+| [okhp3-recruiter-legitimacy-check](okhp3-recruiter-legitimacy-check/SKILL.md) | Vet unsolicited recruiter or job-offer outreach for scam, mail-merge, and bait-and-switch signals... | 1.1.1 |
+| [okhp3-resume-corpus-perfection](okhp3-resume-corpus-perfection/SKILL.md) | Upgrade every role-specific résumé in a folder to its best honest version by writing a -PFCT sibl... | 0.2.2 |
+| [okhp3-resume-generator](okhp3-resume-generator/SKILL.md) | Write or revise one interview-focused résumé for one opening from a job posting and the candidate... | 0.1.4 |
+| [okhp3-resume-quality-gate](okhp3-resume-quality-gate/SKILL.md) | Grade one résumé or a whole folder of role-specific résumés against the candidate's fact ledger, ... | 0.2.2 |
+| [okhp3-resume-screen-simulation](okhp3-resume-screen-simulation/SKILL.md) | Simulate how an employer's AI ranking layer might read one tailored résumé against one posting: p... | 0.1.1 |
+| [okhp3-role-master-resumes](okhp3-role-master-resumes/SKILL.md) | Create reusable role-family master resumes from an existing career evidence library. Use for seve... | 0.3.2 |
+| [okhp3-role-success-discovery](okhp3-role-success-discovery/SKILL.md) | Prepare hiring-manager questions about role expectations, authority, AI tools, compute, budgets, ... | 1.0.1 |
+| [okhp3-role-to-practice](okhp3-role-to-practice/SKILL.md) | >- | 1.0.1 |
+| [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.2.1 |
 | [okhp3-shared-application-files](okhp3-shared-application-files/SKILL.md) | Assess how a shared résumé, profile default, copied cover letter or full attachment library affec... | 0.1.0 |
-| [okhp3-snagajob-job-board](okhp3-snagajob-job-board/SKILL.md) | Run a candidate's job search on Snagajob, an hourly-first US job board: profile setup, résumé fit... | 0.1.0 |
-| [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.2.1 |
+| [okhp3-snagajob-job-board](okhp3-snagajob-job-board/SKILL.md) | Run a candidate's job search on Snagajob, an hourly-first US job board: profile setup, résumé fit... | 0.1.1 |
+| [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.2.2 |
 | [okhp3-work-search-evidence](okhp3-work-search-evidence/SKILL.md) | Build an evidence-backed work-search activity log from actual dated actions. Use for unemployment... | 1.0.0 |
-| [okhp3-ziprecruiter-job-board](okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.0 |
-| [referral-follow-up](referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.0 |
-| [resume-evidence-reconciliation](resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.0.0 |
-| [resume-representative](resume-representative/SKILL.md) | >- | 0.1.1-candidate.2 |
+| [okhp3-ziprecruiter-job-board](okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.1 |
+| [referral-follow-up](referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.1 |
+| [resume-evidence-reconciliation](resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.0.1 |
+| [resume-representative](resume-representative/SKILL.md) | >- | 0.1.1-candidate.3 |
 <!-- FAMILY_INVENTORY_END -->

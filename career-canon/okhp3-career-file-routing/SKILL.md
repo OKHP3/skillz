@@ -3,13 +3,14 @@ name: okhp3-career-file-routing
 description: >
   Verify where to file career documents and reuse the correct opening folder.
   Use for career filing rules, role-specific résumé folders, application
-  packages, private source records, or local and cloud destination checks.
+  packages, supporting-details for role, application and interview preparation,
+  private source records, or local and cloud destination checks.
   Returns a filing plan or saves authorized new artifacts. Route résumé
   writing, opportunity ranking, and application status to their own workflows.
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.1.0
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -89,6 +90,19 @@ people. A routing guide can record multiple approved purpose homes.
    insufficient.
    Reuse the verified canonical match. Hold competing or ambiguous matches for
    resolution before writing. Skip opening checks for general career material.
+
+   **Route preparation by opening.** Use the candidate's verified private
+   Role-Specific Résumés home, the matching role folder and its direct child
+   named `supporting-details` for every new role, application and interview
+   preparation file, in every format. Apply this before generating files,
+   including helper outputs. Reuse the child even across interview rounds.
+   If already there, verify its parent instead of nesting another child.
+   Keep the final tailored résumé at the role root. See the
+   [filing contract](references/filing-contract.md) for examples and exceptions.
+   If placement conflicts with private workspace rules or cannot be verified,
+   return the material unsaved with the missing check. Never fall back to
+   the role root, a different application or a general export folder.
+
 5. **File only within the approved scope.** Recheck the parent, target,
    competing matches, access, and user authority immediately before writing.
    Bind each write, including guidance, to the verified destination identity
@@ -103,9 +117,13 @@ people. A routing guide can record multiple approved purpose homes.
    aliases, or verified exclusive control across all relevant writers and
    surfaces. Refresh the identity check under that guard. A name-only guard
    is insufficient when two names can represent the same opening. If the
-   guard is unavailable, stop at a plan. Verify the new folder and its
-   effective access before saving content. Use exclusive creation for new
-   artifacts and preserve exact approved and submitted snapshots. Resolve
+   guard is unavailable, stop at a plan. For preparation, check the role
+   first and then the child under that exact role. Create only missing
+   levels under the verified home, one at a time, under the same safeguards.
+   Recheck parent identity and effective access at each level. A competing
+   create requires fresh resolution. Never accept an auto-numbered folder.
+   Use exclusive creation for new artifacts and preserve exact approved
+   and submitted snapshots. Resolve
    collisions without overwriting, moving, or deleting existing records. After an
    ambiguous result or timeout, inspect current state before retrying.
    Retry only when the first attempt is confirmed failed or the operation is
@@ -113,9 +131,12 @@ people. A routing guide can record multiple approved purpose homes.
    created and the artifact save was blocked or failed, report both outcomes
    and leave the folder for the owner's disposition.
 6. **Read back and report.** Read the exact saved item on the write surface.
-   Verify the saved item belongs to the expected parent identity. Compare
-   it with the intended payload using content or an equivalent verified hash. Report a mismatch or inaccessible readback as pending and
-   stop dependent writes. Report local readback, cloud presence, and cloud
+   Verify its direct parent and compare the contents or a verified hash
+   against the intended payload. For preparation, also verify that the
+   child belongs to the exact role. Report mismatches or inaccessible
+   readback as pending and stop dependent writes. Link only verified files
+   in separately authorized tracker or calendar updates, preserving access.
+   Report local readback, cloud presence, and cloud
    content match as separate observations. Metadata or a running sync process
    does not establish content parity. Use the [filing record](references/filing-contract.md)
    and give the smallest next check for any blocked or pending item.
@@ -131,8 +152,8 @@ Confirm every recorded route has a policy basis, a destination identity or an
 explicit gap, and an action state. Recheck that the write did not change
 existing sources or sharing. The [development cases](evals/evals.json) cover
 identity, privacy, retry, and verification boundaries. They use synthetic
-inputs. See [release evidence](evals/review.md) for the scope and limits of
-the review.
+inputs. The [1.0.0 review](evals/review.md) predates the preparation
+filing rule. The new cases are development checks only.
 
 ## About
 

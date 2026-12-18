@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   status: integration-candidate
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -81,6 +81,17 @@ stage; this skill does not apply, withdraw, or decide hiring outcomes.
    route exists, stage the proposed change. Read back writes; an inaccessible
    mirror remains blocked or unverified, not synchronized. Continue independent
    authorized actions only when their prerequisites are established.
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+Keep opening-specific referral briefs and outreach drafts together.
+Leave native messages and the general contact ledger in their own systems.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## Output contract
 

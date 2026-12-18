@@ -321,6 +321,11 @@ with. Most packages are exact mirrors of AskJamie FoundRy Resume
 Representative, which remains the canonical refinement location; change them
 there first, then re-mirror with a dated sync record.
 
+Follow the [preparation filing rule](career-canon/FAMILY.md#where-preparation-files-belong)
+for any opening. All new role, application and interview preparation files
+belong in the direct `supporting-details` child of the verified private
+role-specific résumé folder. Final résumés stay at the role root.
+
 | Skill | Trigger |
 |---|---|
 | `okhp3-career-evidence-canon` | Build or maintain the evidence layer every later career output cites. Load before generating career materials from scratch. |

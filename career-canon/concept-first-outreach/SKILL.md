@@ -10,7 +10,7 @@ description: >-
   only; never applies, sends, or uploads.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.0.0"
+  version: "1.0.1"
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -103,10 +103,11 @@ inventing it.
 
 Never submit an application, send a message, upload or share a file, or
 contact anyone. Each of those is a separate action that needs the candidate's
-explicit approval for that specific item. When the host provides file tools
-and a large binary cannot travel through a connector, deliver it to the
-candidate or to a folder they have connected, then verify the listing; never
-report a file as saved without checking.
+explicit approval for that specific item. For authorized role-specific
+concepts, decks and outreach drafts, use `okhp3-career-file-routing` to
+verify the opening's private role-specific résumé folder. Use its direct
+`supporting-details` child even for large binaries. Verify the save there
+or return unsaved work. Keep general networking separate.
 
 ## Host limitations
 

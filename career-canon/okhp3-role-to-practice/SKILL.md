@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.0.1
   category: career-development
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -91,6 +91,17 @@ where to invest preparation time.
    and the next owner action. Preserve unknowns and access limits. Use public
    sources and synthetic examples in shared outputs. Keep private career
    evidence inside its authorized audience.
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+File the role's practice plan, exercises, demo notes and results together.
+Keep live environments, source repositories and reusable assets in place.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## Boundaries
 

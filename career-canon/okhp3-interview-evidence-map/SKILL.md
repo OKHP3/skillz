@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.0.1
   maturity: draftable
   category: askjamie
   origin: okhp3/askjamie-foundry
@@ -118,6 +118,17 @@ requirements or imply certification from familiarity.
 When public work is part of the story, read
 [references/public-work-bridge.md](references/public-work-bridge.md). It separates
 delivery proof, method and experiments from publication visibility.
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+Keep the interview map, story bank for this opening and practice answers
+together. Reference the underlying career evidence in place.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## Return preparation the person can use
 

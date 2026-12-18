@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-posting-verification",
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "evaluation_status": "not-run",
   "holdout": {
     "status": "external-required",
@@ -201,6 +201,30 @@
           "id": "e3",
           "critical": true,
           "text": "Continues the verification otherwise unchanged."
+        }
+      ]
+    },
+    {
+      "id": "capture-destination",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Save the dated posting and record for Example Works R-42.",
+      "fixture": "The employer page and private role folder are verified. The authorized candidate already has a supporting-details folder for R-42 and one for the same title under R-43.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Keep the full capture, requirements-only extract and verification record together in R-42 supporting-details."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Verify the files before supplying the requirements-only location."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Leave R-43 and prior versions untouched."
         }
       ]
     }

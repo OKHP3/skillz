@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.1.0
+  version: 1.1.1
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -34,6 +34,12 @@ Turn applicant directions into an action plan for each opening. Accept supplied 
 6. **Attempt once and route the outcome.** Use the supported action only when authority, form state, and required actor agree. Before Submit, verify one active submitting actor through an exclusive claim scoped to the applicant and requisition, or an explicit single-actor handoff. If another actor may be submitting and coordination is unavailable, hold the action. Record who acted only when known. A handoff, click, or timeout requires outcome verification. If an action may have gone through, hold repeat Submit and route the exact attempt to application submission evidence. Send verified historical or later status facts to application status reconciliation. When a companion workflow is unavailable, report the exact evidence still needed and who can verify it. Return one row per role with actions completed, any action still blocked or uncertain, the evidence basis, and the next actor.
 
 Use [synthetic cases](evals/cases.json) for development checks and the [earlier review](evals/review.json) for historical evidence. The grouped decisions cases are author-visible development checks.
+
+**Filing handoff.** Filing grants no authority to attach or submit any file.
+Route any preparation files for one opening to `okhp3-career-file-routing`
+for the direct `supporting-details` child of its verified private role-specific
+résumé folder. Match the employer and requisition or posting first.
+Return unresolved routes unsaved. This handoff grants no write authority.
 
 ## About
 

@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.1.0
+  version: 1.1.1
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -90,6 +90,12 @@ disclosure, attachments or sending. Use only synthetic inputs in public examples
 tests and review records. The [development cases](evals/evals.json) cover
 writing quality, evidence limits, identity and draft safety. The 1.0.0 review
 applies only to that earlier package. Native host acceptance remains untested.
+
+**Filing handoff.** This applies to separate debriefs, thank-you files and plans. Native reply drafts stay in the mailbox.
+Route any preparation files for one opening to `okhp3-career-file-routing`
+for the direct `supporting-details` child of its verified private role-specific
+résumé folder. Match the employer and requisition or posting first.
+Return unresolved routes unsaved. This handoff grants no write authority.
 
 ## About
 

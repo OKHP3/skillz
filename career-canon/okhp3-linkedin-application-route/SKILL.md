@@ -10,7 +10,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -82,6 +82,12 @@ Return one row per opening using [the route record](references/route-record.md).
 names, screening answers, review-screen stops and status semantics. Easy Apply
 steps beyond field observation are marked as platform behavior to verify on
 screen. No live benchmark or unseen holdout has been run for this version.
+
+**Filing handoff.** This covers local preparation, independently of any platform draft, upload or submission.
+Route any preparation files for one opening to `okhp3-career-file-routing`
+for the direct `supporting-details` child of its verified private role-specific
+résumé folder. Match the employer and requisition or posting first.
+Return unresolved routes unsaved. This handoff grants no write authority.
 
 ## About
 

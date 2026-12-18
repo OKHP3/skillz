@@ -75,12 +75,12 @@ def build(out):
     cp = d.core_properties
     cp.author = cp.last_modified_by = cp.title = cp.subject = cp.keywords = cp.comments = ""
     cp.category, cp.created, cp.modified, cp.revision = "Résumé template", FIXED, FIXED, 1
-    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    d.save(out)
+    with open(out, "xb") as target:
+        d.save(target)
     return out
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="resume-template.docx")
+    ap.add_argument("--out", required=True, help="New template path in the verified destination")
     print(build(ap.parse_args().out))

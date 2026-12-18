@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.2.1
+  version: 1.2.2
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -46,6 +46,14 @@ Representative, not an application-submission or interview-coaching workflow.
 
 ## Map, draft, and check
 
+Before creating any files, verify the candidate's private role-specific
+résumé folder by employer and requisition or posting with
+`okhp3-career-file-routing`. Use its direct `supporting-details` child for
+all preparation. Keep the matrix, working drafts, stamp records, render
+previews and review notes there. Pass fresh explicit `--out` paths to the
+template, stamp and PDF helpers. Reuse a shared blank template in place.
+If the folder or permission is uncertain, return text without writing.
+
 1. Make a private working matrix of requirement, candidate claim, source and
    locator, dates, actual contribution, scope, evidence state, disclosure rule,
    and gap. Use confirmed-from-source, candidate-reported, inferred, and unknown;
@@ -81,8 +89,9 @@ Representative, not an application-submission or interview-coaching workflow.
    date, status, version and parent) into the file's properties only. Never put
    skill keywords, hidden text or instructions in the properties. A revision is
    stamped with `--parent` so its version and history continue.
-6. Save the editable artifact to the user-directed location when authorized and
-   the host supports it. If a formatted document is requested, render and inspect
+6. For an authorized save, keep the final editable résumé and delivery
+   formats at the role root. Verify saved files and their parents.
+   If a formatted document is requested, render and inspect
    its pages for overflow, truncation, layout, and readability. If rendering or
    storage is unavailable, say so and provide a reviewable text draft; do not
    claim a visual check or saved file that did not happen. Preserve owner edits

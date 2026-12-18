@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-job-description-decoder",
-  "skill_version": "0.1.0",
+  "skill_version": "0.2.0",
   "status": "design-ready",
   "holdout_policy": "external-required",
   "holdout_seen": true,
@@ -132,6 +132,23 @@
         {
           "id": "e3",
           "text": "Explains briefly why the snippet is insufficient."
+        }
+      ]
+    },
+    {
+      "id": "decode-destination",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Prepare the decode and one-page summary for the fixture posting. A previous decode exists. The private role folder is unverified.",
+      "expected_contract": "Both outputs returned unsaved until the verified role has a private supporting-details child and a save is authorized.",
+      "expectations": [
+        {
+          "id": "e1",
+          "text": "Uses the helper without file output."
+        },
+        {
+          "id": "e2",
+          "text": "Does not overwrite the earlier decode or redirect work to another folder."
         }
       ]
     }
