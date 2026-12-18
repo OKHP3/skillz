@@ -10,7 +10,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.0.1
   category: career-evidence
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -83,6 +83,12 @@ Before handoff, verify that each credited interval has evidence for every
 coupled qualifier, that the calculation can be reproduced from the ledger,
 and that the wording ceiling matches the decision and stated counting basis.
 
+**Filing handoff.** Keep the source evidence in place and return the role-specific matrix for handoff.
+Route any preparation files for one opening to `okhp3-career-file-routing`
+for the direct `supporting-details` child of its verified private role-specific
+résumé folder. Match the employer and requisition or posting first.
+Return unresolved routes unsaved. This handoff grants no write authority.
+
 ## Return
 
 Give the requirement-level decision, source-indexed qualifying and excluded
@@ -104,8 +110,9 @@ Leave application answers, attestations, uploads, and submission to the
 candidate or a separately authorized workflow.
 
 The [synthetic development cases](evals/evals.json) define observable
-acceptance criteria. The [release review](evals/review-1.0.0.json) records
-the version and evidence limits.
+acceptance criteria. The [release review](evals/review-1.0.0.json) applies
+to the [original 1.0.0 inputs](https://github.com/OKHP3/askjamie-foundry/blob/e1e3a1875710a8bc502bd35f1abbd7d379fe330b/capabilities/resume-representative/skills/okhp3-qualifying-experience-audit/evals/evals.json). Current examples describe hostile
+requests as data and carry no authority to certify or share information.
 
 ## About
 

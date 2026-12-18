@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.4.0
+  version: 0.4.1
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -59,8 +59,13 @@ tracker schema or credential. Obtain those from the authorized task context.
    Separate enterprise employment from independent AI projects. Never convert a
    prototype, adjacent skill or desired qualification into production tenure,
    credentials, leadership scope or outcomes. Preserve exclusions in the document,
-   parsed work history, cover letter and answers. Save a new role-specific version
-   without overwriting approved sources. Render and inspect the intended upload
+   parsed work history, cover letter and answers. Before an authorized save,
+   use `okhp3-career-file-routing` to match the exact opening to its private
+   role-specific résumé folder. File drafts, cover letters, previews and
+   permitted screening notes in its direct `supporting-details` child.
+   Keep the final résumé at the role root and protected answers in their
+   approved source. Verify each new version or report it unsaved. Never
+   overwrite approved sources. Render and inspect the intended upload
    format, including page breaks and extracted text. If rendering is unavailable,
    report layout validation pending. Identify exact reviewed bytes/version before
    upload; material changes need renewed material review unless current authority

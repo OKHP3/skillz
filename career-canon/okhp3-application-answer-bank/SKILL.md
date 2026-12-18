@@ -14,7 +14,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.2.0
+  version: 0.2.1
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -93,6 +93,12 @@ résumé claims belongs to `okhp3-career-evidence-canon`.
    until none fails. Give the form's questions with the proposed answer, the
    class, the bank entry used and the action needed (none, confirm, candidate
    types, ask).
+
+**Filing handoff.** Keep protected answers and the reusable bank in their approved store. Never export restricted fields into preparation notes.
+Route any preparation files for one opening to `okhp3-career-file-routing`
+for the direct `supporting-details` child of its verified private role-specific
+résumé folder. Match the employer and requisition or posting first.
+Return unresolved routes unsaved. This handoff grants no write authority.
 
 ## Output
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-18 Career Canon preparation filing
+
+- [Synchronize 37 opening-related packages](career-canon-prep-sync-2026-12-18.json)
+  from Resume Representative. Apply the same filing rule to the Skillz-owned
+  addendum, recruiter check and referral tracker.
+- File all authorized role, application and interview preparation in the
+  matching role's direct `supporting-details` child. Verify file identity and
+  parent before linking. Preserve final résumés, native drafts and shared records.
+- Decoder file mode requires a verified role directory and a new JSON name.
+  Template creation requires an explicit unused destination. No existing
+  applicant files are migrated.
+
 ## 2026-12-18 LinkedIn post audience checks
 
 - `okhp3-linkedin-publish-ops` 1.2.0 makes the audience a required bundle field and a hard readback gate. In an observed run, the feed composer's visibility button read "Post to Anyone" while the menu still had the last-used group selected, so a post meant for the public feed was scheduled to a group. The skill now reads the selected option in the open menu (not the label), rereads it after any media change and just before Schedule or Post, and verifies the scheduled entry's audience icon (globe for Anyone, people icon for a group).

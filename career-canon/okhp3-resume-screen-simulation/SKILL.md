@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -60,6 +60,17 @@ re-run the gate before submission.
    the headline, the posting's own noun for work the candidate actually did, a
    verified metric moved into the top third. Re-run the quality gate on any
    edited draft.
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+Keep single-role simulation results, screening notes and revision checklists
+together. The finished résumé stays at the role root.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## Caveats to state every time
 

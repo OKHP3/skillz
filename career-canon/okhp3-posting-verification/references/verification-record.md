@@ -1,7 +1,8 @@
 # Verification record
 
-One record per opening per check. Keep it in the candidate's private
-workspace with the posting capture. Values below are synthetic.
+One record per opening per check. File it with both captures in the verified
+role's private `supporting-details` child when authorized. Report unsaved
+captures explicitly. Values below are synthetic.
 
 ```yaml
 opening:
@@ -43,8 +44,9 @@ prior_application:
   sent_mail: none found
   portal_notices: none found
 capture:
+  role_child: supporting-details
   full_text: posting-full-2026-01-06.md
-  requirements_only: posting-requirements-2026-01-06.md
+  requirements_only: job-description-2026-01-06.md
 next_action:
   action: decode the posting and tailor
   owner: agent

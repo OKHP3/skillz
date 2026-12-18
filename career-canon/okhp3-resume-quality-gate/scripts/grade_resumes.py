@@ -67,7 +67,8 @@ def any_text(path):
             return ""
     if ext == ".json":
         try:
-            data = json.load(open(path, encoding="utf8"))
+            with open(path, encoding="utf8") as source:
+                data = json.load(source)
         except Exception:
             return ""
         out = []
@@ -78,7 +79,8 @@ def any_text(path):
         walk(data)
         return "\n".join(out)
     try:
-        return open(path, encoding="utf8", errors="ignore").read()
+        with open(path, encoding="utf8", errors="ignore") as source:
+            return source.read()
     except Exception:
         return ""
 

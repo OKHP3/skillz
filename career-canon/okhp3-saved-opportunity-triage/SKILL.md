@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.2.0
+  version: 1.2.1
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -39,7 +39,7 @@ separate request. Keep any newly requested assessment distinct from the snapshot
 4. **Group and hand off.** Group by the verified listed employer. Resolve aliases only with evidence and keep the staffing firm and client distinct. Report unique saved listings, unique listed employers, and verified active listings separately when availability is checked. Mark totals as observed when coverage is partial. Include each verified listing key exactly once. Reconcile employer group counts plus unresolved-employer rows to the keyed inventory. Show unresolved listing observations separately. Link repeated advertisements to the same requisition work item when verified. Reuse the existing employer owner and exact-role folder when available. Keep provisional folder and thread mappings labeled as proposed until verified.
 5. **Refresh a dated handoff when requested.** Preserve the source snapshot, counts, ranks, and original observations. Use the [refresh contract](references/handoff-record.md#dated-handoff-refresh) to attach later dated application evidence, current exact folder mappings, and existing ownership. Record ambiguous or inaccessible joins as unresolved. Prepare one kickoff brief per requested employer, with separate requisition work items and separately tailored packets for roles eligible for preparation.
 6. **Balance outstanding work.** When asked what remains, [balance the queue](references/queue-balance.md) by verified opening, then list outstanding actions separately. Preserve the requested order and an unexplained badge gap. The optional [local checker](scripts/balance_queue.py) uses Python 3.9+ and opaque keys. Manual review works without Python.
-7. **Return the result.** Use the [handoff record](references/handoff-record.md) for the opening table and employer brief. Save them in the user's verified job-search workspace if requested. Provide dates, coverage, verified write counts, remaining checks, and owners. Preparing a brief does not launch a thread or authorize uploads, outreach, or applications.
+7. **Return the result.** Use the [handoff record](references/handoff-record.md) for the opening table and employer brief. Keep cross-role tables and employer briefs in the verified private job-search workspace when requested. For a single opening, route its brief and fit notes through `okhp3-career-file-routing` to the direct `supporting-details` child of the verified private role-specific résumé folder. Verify authorized saves or return unsaved work. Provide dates, coverage, verified write counts, remaining checks, and owners. Preparing a brief does not launch a thread or authorize uploads, outreach, or applications.
 
 Use the existing application-status reconciliation skill for receipts, hiring outcomes, and stage corrections. Route role-specific drafting to the résumé workflow with the source posting and approved career facts. [Synthetic development cases](evals/cases.json) cover identity, access, ranking, handoff refresh, and write safety. No fresh live benchmark or unseen holdout has been run for this version.
 

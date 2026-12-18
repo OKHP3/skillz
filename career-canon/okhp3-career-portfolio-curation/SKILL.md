@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.0.1
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -65,6 +65,17 @@ disclosure candidate as distinct deliverables.
    for the named audience. It performs zero publication, upload, or sending.
 
 [Development cases](evals/evals.json).
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+File the selection and talking points for one role here. Reference existing
+portfolio pieces without duplicating the originals.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## About
 

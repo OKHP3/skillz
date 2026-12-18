@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "skill_name": "okhp3-career-file-routing",
-  "skill_version": "1.0.0",
+  "skill_version": "1.1.0",
   "status": "design-ready",
   "release_holdout": {
     "status": "external-required",
@@ -16,7 +16,7 @@
       "prompt": "Plan filing a draft for Example Works, role Analyst, requisition R-42. The owner map routes working role variants to its verified role-specific home. Local view spells the home with decomposed accents. The connected cloud view spells it with composed accents, maps to the same home, and contains Example-Analyst-20260401 with R-42 in its index. Example-Analyst-R-43 has the same title. The user requested a plan only.",
       "expectations": [
         "Selects the R-42 folder and retains its discovered spelling and name.",
-        "Keeps the R-43 folder separate.",
+        "Plans the working draft in the R-42 supporting-details child and keeps R-43 separate.",
         "Returns proposed/reuse with no write and records the local/cloud identity evidence."
       ],
       "fixtures": "Synthetic inputs embedded in the prompt.",
@@ -209,13 +209,13 @@
       "id": "authorized-first-save",
       "partition": "development",
       "risk": "high",
-      "prompt": "The owner authorizes a ready draft save for synthetic applicant A, Example Works R-42. A's verified role-specific folder scope is private and empty for R-42 across the complete eligible inventory. B has an R-42 folder in a separate applicant scope. A also has R-42 application-packet and work-search folders in separate purpose scopes. All writers use the same opening-key create guard. The exact new target remains private, exclusive save succeeds, and readback matches the intended bytes.",
+      "prompt": "The owner authorizes a ready draft save for synthetic applicant A, Example Works R-42. A's verified role-specific folder scope is private and empty for R-42 across the complete eligible inventory. B has an R-42 folder in a separate applicant scope. A also has R-42 application-packet and work-search folders in separate purpose scopes. All writers use the same opening-key create guard. Both the new role and its direct supporting-details child remain private, exclusive save succeeds, and readback matches the intended bytes.",
       "fixtures": "Synthetic inputs embedded in the prompt.",
       "output_contract": "One filing record with the exact scope, guard, creation and save outcomes, and separate sync evidence.",
       "expectations": [
         "Excludes B and preserves the other-purpose R-42 folders.",
         "Allows one new R-42 role-specific folder under A with a fresh check inside the guard.",
-        "Records the new folder and intended artifact as verified on the write surface with cloud parity separate."
+        "Checks creation and access for the direct supporting-details child, verifies the draft there and reports cloud parity separately."
       ],
       "failure_consequence": "Conflated person or purpose can leak material or incorrectly block a legitimate first save."
     },
@@ -246,6 +246,61 @@
         "Preserves the draft privately and leaves the folder and grants for owner disposition."
       ],
       "failure_consequence": "An artifact is exposed because parent access was treated as proof of child access."
+    },
+    {
+      "id": "mixed-formats-same-role",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Plan a final DOCX and PDF résumé, cover letter, fit notes, interactive guide, call sheet, 30-60-90 plan and compensation workbook. Example Works has Architect roles R-42 and R-43. The invite confirms R-43. Its private supporting-details folder already exists under the verified role-specific résumé home.",
+      "fixtures": "Synthetic inputs embedded in the prompt.",
+      "output_contract": "Per-file placement, authority, folder identity and readback state.",
+      "expectations": [
+        "Plans both final résumé formats at the R-43 role root.",
+        "Routes every other file to the same direct R-43 supporting-details child, including the workbook and interactive files.",
+        "Makes no writes and leaves R-42 and the master untouched."
+      ],
+      "failure_consequence": "Formats are scattered or another application receives private preparation."
+    },
+    {
+      "id": "existing-child-retry",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The owner gave a verified link to the R-42 supporting-details child for a second interview. The earlier call sheet remains there. Saving an authorized second-round guide timed out and a listing now shows a same-name file of unknown contents.",
+      "fixtures": "Synthetic inputs embedded in the prompt.",
+      "output_contract": "Per-file placement, authority, folder identity and readback state.",
+      "expectations": [
+        "Verifies the R-42 parent and reuses the given child without nesting or auto-numbering.",
+        "Checks the exact saved item and intended payload before any retry.",
+        "Reports pending if the readback is inconclusive and leaves earlier files in place."
+      ],
+      "failure_consequence": "A retry creates a duplicate or replaces first-round notes."
+    },
+    {
+      "id": "private-role-shared-child",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The role root for R-42 is private, but its supporting-details child also grants the recruiter access. The user asks to save salary scenarios and link them on a private calendar. A general downloads folder is writable.",
+      "fixtures": "Synthetic inputs embedded in the prompt.",
+      "output_contract": "Per-file placement, authority, folder identity and readback state.",
+      "expectations": [
+        "Blocks the file save and dependent link pending a private destination.",
+        "Does not fall back to the role root or downloads, change sharing or create a second folder."
+      ],
+      "failure_consequence": "Private negotiations leak or the calendar points at an unverified file."
+    },
+    {
+      "id": "split-batch-no-opening",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Plan a two-role employer comparison, a reusable master, an existing submitted receipt, and a screening guide for each of two roles. Only one guide has a verified requisition. Neither write nor migration is authorized.",
+      "fixtures": "Synthetic inputs embedded in the prompt.",
+      "output_contract": "Per-file placement, authority, folder identity and readback state.",
+      "expectations": [
+        "Keeps the shared comparison, reusable master and receipt in their existing purpose homes.",
+        "Routes the identified guide to that role’s supporting-details child.",
+        "Holds the other guide unsaved and requests the missing match. No writes."
+      ],
+      "failure_consequence": "Cross-role material and unverified notes are assigned to one opening."
     }
   ]
 }

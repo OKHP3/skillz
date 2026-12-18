@@ -54,6 +54,61 @@ class DecodeTests(unittest.TestCase):
             self.assertIn(line, kept)
         self.assertEqual("preferred", kept["Nice to have Tableau."]["class"])
 
+    def test_cli_only_creates_new_files_in_the_verified_child(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            role = Path(tmp) / "Example Works R-42"
+            role.mkdir()
+            child = role / "supporting-details"
+
+            def run(*args):
+                return subprocess.run([sys.executable, str(HERE / "decode_posting.py"),
+                                       str(FIXTURE), *args], cwd=role, text=True,
+                                      encoding="utf-8", capture_output=True)
+
+            opts = ("--role-dir", str(role), "--out", "decode.json")
+            self.assertIn("requirements", json.loads(run().stdout))
+            self.assertEqual(2, run("--out", "decode.json").returncode)
+            self.assertEqual(2, run(*opts).returncode)
+            self.assertEqual([], list(role.iterdir()))
+            child.mkdir()
+            for name in ("../escape.json", r"..\escape.json", str(role / "escape.json"),
+                         "other:stream.json", "resume.docx", ""):
+                with self.subTest(name=name):
+                    self.assertEqual(2, run(*opts[:-1], name).returncode)
+            result = run(*opts)
+            self.assertEqual(0, result.returncode, result.stderr)
+            target = child / "decode.json"
+            self.assertIn("R204518", json.loads(target.read_text("utf-8"))["source"]["posting_ids"])
+            target.write_text("reviewed", encoding="utf-8")
+            self.assertEqual(2, run(*opts).returncode)
+            self.assertEqual("reviewed", target.read_text("utf-8"))
+            self.assertEqual([child], list(role.iterdir()))
+            self.assertEqual([target], list(child.iterdir()))
+
+    def test_nested_child_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            role = Path(tmp)
+            child = role / "supporting-details"
+            child.mkdir()
+            (child / "supporting-details").mkdir()
+            with self.assertRaises(ValueError):
+                D.save_skeleton(child, "draft.json", "{}")
+
+    def test_redirect_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            role = Path(tmp)
+            child = role / "supporting-details"
+            child.mkdir()
+            other = role / "R-43"
+            other.mkdir()
+            try:
+                (other / "supporting-details").symlink_to(child, target_is_directory=True)
+            except OSError as exc:
+                self.skipTest(f"Directory links unavailable on this host: {exc}")
+            with self.assertRaises(ValueError):
+                D.save_skeleton(other, "draft.json", "{}")
+            self.assertFalse((child / "draft.json").exists())
+
     def test_boilerplate_and_short_input(self):
         self.assertEqual("boilerplate", self.find("equal opportunity")["class"])
         with tempfile.TemporaryDirectory() as tmp:

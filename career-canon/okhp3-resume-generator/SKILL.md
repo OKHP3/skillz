@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: OKHP3
-  version: 0.1.3
+  version: 0.1.4
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -41,6 +41,18 @@ For a revision, begin with the latest user-designated version. Carry forward the
 2. Privately complete “Interview this person because they have already ___, as shown by ___.” Match each priority to an action the candidate can explain and an outcome or deliverable someone could recognize. The [evidence worksheet](templates/evidence-map.md) is useful for complex records.
 3. Find the example that would change a hiring decision. It may be an older job, a decision others adopted, a time the candidate persuaded peers, or a work sample. Put that proof high on page one and retain the actual dates and role in Experience. A material gap may warrant a short private note after the résumé.
 4. Calibrate verbs, numbers and credit to the record. Preserve the scope of direct reports, leadership across reporting lines, financial authority and team results. Use the [claim guide](references/claim-guide.md) for ambiguities or pressure to inflate a claim.
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+Use fresh explicit `--out` paths here for role-specific template builds,
+drafts, stamps and previews. File research and review notes here too. Keep final
+tailored résumé formats at the role root and reusable masters in place.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## Write, check and deliver
 

@@ -16,7 +16,7 @@ compatibility: >
   the user asks for a DOCX or PDF; otherwise the draft is returned as text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.0.1
   category: career
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -72,8 +72,11 @@ specifics, mapped to what the reader needs, with the gaps stated plainly.
    user's style rules as hard constraints.
 8. **Present.** Return the draft, a compact claim ledger (claim, source, depth),
    the list of omissions and why, any conflict found, and at most one clarifying
-   question. When a file is requested, build it with the host's document skill and
-   save it where the user's filing rule says; report the path.
+   question. Before creating a requested role-specific file, match the
+   employer and requisition or posting to the candidate's verified private
+   role-specific résumé folder with `okhp3-career-file-routing`. File the
+   addendum and any permitted notes in its direct `supporting-details` child.
+   Verify the parent and saved file or return the draft unsaved.
 9. **Hand off.** If the addendum goes to a third party through a channel that needs
    an attachment, write the covering message to read correctly with it and tell the
    user the file name and the attach step. Do not send.

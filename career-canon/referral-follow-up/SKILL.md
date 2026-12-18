@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   status: integration-candidate
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -63,10 +63,10 @@ stage; this skill does not apply, withdraw, or decide hiring outcomes.
    a different attachment, recipient, or materially changed message. Recheck
    exact recipient, message and any authorized file before the action. If the
    current instruction authorizes only a draft, leave it unsent until a later
-   specific send authorization. If a requested attachment is unavailable or
-   lacks necessary approval, hold the combined send and obtain direction; do
-   not silently send a partial message. If access or authentication is
-   blocked, hand off appropriately; never collect credentials or bypass it.
+   specific send authorization. If an attachment is missing or unapproved,
+   keep the whole message unsent. Tell the candidate which item needs
+   attention. If account access fails, stop and return control to the
+   candidate for sign-in. Never request credentials.
 5. **Verify before recording.** Distinguish draft, attempted, sent, delivered,
    replied, forwarded, and confirmed referral. Verify the actual sent message
    in the target conversation or an authoritative receipt. If sending times out
@@ -81,6 +81,17 @@ stage; this skill does not apply, withdraw, or decide hiring outcomes.
    route exists, stage the proposed change. Read back writes; an inaccessible
    mirror remains blocked or unverified, not synchronized. Continue independent
    authorized actions only when their prerequisites are established.
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+Keep opening-specific referral briefs and outreach drafts together.
+Leave native messages and the general contact ledger in their own systems.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## Output contract
 

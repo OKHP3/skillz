@@ -14,7 +14,7 @@ compatibility: >
   a markdown table works as the ledger.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.0.1
   category: career
   maturity: draftable
   origin: okhp3/skillz
@@ -75,6 +75,13 @@ compensation or confidential term was stored, and that nothing was sent.
 Keep the ledger where the user already works: a spreadsheet, a database, or a
 markdown file they own. Never store compensation or confidential terms. Redact
 personal details before sharing the ledger outside the user's own tools.
+
+**Filing handoff.** Keep the cross-role ledger in place.
+For opening-specific research or outreach drafts, match the employer and
+requisition or verified posting. Route authorized files through
+`okhp3-career-file-routing` to the direct `supporting-details` child of
+the candidate's verified private role-specific résumé folder. Return
+unresolved work unsaved. This grants no permission to share or send.
 
 ## Resource routing
 

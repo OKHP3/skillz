@@ -7,13 +7,13 @@ description: >
   confirm it is still open, read title, locations, work arrangement, travel
   and pay from the employer's page, apply the candidate's hard constraints,
   check the candidate's tracker for an earlier application or closure, and
-  save a dated copy of the posting with the opening's materials. Use when an
+  route dated captures to that role's supporting-details folder. Use when an
   alert, listing, saved job or recruiter names a role. Read-only: it never
   applies, signs in or contacts anyone.
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -91,9 +91,13 @@ domain or a search you run yourself.
    would settle it. A relocation-only-if-paid rule makes an out-of-area role
    `unknown`, not `fails`, until the employer's relocation terms are known.
    Do not soften a stated limit to make a role fit.
-6. **Capture the posting.** Save two files beside the opening's materials, in
-   the folder that `okhp3-career-file-routing` resolves for that requisition:
-   the full posting as captured, and a requirements-only extract with equal
+6. **Capture the posting.** For an authorized save, use
+   `okhp3-career-file-routing` to verify the candidate's private role-specific
+   résumé folder for this employer and requisition or posting. Use its direct
+   `supporting-details` child for the verification record and both dated
+   captures. Verify each saved file there. With no verified route or save
+   authority, return the material unsaved. Keep the full posting as captured
+   and a separate requirements-only extract with equal
    opportunity, benefits, compensation and legal boilerplate removed. Keyword
    grading against the full text overweights boilerplate. Record source URL,
    capture date and capture method in both. A posting can vanish; the capture

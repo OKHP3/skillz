@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.0.1
   maturity: draftable
   category: askjamie
   origin: okhp3/askjamie-foundry
@@ -81,6 +81,17 @@ are sufficient. Avoid a long autobiographical setup, a stack of questions,
 performative jargon and an explanation of your editing method inside the draft.
 Retain a supplied colloquial expression when it aids the person's voice without
 obscuring the concern or mischaracterizing the audience.
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+Keep each role's question list, research notes and follow-up prompts together.
+Separate interviews by round or date in the filenames.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## Output contract
 

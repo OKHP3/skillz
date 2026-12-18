@@ -49,11 +49,17 @@ Word also records its own last-saved time and revision count. Leave them alone.
 
 ## Commands
 
+For one opening, run these review examples inside the verified role's
+private `supporting-details` child under exclusive control. Use fresh
+outputs and leave the input unchanged. Keep stamp records and previews
+here. Only the final résumé formats go at the role root. Shared templates
+and aggregate corpus runs retain their own destinations.
+
 ```
-python3 scripts/resume_stamp.py stamp --file draft.docx --record stamp.json [--parent earlier.docx]
-python3 scripts/resume_stamp.py check --file draft.docx
-python3 scripts/resume_stamp.py inspect --file draft.docx
-python3 scripts/resume_stamp.py pdf --file draft.docx
+python3 scripts/resume_stamp.py stamp --file draft.docx --record stamp.json --out review.docx [--parent earlier.docx]
+python3 scripts/resume_stamp.py check --file review.docx
+python3 scripts/resume_stamp.py inspect --file review.docx
+python3 scripts/resume_stamp.py pdf --file review.docx --out preview.pdf
 ```
 
 `pdf` renders with LibreOffice and copies the stamp into the PDF's document

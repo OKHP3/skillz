@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.1.0"
+  version: "0.1.1"
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -46,6 +46,18 @@ interview, a guarantee of fit, or authority to act for a candidate.
   secrets, customer data, medical details, meeting links and credentials private.
   Ask before disclosure or an external send. Drafting does not authorize sending.
   Use synthetic or explicitly public-safe examples in reusable assets.
+
+## Preparation files
+
+For an authorized save, match the employer and requisition or verified
+posting to the candidate's private role-specific résumé folder. Use its
+direct `supporting-details` child for every preparation file.
+Keep employer and interviewer research, call sheets, interactive guides,
+compensation research, calculators and 30-60-90 day plans together across
+rounds. Check links from the saved guide before sharing a private locator.
+Follow `okhp3-career-file-routing` when available. Reuse the child or
+create it only for a permitted save. Verify the parent and contents.
+If the match or access is unclear, return the work unsaved.
 
 ## Workflow
 

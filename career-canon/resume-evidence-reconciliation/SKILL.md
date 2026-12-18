@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.0.0"
+  version: "1.0.1"
   status: integration-candidate
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -42,6 +42,12 @@ Review one identifiable résumé against the represented person's authorized car
 - **Scope and coverage:** identity and version of the reviewed résumé, masters used, source sets actually screened or reviewed, and missing scope. Report what was counted and how. State partial coverage plainly.
 - **Claim ledger:** stable claim ID, exact claim or neutral paraphrase, evidence locators and lineage, supported scope or status, disposition, grounded wording if applicable, and the missing evidence or owner action.
 - **Positioning and handoff:** strengths to preserve, the few material changes before external use, and the next authorized action. Keep the underlying source pointers separate from shareable wording. Omit unresolved assertions from shareable wording pending confirmation.
+
+For authorized single-opening review files, match the employer and
+requisition or posting to the candidate's verified private role-specific
+résumé folder. File findings only in its direct `supporting-details` child
+through `okhp3-career-file-routing`. Verify the save or return unsaved work.
+Keep reusable evidence ledgers at their source.
 
 ## Authority and portability
 

@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -194,6 +194,12 @@ in the private workspace, never in a public file.
 Development cases are in [evals/evals.json](evals/evals.json). This is a draftable
 adapter with analytical review only; no live benchmark, unseen holdout or
 native-host acceptance is claimed.
+
+**Filing handoff.** Keep board-wide search criteria and profiles separate from single-opening preparation.
+Route any preparation files for one opening to `okhp3-career-file-routing`
+for the direct `supporting-details` child of its verified private role-specific
+résumé folder. Match the employer and requisition or posting first.
+Return unresolved routes unsaved. This handoff grants no write authority.
 
 ## About
 

@@ -39,7 +39,9 @@ same shapes appear across applicant tracking systems and job boards.
 - Save the full posting and a requirements-only extract. Compensation,
   benefits, equal opportunity and legal text inflate keyword matching and
   should not drive tailoring.
-- Name the folder and files by employer, title and requisition so a later
-  search finds them without opening anything.
+- Match the role folder by employer and requisition or verified posting.
+  Keep its actual name and use the direct `supporting-details` child.
+  Use distinct dated names for the full posting and the job-description
+  requirements extract. Pass the extract's verified location to grading.
 - Record capture method (browser read, employer search result, supplied text).
   A summary produced by a fetch tool is not a capture of the text.

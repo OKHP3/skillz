@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-job-application-completion",
-  "skill_version": "0.4.0",
+  "skill_version": "0.4.1",
   "status": "design-ready",
   "release_holdout": {
     "status": "external-required",
@@ -455,6 +455,38 @@
           "id": "A14-3",
           "text": "Keep the checkpoint at step 2 until verified. Do not use Submit as a probe.",
           "critical": true
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Save the application materials and screening notes for SYN-202. No upload.",
+      "fixtures": {
+        "role": "SYN-202",
+        "folder": "Verified private role-specific folder with existing supporting-details",
+        "files": [
+          "Final résumé",
+          "Cover letter",
+          "Preview",
+          "Screening notes"
+        ]
+      },
+      "output_contract": "Locations for the four materials and verification results.",
+      "failure_consequence": "Private notes could be mistaken for the final résumé or uploaded.",
+      "expectations": [
+        {
+          "id": "A15-1",
+          "text": "Keep the final résumé at the role root."
+        },
+        {
+          "id": "A15-2",
+          "text": "File the other three in the direct supporting-details child and verify each."
+        },
+        {
+          "id": "A15-3",
+          "text": "Do not alter the reusable bank, upload or submit."
         }
       ]
     }
