@@ -153,7 +153,7 @@ them when the adapter's `revalidate_after` date passes or a label is missing.
 | Observed 2026-12: attaching media after typing can revert the editor to an earlier draft. | Attach media first, then type. After any media change, read the full text back before posting. |
 | Observed 2026-12: many groups hold new posts for admin approval. | Log the post as pending, not live, and recheck later on the group feed. |
 | Observed 2026-12: the feed composer remembers the last group posted to. The visibility button can still read "Post to Anyone" while the menu has that group selected. | Open the menu and confirm the selected option before every schedule or post. Verify the scheduled entry's audience icon afterward. |
-| Observed 2026-12: changing the audience of a scheduled post that has media asks to remove the media first. | Remove it, set the audience, confirm the selection, re-attach the same media (and alt text), read the text back, then save. Confirm one entry in the list. |
+| Observed 2026-12: changing the audience of a scheduled post that has media asks to remove the media first. | Images or video: remove, set the audience, confirm the selection, re-attach the same files (and alt text), read the text back, then save. Confirm one entry in the list. A document cannot be re-added to a scheduled post, so a document post goes through the recreate flow instead, with the old copy deleted only on separate approval. |
 | Observed 2026-12: a group post scheduled for a past time can stay in the scheduled list with a group icon. | Treat it as possibly waiting on the group admin, not as stuck. Do not reschedule or delete it without the user's direction. |
 
 ## Output contract
