@@ -20,3 +20,50 @@ Keep the record with the exact role's existing evidence. Use the same field name
 - If a prior submission is already confirmed, retain that evidence and classify the new attempt independently. Avoid a duplicate submission or packet.
 - If an attempt may have executed, inspect authorized candidate history or role-specific correspondence. An unavailable portal, an ambiguous receipt, or silence leaves the attempt uncertain. An explicit form rejection can establish failure when bound to the attempt and uncontradicted.
 - Keep personal answers, contact data, private links, attachments, and full receipt content within the authorized private destination. Report the minimum safe status when the audience or destination is unverified. Request a private destination before recording or sharing the underlying evidence. Public examples use synthetic identifiers and no real candidate records.
+
+## When a selection changes
+
+Group outstanding drafts by employer tenant and candidate account. Record a dated
+observation per requisition, route and attempt. Distinguish the intended version,
+the observed selection and the latest final review. A matching version on two
+roles can be deliberate. A repeated observation on one draft counts once.
+
+When the same **unexpected** version appears on two or more distinct drafts,
+mark the potentially affected group for fresh review. Identify directly observed
+mismatches separately from unchecked or previously correct drafts. Flag gaps in
+inventory coverage. Leave other accounts and confirmed receipts alone. Shared
+selections do not establish how the portal stores files or whether an employer
+received them. Route any replacement or investigation of shared file dependencies
+to the authorized owner.
+
+For each affected draft, require a fresh final selection and comparison of all
+dependent values with approved evidence. Include cleared or truncated contact
+fields, parsed work history, eligibility answers and the scope of the current
+agreements. Keep unknowns blocked and record only categories needing review.
+A changed agreement goes to its authorized owner. A later switch, edit, reload
+or loss of context invalidates prior checks in the affected group. If the portal
+reverts after autosave, preserve the observed sequence and hold until a stable,
+verified final review is available. Do not repeatedly change selections to test it.
+
+### Optional offline check
+
+The [Python helper](../scripts/attachment_check.py) processes supplied evidence
+only. Use an opaque scope, a mapping of distinct draft keys to approved version
+IDs and a chronological list of observations. Supply a version ID only when the
+selection can be disambiguated. Record each context change with stage `changed`
+before its readback. Use `review` for an intermediate selection and `final` for
+the immediately current view. Only mark checks true if verified on that view,
+including verified inapplicability. Omit personal values. Start a new assessment
+if the approved versions change. Keep prior evidence in the private record.
+
+```python
+from scripts.attachment_check import Observation, assess
+
+events = [Observation("group", k, "review", "previous") for k in ("a", "b")]
+result = assess("group", {"a": "one", "b": "two", "c": "three"}, events)
+# a and b have observed mismatches. c needs rechecking.
+```
+
+A verified selection and fields clear only this part of preflight. Authority,
+duplicate checks and confirmation remain separate. The [offline tests](../evals/test_attachment_check.py)
+exercise the helper with synthetic evidence.
