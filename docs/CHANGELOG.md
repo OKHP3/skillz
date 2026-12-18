@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 Career Canon application capacity and evidence
+
+- [Sync three packages with Resume Representative](career-canon-capacity-sync-2026-12-18.json). Application capacity 0.1.0 prioritizes applications under an employer limit.
+- Submission proof 1.2.0 rechecks affected drafts and dependent fields. Status reconciliation 1.8.0 preserves completed updates when resolving tracker exceptions.
+- Career Canon now contains 51 shared packages and five Skillz originals. The LinkedIn DM package remains in Social Posting.
+
 ## 2026-12-18 Career Canon preparation filing
 
 - [Synchronize 37 opening-related packages](career-canon-prep-sync-2026-12-18.json)
