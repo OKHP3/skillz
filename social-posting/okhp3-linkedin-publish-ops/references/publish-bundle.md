@@ -12,6 +12,7 @@ Identity-agnostic. All values come from the current run.
 | Field | Required | Notes |
 |---|---|---|
 | `account` | Yes | The acting profile or page, as the user names it. Never inferred. |
+| `audience` | Yes | `anyone` (public feed), `connections`, or `group: <GROUP_NAME>`. A feed post defaults to `anyone`. Never read from the composer's button label. |
 | `post_text` | Yes | Final, approved text with paragraph breaks preserved. |
 | `post_text_sha256` | Yes | Hash of `post_text` as approved, used to detect drift. |
 | `hashtags` | No | List, plus where they go: `post`, `first_comment`, or none. |
@@ -30,6 +31,7 @@ Identity-agnostic. All values come from the current run.
 | Bare domains | No `name.tld` without a scheme, unless the user wants a preview card | Flag to the user; route the fix to the drafting skill |
 | Hashtag count | Matches the user's requested count across post and comment, with no duplicates | Stop and ask |
 | Time zone | Go-live restated in the account's time zone and confirmed | Ask |
+| Audience | The visibility menu's selected option (not the button label) matches `audience`, read just before the confirming click | Stop; select the bundle audience and read it back |
 | Dependencies | No reordered post refers to one that would now come after it | Show the conflict; the user decides |
 | Document | File exists, is a PDF or another type the platform accepts, and the page count matches | Stop |
 | Approvals | Every planned action is named in `approvals` | Ask for the missing approval |

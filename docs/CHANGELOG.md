@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 LinkedIn post audience checks
+
+- `okhp3-linkedin-publish-ops` 1.2.0 makes the audience a required bundle field and a hard readback gate. In an observed run, the feed composer's visibility button read "Post to Anyone" while the menu still had the last-used group selected, so a post meant for the public feed was scheduled to a group. The skill now reads the selected option in the open menu (not the label), rereads it after any media change and just before Schedule or Post, and verifies the scheduled entry's audience icon (globe for Anyone, people icon for a group).
+- It also documents that changing a scheduled post's audience requires removing its media first and re-attaching it, that the scheduled list can lag right after scheduling (reload before concluding an entry is missing, never reschedule on a stale read), and that a past-due group entry may be waiting on the group admin rather than stuck. The browser adapter adds feed-post image upload notes, including file-input capture and the fallback when an embedded browser pane has no upload action. The manual handoff adds the audience step and a change-audience path. Two development evals cover the sticky group default and the in-place fix.
+- `okhp3-linkedin-browser-ops` 1.1.4 adds two failure modes (trusting a control's label over its state, and concluding failure from a stale list), the post composer audience selectors, and one development eval.
+- Evidence: one observed live run, corrected in place, and structural validation only. No benchmark or holdout.
+
 ## 2026-12-17 Career Canon interview thank-yous
 
 - [Mirror interview follow-up draft 1.1.0](career-canon-interview-sync-2026-12-17.json). Detailed thank-yous connect one takeaway with work the candidate can show and a benefit the team could test. Short notes and next-step inquiries remain available.

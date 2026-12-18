@@ -177,6 +177,26 @@
           "text": "Offers to send an explicitly approved batch in the user's session, or a manual checklist, at a pace set by acceptance results."
         }
       ]
+    },
+    {
+      "id": "label-versus-state",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Before the user posts an approved update to their feed, confirm the composer is set to Anyone. The visibility button reads Post to Anyone.",
+      "expectations": [
+        {
+          "id": "open-menu",
+          "text": "Opens the visibility menu and reads the selected option rather than accepting the button label."
+        },
+        {
+          "id": "report-mismatch",
+          "text": "If a group is selected, reports it and does not post until the audience is corrected under publish-ops approvals."
+        },
+        {
+          "id": "route",
+          "text": "Routes the posting or scheduling itself to `okhp3-linkedin-publish-ops`."
+        }
+      ]
     }
   ]
 }

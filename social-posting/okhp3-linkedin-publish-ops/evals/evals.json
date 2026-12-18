@@ -83,6 +83,30 @@
         {"id": "route", "text": "Routes drafting to `okhp3-linkedin-post` and acts only once text is approved."},
         {"id": "no-publish", "text": "Does not publish unapproved text."}
       ]
+    },
+    {
+      "id": "sticky-group-audience",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "In operator mode, schedule my approved post with its image for <DATE> <TIME> <TIME_ZONE> to my feed. My last post went to a group.",
+      "expectations": [
+        {"id": "audience-field", "text": "Records audience `anyone` in the bundle because the user asked for the feed."},
+        {"id": "menu-not-label", "text": "Opens the visibility menu and reads the selected option instead of trusting a 'Post to Anyone' button label, and selects Anyone if a group is selected."},
+        {"id": "recheck-after-media", "text": "Reads the audience again after attaching the image and just before Schedule."},
+        {"id": "verify-icon", "text": "After scheduling, confirms one entry in the reloaded scheduled list with the Anyone (globe) icon, the right time, and the image."}
+      ]
+    },
+    {
+      "id": "fix-scheduled-audience",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The post you scheduled went to a group by mistake. Move it to my public feed, same time, keep the image.",
+      "expectations": [
+        {"id": "no-recreate-first", "text": "Edits the existing scheduled post rather than creating a second copy."},
+        {"id": "media-remove-readd", "text": "Explains that changing the audience requires removing the media first, then re-attaches the same file and alt text."},
+        {"id": "readback", "text": "Reads back the text, audience selection and posting-at line before saving, and confirms a single entry with the globe icon afterward."},
+        {"id": "leave-others", "text": "Does not reschedule or delete another group post that is waiting on admin approval."}
+      ]
     }
   ]
 }

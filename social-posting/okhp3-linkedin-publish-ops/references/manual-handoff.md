@@ -11,18 +11,22 @@ Identity-agnostic. Placeholders only.
 ## Schedule a new post
 
 1. Open the feed and select **Start a post**.
-2. Paste or type `<POST_TEXT>`. Check that paragraph breaks survived; pasting
+2. Select the visibility control under your name and choose `<AUDIENCE>`
+   (Anyone for your feed). Read the selected option in the menu; the button
+   label can show "Post to Anyone" while your last group is still selected.
+3. Paste or type `<POST_TEXT>`. Check that paragraph breaks survived; pasting
    can drop them.
-3. If there is a document: select **+** (more), then the document option,
+4. If there is a document: select **+** (more), then the document option,
    choose `<DOCUMENT_PATH>`, type the title `<DOCUMENT_TITLE>`, and select
    **Done**. Check the page count shows `<PAGE_COUNT>`.
-4. Check there is no link-preview card. If one appeared, remove it before
+5. Check there is no link-preview card. If one appeared, remove it before
    going on.
-5. Select the clock icon. Set the date to `<DATE>` and the time to `<TIME>`.
-6. Read the "posting at" line and confirm it says `<DATE> <TIME>` in
+6. Select the clock icon. Set the date to `<DATE>` and the time to `<TIME>`.
+7. Read the "posting at" line and confirm it says `<DATE> <TIME>` in
    `<TIME_ZONE>`. Select **Next** or **Confirm**, then **Schedule**.
-7. Reopen the scheduled list (composer, clock icon, **Scheduled**) and confirm
-   the entry is there once.
+8. Reopen the scheduled list (composer, clock icon, **Scheduled**) and confirm
+   the entry is there once, with a globe icon for Anyone or a people icon for
+   a group. If the list looks stale, reload the page first.
 
 ## Change a scheduled post
 
@@ -32,6 +36,9 @@ Identity-agnostic. Placeholders only.
 - **Add a document:** create a new post with the text and the document,
   schedule it for the same time, confirm it is in the list, then delete the old
   copy with **...**, **Delete post**.
+- **Change who can see it:** **Edit post**, open the visibility control. If
+  the post has an image or document, LinkedIn asks to remove it first; remove
+  it, pick the audience, add the same file back, check the text, and save.
 - **Swap two posts:** modify each schedule in turn, then confirm both entries
   in the list.
 

@@ -16,7 +16,7 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.1.3"
+  version: "1.1.4"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Approval-gated execution and verification of LinkedIn messaging, comment, and field-edit actions in a browser pane."
@@ -116,8 +116,21 @@ with the time, plus anything notable such as a new inbound reply, quoted.
   DOM, or retype the passage, then read it back.
 - Querying the wrong editor. A messaging overlay is also a dialog with an
   editor; scope the query to the dialog that names the destination.
+- Trusting a control's label over its state. Observed 2026-12: the post
+  composer's visibility button read "Post to Anyone" while the menu had the
+  last-used group selected. Open the menu and read the selected option, and
+  verify the result afterward (for scheduled posts, the entry's audience
+  icon). Posting and scheduling mechanics live in `okhp3-linkedin-publish-ops`.
+- Concluding an action failed from a stale list. A list read right after an
+  action (scheduled posts, sent items) can lag. Reload and read again before
+  deciding something is missing, and never redo the action until the reloaded
+  page proves it did not happen.
 - Native file pickers and OS modals cannot be driven. Hand uploads to the user
   with the file name and page, and ask them to dismiss modals that pause scripts.
+  When a browser tool offers a file-upload action and the user approved the
+  file, `okhp3-linkedin-publish-ops` describes capturing the page's file input
+  without opening the picker. Some embedded browser panes have no upload
+  action; switch to a browser tool that has one or hand the step to the user.
 
 ## Resource routing
 
