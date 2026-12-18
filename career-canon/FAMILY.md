@@ -3,7 +3,7 @@ family: career-canon
 display_name: Career Canon
 skill_count: 55
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-14T06:04:29Z
+generated_at: 2026-12-18T04:42:34Z
 ---
 
 # career-canon
@@ -20,7 +20,8 @@ re-mirrors have their own records, most recently
 [the LinkedIn job-search sync](../docs/career-canon-linkedin-sync-2026-12-12.json),
 [the Monster job board sync](../docs/career-canon-monster-sync-2026-12-12.json),
 [the ZipRecruiter job board sync](../docs/career-canon-ziprecruiter-sync-2026-12-12.json),
-and [the portal workflow sync](../docs/career-canon-portal-sync-2026-12-14.json)).
+[the portal workflow sync](../docs/career-canon-portal-sync-2026-12-14.json),
+and [the interview follow-up sync](../docs/career-canon-interview-sync-2026-12-17.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
@@ -49,6 +50,11 @@ here; profile editing mechanics stay in `social-posting/okhp3-linkedin-browser-o
 | 8. Decide and sustain | `okhp3-offer-decision`, `okhp3-career-ai-resilience`, `okhp3-coaching-engagement` | `copilot/okhp3-cowork-decision-record` |
 
 Load the narrowest package. Cross-family packages are referenced, never copied.
+
+After an interview, use [interview follow-up](okhp3-interview-follow-up-draft/SKILL.md)
+for a short note, a next-step inquiry or a [detailed thank-you](okhp3-interview-follow-up-draft/references/detailed-thank-you.md).
+Try “Draft my thank-you from these interview notes. Explain what stood out
+to me, show one thing I built and how this team could use it. Keep it unsent.”
 
 ## Job-board adapters
 
@@ -81,7 +87,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 ## Skills (55)
 
 <!-- FAMILY_INVENTORY_START -->
-*55 skills &nbsp;·&nbsp; inventory last updated: **December 14, 2026 at 06:04 UTC***
+*55 skills &nbsp;·&nbsp; inventory last updated: **December 18, 2026 at 04:42 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -106,7 +112,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-indeed-job-board](okhp3-indeed-job-board/SKILL.md) | Run a candidate's job search on Indeed (profile and preferences, résumé file, saved searches and ... | 0.1.0 |
 | [okhp3-interview-cue-cards](okhp3-interview-cue-cards/SKILL.md) | Coach interview answers and turn a candidate's real experience, assessment responses, and role re... | 0.1.0 |
 | [okhp3-interview-evidence-map](okhp3-interview-evidence-map/SKILL.md) | Map a specific interview role to a person's supplied career evidence and choose defensible storie... | 1.0.0 |
-| [okhp3-interview-follow-up-draft](okhp3-interview-follow-up-draft/SKILL.md) | Draft a candidate's interview thank-you or next-step follow-up and, when asked, save it as an uns... | 1.0.0 |
+| [okhp3-interview-follow-up-draft](okhp3-interview-follow-up-draft/SKILL.md) | Draft an interview thank-you connecting a takeaway, evidence of past work and value to the team. ... | 1.1.0 |
 | [okhp3-interview-intelligence](okhp3-interview-intelligence/SKILL.md) | Prepare an evidence-grounded interview briefing from recruiter guidance, a job posting, candidate... | 0.1.0 |
 | [okhp3-interview-questions](okhp3-interview-questions/SKILL.md) | Draft candid interview questions that test role fit without loading the premise. Use to reframe a... | 1.0.0 |
 | [okhp3-job-application-completion](okhp3-job-application-completion/SKILL.md) | Complete or resume job applications from approved career evidence, tailored materials and saved p... | 0.4.0 |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 Career Canon interview thank-yous
+
+- [Mirror interview follow-up draft 1.1.0](career-canon-interview-sync-2026-12-17.json). Detailed thank-yous connect one takeaway with work the candidate can show and a benefit the team could test. Short notes and next-step inquiries remain available.
+- Add two fictional emails and six development cases covering attribution, privacy, audience, brevity, role separation and revision readback. Native email behavior remains unverified.
+
 ## 2026-12-14 Career Canon application workflows
 
 - Mirror [six packages](career-canon-portal-sync-2026-12-14.json) from Resume Representative. Career Canon now contains 55 skills, with 416 distribution skills in 23 families.

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-17",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "codex/interview-thank-you",
+  "canonical_commit": "2ec0b44dfd6884fd0cbfa98c7e840b4e8467e68d",
+  "canonical_base": "d8c6a11b1d3e1b4d4661b0053ab347edda7239b0",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "7ac85d7fb7c5142cd76dd0d707f8be9e353d55d2",
+  "scope": "Interview follow-up draft 1.1.0. Exact package mirror including historical review. Catalogs are repository-specific.",
+  "verification": "Git trees matched before the update and at staging. File digests use committed source bytes.",
+  "evidence_limit": "Two fictional drafting exercises and a read-only edge case review. The 1.0.0 benchmark record is historical. No comparative benchmark, unseen holdout, live mailbox acceptance or deployment.",
+  "packages": {
+    "okhp3-interview-follow-up-draft": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-interview-follow-up-draft",
+      "mirror_path": "career-canon/okhp3-interview-follow-up-draft",
+      "prior_tree": "fa7a290684b694de925f3df6c20dd2bc83a86235",
+      "tree": "ea250db9e8e0165b4bdeb144d27f0bae4883f88e",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "0449b4e3aa2e1645a761a0dfb32c30467fafd4e50878edeb0f5591fa616b074a",
+        "benchmarks/equilibrium-review-1.0.0.json": "4067e597e6182e7bd5a4f6be52d938c838e318f862154c50c95f424713a9099f",
+        "evals/evals.json": "99fc3c1f726a02c4357924e3cd401222006722d9263d540a48d7463fa0f0b9b9",
+        "references/detailed-thank-you.md": "84b0e4bddb0c58e9f7148286d0ae5523372415627604db9770e77b10d0c77337",
+        "references/draft-verification.md": "7b6cebcfc0d8d7e57c249cf4441707ecb41baf2c80be3c3c1224b4578ed04714"
+      },
+      "exact_match": true
+    }
+  }
+}

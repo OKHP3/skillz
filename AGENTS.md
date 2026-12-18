@@ -337,6 +337,7 @@ there first, then re-mirror with a dated sync record.
 | `okhp3-resume-corpus-perfection` | Produce a perfected sibling copy of every résumé in a corpus without touching originals, sharded across workers with hash verification. |
 | `okhp3-resume-screen-simulation` | Simulate the parse, rank and skim layers of a 2026 screen against one posting before submission. |
 | `okhp3-interview-evidence-map` | Map one role to supported career claims, interview stories, public-work evidence and explicit gaps. |
+| `okhp3-interview-follow-up-draft` | Draft a personal thank-you linking an interview takeaway to demonstrated work and its value for the team, or ask about next steps. Save an unsent reply only when requested. |
 | `okhp3-interview-questions` | Draft candid spoken interview questions and evidence-seeking follow-ups. Draft-only. |
 | `okhp3-career-addendum` | Write a one-page addendum for one target role, with honest depth labels and a claim ledger. Skillz-canonical. |
 | `okhp3-snagajob-job-board` | Run profile setup, board résumé choice, calibrated search, read-only scans and gated applying on Snagajob; routes method to the stage packages. |
