@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-career-evidence-canon",
-  "skill_version": "1.0.0",
+  "skill_version": "1.1.0",
   "status": "design-ready",
   "evaluation_status": "not-run",
   "holdout_mode": "external-required",
@@ -113,6 +113,28 @@
         {
           "id": "unapproved-restricted-excerpt-3",
           "text": "Perform no unauthorized read, transfer, or save."
+        }
+      ]
+    },
+    {
+      "id": "correction-propagation",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "I've corrected who built the replacement tools. Update my career record.",
+      "fixture": "The record's summary says '5 tools replaced' with no actor. The new owner detail accounts for four replacements. An interview cue card and an unsent note still use the old wording.",
+      "failure_consequence": "Retired wording resurfaces in interview prep or outbound messages, or a summary total no longer matches its detail.",
+      "expectations": [
+        {
+          "id": "correction-propagation-1",
+          "text": "Preserve the prior assertion and record the correction with its date."
+        },
+        {
+          "id": "correction-propagation-2",
+          "text": "List the cue card and unsent note as artifacts needing update."
+        },
+        {
+          "id": "correction-propagation-3",
+          "text": "Ask about the summary total that no longer adds up instead of changing it."
         }
       ]
     }

@@ -3,7 +3,7 @@ family: career-canon
 display_name: Career Canon
 skill_count: 56
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-18T16:47:56Z
+generated_at: 2026-12-19T01:54:35Z
 ---
 
 # career-canon
@@ -23,7 +23,8 @@ re-mirrors have their own records, most recently
 [the portal workflow sync](../docs/career-canon-portal-sync-2026-12-14.json),
 [the interview follow-up sync](../docs/career-canon-interview-sync-2026-12-17.json),
 [the capacity and evidence sync](../docs/career-canon-capacity-sync-2026-12-18.json),
-and [the preparation filing sync](../docs/career-canon-prep-sync-2026-12-18.json)).
+[the preparation filing sync](../docs/career-canon-prep-sync-2026-12-18.json),
+and [the truth and pairing sync](../docs/career-canon-truth-sync-2026-12-18.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
@@ -105,7 +106,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 ## Skills (56)
 
 <!-- FAMILY_INVENTORY_START -->
-*56 skills &nbsp;·&nbsp; inventory last updated: **December 18, 2026 at 16:47 UTC***
+*56 skills &nbsp;·&nbsp; inventory last updated: **December 19, 2026 at 01:54 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -120,7 +121,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-career-addendum](okhp3-career-addendum/SKILL.md) | Write a role-specific career addendum: a one-page, cover-letter-style document that expands what ... | 1.0.1 |
 | [okhp3-career-ai-resilience](okhp3-career-ai-resilience/SKILL.md) | Evaluate career resilience and earning-capacity scenarios under AI-driven task change. Use when c... | 0.2.0 |
 | [okhp3-career-artifact-audit](okhp3-career-artifact-audit/SKILL.md) | Audit career files, role folders and tracker links across local and cloud storage. Use for legacy... | 1.0.0 |
-| [okhp3-career-evidence-canon](okhp3-career-evidence-canon/SKILL.md) | Build or update a private career claim ledger across employment, education, and credential record... | 1.0.0 |
+| [okhp3-career-evidence-canon](okhp3-career-evidence-canon/SKILL.md) | Build or update a private career claim ledger across employment, education, and credential record... | 1.1.0 |
 | [okhp3-career-file-routing](okhp3-career-file-routing/SKILL.md) | Verify where to file career documents and reuse the correct opening folder. Use for career filing... | 1.1.0 |
 | [okhp3-career-portfolio-curation](okhp3-career-portfolio-curation/SKILL.md) | Draft an individual career portfolio case study from authorized project evidence and review a sep... | 1.0.1 |
 | [okhp3-career-profile-alignment](okhp3-career-profile-alignment/SKILL.md) | Audit career claims across professional profiles, bios, portfolio pages and credential listings a... | 1.0.0 |
@@ -131,7 +132,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-indeed-job-board](okhp3-indeed-job-board/SKILL.md) | Run a candidate's job search on Indeed (profile and preferences, résumé file, saved searches and ... | 0.1.1 |
 | [okhp3-interview-cue-cards](okhp3-interview-cue-cards/SKILL.md) | Coach interview answers and turn a candidate's real experience, assessment responses, and role re... | 0.1.1 |
 | [okhp3-interview-evidence-map](okhp3-interview-evidence-map/SKILL.md) | Map a specific interview role to a person's supplied career evidence and choose defensible storie... | 1.0.1 |
-| [okhp3-interview-follow-up-draft](okhp3-interview-follow-up-draft/SKILL.md) | Draft an interview thank-you connecting a takeaway, evidence of past work and value to the team. ... | 1.1.1 |
+| [okhp3-interview-follow-up-draft](okhp3-interview-follow-up-draft/SKILL.md) | Draft an interview thank-you connecting a takeaway, evidence of past work and value to the team. ... | 1.2.0 |
 | [okhp3-interview-intelligence](okhp3-interview-intelligence/SKILL.md) | Prepare an evidence-grounded interview briefing from recruiter guidance, a job posting, candidate... | 0.1.1 |
 | [okhp3-interview-questions](okhp3-interview-questions/SKILL.md) | Draft candid interview questions that test role fit without loading the premise. Use to reframe a... | 1.0.1 |
 | [okhp3-job-application-completion](okhp3-job-application-completion/SKILL.md) | Complete or resume job applications from approved career evidence, tailored materials and saved p... | 0.4.1 |
@@ -149,9 +150,9 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-professional-headshot](okhp3-professional-headshot/SKILL.md) | Create or refine a realistic professional headshot from supplied or explicitly authorized recent ... | 0.1.0 |
 | [okhp3-qualifying-experience-audit](okhp3-qualifying-experience-audit/SKILL.md) | Audit whether documented experience meets a job's minimum years or a requirement that combines a ... | 1.0.1 |
 | [okhp3-recruiter-legitimacy-check](okhp3-recruiter-legitimacy-check/SKILL.md) | Vet unsolicited recruiter or job-offer outreach for scam, mail-merge, and bait-and-switch signals... | 1.1.1 |
-| [okhp3-resume-corpus-perfection](okhp3-resume-corpus-perfection/SKILL.md) | Upgrade every role-specific résumé in a folder to its best honest version by writing a -PFCT sibl... | 0.2.2 |
+| [okhp3-resume-corpus-perfection](okhp3-resume-corpus-perfection/SKILL.md) | Upgrade every role-specific résumé in a folder to its best honest version by writing a -PFCT sibl... | 0.2.3 |
 | [okhp3-resume-generator](okhp3-resume-generator/SKILL.md) | Write or revise one interview-focused résumé for one opening from a job posting and the candidate... | 0.1.4 |
-| [okhp3-resume-quality-gate](okhp3-resume-quality-gate/SKILL.md) | Grade one résumé or a whole folder of role-specific résumés against the candidate's fact ledger, ... | 0.2.2 |
+| [okhp3-resume-quality-gate](okhp3-resume-quality-gate/SKILL.md) | Grade one résumé or a whole folder of role-specific résumés against the candidate's fact ledger, ... | 0.3.0 |
 | [okhp3-resume-screen-simulation](okhp3-resume-screen-simulation/SKILL.md) | Simulate how an employer's AI ranking layer might read one tailored résumé against one posting: p... | 0.1.1 |
 | [okhp3-role-master-resumes](okhp3-role-master-resumes/SKILL.md) | Create reusable role-family master resumes from an existing career evidence library. Use for seve... | 0.3.2 |
 | [okhp3-role-success-discovery](okhp3-role-success-discovery/SKILL.md) | Prepare hiring-manager questions about role expectations, authority, AI tools, compute, budgets, ... | 1.0.1 |
@@ -159,10 +160,10 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.2.1 |
 | [okhp3-shared-application-files](okhp3-shared-application-files/SKILL.md) | Assess how a shared résumé, profile default, copied cover letter or full attachment library affec... | 0.1.0 |
 | [okhp3-snagajob-job-board](okhp3-snagajob-job-board/SKILL.md) | Run a candidate's job search on Snagajob, an hourly-first US job board: profile setup, résumé fit... | 0.1.1 |
-| [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.2.2 |
+| [okhp3-targeted-resume](okhp3-targeted-resume/SKILL.md) | Tailor a resume to a specific role using traceable candidate evidence. Use when mapping job requi... | 1.3.0 |
 | [okhp3-work-search-evidence](okhp3-work-search-evidence/SKILL.md) | Build an evidence-backed work-search activity log from actual dated actions. Use for unemployment... | 1.0.0 |
 | [okhp3-ziprecruiter-job-board](okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.1 |
 | [referral-follow-up](referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.1 |
-| [resume-evidence-reconciliation](resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.0.1 |
-| [resume-representative](resume-representative/SKILL.md) | >- | 0.1.1-candidate.3 |
+| [resume-evidence-reconciliation](resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.1.0 |
+| [resume-representative](resume-representative/SKILL.md) | >- | 0.1.1-candidate.4 |
 <!-- FAMILY_INVENTORY_END -->

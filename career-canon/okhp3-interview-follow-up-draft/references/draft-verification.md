@@ -14,7 +14,11 @@ connector methods vary by host.
 | Concurrency and recovery | Search for an existing draft first. Use create-if-absent, an idempotency key that the host enforces across writers for the same logical draft, a conditional edit of the exact draft, or a verified single-writer route as applicable. After a timeout, look up the original attempt before retrying. | A pre-read plus readback does not guard the write. Return text only when a guard is unavailable. If a write already occurred and its outcome is unclear, report it as unverified and avoid creating a duplicate. |
 
 For a revision, check the new passages and the destinations of any added
-links against the persisted body. If the composer shows a saved revision but
+links against the persisted body. Some connectors replace the whole body on
+update. Read the full persisted body first, carry the quoted history and
+signature into the new body, and confirm on readback that the quote survived.
+If the route cannot keep them, change only the new passage by hand or hand
+back text. If the composer shows a saved revision but
 readback returns earlier text, report the change as unverified. Reconcile
 the same draft and check for intervening edits before any guarded recovery.
 Never create a second copy to resolve a stale read.

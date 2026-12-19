@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.2.2
+  version: 1.3.0
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -71,6 +71,14 @@ If the folder or permission is uncertain, return text without writing.
    sections, metadata, and supporting materials exposed to the excluded audience.
    Keep sensitive reasoning and source locators out of a document intended for an
    employer unless the candidate requests them.
+   When a source states an outcome without an actor, the draft does not supply
+   one. Write the candidate's verifiable part (led, ran, rated with, built one
+   of) or ask. First-person decision verbs such as selected, chose, built and
+   delivered need a source that names the candidate as the one who decided or
+   built. An inferred claim never appears in a draft. A candidate-reported claim
+   heard only in a call, transcript or chat appears once the candidate confirms
+   the exact wording, or in a draft marked pending confirmation that is not
+   offered for sending or attaching.
 4. Check every substantive claim against the matrix and review the complete
    draft for omissions, readability, chronology, and target alignment. A
    keyword match is not proof of fit. Use plain wording, accurate qualifications,
@@ -78,7 +86,18 @@ If the folder or permission is uncertain, return text without writing.
    When the candidate keeps a fact ledger, run `okhp3-resume-quality-gate` on
    the saved draft and do not deliver below its A threshold or with any hard
    gate unless the candidate explicitly accepts the gap after seeing why. Start
-   from the best-graded prior version, never merely the most recent.
+   from the best-graded prior version, never merely the most recent. A grade is
+   not a truth check: it cannot see who did the work or what the draft leaves out.
+   Before delivery, list the candidate's strongest supported stories for this
+   role family. For each one left out, record why (length, relevance or
+   disclosure); an omission without a reason is a defect, and so is a span,
+   scope or contribution smaller than the evidence supports. A count, status or
+   description next to a public link is a claim about that link: recount from
+   the live source just before delivery. Read each bullet as the candidate would
+   say it in an interview and keep it only if they could explain it for two
+   minutes from memory with one concrete story. Prefer one plain build story to a
+   list of tool names, and keep positioning labels such as a target role out of
+   the header.
 5. Build a formatted résumé from the placeholder template, which
    [`build_resume_template.py`](scripts/build_resume_template.py) writes on
    demand (it ships as code, not as a binary), or from the best-graded prior version, then stamp it before review with
@@ -100,7 +119,20 @@ If the folder or permission is uncertain, return text without writing.
    review. Honor any requested review or approval before upload. Upload,
    attestations, application submission, and outreach require their own explicit
    authorization and applicable host policy. Do not infer those actions from
-   permission to draft; do not submit from this skill.
+   permission to draft; do not submit from this skill. Call a draft ready to
+   send only when its open-claim list is empty. When a note, cover letter or
+   message will travel with the résumé, name the exact file and version it
+   refers to and check that the two agree on every shared story.
+
+## Best-of merge across versions
+
+When asked to combine several versions, review every version claim by claim
+with `resume-evidence-reconciliation` before drafting. Borrow only lines with a
+retain, narrow or widen disposition. A line's presence in a newer, longer or
+higher-graded version is not evidence. Keep a private lineage table (line,
+source version, disposition, evidence) in the role's `supporting-details`
+folder, save the merge as a new version with `--parent`, and leave every input
+version untouched.
 
 ## Output contract
 

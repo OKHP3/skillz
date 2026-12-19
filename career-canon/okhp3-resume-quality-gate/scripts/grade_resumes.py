@@ -13,7 +13,7 @@ Only the standard library plus python-docx and openpyxl are needed. Nothing is s
 """
 import argparse, json, os, re, subprocess, sys, zipfile, datetime, collections
 
-RUBRIC_VERSION = "2026-12-08.1"
+RUBRIC_VERSION = "2026-12-18.1"
 WEIGHTS = {"fact": 25, "evidence": 20, "tailoring": 20, "voice": 15, "structure": 20}
 EXCLUDE_DIRS = re.compile(r"(?i)(supporting-details|preserved|/before/|/evidence|/sources|concepts-and-examples|archive|_to_delete)")
 NOT_RESUME = re.compile(r"(?i)(cover|letter|follow-?up|thank|interview|brief|notes|job-description|description|posting|merge-map|status|question|answers|screening|prep|outreach|pitch|deck|spec|mission)")
@@ -87,6 +87,16 @@ def any_text(path):
 # ---------------------------------------------------------------- helpers
 ID_CONTEXT = re.compile(r"(?i)(?:\b|#)(req(uisition)?|job|posting|position|opening|ref(erence)?|id|no\.?|number|#)\W{0,4}[A-Z]{0,3}-?$")
 NUM_RE = re.compile(r"(?<![\w/.-])\$?\d[\d,]*(?:\.\d+)?\+?%?(?![\w/])")
+WORD_NUMS = {"two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
+             "seven": "7", "eight": "8", "nine": "9", "ten": "10"}
+# A small count of a named thing ("six models", "eight-part series", "3 agents") is a
+# claim like any other number; bare small numbers stay unpoliced because they are noisy.
+COUNT_NOUNS = (r"(?:apps?|applications?|models?|agents?|skills?|posts?|articles?|parts?|"
+               r"people|users?|designers?|estimators?|teams?|sites?|projects?|workflows?|"
+               r"solutions?|systems?|integrations?|pilots?|prototypes?|certifications?|"
+               r"courses?|workshops?|repos|repositories|tools?|series|releases?)")
+SMALL_COUNT_RE = re.compile(r"(?i)(?<![\w.$-])(" + "|".join(WORD_NUMS) + r"|[2-9]|10)"
+                            r"(?:-|\s+)(?:[a-z][\w+-]*\s+){0,2}?" + COUNT_NOUNS + r"\b")
 
 def numbers_in(text):
     out = set()
@@ -104,6 +114,9 @@ def numbers_in(text):
         if "," not in raw and "$" not in raw and len(n) >= 6 and ID_CONTEXT.search(text[max(0, m.start() - 24):m.start()]):
             continue                                # requisition and posting IDs, not claims
         out.add(n.rstrip("0").rstrip(".") if "." in n else n)
+    for m in SMALL_COUNT_RE.finditer(text):
+        token = m.group(1).lower()
+        out.add(WORD_NUMS.get(token, token))
     return out
 
 def jd_keywords(jd, k=40):

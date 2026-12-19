@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.1.1
+  version: 1.2.0
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -70,6 +70,9 @@ native draft, use all five steps.
    Keep private verification notes outside the message. Check that the
    takeaway belongs to this conversation, the work is attributable and any
    proposed benefit is conditional. Never invent a timeline or next round.
+   When the message travels with a résumé or work sample, run the
+   [paired-attachment check](references/paired-attachment-check.md) before
+   handing it back, and again whenever either artifact changes.
 4. **Save only the authorized reply draft.** Follow [the draft verification
    procedure](references/draft-verification.md) before the first write. Opening a
    composer can itself persist a draft. Establish a safe write route for this
