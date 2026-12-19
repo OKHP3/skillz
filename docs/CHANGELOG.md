@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 Career Canon résumé count checks
+
+- [Sync both résumé graders and the quality gate rubric](career-canon-count-boundaries-sync-2026-12-19.json).
+  Scorer 2026-12-19.1 distinguishes “five years managing teams” from
+  “five teams” in both source material and drafts. It skips “six hundred
+  users” without treating that phrase as evidence for “six users.”
+
 ## 2026-12-18 Career Canon résumé truth and pairing checks
 
 - [Sync seven packages with Resume Representative](career-canon-truth-sync-2026-12-18.json).

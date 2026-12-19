@@ -13,7 +13,7 @@ Only the standard library plus python-docx and openpyxl are needed. Nothing is s
 """
 import argparse, json, os, re, subprocess, sys, zipfile, datetime, collections
 
-RUBRIC_VERSION = "2026-12-18.1"
+RUBRIC_VERSION = "2026-12-19.1"
 WEIGHTS = {"fact": 25, "evidence": 20, "tailoring": 20, "voice": 15, "structure": 20}
 EXCLUDE_DIRS = re.compile(r"(?i)(supporting-details|preserved|/before/|/evidence|/sources|concepts-and-examples|archive|_to_delete)")
 NOT_RESUME = re.compile(r"(?i)(cover|letter|follow-?up|thank|interview|brief|notes|job-description|description|posting|merge-map|status|question|answers|screening|prep|outreach|pitch|deck|spec|mission)")
@@ -95,8 +95,20 @@ COUNT_NOUNS = (r"(?:apps?|applications?|models?|agents?|skills?|posts?|articles?
                r"people|users?|designers?|estimators?|teams?|sites?|projects?|workflows?|"
                r"solutions?|systems?|integrations?|pilots?|prototypes?|certifications?|"
                r"courses?|workshops?|repos|repositories|tools?|series|releases?)")
-SMALL_COUNT_RE = re.compile(r"(?i)(?<![\w.$-])(" + "|".join(WORD_NUMS) + r"|[2-9]|10)"
-                            r"(?:-|\s+)(?:[a-z][\w+-]*\s+){0,2}?" + COUNT_NOUNS + r"\b")
+# A duration or scale can sit between a number and a noun without counting it.
+# Keep ordinary modifiers, including hyphenated adjectives such as "year-end".
+TIME_UNIT = (r"(?:seconds?|minutes?|hours?|days?|weeks?|months?|quarters?|"
+             r"years?|decades?|hrs?|mos?|yrs?)")
+SCALE = r"(?:hundred|thousand|million|billion|trillion)"
+COUNT_MODIFIER = rf"(?!(?:{TIME_UNIT}|{SCALE})\s)[a-z][\w+-]*\s+"
+# Capture a leading scale or tens word so "six hundred and five users" cannot
+# contribute the trailing five as a separate count.
+COMPOUND_PREFIX = rf"(?:{SCALE}(?:\s+and)?|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)"
+SMALL_COUNT_RE = re.compile(
+    rf"(?i)(?<![\w.$-])(?P<prefix>{COMPOUND_PREFIX}\s+)?"
+    r"(?P<count>" + "|".join(WORD_NUMS) + r"|[2-9]|10)"
+    rf"(?:-(?!{TIME_UNIT}\b)|\s+)(?:{COUNT_MODIFIER}){{0,2}}?{COUNT_NOUNS}\b"
+)
 
 def numbers_in(text):
     out = set()
@@ -115,7 +127,9 @@ def numbers_in(text):
             continue                                # requisition and posting IDs, not claims
         out.add(n.rstrip("0").rstrip(".") if "." in n else n)
     for m in SMALL_COUNT_RE.finditer(text):
-        token = m.group(1).lower()
+        if m.group("prefix"):
+            continue
+        token = m.group("count").lower()
         out.add(WORD_NUMS.get(token, token))
     return out
 

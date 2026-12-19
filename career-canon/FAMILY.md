@@ -24,7 +24,8 @@ re-mirrors have their own records, most recently
 [the interview follow-up sync](../docs/career-canon-interview-sync-2026-12-17.json),
 [the capacity and evidence sync](../docs/career-canon-capacity-sync-2026-12-18.json),
 [the preparation filing sync](../docs/career-canon-prep-sync-2026-12-18.json),
-and [the truth and pairing sync](../docs/career-canon-truth-sync-2026-12-18.json)).
+[the truth and pairing sync](../docs/career-canon-truth-sync-2026-12-18.json),
+and [the small-count sync](../docs/career-canon-count-boundaries-sync-2026-12-19.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.

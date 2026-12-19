@@ -1,4 +1,4 @@
-# Rubric (scorer 2026-12-18.1)
+# Rubric (scorer 2026-12-19.1)
 
 | Dimension | Points | How it is scored |
 |---|---|---|
@@ -19,8 +19,12 @@ candidate explicitly accepts a lower score after seeing why.
 - The scorer rewards evidence that already exists in the canon. It can never be
   raised honestly by adding numbers; unsourced numbers lower it.
 - Small counts drift easily between versions ("six models" for two, an
-  "eight-part series" still in draft). The 2026-12-18.1 scorer checks them when
+  "eight-part series" still in draft). The 2026-12-19.1 scorer checks them when
   they count a named thing, so a master that says "two models" allows 2, not 6.
+- The small-count check skips durations such as "five years managing teams"
+  and parts of larger quantities such as "six hundred users" in both drafts
+  and masters. It does not convert "six hundred" to 600.
+  Verify these claims against the source before delivery.
 - A grade measures the draft against the ledger. It cannot see who did the work,
   understatement or claims still open in the drafting matrix.
 - A folder name or requisition ID is not a title. The scorer strips trailing
