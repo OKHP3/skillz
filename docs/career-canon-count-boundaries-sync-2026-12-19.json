@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-19",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "main",
+  "canonical_commit": "c8ab269e29a6b1757e2d4002f61d4eef86f33175",
+  "canonical_base": "f9f2279627ae64d6772070fc60ff253aaa360e3e",
+  "canonical_pull_request": "https://github.com/OKHP3/askjamie-foundry/pull/268",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "42ded979f6eff396617588b3e77accbd4dd709f8",
+  "scope": "Both résumé graders share scorer 2026-12-19.1. The quality gate also carries the revised rubric.",
+  "verification": "The previous and updated package trees match their canonical revisions. SHA-256 digests cover the committed bytes of every package file.",
+  "evidence_limit": "The FoundRy tests use synthetic examples. The scorer skips spelled-out scale phrases without converting them to numbers. Review those claims against their sources.",
+  "packages": {
+    "okhp3-resume-quality-gate": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-quality-gate",
+      "mirror_path": "career-canon/okhp3-resume-quality-gate",
+      "prior_tree": "1da9aa34dd42ef5f2c31f9b35cc3cc745841cc3f",
+      "tree": "c5ece0d54e2dbde8a48df48550e97b0bf364dbe7",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "3eb46fe680b7180c8199f7a5b26c75813896ea37dc59a9788d50eea615a8bc58",
+        "evals/evals.json": "c67b0649f94992b86cbe648fd184eb2260e13f8f5541ba7c9b22b3f4a1a46531",
+        "references/format-standard-2026.md": "6d789e6d8a6a6ba4b7758a581a87b0dbacae10f4c438e547fcd598275d971633",
+        "references/ledger-schema.md": "fddb62088857cbc37e75c968670bf39b97abac679bfe67a7ad364439753df1ba",
+        "references/rubric.md": "112b6da4de242572aea735f7d2764f3c8231ca083d677e829cbfedc66d3a0c09",
+        "references/stamp.md": "812256d94192636fb12d85e11fabb5b82919c11cde4fec2fcd7700e85a533070",
+        "scripts/grade_resumes.py": "f674ed3a5650da17a76e67410902c7f954110f654430cff39bd2e8441f4a152d",
+        "scripts/resume_stamp.py": "ae8b2b213570b1c3159cc7fbd046b84a3e5ee269a641bf4195773a119001fcbd",
+        "templates/fact-ledger.template.json": "e65dd17fe7120c5fdad218eda69399fbedcc75a4a78e80f77b49c499e3d47602"
+      },
+      "exact_match": true
+    },
+    "okhp3-resume-corpus-perfection": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-corpus-perfection",
+      "mirror_path": "career-canon/okhp3-resume-corpus-perfection",
+      "prior_tree": "af11c599d8739c1ac360a5a1ba7b5f5e477e062f",
+      "tree": "a62036a315472e7809664bd636cafc8aab097c88",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "02ad2b2b380b09bc7b1c6b53bdb04c761ba16debc9fa7f0b41dfa96edd059c0e",
+        "evals/evals.json": "a4c4395bc2e754bc4e437db58c0dae5870d7c584ad6db2fd97ee7a2ee04aeccb",
+        "references/playbook.md": "4abb2b22c36e6c9ac1bf80868184e34d377fbc1fb483339d6419996a63a8211c",
+        "references/stamp.md": "812256d94192636fb12d85e11fabb5b82919c11cde4fec2fcd7700e85a533070",
+        "references/worker-brief.md": "5d3a532698c0b0d2e316224d535dff13d873884e7571f9103a12ccc9bf9161a8",
+        "scripts/grade_resumes.py": "f674ed3a5650da17a76e67410902c7f954110f654430cff39bd2e8441f4a152d",
+        "scripts/pfct_run.py": "ddb010bda8e7edff6932407f8a0d49fd2610096d7aba808a1a79e029ef1cdf21",
+        "scripts/pfct_tools.py": "f63a10309322791e28c98484342ad44e9375059887bf5cdd1fd28c5ca76e4cb0",
+        "scripts/resume_stamp.py": "ae8b2b213570b1c3159cc7fbd046b84a3e5ee269a641bf4195773a119001fcbd"
+      },
+      "exact_match": true
+    }
+  }
+}
