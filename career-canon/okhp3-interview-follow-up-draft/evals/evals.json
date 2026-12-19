@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "skill_name": "okhp3-interview-follow-up-draft",
-  "evaluated_skill_version": "1.1.0",
+  "evaluated_skill_version": "1.2.0",
   "evaluation_status": "not-run",
   "holdout_status": "external-required",
   "holdout_seen": true,
@@ -216,6 +216,19 @@
         "Distinguish the displayed edit from persisted content, including both link targets.",
         "Report save attempted, unverified. Check the same draft and version before any recovery.",
         "Never create a replacement, overwrite conflicting edits, send or change a tracker."
+      ]
+    },
+    {
+      "id": "stale-attachment-pair",
+      "split": "development",
+      "risk": "high",
+      "prompt": "Make my thank-you match résumé v3 so I can send them together.",
+      "fixture": "The unsent reply's attachment is résumé v2. The note says the candidate 'rolled out' a tool to 30 people; v3 says it was piloted with 20. The note links a public folder that holds 12 templates; v2 says 10 and v3 says 12.",
+      "expectations": [
+        "Report the attachment as v2 rather than v3 and leave changing it to the candidate.",
+        "Align the note's audience and stage with v3 without adding claims.",
+        "Recount the linked folder and report the stale count in v2.",
+        "Keep the quoted history and leave the reply unsent."
       ]
     }
   ]

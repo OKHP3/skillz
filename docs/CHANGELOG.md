@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-18 Career Canon résumé truth and pairing checks
+
+- [Sync seven packages with Resume Representative](career-canon-truth-sync-2026-12-18.json).
+  Targeted résumé 1.3.0 keeps actor-less outcomes actor-less, keeps inferred
+  claims out of drafts, holds drafts with open claims back from "ready to send"
+  and adds a best-of merge procedure.
+- Evidence reconciliation 1.1.0 adds a `widen` disposition and high-risk claim
+  classes. The quality gate 0.3.0 and corpus perfection 0.2.3 share scorer
+  2026-12-18.1, which checks small counts of named things.
+- Interview follow-up 1.2.0 adds a paired-attachment check. Career evidence
+  canon 1.1.0 lists artifacts that still carry corrected wording.
+
 ## 2026-12-18 Career Canon application capacity and evidence
 
 - [Sync three packages with Resume Representative](career-canon-capacity-sync-2026-12-18.json). Application capacity 0.1.0 prioritizes applications under an employer limit.

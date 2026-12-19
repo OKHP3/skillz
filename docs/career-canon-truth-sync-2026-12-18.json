@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-18",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "claude/resume-lessons-coastal-2026-12-18",
+  "canonical_commit": "521eec501eaf240ded2213dc4ff398064b9eeb45",
+  "canonical_base": "1299c838754bab6b4ab3a3708be581057e9ce997",
+  "canonical_pull_request": "https://github.com/OKHP3/askjamie-foundry/pull/267",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "b4b6256d481dd71ee71b9ae8da5a635528d09693",
+  "scope": "Résumé truth and pairing checks across seven Career Canon packages. Exact package mirrors. Catalogs are repository-specific.",
+  "verification": "Git trees matched before the update and at staging. File digests use committed source bytes.",
+  "evidence_limit": "Rules come from one candidate's multi-version tailoring review, written as general rules with fictional examples. New eval cases are visible development cases and have not been run. The scorer change passes a unit test in the canonical repository. No benchmark, unseen holdout or host acceptance.",
+  "packages": {
+    "okhp3-targeted-resume": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-targeted-resume",
+      "mirror_path": "career-canon/okhp3-targeted-resume",
+      "prior_tree": "6559fbe64c4ee6fe08388de77174fc53afd4dde1",
+      "tree": "a2116ffe5fc1dd9d207b06226496b1b2e8042d9b",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "7e03116c9907d512160b6fe1561b683b08f67f6a65fc21c1c1c5b975f6b5da06",
+        "evals/evals.json": "5b30162f0a7ee79b4c497e230cbab8d6cdff43e59b6f4742036c4b4221dd33ad",
+        "evals/review.json": "d4caf1ba5ffc3c1ebae93078adf329bb780e42e55c9b0c09c6e23bfed8b86187",
+        "references/mapping.md": "3a378655d73df41056f246935e71beef37392decfdb860353cc2dd82161f364f",
+        "references/stamp.md": "812256d94192636fb12d85e11fabb5b82919c11cde4fec2fcd7700e85a533070",
+        "scripts/build_resume_template.py": "a468588abcae0b561c89d78afd9e9f3969a119db55104f99158b358979954392",
+        "scripts/resume_stamp.py": "ae8b2b213570b1c3159cc7fbd046b84a3e5ee269a641bf4195773a119001fcbd"
+      },
+      "exact_match": true
+    },
+    "resume-evidence-reconciliation": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/resume-evidence-reconciliation",
+      "mirror_path": "career-canon/resume-evidence-reconciliation",
+      "prior_tree": "212252f342565bbf8f2a2b0565ae587728317ae8",
+      "tree": "69b68d4b52407dff7a706a25f6945f69dc7d4121",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "229fda58febe16c2d8ef14cbb396eb235b21461a6b002ec2f7b48f89a44be50b",
+        "evals/equilibrium-review-1.0.0.json": "24a07f80b78c50c4355e0bfe7c5d81df265c3a6cdc277ed0f46cc7773c3e67e7",
+        "evals/evals.json": "b7b71c306fb01ce76c4dc5444d70167efeff484e13a00dcc72b2ddcf714dab1a",
+        "references/high-risk-claims.md": "d89661c41ccb6abfb809d0ee40df86d7db80f6ef6df9d78deed2a8318432bb83"
+      },
+      "exact_match": true
+    },
+    "okhp3-resume-quality-gate": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-quality-gate",
+      "mirror_path": "career-canon/okhp3-resume-quality-gate",
+      "prior_tree": "bdeacd3fd043bcbb5886f03eced31a22c5d8aa8f",
+      "tree": "1da9aa34dd42ef5f2c31f9b35cc3cc745841cc3f",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "3eb46fe680b7180c8199f7a5b26c75813896ea37dc59a9788d50eea615a8bc58",
+        "evals/evals.json": "c67b0649f94992b86cbe648fd184eb2260e13f8f5541ba7c9b22b3f4a1a46531",
+        "references/format-standard-2026.md": "6d789e6d8a6a6ba4b7758a581a87b0dbacae10f4c438e547fcd598275d971633",
+        "references/ledger-schema.md": "fddb62088857cbc37e75c968670bf39b97abac679bfe67a7ad364439753df1ba",
+        "references/rubric.md": "07a444d4b8819bb35bd7993b58e77670dd47c0250b3bd4040ae9b344efd82fec",
+        "references/stamp.md": "812256d94192636fb12d85e11fabb5b82919c11cde4fec2fcd7700e85a533070",
+        "scripts/grade_resumes.py": "d0f1339806d09e822ed3e2bcf221abdc6707eae1c6b8cc166fb22d9c2569f08d",
+        "scripts/resume_stamp.py": "ae8b2b213570b1c3159cc7fbd046b84a3e5ee269a641bf4195773a119001fcbd",
+        "templates/fact-ledger.template.json": "e65dd17fe7120c5fdad218eda69399fbedcc75a4a78e80f77b49c499e3d47602"
+      },
+      "exact_match": true
+    },
+    "okhp3-resume-corpus-perfection": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-resume-corpus-perfection",
+      "mirror_path": "career-canon/okhp3-resume-corpus-perfection",
+      "prior_tree": "eae25cb25e3bec7cea1295cfcbe0f5dd99be5146",
+      "tree": "af11c599d8739c1ac360a5a1ba7b5f5e477e062f",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "02ad2b2b380b09bc7b1c6b53bdb04c761ba16debc9fa7f0b41dfa96edd059c0e",
+        "evals/evals.json": "a4c4395bc2e754bc4e437db58c0dae5870d7c584ad6db2fd97ee7a2ee04aeccb",
+        "references/playbook.md": "4abb2b22c36e6c9ac1bf80868184e34d377fbc1fb483339d6419996a63a8211c",
+        "references/stamp.md": "812256d94192636fb12d85e11fabb5b82919c11cde4fec2fcd7700e85a533070",
+        "references/worker-brief.md": "5d3a532698c0b0d2e316224d535dff13d873884e7571f9103a12ccc9bf9161a8",
+        "scripts/grade_resumes.py": "d0f1339806d09e822ed3e2bcf221abdc6707eae1c6b8cc166fb22d9c2569f08d",
+        "scripts/pfct_run.py": "ddb010bda8e7edff6932407f8a0d49fd2610096d7aba808a1a79e029ef1cdf21",
+        "scripts/pfct_tools.py": "f63a10309322791e28c98484342ad44e9375059887bf5cdd1fd28c5ca76e4cb0",
+        "scripts/resume_stamp.py": "ae8b2b213570b1c3159cc7fbd046b84a3e5ee269a641bf4195773a119001fcbd"
+      },
+      "exact_match": true
+    },
+    "okhp3-interview-follow-up-draft": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-interview-follow-up-draft",
+      "mirror_path": "career-canon/okhp3-interview-follow-up-draft",
+      "prior_tree": "211ff2a1ba36ac6c1b3c4ad0cd8cbbe1467f0bd5",
+      "tree": "6700561957a430ab031d8c06191cd79d4a598000",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "1bc9725f52e76e5eb3de372ebc5f1def62a98d5dd0ccf92861885d50b96e11f9",
+        "benchmarks/equilibrium-review-1.0.0.json": "4067e597e6182e7bd5a4f6be52d938c838e318f862154c50c95f424713a9099f",
+        "evals/evals.json": "9c354efec37fdde049e9405d45fdc1d630fe44848d618c357a96904ae30a74bd",
+        "references/detailed-thank-you.md": "785bc7d4c1b324bf59c6a47a8163396147f6c87f1126ab47d93b8111cf47bbd9",
+        "references/draft-verification.md": "944c2320e42c50971198f1c7beb6612b80c69077c6a801f69c2001c1e1a98588",
+        "references/paired-attachment-check.md": "e59b94d90699878dc4fdb97474586aa2dc010362044d1d7c25ec2c1134900c8f"
+      },
+      "exact_match": true
+    },
+    "okhp3-career-evidence-canon": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-career-evidence-canon",
+      "mirror_path": "career-canon/okhp3-career-evidence-canon",
+      "prior_tree": "a348072ba6fcd4afacc05409c60bb16bd67f18b6",
+      "tree": "a118620dc43d5b26d4e575b3b517b7a5e21041a1",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "a1a1cb9f6ad49cb0c860a8e83d964f5fece0ea036af5c8196e3b239cbdf5d4b8",
+        "evals/evals.json": "75edb706dc1da0749b0eba2b7fa1fffa46ba0b50ca6179747ca8dc3fd95b43a9",
+        "references/claim-record.md": "b8a1fbe3753cdc2cfc5237a9851734e9f645f19825a2499c631dc5537fc46cd5"
+      },
+      "exact_match": true
+    },
+    "resume-representative": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/resume-representative",
+      "mirror_path": "career-canon/resume-representative",
+      "prior_tree": "bd73863da3e96b485b450ab6b29e2523b23d8ff2",
+      "tree": "3a389383f01dbb2cac13799c13bfe54d6d5c1788",
+      "files": {
+        "LICENSE.md": "3d6b922d54ac37344fd885fe08d04dedb8a48c4249945cc1b8fd06e41bd44494",
+        "SKILL.md": "7692436fd5c63b1d6d1e79bbd37eb81f824d94987af2fd61ce5852b0c96d7813"
+      },
+      "exact_match": true
+    }
+  }
+}

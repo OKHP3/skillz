@@ -35,7 +35,9 @@ implying the interviewer saw it. A concrete story works without a portfolio.
 - If links are requested or approved, check the destination and the claim
   it supports. Link the exact example, test or output. A project description
   can explain its purpose while a source link shows the implementation.
-  Give the reader a reason to open each one. If access or sharing is unclear,
+  Give the reader a reason to open each one. A count, status or description
+  next to a link is a claim about that link, so recount from the live page
+  just before handing the draft back. If access or sharing is unclear,
   omit the link, use an independently supported description if safe and flag
   the gap privately. Keep internal URLs, recordings and private work out.
 - Make the benefit specific to the recipient. For a recruiter, give them a
@@ -59,7 +61,9 @@ respect its assumptions. If asked for an idea without a plan, frame it as
 a proposal. Use a few sentences to describe what to learn or measure first,
 what to test with real users, and how to decide whether to expand, change
 or stop. Name a measure and who could carry the work forward. Avoid
-guaranteed gains, invented targets and claims that a file is attached.
+guaranteed gains and invented targets. Say a file is attached only when the
+candidate will attach it, and name in the private handoff the exact file and
+version the message refers to.
 
 Close with genuine interest and an easy invitation to continue, aligned
 with the latest correspondence. Include a connection or follow invitation

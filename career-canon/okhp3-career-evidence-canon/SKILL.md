@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.1.0
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -63,7 +63,12 @@ for the ledger and the drafting handoff.
    a statement, ID, status, applicable dates, exact authorized source pointers,
    basis, and use restrictions. Recheck the cited region and the requested
    time boundary. Emit exclusions and coverage gaps separately. Preserve the prior record and
-   append proposed changes for owner review. Save only to a confirmed private
+   append proposed changes for owner review. When a correction changes a claim,
+   list the artifacts that repeat the old wording (open drafts, role-folder
+   notes, interview cue cards, tracker notes and unsent messages) and return
+   them for update. Reconcile any summary claim, such as a count or total,
+   against the new detail, and ask when they no longer add up. A summary with no
+   actor stays without one until the owner names it. Save only to a confirmed private
    destination when the owner authorizes it. Leave external disclosure and
    role-specific wording to their respective workflows.
 

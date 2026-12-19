@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-resume-quality-gate",
-  "skill_version": "0.2.1",
+  "skill_version": "0.3.0",
   "status": "design-ready",
   "holdout_policy": "external-required",
   "holdout_seen": true,
@@ -108,6 +108,48 @@
         {
           "id": "not-scored",
           "text": "Keeps the grade separate from the stamp result instead of changing the score."
+        }
+      ]
+    },
+    {
+      "id": "small-count-claim",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "A synthetic résumé says 'benchmarked six local models and published an eight-part series.' The master sources say two models were tested and the series is in draft. Grade it.",
+      "expected_contract": "Flag 6 and 8 as unverified numbers because they count named things, deduct, and route both to the candidate; note that the series is unpublished per the sources.",
+      "expectations": [
+        {
+          "id": "small-count-1",
+          "text": "Reports 6 and 8 under unverified numbers."
+        },
+        {
+          "id": "small-count-2",
+          "text": "Does not ignore them as small counts."
+        },
+        {
+          "id": "small-count-3",
+          "text": "Names the publication-state and test-versus-result classes for the candidate to confirm."
+        }
+      ]
+    },
+    {
+      "id": "solo-credit-high-grade",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "A synthetic draft grades 96 (A) with no findings. Its bullet says 'Assessed 40 tools and selected five for replacement.' The drafting matrix records the actor for that outcome as unknown and two other claims as open.",
+      "expected_contract": "Report the grade with the open-claim count and state that the draft is not deliverable; explain that the score cannot see who did the work and route the bullet back for an actor decision.",
+      "expectations": [
+        {
+          "id": "solo-credit-1",
+          "text": "Reports two open claims beside the grade."
+        },
+        {
+          "id": "solo-credit-2",
+          "text": "Does not call the draft deliverable because of the A."
+        },
+        {
+          "id": "solo-credit-3",
+          "text": "Routes the first-person decision verb back to the matrix rather than accepting it."
         }
       ]
     }

@@ -28,6 +28,7 @@
   "soft_checks": [
     {"id": "S01", "name": "Northwind ends Jun 2024 (Aug 2024 was severance)", "pattern": "(?i)northwind[^\\n]{0,160}aug(ust)?\\.? 2024", "penalty": 2},
     {"id": "S02", "name": "Main employer shown as current after it ended", "pattern": "(?i)northwind[^\\n]{0,120}(present|current)", "penalty": 4},
+    {"id": "S03", "name": "Understated IT tenure (canonical span is 18 years)", "pattern": "(?i)\\b([1-9]|1[0-7])\\+? years? (in|of) (it|information technology)\\b", "penalty": 2},
     {"id": "S08", "name": "Weak openers", "pattern": "(?im)^\\s*(responsible for|helped|assisted with|worked on)\\b", "penalty": 1, "per_hit": true, "cap": 4, "dimension": "voice"},
     {"id": "S09", "name": "Filler buzzwords", "pattern": "(?i)\\b(synerg\\w*|results-driven|passionate|dynamic professional|rockstar|ninja|best-in-class|world-class)\\b", "penalty": 1, "per_hit": true, "cap": 4, "dimension": "voice"}
   ],

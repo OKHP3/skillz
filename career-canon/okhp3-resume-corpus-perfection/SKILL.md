@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.2.2
+  version: 0.2.3
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry

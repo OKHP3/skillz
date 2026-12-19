@@ -29,3 +29,8 @@ already decided. It is never the source of a new fact.
   sometimes right.
 - Use the `why` field. The next person to edit the ledger needs the reason.
 - Keep personal circumstances of third parties out of the ledger entirely.
+- Encode understatement as well as overstatement. A soft check can catch a
+  tenure or span smaller than the canonical figure, the same way a date check
+  catches a wrong end date.
+- Leave counts of public artifacts out of `owner_confirmed_numbers` when they
+  grow over time. Recount them from the live source at send time instead.
