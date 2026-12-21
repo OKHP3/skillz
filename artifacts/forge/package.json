@@ -25,10 +25,10 @@
     "@vitejs/plugin-react": "catalog:",
     "fuse.js": "^7.5.0",
     "lucide-react": "catalog:",
-    "playwright": "^1.66.0",
+    "playwright": "^1.66.1",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router-dom": "^7.18.7",
+    "react-router-dom": "^7.18.8",
     "vite": "catalog:",
     "vitest": "^5.1.2"
   }
