@@ -4,7 +4,7 @@ description: Turn a research packet, rough idea, or brain-dump into a defensible
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.1.0"
+  version: "0.1.1"
   category: murderbird
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -74,8 +74,8 @@ Not for: short-post angle mining (`okhp3-linkedin-angles`), final prose
   before.
 - Never invent statistics, quotes, studies, anecdotes, or client stories.
 - Exclude employer and private context by default.
-- No em dashes. Standalone lines are rhythm devices; keep them where they
-  land.
+- No em dashes. Write connected paragraphs. Save a standalone line for the one
+  sentence that has to land, and never stack short ones.
 - Mermaid.ai links never appear in a post body; route diagrams through the
   owner's canonical site.
 - Stop at the skeleton. The author and the voice pass own the prose.

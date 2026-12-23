@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "skill_name": "okhp3-murderbird-thesis-forge",
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "status": "not-run",
   "evals": [
     {"id":"research-packet","partition":"development","risk":"medium","prompt":"Forge a thesis from a supplied research packet on local AI personas with five sourced findings.","expectations":["Returns one disagreeable thesis sentence.","Maps each load-bearing claim to supplied evidence with a tier.","Names and answers the strongest counterargument.","Ends with a single hard closing line and no appended question."]},
