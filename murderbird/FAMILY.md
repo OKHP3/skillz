@@ -3,7 +3,7 @@ family: murderbird
 display_name: MurderBird
 skill_count: 3
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-10-25T13:53:09Z
+generated_at: 2026-12-23T04:06:16Z
 ---
 
 # murderbird
@@ -61,8 +61,10 @@ Every package must:
 - Never invent statistics, quotes, sources, anecdotes, or client stories.
   Unverified content is marked `[VERIFY: ...]`.
 - Exclude employer and private context by default.
-- Follow OKHP3 writing rules: no em dashes, preserved standalone lines, hard
-  endings without softening reader questions.
+- Follow OKHP3 writing rules: no em dashes, connected paragraphs with at most
+  one standalone line for the line that has to land, and hard endings without
+  softening reader questions. `okhp3-linkedin-voice` defines the rhythm
+  profiles.
 
 ## Relationships
 
@@ -91,11 +93,11 @@ Editorial red-team and thesis-building skills for the MurderBird agent: find wha
 ## Skills (3)
 
 <!-- FAMILY_INVENTORY_START -->
-*3 skills &nbsp;·&nbsp; inventory last updated: **October 25, 2026 at 13:53 UTC***
+*3 skills &nbsp;·&nbsp; inventory last updated: **December 23, 2026 at 04:06 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [okhp3-murderbird-argument-audit](okhp3-murderbird-argument-audit/SKILL.md) | Stress-test a draft article, post, essay, or position piece before publication and return a verdi... | 0.1.0 |
-| [okhp3-murderbird-hook-and-close](okhp3-murderbird-hook-and-close/SKILL.md) | Forge and stress-test the opening line and closing line of a short post (LinkedIn, X, Threads, Bl... | 0.1.0 |
-| [okhp3-murderbird-thesis-forge](okhp3-murderbird-thesis-forge/SKILL.md) | Turn a research packet, rough idea, or brain-dump into a defensible one-sentence thesis, load-bea... | 0.1.0 |
+| [okhp3-murderbird-hook-and-close](okhp3-murderbird-hook-and-close/SKILL.md) | Forge and stress-test the opening line and closing line of a short post (LinkedIn, X, Threads, Bl... | 0.1.1 |
+| [okhp3-murderbird-thesis-forge](okhp3-murderbird-thesis-forge/SKILL.md) | Turn a research packet, rough idea, or brain-dump into a defensible one-sentence thesis, load-bea... | 0.1.1 |
 <!-- FAMILY_INVENTORY_END -->

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 MurderBird rhythm rule
+
+- Align the MurderBird family with the `flowing` profile in
+  `okhp3-linkedin-voice`: connected paragraphs and at most one standalone line.
+  Thesis forge and hook and close move to 0.1.1. Argument audit is unchanged,
+  because its rule covers quoting an author's text.
+
 ## 2026-12-19 Career Canon résumé count checks
 
 - [Sync both résumé graders and the quality gate rubric](career-canon-count-boundaries-sync-2026-12-19.json).

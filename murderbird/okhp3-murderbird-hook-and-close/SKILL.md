@@ -4,7 +4,7 @@ description: Forge and stress-test the opening line and closing line of a short 
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   category: murderbird
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -45,7 +45,8 @@ Not for: finding the angle (`okhp3-linkedin-angles`), drafting the post
 4. Write three close options that land on the point:
    - **Callback:** returns to the hook's image or claim, resolved.
    - **Verdict:** a short declarative that states what the reader now knows.
-   - **Standalone line:** one punchy sentence set apart as its own paragraph.
+   - **Standalone line:** one sentence set apart as its own paragraph. Offer it
+     only when the post has no other standalone line.
 5. Score every option. Discard anything the post body doesn't support.
 6. Pick one hook and one close, and say why in one line each.
 7. Verify before returning: every option is grounded in the draft, no
@@ -78,7 +79,8 @@ A line that scores 1 on Honest is disqualified regardless of total.
 - No clickbait, fake suspense, "you won't believe", or engagement bait
   ("Agree?", "Thoughts?", "Comment YES").
 - Closes never end in a question and never soften the point afterward.
-- No em dashes. Standalone lines are rhythm devices; use them on purpose.
+- No em dashes. A post gets at most one standalone line, so never pair a
+  standalone hook with a standalone close.
 - Never invent a statistic, quote, anecdote, or client story for a hook.
 - Exclude employer and private context by default.
 - Change only the two lines. Flag middle problems without fixing them.
