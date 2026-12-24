@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 OpenClaw research packets
+
+- In `okhp3-openclaw-research-packet` 0.1.1, each finding records the population,
+  task, version or time period its source covers. The evaluation checks that
+  scope before a writer reuses the finding.
+
 ## 2026-12-23 Skill surface ledger
 
 - Add [`SKILL-SURFACES.md`](SKILL-SURFACES.md), a ledger of every place a
