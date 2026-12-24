@@ -4,72 +4,6 @@ settings:
   autoInstallPeers: false
   excludeLinksFromLockfile: false
 
-catalogs:
-  default:
-    '@replit/vite-plugin-cartographer':
-      specifier: ^0.6.1
-      version: 0.6.1
-    '@replit/vite-plugin-dev-banner':
-      specifier: ^0.1.1
-      version: 0.1.2
-    '@replit/vite-plugin-runtime-error-modal':
-      specifier: ^0.0.6
-      version: 0.0.6
-    '@tailwindcss/vite':
-      specifier: ^4.3.5
-      version: 4.3.5
-    '@tanstack/react-query':
-      specifier: ^5.108.3
-      version: 5.108.3
-    '@types/node':
-      specifier: ^26.6.6
-      version: 26.6.6
-    '@types/react':
-      specifier: ^19.3.0
-      version: 19.3.0
-    '@types/react-dom':
-      specifier: ^19.3.0
-      version: 19.3.0
-    '@vitejs/plugin-react':
-      specifier: ^6.3.0
-      version: 6.3.0
-    class-variance-authority:
-      specifier: ^0.7.1
-      version: 0.7.1
-    clsx:
-      specifier: ^2.1.1
-      version: 2.1.1
-    drizzle-orm:
-      specifier: ^0.45.4
-      version: 0.45.4
-    framer-motion:
-      specifier: ^14.14.0
-      version: 14.14.0
-    lucide-react:
-      specifier: ^1.77.0
-      version: 1.77.0
-    react:
-      specifier: 19.3.1
-      version: 19.3.1
-    react-dom:
-      specifier: 19.3.1
-      version: 19.3.1
-    tailwind-merge:
-      specifier: ^3.7.1
-      version: 3.7.1
-    tailwindcss:
-      specifier: ^4.3.5
-      version: 4.3.5
-    tsx:
-      specifier: ^4.23.15
-      version: 4.23.15
-    vite:
-      specifier: ^8.3.8
-      version: 8.3.8
-    zod:
-      specifier: ^4.6.7
-      version: 4.6.7
-
 overrides:
   esbuild>@esbuild/darwin-arm64: '-'
   esbuild>@esbuild/darwin-x64: '-'
@@ -167,6 +101,12 @@ importers:
       typescript:
         specifier: ~7.0.2
         version: 7.0.2
+
+  .local/share/pnpm/.tools/pnpm/10.34.7_tmp_2377:
+    dependencies:
+      pnpm:
+        specifier: 10.34.7
+        version: 10.34.7
 
   artifacts/api-server:
     dependencies:
@@ -3120,6 +3060,11 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
+  pnpm@10.34.7:
+    resolution: {integrity: sha512-upirxYVTmTM3W1lx9LxtbHOhtLftxKh559EC/lQj0eAjCdZ8YKEfBJVQk6luUhrZw7E4zdZUylvlY/N4s65IvQ==}
+    engines: {node: '>=18.12'}
+    hasBin: true
+
   postcss-selector-parser@6.0.10:
     resolution: {integrity: sha512-IQ7TZdoaqbT+LCpShg46jnZVlhWD2w6iQYAcYXfHARZ7X1t/UGhhceQDs5X0cGqKvYlHNOuv7Oa1xmb0oQuA3w==}
     engines: {node: '>=4'}
@@ -5840,6 +5785,8 @@ snapshots:
   playwright@1.65.1:
     dependencies:
       playwright-core: 1.65.1
+
+  pnpm@10.34.7: {}
 
   postcss-selector-parser@6.0.10:
     dependencies:
