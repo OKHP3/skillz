@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-23 Skill surface ledger
+
+- Add [`SKILL-SURFACES.md`](SKILL-SURFACES.md), a ledger of every place a
+  skill package lives across four repositories, and a check that compares each
+  copy with one declared owner. Ownership follows the `origin` already recorded
+  in package frontmatter.
+- Record the 164 existing differences in a baseline that may only shrink. New
+  drift fails on pull requests here and in a weekly comparison across the
+  stack. No skill package changed.
+
 ## 2026-12-22 MurderBird rhythm rule
 
 - Align the MurderBird family with the `flowing` profile in

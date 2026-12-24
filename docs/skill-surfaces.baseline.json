@@ -1,0 +1,832 @@
+{
+  "schema_version": "1.0",
+  "note": "Known differences between skill copies and their owners. This list may only shrink. Regenerate with scripts/check-skill-surfaces.mjs --write-baseline after a reviewed reconciliation.",
+  "commits": {
+    "okhp3/mermaid-theme-builder": "90ce9dbd4fba0d12f13e66d6fc69d1b0e87a4eea",
+    "okhp3/mermaid-diagram-bpmn": "3b9eef5764aa58e52b2f7e5423697445faec26c8",
+    "okhp3/first-diagram-is-a-liar": "6be4f5caea00aa2d435beb95cbde93dbd63baedd",
+    "okhp3/skillz": "17e4a13a2ac59b58a54b3606895561dbeb6d64cc"
+  },
+  "entries": [
+    {
+      "key": "architecture-decision-records|OKHP3/first-diagram-is-a-liar|.agents/skills/architecture-decision-records",
+      "owner": "OKHP3/skillz:community/architecture-decision-records",
+      "difference": "eol-only"
+    },
+    {
+      "key": "architecture-decision-records|OKHP3/mermaid-diagram-bpmn|.agents/skills/architecture-decision-records",
+      "owner": "OKHP3/skillz:community/architecture-decision-records",
+      "difference": "frontmatter-only"
+    },
+    {
+      "key": "architecture-decision-records|OKHP3/mermaid-theme-builder|.agents/skills/architecture-decision-records",
+      "owner": "OKHP3/skillz:community/architecture-decision-records",
+      "difference": "eol-only"
+    },
+    {
+      "key": "architecture-decision-records|OKHP3/skillz|.agents/skills/architecture-decision-records",
+      "owner": "OKHP3/skillz:community/architecture-decision-records",
+      "difference": "eol-only"
+    },
+    {
+      "key": "frontend-design|OKHP3/first-diagram-is-a-liar|.agents/skills/frontend-design",
+      "owner": "OKHP3/skillz:community/frontend-design",
+      "difference": "eol-only"
+    },
+    {
+      "key": "frontend-design|OKHP3/mermaid-diagram-bpmn|.agents/skills/frontend-design",
+      "owner": "OKHP3/skillz:community/frontend-design",
+      "difference": "divergent"
+    },
+    {
+      "key": "frontend-design|OKHP3/mermaid-theme-builder|.agents/skills/frontend-design",
+      "owner": "OKHP3/skillz:community/frontend-design",
+      "difference": "eol-only"
+    },
+    {
+      "key": "frontend-design|OKHP3/skillz|.agents/skills/frontend-design",
+      "owner": "OKHP3/skillz:community/frontend-design",
+      "difference": "eol-only"
+    },
+    {
+      "key": "okhp3-artifact-validation|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-artifact-validation",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-artifact-validation",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-artifact-validation|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-artifact-validation",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-artifact-validation",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-artifact-validation|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-artifact-validation",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-artifact-validation",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-artifact-validation|OKHP3/skillz|.agents/skills/okhp3-artifact-validation",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-artifact-validation",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-as-is-process-capture|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-as-is-process-capture",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-as-is-process-capture",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-as-is-process-capture|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-as-is-process-capture",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-as-is-process-capture",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-as-is-process-capture|OKHP3/skillz|.agents/skills/okhp3-as-is-process-capture",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-as-is-process-capture",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-as-is-process-capture|OKHP3/skillz|process-capture/okhp3-as-is-process-capture",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-as-is-process-capture",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-brand-style-registry|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-brand-style-registry",
+      "owner": "OKHP3/skillz:universal/okhp3-brand-style-registry",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-brand-style-registry|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-brand-style-registry",
+      "owner": "OKHP3/skillz:universal/okhp3-brand-style-registry",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-brand-style-registry|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-brand-style-registry",
+      "owner": "OKHP3/skillz:universal/okhp3-brand-style-registry",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-capture-intake|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-capture-intake",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-capture-intake",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-capture-intake|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-capture-intake",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-capture-intake",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-capture-intake|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-capture-intake",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-capture-intake",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-chatgpt-project-migration|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-chatgpt-project-migration",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-chatgpt-project-migration",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-chatgpt-project-migration|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-chatgpt-project-migration",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-chatgpt-project-migration",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-chatgpt-project-migration|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-chatgpt-project-migration",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-chatgpt-project-migration",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-chatgpt-project-migration|OKHP3/skillz|.agents/skills/okhp3-chatgpt-project-migration",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-chatgpt-project-migration",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-custom-gpt-builder|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-custom-gpt-builder",
+      "owner": "OKHP3/skillz:agent-foundry/okhp3-custom-gpt-builder",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-custom-gpt-builder|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-custom-gpt-builder",
+      "owner": "OKHP3/skillz:agent-foundry/okhp3-custom-gpt-builder",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-custom-gpt-builder|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-custom-gpt-builder",
+      "owner": "OKHP3/skillz:agent-foundry/okhp3-custom-gpt-builder",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-custom-gpt-builder|OKHP3/skillz|.agents/skills/okhp3-custom-gpt-builder",
+      "owner": "OKHP3/skillz:agent-foundry/okhp3-custom-gpt-builder",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-custom-gpt-readiness|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-custom-gpt-readiness",
+      "owner": "OKHP3/skillz:agent-foundry/okhp3-custom-gpt-readiness",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-custom-gpt-readiness|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-custom-gpt-readiness",
+      "owner": "OKHP3/skillz:agent-foundry/okhp3-custom-gpt-readiness",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-custom-gpt-readiness|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-custom-gpt-readiness",
+      "owner": "OKHP3/skillz:agent-foundry/okhp3-custom-gpt-readiness",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-decision-model-authoring|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-decision-model-authoring",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-decision-model-authoring",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-decision-model-authoring|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-decision-model-authoring",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-decision-model-authoring",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-decision-model-authoring|OKHP3/skillz|.agents/skills/okhp3-decision-model-authoring",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-decision-model-authoring",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-decision-model-authoring|OKHP3/skillz|process-capture/okhp3-decision-model-authoring",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-decision-model-authoring",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-elicitation-interviews|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-elicitation-interviews",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-elicitation-interviews",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-elicitation-interviews|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-elicitation-interviews",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-elicitation-interviews",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-elicitation-interviews|OKHP3/skillz|.agents/skills/okhp3-elicitation-interviews",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-elicitation-interviews",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-elicitation-interviews|OKHP3/skillz|process-capture/okhp3-elicitation-interviews",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-elicitation-interviews",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-equilibrium-review|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-equilibrium-review",
+      "owner": "OKHP3/skillz:universal/okhp3-equilibrium-review",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-equilibrium-review|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-equilibrium-review",
+      "owner": "OKHP3/skillz:universal/okhp3-equilibrium-review",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-equilibrium-review|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-equilibrium-review",
+      "owner": "OKHP3/skillz:universal/okhp3-equilibrium-review",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-evidence-standard|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-evidence-standard",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-evidence-standard",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-evidence-standard|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-evidence-standard",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-evidence-standard",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-evidence-standard|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-evidence-standard",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-evidence-standard",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-future-state-change-strategy|OKHP3/skillz|process-capture/okhp3-future-state-change-strategy",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-future-state-change-strategy",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-graduation-gate|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-graduation-gate",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-graduation-gate",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-graduation-gate|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-graduation-gate",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-graduation-gate",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-graduation-gate|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-graduation-gate",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-graduation-gate",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-linkedin-angles|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-linkedin-angles",
+      "owner": "OKHP3/skillz:social-posting/okhp3-linkedin-angles",
+      "difference": "eol-only"
+    },
+    {
+      "key": "okhp3-linkedin-comment|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-linkedin-comment",
+      "owner": "OKHP3/skillz:social-posting/okhp3-linkedin-comment",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-linkedin-post|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-linkedin-post",
+      "owner": "OKHP3/skillz:social-posting/okhp3-linkedin-post",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-linkedin-voice|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-linkedin-voice",
+      "owner": "OKHP3/skillz:social-posting/okhp3-linkedin-voice",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-mermaid-architecture|OKHP3/skillz|mermaid/okhp3-mermaid-architecture",
+      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-architecture",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-mermaid-bpmn|OKHP3/skillz|mermaid/okhp3-mermaid-bpmn",
+      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-bpmn",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-mermaid-core|OKHP3/skillz|mermaid/okhp3-mermaid-core",
+      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-core",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-mermaid-data|OKHP3/skillz|mermaid/okhp3-mermaid-data",
+      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-data",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-mermaid-governance|OKHP3/mermaid-theme-builder|skills/okhp3-mermaid-governance",
+      "owner": "OKHP3/skillz:mermaid/okhp3-mermaid-governance",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-mermaid-publish|OKHP3/skillz|mermaid/okhp3-mermaid-publish",
+      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-publish",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-mermaid-repair|OKHP3/skillz|mermaid/okhp3-mermaid-repair",
+      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-repair",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-mermaid-theme-builder|OKHP3/skillz|mermaid/okhp3-mermaid-theme-builder",
+      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-theme-builder",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-mermaid-update|OKHP3/skillz|mermaid/okhp3-mermaid-update",
+      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-update",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-notion-capture-router|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-notion-capture-router",
+      "owner": "OKHP3/skillz:notion/okhp3-notion-capture-router",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-notion-capture-router|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-notion-capture-router",
+      "owner": "OKHP3/skillz:notion/okhp3-notion-capture-router",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-notion-capture-router|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-notion-capture-router",
+      "owner": "OKHP3/skillz:notion/okhp3-notion-capture-router",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-notion-capture-router|OKHP3/skillz|.agents/skills/okhp3-notion-capture-router",
+      "owner": "OKHP3/skillz:notion/okhp3-notion-capture-router",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-notion-core|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-notion-core",
+      "owner": "OKHP3/skillz:notion/okhp3-notion-core",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-notion-page-write|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-notion-page-write",
+      "owner": "OKHP3/skillz:notion/okhp3-notion-page-write",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-notion-query|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-notion-query",
+      "owner": "OKHP3/skillz:notion/okhp3-notion-query",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-notion-row-write|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-notion-row-write",
+      "owner": "OKHP3/skillz:notion/okhp3-notion-row-write",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-outcome-modeling-core|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-outcome-modeling-core",
+      "owner": "OKHP3/skillz:outcome-modeling/okhp3-outcome-modeling-core",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-outcome-modeling-core|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-outcome-modeling-core",
+      "owner": "OKHP3/skillz:outcome-modeling/okhp3-outcome-modeling-core",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-outcome-modeling-core|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-outcome-modeling-core",
+      "owner": "OKHP3/skillz:outcome-modeling/okhp3-outcome-modeling-core",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-process-gap-exception-analysis|OKHP3/skillz|process-capture/okhp3-process-gap-exception-analysis",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-gap-exception-analysis",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-process-intake-and-scope|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-process-intake-and-scope",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-intake-and-scope",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-process-intake-and-scope|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-process-intake-and-scope",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-intake-and-scope",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-process-intake-and-scope|OKHP3/skillz|.agents/skills/okhp3-process-intake-and-scope",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-intake-and-scope",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-process-intake-and-scope|OKHP3/skillz|process-capture/okhp3-process-intake-and-scope",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-intake-and-scope",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-process-measures-controls|OKHP3/skillz|process-capture/okhp3-process-measures-controls",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-measures-controls",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-process-narrative-authoring|OKHP3/skillz|process-capture/okhp3-process-narrative-authoring",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-narrative-authoring",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-process-validation-scoring|OKHP3/skillz|process-capture/okhp3-process-validation-scoring",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-validation-scoring",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-project-promotion|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-project-promotion",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-project-promotion",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-project-promotion|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-project-promotion",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-project-promotion",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-project-promotion|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-project-promotion",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-project-promotion",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-publication-handoff-packaging|OKHP3/skillz|process-capture/okhp3-publication-handoff-packaging",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-publication-handoff-packaging",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-raci-governance-matrix|OKHP3/skillz|process-capture/okhp3-raci-governance-matrix",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-raci-governance-matrix",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-recurring-task-capture|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-recurring-task-capture",
+      "owner": "OKHP3/skillz:process-capture/okhp3-recurring-task-capture",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-recurring-task-capture|OKHP3/mermaid-diagram-bpmn|skills/okhp3-recurring-task-capture",
+      "owner": "OKHP3/skillz:process-capture/okhp3-recurring-task-capture",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-build-in-public|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-build-in-public",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-build-in-public",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-build-in-public|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-replit-build-in-public",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-build-in-public",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-build-in-public|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-replit-build-in-public",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-build-in-public",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-canvas-board|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-replit-canvas-board",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-canvas-board",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-design-pipeline|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-design-pipeline",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-design-pipeline",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-design-pipeline|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-design-pipeline copy",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-design-pipeline",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-design-pipeline|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-replit-design-pipeline",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-design-pipeline",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-design-pipeline|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-replit-design-pipeline",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-design-pipeline",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-free-mode-autonomy|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-free-mode-autonomy",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-free-mode-autonomy",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-free-mode-autonomy|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-replit-free-mode-autonomy",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-free-mode-autonomy",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-github-sync|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-github-sync copy",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-github-sync",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-github-sync|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-replit-github-sync",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-github-sync",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-github-sync|OKHP3/skillz|.agents/skills/okhp3-replit-github-sync",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-github-sync",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-multi-artifact|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-multi-artifact",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-multi-artifact",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-multi-artifact|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-multi-artifact copy",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-multi-artifact",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-multi-artifact|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-replit-multi-artifact",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-multi-artifact",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-multi-artifact|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-replit-multi-artifact",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-multi-artifact",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-repository-janitor|OKHP3/skillz|.agents/skills/okhp3-replit-repository-janitor",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-repository-janitor",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-replit-task-executor|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-replit-task-executor",
+      "owner": "OKHP3/skillz:replit/okhp3-replit-task-executor",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-repository-janitor|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-repository-janitor",
+      "owner": "OKHP3/skillz:universal/okhp3-repository-janitor",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-repository-janitor|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-repository-janitor",
+      "owner": "OKHP3/skillz:universal/okhp3-repository-janitor",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-repository-janitor|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-repository-janitor",
+      "owner": "OKHP3/skillz:universal/okhp3-repository-janitor",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-repository-janitor|OKHP3/skillz|.agents/skills/okhp3-repository-janitor",
+      "owner": "OKHP3/skillz:universal/okhp3-repository-janitor",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-repository-organizer|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-repository-organizer",
+      "owner": "OKHP3/skillz:universal/okhp3-repository-organizer",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-repository-organizer|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-repository-organizer",
+      "owner": "OKHP3/skillz:universal/okhp3-repository-organizer",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-repository-organizer|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-repository-organizer",
+      "owner": "OKHP3/skillz:universal/okhp3-repository-organizer",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-repository-organizer|OKHP3/skillz|.agents/skills/okhp3-repository-organizer",
+      "owner": "OKHP3/skillz:universal/okhp3-repository-organizer",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-session-handoff|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-session-handoff",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-session-handoff",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-session-handoff|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-session-handoff",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-session-handoff",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-session-handoff|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-session-handoff",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-session-handoff",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-sipoc-generation|OKHP3/skillz|process-capture/okhp3-sipoc-generation",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-sipoc-generation",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-cataloger|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-skill-cataloger",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-cataloger",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-cataloger|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-skill-cataloger",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-cataloger",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-cataloger|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-skill-cataloger",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-cataloger",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-discovery|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-skill-discovery",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-discovery",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-discovery|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-skill-discovery",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-discovery",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-discovery|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-skill-discovery",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-discovery",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-foundry|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-skill-foundry",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-foundry",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-foundry|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-skill-foundry",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-foundry",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-foundry|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-skill-foundry",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-foundry",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-skill-promotion|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-skill-promotion",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-promotion",
+      "difference": "frontmatter-only"
+    },
+    {
+      "key": "okhp3-skill-promotion|OKHP3/mermaid-diagram-bpmn|skills/okhp3-skill-promotion",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-promotion",
+      "difference": "frontmatter-only"
+    },
+    {
+      "key": "okhp3-skill-promotion|OKHP3/mermaid-theme-builder|skills/okhp3-skill-promotion",
+      "owner": "OKHP3/skillz:universal/okhp3-skill-promotion",
+      "difference": "frontmatter-only"
+    },
+    {
+      "key": "okhp3-sop-work-instructions|OKHP3/skillz|process-capture/okhp3-sop-work-instructions",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-sop-work-instructions",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-source-backed-research|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-source-backed-research",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-source-backed-research",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-source-backed-research|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-source-backed-research",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-source-backed-research",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-source-backed-research|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-source-backed-research",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-source-backed-research",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-stakeholder-and-role-mapping|OKHP3/skillz|process-capture/okhp3-stakeholder-and-role-mapping",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-stakeholder-and-role-mapping",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-context-extraction|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-thread-context-extraction",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-context-extraction",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-context-extraction|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-thread-context-extraction",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-context-extraction",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-context-extraction|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-thread-context-extraction",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-context-extraction",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-context-extraction|OKHP3/skillz|.agents/skills/okhp3-thread-context-extraction",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-context-extraction",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-extract-chatgpt|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-thread-extract-chatgpt",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-extract-chatgpt",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-extract-chatgpt|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-thread-extract-chatgpt",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-extract-chatgpt",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-extract-chatgpt|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-thread-extract-chatgpt",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-extract-chatgpt",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-extract-claude|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-thread-extract-claude",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-extract-claude",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-extract-claude|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-thread-extract-claude",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-extract-claude",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-extract-claude|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-thread-extract-claude",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-extract-claude",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-thread-extract-claude|OKHP3/skillz|.agents/skills/okhp3-thread-extract-claude",
+      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-extract-claude",
+      "difference": "eol-only"
+    },
+    {
+      "key": "okhp3-triage-and-file|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-triage-and-file",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-triage-and-file",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-triage-and-file|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-triage-and-file",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-triage-and-file",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-triage-and-file|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-triage-and-file",
+      "owner": "OKHP3/skillz:knowledge-operations/okhp3-triage-and-file",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-visual-process-modeling|OKHP3/skillz|process-capture/okhp3-visual-process-modeling",
+      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-visual-process-modeling",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-vite-github-pages|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-vite-github-pages",
+      "owner": "OKHP3/skillz:universal/okhp3-vite-github-pages",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-vite-github-pages|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-vite-github-pages",
+      "owner": "OKHP3/skillz:universal/okhp3-vite-github-pages",
+      "difference": "divergent"
+    },
+    {
+      "key": "okhp3-vite-github-pages|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-vite-github-pages",
+      "owner": "OKHP3/skillz:universal/okhp3-vite-github-pages",
+      "difference": "divergent"
+    },
+    {
+      "key": "vercel-react-best-practices|OKHP3/first-diagram-is-a-liar|.agents/skills/vercel-react-best-practices",
+      "owner": "OKHP3/skillz:community/vercel-react-best-practices",
+      "difference": "divergent"
+    },
+    {
+      "key": "vercel-react-best-practices|OKHP3/mermaid-diagram-bpmn|.agents/skills/vercel-react-best-practices",
+      "owner": "OKHP3/skillz:community/vercel-react-best-practices",
+      "difference": "divergent"
+    },
+    {
+      "key": "vercel-react-best-practices|OKHP3/mermaid-theme-builder|.agents/skills/vercel-react-best-practices",
+      "owner": "OKHP3/skillz:community/vercel-react-best-practices",
+      "difference": "divergent"
+    },
+    {
+      "key": "vercel-react-best-practices|OKHP3/skillz|.agents/skills/vercel-react-best-practices",
+      "owner": "OKHP3/skillz:community/vercel-react-best-practices",
+      "difference": "eol-only"
+    },
+    {
+      "key": "web-design-guidelines|OKHP3/first-diagram-is-a-liar|.agents/skills/web-design-guidelines",
+      "owner": "OKHP3/skillz:community/web-design-guidelines",
+      "difference": "eol-only"
+    },
+    {
+      "key": "web-design-guidelines|OKHP3/mermaid-diagram-bpmn|.agents/skills/web-design-guidelines",
+      "owner": "OKHP3/skillz:community/web-design-guidelines",
+      "difference": "eol-only"
+    },
+    {
+      "key": "web-design-guidelines|OKHP3/mermaid-theme-builder|.agents/skills/web-design-guidelines",
+      "owner": "OKHP3/skillz:community/web-design-guidelines",
+      "difference": "eol-only"
+    },
+    {
+      "key": "web-design-guidelines|OKHP3/skillz|.agents/skills/web-design-guidelines",
+      "owner": "OKHP3/skillz:community/web-design-guidelines",
+      "difference": "eol-only"
+    }
+  ]
+}

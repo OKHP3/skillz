@@ -481,6 +481,9 @@ node .agents/skills/okhp3-skill-foundry/scripts/validate-skill-suite.cjs --root 
 
 # Run the Mermaid theme-builder tests
 (cd mermaid/okhp3-mermaid-theme-builder && node --test tests/*.test.mjs)
+
+# Reject new drift between copies of a skill in this repository
+node scripts/check-skill-surfaces.mjs --strict
 ```
 
 The full-index check discovers the root distribution skills in 23 active families. The project cataloger indexes the project-local support skills separately. Structural validators establish package integrity only, not task-quality uplift or production readiness; preserve their warnings and known test gaps in validation reports rather than treating them as release evidence.
@@ -490,6 +493,7 @@ For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.ag
 ## Change safety and conventions
 
 - Preserve existing user changes and use minimal diffs.
+- A skill has one owner. When you change a package that also exists in `.agents/skills/` or `skills/`, update the copy in the same change or the surface check fails. Never add a baseline entry to hide new drift; see `docs/SKILL-SURFACES.md`.
 - Keep `SKILL.md` and `README.md` uppercase. Skill names use lowercase kebab case and normally match their directory name, including the `okhp3-` prefix for OKHP3 skills.
 - Keep every skill package directory at 36 characters or fewer, except direct `copilot/<package>/` host-skill packages, which may use up to 50 characters for the `okhp3-[host]-[object]-[action]` grammar. The portable Agent Skills name maximum is 64. Keep each path element at 64 characters or fewer and each repository-relative skill path at 180 or fewer.
 - Keep domain skills composable. Mermaid domain skills defer audience, naming, registry, and validation to `okhp3-mermaid-core`.
@@ -506,6 +510,7 @@ For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.ag
 Read only when relevant:
 
 - `docs/STACK-POSITION.md`: stack architecture and ReFolDec relationship
+- `docs/SKILL-SURFACES.md`: every place a skill package lives across the stack, the one-owner rule, and the drift check
 - `docs/PUBLIC_SURFACES.md`: public information architecture and brand routing
 - `docs/PUBLISHING.md`: maturity, release, registry, and promotion gates
 - `docs/SECURITY.md`: skill supply-chain and data-safety rules
@@ -524,7 +529,7 @@ Read only when relevant:
 
 When a skill, family, maturity level, or generated catalog changes, re-run the structural and catalog checks, update this index, and record release-relevant changes in `docs/CHANGELOG.md`. Keep this file factual. Label inferences and unresolved owner decisions rather than filling gaps with assumptions.
 
-Updated: 2026-12-14
+Updated: 2026-12-23
 
 ### Author-omitted attribution links
 

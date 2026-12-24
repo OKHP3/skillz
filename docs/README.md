@@ -23,6 +23,7 @@ at the top level:
 | `COMPETITIVE-LANDSCAPE-SCAN-2026-08-06.md` | Research record of comparable agent-skill repos/lists/registries and a differentiation check against BPMN-Mermaid and LinkedIn angle-mining claims. Not a submission. |
 | `LINKEDIN-POST-QUEUE-2026-08-06.md` | Draft LinkedIn post queue mined from the capability audit via `okhp3-linkedin-angles` → `okhp3-linkedin-post` → `okhp3-linkedin-voice`. Nothing here is published. |
 | `STACK-POSITION.md` | Stack position and conceptual layer map. |
+| `SKILL-SURFACES.md` | Where skill packages live across the stack, the one-owner rule, and the drift check with its baseline. |
 | `TECHNOLOGY-INVENTORY.md` | Technology inventory for the repository. |
 | `SECURITY.md` | Skill supply-chain and employer-data safety posture. |
 | The 2026 Equilibrium Skills Thesis | Retained as a task artifact in `01_ChatGPT_Exports/skillz/research/`; it is not a repository delivery directive. |
