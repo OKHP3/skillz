@@ -19,7 +19,7 @@ compatibility: >
   Mermaid text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.7.0"
+  version: "0.7.1"
   category: diagram-governance
   catalog_display_name: "Theme Builder"
   catalog_role: "tooling"
@@ -28,7 +28,7 @@ metadata:
   homepage: https://overkillhill.com
   author-github: https://github.com/OKHP3
   in_scope: "Palette application, %%{init}%%/frontmatter theme generation, renderer-compatibility validation, prompt-scaffold generation, and extract-and-re-theme for Mermaid diagram code."
-  out_of_scope: "Process/BPMN structure modeling (okhp3-bpmn-for-mermaid); raster/image export; non-Mermaid tools; generic color theory with no diagram output target."
+  out_of_scope: "Process/BPMN structure modeling (okhp3-visual-process-modeling, okhp3-mermaid-bpmn); raster/image export; non-Mermaid tools; generic color theory with no diagram output target."
 ---
 
 # okhp3-mermaid-theme-builder
@@ -47,7 +47,7 @@ Visual governance for Mermaid diagram code: apply a palette or team theme, check
 ## When NOT to use
 
 - Software work unrelated to Mermaid styling, or prose editing about a diagram
-- Process or BPMN structure. Use `okhp3-bpmn-for-mermaid` first if it is installed, then style. If it is not, say so and offer styling only.
+- Process or BPMN structure. Use `okhp3-visual-process-modeling` (BPMN symbols, needs a plugin) or `okhp3-mermaid-bpmn` (plain Mermaid) first if one is installed, then style. If neither is, say so and offer styling only.
 - Raster or image export, rendering, chart data analysis, generic color theory
 - Non-Mermaid tools such as Draw.io, Lucidchart, PlantUML, D2 or Excalidraw
 

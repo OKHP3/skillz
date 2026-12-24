@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "note": "Known differences between skill copies and their owners. This list may only shrink. Regenerate with scripts/check-skill-surfaces.mjs --write-baseline after a reviewed reconciliation.",
   "commits": {
-    "okhp3/mermaid-theme-builder": "8ed5a179aa0c874b305dfee2118fd0c96f466f3f",
+    "okhp3/mermaid-theme-builder": "8038eae6c24c87a5f79a2b48e2e6689c0cb73e4c",
     "okhp3/mermaid-diagram-bpmn": "3b9eef5764aa58e52b2f7e5423697445faec26c8",
     "okhp3/first-diagram-is-a-liar": "6be4f5caea00aa2d435beb95cbde93dbd63baedd",
     "okhp3/skillz": "unrecorded"
