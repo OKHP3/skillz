@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 Machine-wide sweep for the repository janitor
+
+- `okhp3-repository-janitor` 0.3.0 adds `repo_sweep.py`, which finds clones,
+  linked worktrees and folders without Git anywhere on a computer. It compares
+  their contents with live GitHub history and combines results from several
+  computers into one ledger.
+- Tested on Linux with synthetic repositories only. Windows and macOS runs, and
+  clones whose repository was consolidated elsewhere, remain open limits.
+
 ## 2026-12-24 Process skills at the state of their origin
 
 - Replace the 16 process-capture packages owned by OKHP3/mermaid-diagram-bpmn
