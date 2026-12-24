@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const lockfile = readFileSync(new URL("../pnpm-lock.yaml", import.meta.url), "utf8");
@@ -44,4 +43,3 @@ test("detects a pnpm self-install importer captured from a local tool directory"
     ".local/share/pnpm/.tools/pnpm/10.34.7_tmp_2377",
   ]);
 });
-
