@@ -33,10 +33,10 @@ jobs:
           node-version-file: .github/node-version
 
       - name: Test the surface check
-        run: node --test scripts/check-skill-surfaces.test.mjs
+        run: node --test scripts/check-skill-surfaces.test.mjs scripts/committed-skill-files.test.mjs
 
       - name: Reject new drift between copies in this repository
-        run: node scripts/check-skill-surfaces.mjs --strict
+        run: node scripts/check-skill-surfaces.mjs --committed --strict
 
   stack:
     name: Compare copies across the stack
@@ -80,7 +80,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p validation-reports
-          node registry/scripts/check-skill-surfaces.mjs \
+          node registry/scripts/check-skill-surfaces.mjs --committed \
             --checkout "OKHP3/mermaid-theme-builder=$GITHUB_WORKSPACE/siblings/mermaid-theme-builder" \
             --checkout "OKHP3/mermaid-diagram-bpmn=$GITHUB_WORKSPACE/siblings/mermaid-diagram-bpmn" \
             --checkout "OKHP3/first-diagram-is-a-liar=$GITHUB_WORKSPACE/siblings/first-diagram-is-a-liar" \
