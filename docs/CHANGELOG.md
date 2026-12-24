@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 Catalog discovery and verification
+
+- Cataloger 1.7.1 reports nested skill packages that the selected catalog
+  layout would silently omit. Listing detects those paths without certifying
+  package metadata.
+- Foundry 3.1.2 retains dated synchronization receipts as historical evidence.
+  Preflight checks the current receipt against the current package files.
+- The project catalog now lists 56 support packages. Moving the promotion
+  package up one directory made it discoverable. The distribution count is
+  unchanged.
+
 ## 2026-12-24 OpenClaw research packets
 
 - In `okhp3-openclaw-research-packet` 0.1.1, each finding records the population,
