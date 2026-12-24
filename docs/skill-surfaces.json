@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "description": "Where skill packages live across the OverKill Hill stack and which copy owns each one. Read by scripts/check-skill-surfaces.mjs. See docs/SKILL-SURFACES.md.",
+  "registry": "OKHP3/skillz",
+  "owner_rule": "A skill is owned by the repository named in the metadata.origin of its registry copy when that repository is listed here and holds the package on its owner surface. Otherwise the registry distribution family owns it. An entry under owners overrides both.",
+  "repositories": {
+    "OKHP3/skillz": {
+      "owner_surface": "distribution",
+      "surfaces": [
+        { "id": "distribution", "kind": "canonical", "discover": "family-directories" },
+        { "id": "support", "kind": "vendored", "root": ".agents/skills" },
+        { "id": "publication", "kind": "publication-mirror", "root": "skills" }
+      ]
+    },
+    "OKHP3/mermaid-theme-builder": {
+      "owner_surface": "publication",
+      "surfaces": [
+        { "id": "publication", "kind": "canonical-for-origin", "root": "skills" },
+        { "id": "support", "kind": "vendored", "root": ".agents/skills" }
+      ]
+    },
+    "OKHP3/mermaid-diagram-bpmn": {
+      "owner_surface": "publication",
+      "surfaces": [
+        { "id": "publication", "kind": "canonical-for-origin", "root": "skills" },
+        { "id": "support", "kind": "vendored", "root": ".agents/skills" }
+      ]
+    },
+    "OKHP3/first-diagram-is-a-liar": {
+      "owner_surface": "publication",
+      "surfaces": [
+        { "id": "publication", "kind": "publication-mirror", "root": "skills" },
+        { "id": "support", "kind": "vendored", "root": ".agents/skills" }
+      ]
+    }
+  },
+  "owners": {}
+}

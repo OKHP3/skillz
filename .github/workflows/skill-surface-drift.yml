@@ -1,0 +1,95 @@
+name: Skill surface drift
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "23 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skill-surface-drift-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  registry:
+    name: Compare copies inside this repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .github/node-version
+
+      - name: Test the surface check
+        run: node --test scripts/check-skill-surfaces.test.mjs
+
+      - name: Reject new drift between copies in this repository
+        run: node scripts/check-skill-surfaces.mjs --strict
+
+  stack:
+    name: Compare copies across the stack
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: registry
+          persist-credentials: false
+
+      - name: Check out Mermaid Theme Builder
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: OKHP3/mermaid-theme-builder
+          path: siblings/mermaid-theme-builder
+          persist-credentials: false
+
+      - name: Check out BPMN for Mermaid
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: OKHP3/mermaid-diagram-bpmn
+          path: siblings/mermaid-diagram-bpmn
+          persist-credentials: false
+
+      - name: Check out The First Diagram Is Usually a Liar
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: OKHP3/first-diagram-is-a-liar
+          path: siblings/first-diagram-is-a-liar
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: registry/.github/node-version
+
+      - name: Reject new drift across the stack
+        shell: bash
+        run: |
+          mkdir -p validation-reports
+          node registry/scripts/check-skill-surfaces.mjs \
+            --checkout "OKHP3/mermaid-theme-builder=$GITHUB_WORKSPACE/siblings/mermaid-theme-builder" \
+            --checkout "OKHP3/mermaid-diagram-bpmn=$GITHUB_WORKSPACE/siblings/mermaid-diagram-bpmn" \
+            --checkout "OKHP3/first-diagram-is-a-liar=$GITHUB_WORKSPACE/siblings/first-diagram-is-a-liar" \
+            --json "$GITHUB_WORKSPACE/validation-reports/skill-surfaces.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Archive the surface report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: skill-surface-report
+          path: validation-reports/skill-surfaces.json
+          if-no-files-found: warn
