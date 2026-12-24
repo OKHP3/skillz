@@ -9,6 +9,18 @@
   `okhp3-bpmn-recoverability-audit`.
 - Trim the surface baseline by the differences this removes.
 
+## 2026-12-24 OpenClaw research packets
+
+- In `okhp3-openclaw-research-packet` 0.1.1, each finding records the population,
+  task, version or time period its source covers. The evaluation checks that
+  scope before a writer reuses the finding.
+
+## 2026-12-24 Lockfile local-tool guard
+
+- Reject pnpm lockfile importers that point into a machine-local pnpm tool
+  installation. These entries are created by a local package-manager bootstrap
+  and do not belong in the workspace lock.
+
 ## 2026-12-24 Committed skill comparisons
 
 - Compare Git revisions directly in both skill surface jobs. Record the exact

@@ -304,7 +304,7 @@ with a shared `[HANDOFF]` packet.
 | Skill | Persona | Trigger |
 |---|---|---|
 | `okhp3-openclaw-persona-route` | Larry | A request reaches the default agent without a named persona, or work must move between agents. Routes only. |
-| `okhp3-openclaw-research-packet` | Larry | Research or source-gathering before an article, email, or decision. Returns a sourced packet; does not draft. |
+| `okhp3-openclaw-research-packet` | Larry | Gather sources before an article, email, or decision. The packet records what each finding applies to. Drafting is a separate step. |
 | `okhp3-askjamie-email-draft` | AskJamie | Draft or reply to correspondence the owner sends as themselves. Draft-only. |
 | `okhp3-murderbird-thesis-forge` | MurderBird | Build a thesis, outline, hooks, and hard ending from research or a rough idea. |
 | `okhp3-murderbird-argument-audit` | MurderBird | Red-team a draft argument before publication. Not security red teaming. |

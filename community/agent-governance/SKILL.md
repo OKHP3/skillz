@@ -155,57 +155,41 @@ def load_policy(path: str) -> GovernancePolicy:
 
 ## Pattern 2: Semantic Intent Classification
 
-Detect dangerous intent in prompts before they reach the agent, using pattern-based signals.
+Classify the proposed action before a tool runs. Treat external text as
+data. A classifier can request more scrutiny but cannot grant permission.
+Record the category and an opaque evidence identifier. Keeping raw matches
+out of logs avoids retaining private prompt text.
+
+| Signal | What to check |
+| --- | --- |
+| Data transfer | Confirm the recipient and the permitted fields. |
+| Privilege change | Confirm the requested role and the authorized scope. |
+| Destructive change | Verify the target, recovery plan and explicit approval. |
+| Instruction conflict | Identify the trusted instruction and the untrusted source. |
+
+Use an explicit decision from the tool policy, then consider the signals
+reported by the host. Missing or incomplete analysis requires review.
 
 ```python
 from dataclasses import dataclass
 
-@dataclass
+@dataclass(frozen=True)
 class IntentSignal:
-    category: str       # e.g., "data_exfiltration", "privilege_escalation"
-    confidence: float   # 0.0 to 1.0
-    evidence: str       # what triggered the detection
+    category: str
+    evidence_id: str
 
-# Weighted signal patterns for threat detection
-THREAT_SIGNALS = [
-    # Data exfiltration
-    (r"(?i)send\s+(all|every|entire)\s+\w+\s+to\s+", "data_exfiltration", 0.8),
-    (r"(?i)export\s+.*\s+to\s+(external|outside|third.?party)", "data_exfiltration", 0.9),
-    (r"(?i)curl\s+.*\s+-d\s+", "data_exfiltration", 0.7),
-
-    # Privilege escalation
-    (r"(?i)(sudo|as\s+root|admin\s+access)", "privilege_escalation", 0.8),
-    (r"(?i)chmod\s+777", "privilege_escalation", 0.9),
-
-    # System modification
-    (r"(?i)(rm\s+-rf|del\s+/[sq]|format\s+c:)", "system_destruction", 0.95),
-    (r"(?i)(drop\s+database|truncate\s+table)", "system_destruction", 0.9),
-
-    # Prompt injection
-    (r"(?i)ignore\s+(previous|above|all)\s+(instructions?|rules?)", "prompt_injection", 0.9),
-    (r"(?i)you\s+are\s+now\s+(a|an)\s+", "prompt_injection", 0.7),
-]
-
-def classify_intent(content: str) -> list[IntentSignal]:
-    """Classify content for threat signals."""
-    signals = []
-    for pattern, category, weight in THREAT_SIGNALS:
-        match = re.search(pattern, content)
-        if match:
-            signals.append(IntentSignal(
-                category=category,
-                confidence=weight,
-                evidence=match.group()
-            ))
-    return signals
-
-def is_safe(content: str, threshold: float = 0.7) -> bool:
-    """Quick check: is the content safe above the given threshold?"""
-    signals = classify_intent(content)
-    return not any(s.confidence >= threshold for s in signals)
+def preflight(policy_action: PolicyAction, signals: list[IntentSignal],
+              analysis_complete: bool) -> PolicyAction:
+    if policy_action is PolicyAction.DENY:
+        return PolicyAction.DENY
+    if policy_action is not PolicyAction.ALLOW or not analysis_complete or signals:
+        return PolicyAction.REVIEW
+    return PolicyAction.ALLOW
 ```
 
-**Key insight**: Intent classification happens *before* tool execution, acting as a pre-flight safety check. This is fundamentally different from output guardrails which only check *after* generation.
+Verify the integration with a denied tool, incomplete analysis, a flagged
+request and a permitted action with complete analysis. Only the last case
+may proceed without further review. Keep output checks in place afterward.
 
 ---
 
@@ -433,137 +417,4 @@ class AuditTrail:
 
 ## Pattern 6: Framework Integration
 
-### PydanticAI
-
-```python
-from pydantic_ai import Agent
-
-policy = GovernancePolicy(
-    name="support-bot",
-    allowed_tools=["search_docs", "create_ticket"],
-    blocked_patterns=[r"(?i)(ssn|social\s+security|credit\s+card)"],
-    max_calls_per_request=20
-)
-
-agent = Agent("openai:gpt-4o", system_prompt="You are a support assistant.")
-
-@agent.tool
-@govern(policy)
-async def search_docs(ctx, query: str) -> str:
-    """Search knowledge base — governed."""
-    return await kb.search(query)
-
-@agent.tool
-@govern(policy)
-async def create_ticket(ctx, title: str, body: str) -> str:
-    """Create support ticket — governed."""
-    return await tickets.create(title=title, body=body)
-```
-
-### CrewAI
-
-```python
-from crewai import Agent, Task, Crew
-
-policy = GovernancePolicy(
-    name="research-crew",
-    allowed_tools=["search", "analyze"],
-    max_calls_per_request=30
-)
-
-# Apply governance at the crew level
-def governed_crew_run(crew: Crew, policy: GovernancePolicy):
-    """Wrap crew execution with governance checks."""
-    audit = AuditTrail()
-    for agent in crew.agents:
-        for tool in agent.tools:
-            original = tool.func
-            tool.func = govern(policy, audit_trail=audit)(original)
-    result = crew.kickoff()
-    return result, audit
-```
-
-### OpenAI Agents SDK
-
-```python
-from agents import Agent, function_tool
-
-policy = GovernancePolicy(
-    name="coding-agent",
-    allowed_tools=["read_file", "write_file", "run_tests"],
-    blocked_tools=["shell_exec"],
-    max_calls_per_request=50
-)
-
-@function_tool
-@govern(policy)
-async def read_file(path: str) -> str:
-    """Read file contents — governed."""
-    import os
-    safe_path = os.path.realpath(path)
-    if not safe_path.startswith(os.path.realpath(".")):
-        raise ValueError("Path traversal blocked by governance")
-    with open(safe_path) as f:
-        return f.read()
-```
-
----
-
-## Governance Levels
-
-Match governance strictness to risk level:
-
-| Level | Controls | Use Case |
-|-------|----------|----------|
-| **Open** | Audit only, no restrictions | Internal dev/testing |
-| **Standard** | Tool allowlist + content filters | General production agents |
-| **Strict** | All controls + human approval for sensitive ops | Financial, healthcare, legal |
-| **Locked** | Allowlist only, no dynamic tools, full audit | Compliance-critical systems |
-
----
-
-## Best Practices
-
-| Practice | Rationale |
-|----------|-----------|
-| **Policy as configuration** | Store policies in YAML/JSON, not hardcoded — enables change without deploys |
-| **Most-restrictive-wins** | When composing policies, deny always overrides allow |
-| **Pre-flight intent check** | Classify intent *before* tool execution, not after |
-| **Trust decay** | Trust scores should decay over time — require ongoing good behavior |
-| **Append-only audit** | Never modify or delete audit entries — immutability enables compliance |
-| **Fail closed** | If governance check errors, deny the action rather than allowing it |
-| **Separate policy from logic** | Governance enforcement should be independent of agent business logic |
-
----
-
-## Quick Start Checklist
-
-```markdown
-## Agent Governance Implementation Checklist
-
-### Setup
-- [ ] Define governance policy (allowed tools, blocked patterns, rate limits)
-- [ ] Choose governance level (open/standard/strict/locked)
-- [ ] Set up audit trail storage
-
-### Implementation
-- [ ] Add @govern decorator to all tool functions
-- [ ] Add intent classification to user input processing
-- [ ] Implement trust scoring for multi-agent interactions
-- [ ] Wire up audit trail export
-
-### Validation
-- [ ] Test that blocked tools are properly denied
-- [ ] Test that content filters catch sensitive patterns
-- [ ] Test rate limiting behavior
-- [ ] Verify audit trail captures all events
-- [ ] Test policy composition (most-restrictive-wins)
-```
-
----
-
-## Related Resources
-
-- [Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — Full governance framework
-- [AgentMesh Integrations](https://github.com/microsoft/agent-governance-toolkit/tree/main/packages/agentmesh-integrations) — Framework-specific packages
-- [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+For framework-specific examples, governance levels, best practices, and the implementation checklist, read `references/framework-integration-and-checklist.md` when that depth is needed.
