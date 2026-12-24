@@ -6,6 +6,20 @@
   task, version or time period its source covers. The evaluation checks that
   scope before a writer reuses the finding.
 
+## 2026-12-24 Lockfile local-tool guard
+
+- Reject pnpm lockfile importers that point into a machine-local pnpm tool
+  installation. These entries are created by a local package-manager bootstrap
+  and do not belong in the workspace lock.
+
+## 2026-12-24 Committed skill comparisons
+
+- Compare Git revisions directly in both skill surface jobs. Record the exact
+  commits and include executable modes and link targets in comparisons.
+- Require an exact match for named mirrors on request. Refuse baseline updates
+  when a comparison disappears, an owner changes, or a difference grows.
+  The [ledger](SKILL-SURFACES.md) explains both checks.
+
 ## 2026-12-23 Skill surface ledger
 
 - Add [`SKILL-SURFACES.md`](SKILL-SURFACES.md), a ledger of every place a

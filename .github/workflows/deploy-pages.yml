@@ -73,6 +73,9 @@ jobs:
         working-directory: artifacts/forge
         run: node scripts/test-catalog.mjs
 
+      - name: Reject machine-local pnpm lock importers
+        run: node --test scripts/pnpm-lock-hygiene.test.mjs
+
       - name: Verify deploy trigger is family-agnostic
         working-directory: artifacts/forge
         run: node scripts/verify-deploy-trigger.mjs
