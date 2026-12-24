@@ -1,14 +1,13 @@
 /**
  * apply-theme.mjs
- * Apply a palette to Mermaid diagram code.
- * No external dependencies - runs with: node scripts/apply-theme.mjs
+ * Apply a palette or app theme to Mermaid diagram code.
+ * Usage: node scripts/apply-theme.mjs <theme id or .theme.json> <diagram file> [renderer]
  */
 
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
+import { isMain } from "./lib/cli.mjs";
+import { detectDiagram, parseThemeImport } from "./lib/theme-core.mjs";
+import { builtinTheme, readThemeSettings, themedCode, toTheme } from "./lib/theme.mjs";
 
 const REQUIRED_VARS = [
   "primaryColor",
@@ -21,90 +20,49 @@ const REQUIRED_VARS = [
   "titleColor",
 ];
 
-const INIT_BLOCK_RE = /%%\s*\{[\s\S]*?\}[\s\S]*?%%\s*\n?/g;
-
-let _palettes = null;
-
-function loadPalettes() {
-  if (_palettes) return _palettes;
-  const palettesPath = join(__dirname, "..", "assets", "palettes.json");
-  _palettes = JSON.parse(readFileSync(palettesPath, "utf-8"));
-  return _palettes;
-}
-
-function buildInitDirective(themeVariables) {
-  const vars = Object.entries(themeVariables)
-    .filter(([k]) => k !== "fontFamily")
-    .map(([k, v]) => `"${k}": "${v}"`)
-    .join(", ");
-
-  const fontFamily = themeVariables.fontFamily
-    ? `, "fontFamily": "${themeVariables.fontFamily}"`
-    : "";
-
-  return `%%{init: {"theme": "base", "themeVariables": {${vars}${fontFamily}}}}%%`;
-}
-
 /**
- * Apply a palette to Mermaid diagram code.
+ * Apply a theme the way the app does. The title, layout and every other setting
+ * the author wrote are kept; only theme settings are replaced.
  *
- * @param {string} code - Mermaid diagram code (may include existing %%{init}%% block)
- * @param {Object|string} palette - Palette object (with themeVariables) or palette ID string
- * @returns {string} Themed Mermaid code with %%{init}%% prepended
- * @throws {Error} If palette is invalid or missing required variables
+ * @param {string} code - Mermaid diagram code
+ * @param {Object|string} palette - Palette ID, palette with themeVariables, or app theme
+ * @param {Object} [options]
+ * @param {string} [options.renderer] - Renderer profile ID. Omit for code that works on Mermaid 10 to 13.
+ * @returns {string} Themed Mermaid code
+ * @throws {Error} If the palette is invalid or the diagram's settings cannot be read
  */
-export function applyTheme(code, palette) {
+export function applyTheme(code, palette, options = {}) {
   if (!code || typeof code !== "string") {
     throw new Error("applyTheme: code must be a non-empty string");
   }
-
-  let paletteObj = palette;
-
-  if (typeof palette === "string") {
-    const palettes = loadPalettes();
-    paletteObj = palettes.find((p) => p.id === palette);
-    if (!paletteObj) {
-      throw new Error(`applyTheme: palette ID "${palette}" not found in palettes.json`);
+  const theme = toTheme(palette, "applyTheme");
+  for (const name of REQUIRED_VARS) {
+    if (!theme.colors.some((color) => color.key === name && color.value)) {
+      throw new Error(`applyTheme: palette is missing required variable "${name}"`);
     }
   }
-
-  if (!paletteObj || typeof paletteObj !== "object") {
-    throw new Error("applyTheme: palette must be a palette object or a valid palette ID string");
+  if (readThemeSettings(code).unreadable) {
+    throw new Error(
+      "applyTheme: the diagram has front matter or an init directive that cannot be read. Fix it first, or its settings would be lost."
+    );
   }
-
-  const themeVariables = paletteObj.themeVariables;
-  if (!themeVariables || typeof themeVariables !== "object") {
-    throw new Error("applyTheme: palette must have a themeVariables object");
-  }
-
-  for (const varName of REQUIRED_VARS) {
-    if (!themeVariables[varName]) {
-      throw new Error(`applyTheme: palette is missing required variable "${varName}"`);
-    }
-  }
-
-  const strippedCode = code.replace(INIT_BLOCK_RE, "").trimStart();
-  const initDirective = buildInitDirective(themeVariables);
-
-  return `${initDirective}\n${strippedCode.trimEnd()}`;
+  return themedCode(code, theme, detectDiagram(code).family, options);
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
-  const flowchart = readFileSync(
-    join(__dirname, "..", "assets", "fixtures", "flowchart-basic.mmd"),
-    "utf-8"
-  );
-
-  const result = applyTheme(flowchart, "ocean-depth");
-  console.log("=== ocean-depth applied to flowchart-basic.mmd ===");
-  console.log(result);
-
-  const okhResult = applyTheme(flowchart, "overkill-hill");
-  console.log("\n=== overkill-hill applied to flowchart-basic.mmd ===");
-  console.log(okhResult);
-
-  const existingInit = `%%{init: {"theme": "dark"}}%%\nflowchart LR\n  A --> B`;
-  const replaced = applyTheme(existingInit, "forest-sage");
-  console.log("\n=== forest-sage replacing existing init block ===");
-  console.log(replaced);
+if (isMain(import.meta.url)) {
+  const [themeArg, file, renderer] = process.argv.slice(2);
+  if (!themeArg || !file) {
+    console.error("Usage: node apply-theme.mjs <theme id or .theme.json> <diagram> [renderer]");
+    process.exit(2);
+  }
+  let theme = builtinTheme(themeArg);
+  if (!theme) {
+    const parsed = parseThemeImport(readFileSync(themeArg, "utf8"));
+    if (!parsed.ok || parsed.themes.length !== 1) {
+      console.error(parsed.ok ? "The file must hold one theme." : parsed.error);
+      process.exit(2);
+    }
+    theme = parsed.themes[0];
+  }
+  console.log(applyTheme(readFileSync(file, "utf8"), theme, { renderer }));
 }

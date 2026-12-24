@@ -146,18 +146,11 @@ step itself.
 
 ## Known limitations / follow-on work
 
-- This worked example populates `references/process-examples/` with one diagram, not
-  the three named in that directory's `README.md` (approval-flow, onboarding,
-  procurement). Those remain open Phase 1 items; this example demonstrates the skill
-  is usable, it does not close out the full reference-library backlog.
-- `references/gateway-patterns.md`, `references/bpmn-elements.md`, and
-  `references/swimlane-layouts.md` are still Phase-1 TOC stubs (checklists, not filled
-  guidance). This worked example was completable using the element definitions already
-  present in `SKILL.md`'s own body (gateway types, event/task lists, subprocess
-  definitions) plus the encoding decisions recorded in the Step 3 table above — but an
-  agent without this worked example as a reference would need to make the same shape
-  choices from scratch each time until those reference files are authored.
+- This example was made before the reference files were written. They now cover gateways,
+  events, lanes and sub-processes, and `references/process-examples/` holds two more
+  processes. It gives each task type a shape of its own. The references no longer do that,
+  because BPMN draws every task the same way.
 - Only the Exclusive (XOR) gateway type was exercised. Parallel, Inclusive, and
-  Event-based gateways remain unvalidated in practice.
+  Event-based gateways are in `references/gateway-patterns.md`.
 - No subprocess (collapsed/expanded/call activity) was needed for this process, so
-  `references/subprocess-patterns.md` remains unexercised by this example.
+  `references/subprocess-patterns.md` is not used here.

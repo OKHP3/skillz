@@ -1,81 +1,69 @@
 /**
  * detect-diagram.mjs
- * Detect diagram family from Mermaid code.
- * No external dependencies - runs with: node scripts/detect-diagram.mjs
+ * Detect the diagram family of Mermaid code.
+ * Usage: node scripts/detect-diagram.mjs <file>
+ *        node scripts/detect-diagram.mjs --list   families, palettes and renderers
  */
 
-const FAMILY_TABLE = [
-  { family: "flowchart",          keyword: "flowchart",           pattern: /^\s*(flowchart|graph)\s+(TD|TB|BT|LR|RL)\b/im },
-  { family: "sequenceDiagram",    keyword: "sequenceDiagram",     pattern: /^\s*sequenceDiagram\b/im },
-  { family: "classDiagram",       keyword: "classDiagram",        pattern: /^\s*classDiagram\b/im },
-  { family: "stateDiagram",       keyword: "stateDiagram",        pattern: /^\s*stateDiagram(-v2)?\b/im },
-  { family: "erDiagram",          keyword: "erDiagram",           pattern: /^\s*erDiagram\b/im },
-  { family: "gantt",              keyword: "gantt",               pattern: /^\s*gantt\b/im },
-  { family: "pie",                keyword: "pie",                 pattern: /^\s*pie\b/im },
-  { family: "gitGraph",           keyword: "gitGraph",            pattern: /^\s*gitGraph\b/im },
-  { family: "mindmap",            keyword: "mindmap",             pattern: /^\s*mindmap\b/im },
-  { family: "timeline",           keyword: "timeline",            pattern: /^\s*timeline\b/im },
-  { family: "journey",            keyword: "journey",             pattern: /^\s*journey\b/im },
-  { family: "quadrantChart",      keyword: "quadrantChart",       pattern: /^\s*quadrantChart\b/im },
-  { family: "requirementDiagram", keyword: "requirementDiagram",  pattern: /^\s*requirementDiagram\b/im },
-  { family: "c4Diagram",          keyword: "c4Context",           pattern: /^\s*c4(Context|Container|Component|Dynamic|Deployment)\b/im },
-  { family: "block",              keyword: "block-beta",          pattern: /^\s*block-beta\b/im },
-  { family: "sankey",             keyword: "sankey-beta",         pattern: /^\s*sankey-beta\b/im },
-  { family: "xychart",            keyword: "xychart-beta",        pattern: /^\s*xychart-beta\b/im },
-  { family: "zenuml",             keyword: "zenuml",              pattern: /^\s*zenuml\b/im },
-  { family: "architectureBeta",   keyword: "architecture-beta",   pattern: /^\s*architecture-beta\b/im },
-  { family: "kanban",             keyword: "kanban",              pattern: /^\s*kanban\b/im },
-  { family: "packet",             keyword: "packet",              pattern: /^\s*(packet-beta|packet)\b/im },
-];
-
-const INIT_BLOCK_RE = /%%\s*\{[\s\S]*?\}[\s\S]*?%%/g;
+import { readFileSync } from "node:fs";
+import { isMain } from "./lib/cli.mjs";
+import {
+  BUILTIN_PALETTES,
+  DIAGRAM_CAPABILITIES,
+  detectDiagram,
+  MERMAID_VERSION_VERIFIED,
+  RENDERER_PROFILES,
+} from "./lib/theme-core.mjs";
 
 /**
- * Detect the diagram family from Mermaid code.
- *
- * @param {string} code - Raw Mermaid diagram code (may include %%{init}%% blocks)
+ * @param {string} code - Mermaid code, with or without settings
  * @returns {{ family: string, keyword: string, confidence: 'high'|'low', warnings: string[] }}
  */
 export function detectDiagramFamily(code) {
   if (!code || typeof code !== "string") {
     return { family: "unknown", keyword: "", confidence: "low", warnings: ["No code provided"] };
   }
-
-  const warnings = [];
-
-  const stripped = code
-    .replace(INIT_BLOCK_RE, "")
-    .replace(/^\s+/, "");
-
-  for (const entry of FAMILY_TABLE) {
-    if (entry.pattern.test(stripped)) {
-      return {
-        family: entry.family,
-        keyword: entry.keyword,
-        confidence: "high",
-        warnings,
-      };
-    }
-  }
-
-  return {
-    family: "unknown",
-    keyword: "",
-    confidence: "low",
-    warnings: ["Could not detect diagram family - no recognized keyword found at start of code"],
-  };
+  const { family, capability, warnings } = detectDiagram(code);
+  const keyword = capability?.declarations.exec(code.replace(/\r\n?/g, "\n"))?.[0].trim() ?? "";
+  return { family, keyword, confidence: capability ? "high" : "low", warnings };
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
-  const samples = [
-    "flowchart TD\n  A --> B",
-    "sequenceDiagram\n  Alice->>Bob: Hi",
-    "%%{init: {\"theme\": \"base\"}}%%\nclassDiagram\n  A <|-- B",
-    "notADiagram at all",
-    "gantt\n  title Test\n  dateFormat YYYY-MM-DD",
-  ];
-  for (const s of samples) {
-    const result = detectDiagramFamily(s);
-    console.log(JSON.stringify(result));
+function list() {
+  console.log(`Mermaid ${MERMAID_VERSION_VERIFIED}: ${DIAGRAM_CAPABILITIES.length} families`);
+  console.log("id | name | stability | theme | classDef");
+  for (const cap of DIAGRAM_CAPABILITIES) {
+    console.log(
+      `${cap.id} | ${cap.displayName} | ${cap.stability} | ${cap.themeConfidence} | ${cap.classDef}`
+    );
+  }
+  console.log(`\n${BUILTIN_PALETTES.length} palettes\nid | name | use`);
+  for (const palette of BUILTIN_PALETTES) {
+    console.log(`${palette.id} | ${palette.name} | ${palette.description}`);
+  }
+  console.log(`\n${RENDERER_PROFILES.length} renderer profiles`);
+  console.log("id | init | themeVariables | classDef | CSS | fonts | neo | handDrawn");
+  for (const r of RENDERER_PROFILES) {
+    console.log(
+      [
+        r.id,
+        r.initDirectiveSupport,
+        r.themeVariableSupport,
+        r.classDefSupport,
+        r.cssInjectionSupport,
+        r.customFontSupport,
+        r.looksSupported.neo,
+        r.looksSupported.handDrawn,
+      ].join(" | ")
+    );
+  }
+}
+
+if (isMain(import.meta.url)) {
+  const [arg] = process.argv.slice(2);
+  if (arg === "--list") list();
+  else if (arg) console.log(JSON.stringify(detectDiagramFamily(readFileSync(arg, "utf8"))));
+  else {
+    console.error("Usage: node detect-diagram.mjs <file> | --list");
+    process.exit(2);
   }
 }

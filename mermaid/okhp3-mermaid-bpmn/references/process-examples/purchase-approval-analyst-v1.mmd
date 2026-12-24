@@ -1,0 +1,29 @@
+---
+title: Purchase approval
+---
+flowchart LR
+  subgraph requester ["Requester"]
+    s1(("Need identified")) --> t1("Fill in the request")
+    t5("Correct the request")
+  end
+  subgraph manager ["Manager"]
+    t2("Review the request") --> g1{"Approved?"}
+    t2 --- b1((("Timer: 3 days")))
+    b1 --> t6("Hand over to the deputy")
+    t6 --> t2
+  end
+  subgraph finance ["Finance"]
+    g2{"Amount?"} -->|"over 10,000"| t3("Check the budget")
+    t3 --> g3{"In budget?"}
+    g3 -->|"no"| e2(("Request refused")):::endEvent
+  end
+  subgraph buying ["Purchasing"]
+    t4("Service: create order") --> e1(("Order sent")):::endEvent
+  end
+  t1 --> t2
+  g1 -->|"yes"| g2
+  g1 -->|"no"| t5
+  t5 --> t2
+  g2 -->|"otherwise"| t4
+  g3 -->|"yes"| t4
+  classDef endEvent stroke-width:4px

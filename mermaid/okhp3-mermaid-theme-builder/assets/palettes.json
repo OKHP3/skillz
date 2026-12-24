@@ -7,7 +7,7 @@
     "base": "base",
     "themeVariables": {
       "primaryColor": "#1a4f8a",
-      "primaryTextColor": "#ffffff",
+      "primaryTextColor": "#3d3937",
       "primaryBorderColor": "#0d3060",
       "lineColor": "#2563eb",
       "secondaryColor": "#0ea5e9",
@@ -29,7 +29,7 @@
     "base": "base",
     "themeVariables": {
       "primaryColor": "#1a5c38",
-      "primaryTextColor": "#ffffff",
+      "primaryTextColor": "#3d3937",
       "primaryBorderColor": "#0f3d25",
       "lineColor": "#2d6a4f",
       "secondaryColor": "#52b788",
@@ -73,7 +73,7 @@
     "base": "base",
     "themeVariables": {
       "primaryColor": "#6d28d9",
-      "primaryTextColor": "#ffffff",
+      "primaryTextColor": "#3d3937",
       "primaryBorderColor": "#4c1d95",
       "lineColor": "#7c3aed",
       "secondaryColor": "#a78bfa",
@@ -89,7 +89,7 @@
   },
   {
     "id": "overkill-hill",
-    "display": "OverKill Hill P³",
+    "display": "OKHP3",
     "brand": "okhp3",
     "theme": "base",
     "base": "base",
@@ -136,7 +136,7 @@
       "mainBkg": "#fffdfa",
       "nodeBorder": "#d94f63",
       "clusterBkg": "#f9f3ef",
-      "titleColor": "#d94f63",
+      "titleColor": "#d02d44",
       "edgeLabelBackground": "#fff7f1",
       "fontFamily": "Open Sans, system-ui, sans-serif"
     }

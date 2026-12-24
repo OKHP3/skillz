@@ -1,0 +1,25 @@
+---
+title: Employee onboarding
+---
+flowchart LR
+  subgraph hr ["Human resources"]
+    s1(("Offer accepted")) --> t1("Create the employee file")
+    t1 -.-> ds1[("Employee records")]
+    t1 --> g1{"+"}
+    c1[["Calls: Check references (HR-007)"]]
+    c1 --> g2{"+"}
+    g2 --> t5("Hold the first-day meeting")
+    t5 --> e1(("Employee started")):::endEvent
+  end
+  subgraph it ["IT"]
+    t2("Service: create accounts") --> t3("Prepare the laptop")
+  end
+  subgraph lead ["Team lead"]
+    t4("Plan the first week")
+  end
+  g1 --> c1
+  g1 --> t2
+  g1 --> t4
+  t3 --> g2
+  t4 --> g2
+  classDef endEvent stroke-width:4px

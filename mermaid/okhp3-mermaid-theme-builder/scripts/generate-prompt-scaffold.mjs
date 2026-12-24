@@ -1,154 +1,63 @@
 /**
  * generate-prompt-scaffold.mjs
- * Generate a prompt scaffold document for LLM pre-prompting.
- * No external dependencies - runs with: node scripts/generate-prompt-scaffold.mjs
+ * Write a prompt scaffold that asks a model for consistently themed Mermaid.
+ * Usage: node scripts/generate-prompt-scaffold.mjs <theme id> [renderer] [A|B|C]
  */
 
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-
-let _palettes = null;
-let _renderers = null;
-
-function loadPalettes() {
-  if (_palettes) return _palettes;
-  _palettes = JSON.parse(
-    readFileSync(join(__dirname, "..", "assets", "palettes.json"), "utf-8")
-  );
-  return _palettes;
-}
-
-function loadRenderers() {
-  if (_renderers) return _renderers;
-  _renderers = JSON.parse(
-    readFileSync(join(__dirname, "..", "assets", "renderer-profiles.json"), "utf-8")
-  );
-  return _renderers;
-}
-
-function themeVarsToJson(themeVariables) {
-  return (
-    "{" +
-    Object.entries(themeVariables)
-      .filter(([k]) => k !== "fontFamily")
-      .map(([k, v]) => `"${k}": "${v}"`)
-      .join(", ") +
-    (themeVariables.fontFamily ? `, "fontFamily": "${themeVariables.fontFamily}"` : "") +
-    "}"
-  );
-}
-
-function buildRendererSection(renderer) {
-  if (!renderer) return "";
-
-  const blocked = [];
-  if (renderer.supportsCSSInjection === "none") blocked.push("CSS injection not supported");
-  if (renderer.supportsCustomFonts === "none") blocked.push("Custom web fonts blocked (CSP) - use system-ui, sans-serif");
-  if (renderer.supportsInitDirective === "partial") blocked.push("%%{init}%% support is partial - validate in target renderer");
-  if (renderer.supportsThemeVariables === "partial") blocked.push("themeVariable support is partial - some vars may be ignored");
-
-  if (blocked.length === 0) return "";
-
-  return `\n### Renderer constraints (${renderer.name})\n\n${blocked.map((b) => `- ${b}`).join("\n")}\n`;
-}
+import { isMain } from "./lib/cli.mjs";
+import {
+  generatePromptScaffoldWithFormat,
+  generateThemedCode,
+  rendererToScaffoldSection,
+  RENDERER_PROFILES,
+} from "./lib/theme-core.mjs";
+import { exportOptions, toTheme } from "./lib/theme.mjs";
 
 /**
- * Generate a prompt scaffold document.
- *
- * @param {Object|string} palette - Palette object or palette ID string
+ * @param {Object|string} palette - Palette ID, palette with themeVariables, or app theme
  * @param {Object} [options]
- * @param {string} [options.targetModel] - Renderer/model ID from renderer-profiles.json (primary option name)
- * @param {string} [options.targetRenderer] - Alias for targetModel (backward-compatible)
- * @param {'A'|'B'|'C'} [options.format] - Scaffold format (default: 'C')
- * @returns {string} Prompt scaffold Markdown document
+ * @param {string} [options.targetModel] - Renderer profile ID
+ * @param {string} [options.targetRenderer] - Alias for targetModel
+ * @param {'A'|'B'|'C'} [options.format] - A directive only, B with renderer notes, C full (default)
+ * @param {string} [options.family] - Diagram family ID, default flowchart
+ * @returns {string} Markdown
  */
 export function generatePromptScaffold(palette, options = {}) {
-  const { targetModel, targetRenderer, format = "C" } = options;
-  const resolvedRenderer = targetModel ?? targetRenderer;
+  const { targetModel, targetRenderer, format = "C", family = "flowchart" } = options;
+  const theme = toTheme(palette, "generatePromptScaffold");
+  const id = targetModel ?? targetRenderer;
+  const renderer = RENDERER_PROFILES.find((entry) => entry.id === id);
+  const settings = exportOptions(theme, family, { renderer: renderer?.id });
 
-  let paletteObj = palette;
-  if (typeof palette === "string") {
-    const palettes = loadPalettes();
-    paletteObj = palettes.find((p) => p.id === palette);
-    if (!paletteObj) {
-      throw new Error(`generatePromptScaffold: palette ID "${palette}" not found in palettes.json`);
-    }
+  if (format === "C") {
+    return generatePromptScaffoldWithFormat(settings.palette, settings, "formatA");
   }
 
-  if (!paletteObj || !paletteObj.themeVariables) {
-    throw new Error("generatePromptScaffold: palette must have a themeVariables object");
-  }
+  const directive = generateThemedCode("flowchart TD", {
+    ...settings,
+    outputFormat: "init-directive",
+  })
+    .split("\n")
+    .find((line) => line.startsWith("%%{init"));
+  const heading = format === "A" ? "Mermaid Styling Rules" : "Mermaid Theme";
+  const target = renderer ? `\n**Target renderer:** ${renderer.displayName}` : "";
+  const notes =
+    format === "B" && renderer ? `\n${rendererToScaffoldSection(renderer.id, theme.look)}\n` : "";
+  return `## ${heading} - ${theme.name}
 
-  const themeVarsJson = themeVarsToJson(paletteObj.themeVariables);
-  const initBlock = `%%{init: {"theme": "base", "themeVariables": ${themeVarsJson}}}%%`;
-
-  let rendererObj = null;
-  if (resolvedRenderer) {
-    const renderers = loadRenderers();
-    rendererObj = renderers.find((r) => r.id === resolvedRenderer) || null;
-  }
-
-  const rendererSection = buildRendererSection(rendererObj);
-  const rendererLabel = rendererObj ? `\n**Target renderer:** ${rendererObj.name}` : "";
-
-  if (format === "A") {
-    return `## Mermaid Styling Rules - ${paletteObj.display}
-
-**Palette:** ${paletteObj.display}${rendererLabel}
+**Palette:** ${theme.name}${target}
 
 \`\`\`
-${initBlock}
+${directive}
 \`\`\`
-`;
-  }
-
-  if (format === "B") {
-    return `## Mermaid Theme - ${paletteObj.display}
-
-Palette: ${paletteObj.display}${rendererLabel ? `\nRenderer: ${rendererObj?.name}` : ""}
-
-Init block:
-\`\`\`
-${initBlock}
-\`\`\`
-${rendererSection}`;
-  }
-
-  return `## Mermaid Diagram Style Rules
-
-**Palette:** ${paletteObj.display}${rendererLabel}
-**Theme base:** base (always - never use default, dark, forest, or neutral)
-
-### Required %%{init}%% block
-
-Prepend this exact block to every Mermaid diagram you generate:
-
-\`\`\`
-${initBlock}
-\`\`\`
-${rendererSection}
-### Rules
-
-1. Always use \`"theme": "base"\` - immutable
-2. All themeVariable color values must be hex (#RRGGBB format)
-3. fontFamily must be a quoted CSS font stack string
-4. fontSize must end in \`px\` if used
-5. Strip any existing %%{init}%% block before prepending this one
-6. Do not add a \`"look"\` key unless the user explicitly requests Neo or Hand-Drawn
-7. Do not invent or substitute themeVariable names not shown in this block
-`;
+${notes}`;
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
-  console.log("=== Format C - General (ocean-depth) ===");
-  console.log(generatePromptScaffold("ocean-depth"));
-
-  console.log("\n=== Format C - GitHub renderer (overkill-hill) ===");
-  console.log(generatePromptScaffold("overkill-hill", { targetRenderer: "github" }));
-
-  console.log("\n=== Format A - Minimal (askjamie) ===");
-  console.log(generatePromptScaffold("askjamie", { format: "A" }));
+if (isMain(import.meta.url)) {
+  const [palette, renderer, format] = process.argv.slice(2);
+  if (!palette) {
+    console.error("Usage: node generate-prompt-scaffold.mjs <theme id> [renderer] [A|B|C]");
+    process.exit(2);
+  }
+  console.log(generatePromptScaffold(palette, { targetRenderer: renderer, format }));
 }

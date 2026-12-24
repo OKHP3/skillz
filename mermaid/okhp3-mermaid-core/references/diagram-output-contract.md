@@ -39,20 +39,20 @@ Mermaid does not require or want semicolons after statements. They cause inconsi
 ## Style Rules
 
 **No HTML in node labels unless the renderer explicitly supports it.**
-The `<br>` tag and HTML-style formatting in labels (`<b>`, `<i>`, `<span>`) render inconsistently across Mermaid versions and export targets. Use plain text. If line breaks are needed, split into multiple nodes or use `\n` in supported contexts.
+The `<br>` tag and HTML-style formatting in labels (`<b>`, `<i>`, `<span>`) render inconsistently across Mermaid versions and export targets. Use plain text. If line breaks are needed, split into multiple nodes.
 
 **Do not invent classDef names.**
-Apply only `classDef` names that are defined within the current diagram's `%%{init}%%` block or at the top of the diagram. Applying an undefined class results in silent failure - the style is not applied and no error is raised.
+Apply only `classDef` names that are defined within the current diagram. Applying an undefined class results in silent failure - the style is not applied and no error is raised.
 
-**Every `classDef` must set `fill`, `stroke`, AND `color`.**
-Omitting any of these three properties causes dark/light-mode rendering failures. This is the single most common style defect in community Mermaid diagrams.
+**A `classDef` that sets a color must set `fill`, `stroke`, AND `color`.**
+Omitting one of them causes dark/light-mode rendering failures. A class that sets only a line width or dash needs no color.
 
 ---
 
 ## Update and Repair Rules
 
 **Preserve existing style when updating a diagram.**
-When an existing `.mmd` file is modified, the `%%{init}%%` config block and all `classDef` declarations must be carried forward unchanged unless the update explicitly targets them. Style drift on update is a defect.
+When an existing `.mmd` file is modified, the front matter, the `%%{init}%%` config block and all `classDef` declarations must be carried forward unchanged unless the update explicitly targets them. Style drift on update is a defect.
 
 **Repair minimally.**
 Syntax repair means fixing the broken syntax and nothing else. Do not reorganize, relabel, restyle, or restructure during a repair pass. The minimum change that makes the diagram parse is the correct change.
@@ -68,4 +68,4 @@ Gate 1 (syntax), Gate 2 (semantic), Gate 3 (audience fit) apply equally to updat
 A PNG, SVG, or `.mmd` source file produced as output is the artifact the user requested. It is not scratch space. It is not temporary.
 
 **Do not route diagram source through third-party public APIs without explicit user consent.**
-No Kroki. No remote rendering APIs. Diagram content may be proprietary. Local rendering via `mmdc` is the default path.
+No Kroki. No remote rendering APIs. Diagram content may be proprietary. Local rendering is the default path.

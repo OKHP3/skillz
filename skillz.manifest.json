@@ -25,8 +25,8 @@
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 56,
   "maturityCounts": {
-    "draftable": 333,
-    "skeleton": 81,
+    "draftable": 335,
+    "skeleton": 79,
     "usable": 5
   },
   "evidenceStatusCounts": {
@@ -609,6 +609,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-24T18:32:13.352Z",
+  "countsGeneratedAt": "2026-12-24T19:21:00.037Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

@@ -3,7 +3,7 @@ family: mermaid
 display_name: Mermaid
 skill_count: 10
 generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-10-25T13:53:09Z
+generated_at: 2026-12-24T14:39:12Z
 ---
 
 # mermaid
@@ -52,8 +52,8 @@ The validation loop checks correctness of representation, not just parseability 
 
 Reviewed against the four most prominent community Mermaid skills (mgranberry, WH-2099, softaworks, Agents365). Seven cross-cutting gaps appear in every skill reviewed:
 
-**1. BPMN is completely absent.**
-Not one community skill addresses BPMN semantics. Swim lanes, event types, gateway types, task types, subprocesses — none of this vocabulary exists in any community skill payload reviewed. The entire enterprise process modeling discipline is unserved. `okhp3-mermaid-bpmn` fills this.
+**1. BPMN was absent.**
+None of the four skills covered swim lanes, event types, gateway types, task types or subprocesses when they were reviewed. Other skills and Mermaid itself have since started on BPMN, so do not claim to be the only one. `okhp3-mermaid-bpmn` covers this vocabulary in plain Mermaid.
 
 **2. No multi-diagram coherence model.**
 Every community skill assumes one diagram at a time. None address naming conventions across a diagram family, cross-references between diagrams, or version alignment. `okhp3-mermaid-governance` and the `DIAGRAMS.md` registry pattern fill this.
@@ -156,18 +156,18 @@ Ten skills. One foundation, four domain skills, one publish layer, one update sk
 ## Skills (10)
 
 <!-- FAMILY_INVENTORY_START -->
-*10 skills &nbsp;·&nbsp; inventory last updated: **October 25, 2026 at 13:53 UTC***
+*10 skills &nbsp;·&nbsp; inventory last updated: **December 24, 2026 at 14:39 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
-| [okhp3-mermaid-architecture](okhp3-mermaid-architecture/SKILL.md) | System and solution architecture diagrams in Mermaid for technical audiences - C4 model (Context/... | 0.2.0 |
-| [okhp3-mermaid-bpmn](okhp3-mermaid-bpmn/SKILL.md) | BPMN-informed business process modeling in Mermaid. Use whenever the user wants to diagram a busi... | 0.2.0 |
-| [okhp3-mermaid-core](okhp3-mermaid-core/SKILL.md) | Foundation skill for ALL Mermaid diagram work. Load this first for any task involving Mermaid syn... | 0.2.0 |
-| [okhp3-mermaid-data](okhp3-mermaid-data/SKILL.md) | Data model and relationship diagrams in Mermaid - entity-relationship (ER) diagrams, class diagra... | 0.2.0 |
+| [okhp3-mermaid-architecture](okhp3-mermaid-architecture/SKILL.md) | System and solution architecture diagrams in Mermaid for technical audiences - C4 model (Context/... | 0.4.0 |
+| [okhp3-mermaid-bpmn](okhp3-mermaid-bpmn/SKILL.md) | BPMN-informed business process modeling in Mermaid. Use whenever the user wants to diagram a busi... | 0.4.0 |
+| [okhp3-mermaid-core](okhp3-mermaid-core/SKILL.md) | Foundation skill for ALL Mermaid diagram work. Load this first for any task involving Mermaid syn... | 0.4.0 |
+| [okhp3-mermaid-data](okhp3-mermaid-data/SKILL.md) | Data model and relationship diagrams in Mermaid - entity-relationship (ER) diagrams, class diagra... | 0.4.0 |
 | [okhp3-mermaid-governance](okhp3-mermaid-governance/SKILL.md) | OverKill Hill P³ Mermaid governance profile manager. Use when establishing a visual and behaviora... | 1.1.0 |
-| [okhp3-mermaid-publish](okhp3-mermaid-publish/SKILL.md) | Rendering, exporting, and publishing finished Mermaid diagrams. Use after a diagram has passed ok... | 0.2.0 |
-| [okhp3-mermaid-repair](okhp3-mermaid-repair/SKILL.md) | Syntax repair for broken Mermaid diagrams. Use when a .mmd file or fenced Mermaid block fails to ... | 0.2.0 |
-| [okhp3-mermaid-theme-builder](okhp3-mermaid-theme-builder/SKILL.md) | Apply reusable color palettes and visual governance to Mermaid diagram code. Use this skill when ... | 0.5.1 |
-| [okhp3-mermaid-update](okhp3-mermaid-update/SKILL.md) | Style-preserving update of an existing Mermaid diagram. Use when the user provides an existing .m... | 0.2.0 |
+| [okhp3-mermaid-publish](okhp3-mermaid-publish/SKILL.md) | Rendering, exporting, and publishing finished Mermaid diagrams. Use after a diagram has passed ok... | 0.4.0 |
+| [okhp3-mermaid-repair](okhp3-mermaid-repair/SKILL.md) | Syntax repair for broken Mermaid diagrams. Use when a .mmd file or fenced Mermaid block fails to ... | 0.4.0 |
+| [okhp3-mermaid-theme-builder](okhp3-mermaid-theme-builder/SKILL.md) | Apply reusable color palettes and visual governance to Mermaid diagram code. Use this skill when ... | 0.7.1 |
+| [okhp3-mermaid-update](okhp3-mermaid-update/SKILL.md) | Style-preserving update of an existing Mermaid diagram. Use when the user provides an existing .m... | 0.4.0 |
 | [okhp3-universe-map](okhp3-universe-map/SKILL.md) | Generate and refresh Mermaid visual sitemaps from search indexes. Use when a site's universe map ... | 0.1.4 |
 <!-- FAMILY_INVENTORY_END -->

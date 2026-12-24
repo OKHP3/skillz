@@ -100,10 +100,9 @@ here, to avoid two divergent copies of the same source.
 
 ## Known limitations / follow-on work
 
-- `references/output-formats.md` and `references/mcp-publish-workflow.md` are still
-  Phase-1 TOC stubs. This worked example exercised only the Local Render / default
-  `.mmd` path they describe at a high level; the MCP publish sequence and the
-  "embed in `.md`" / "both" format options remain unexercised in practice.
+- This example was made with an earlier script that drew everything in a browser. The
+  current one draws SVG and text without a browser, and only PNG needs one. The commands
+  and output above are the record of the original run.
 - The Puppeteer browser-launch workaround needed in this specific sandbox
   (`PUPPETEER_EXECUTABLE_PATH` pointed at a system-installed `chromium`) is an
   environment fact, not a documented fallback in `render-pipeline.sh`. A future task

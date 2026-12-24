@@ -1,116 +1,87 @@
 # okhp3-mermaid-theme-builder
 
-Apply reusable color palettes and visual governance to Mermaid diagram code. This skill packages the theming logic from the [Mermaid Theme Builder](https://okhp3.github.io/mermaid-theme-builder) web app into a headless, browser-free format consumable by any SKILL.md-compatible agent platform.
-
----
-
-## What it does
-
-Generates renderer-aware `%%{init}%%` directives with `themeVariables` for 7 built-in palettes across 27+ Mermaid diagram families. Produces styled code, YAML frontmatter, Markdown bootstrap documents, and LLM prompt scaffolds - all validated against a 7-renderer compatibility matrix.
-
----
+Apply one visual theme to Mermaid diagrams and keep it applied. The skill runs the same engine as the [Mermaid Theme Builder](https://okhp3.github.io/mermaid-theme-builder) app, headless, on Node 20 or newer with no dependencies. `SKILL.md` is the agent's guide.
 
 ## Install
 
-### Claude Code
+Copy this whole folder, not only `SKILL.md`, because the instructions call the scripts.
 
 ```bash
-# Clone or copy the skill into your project
-cp -r skills/okhp3-mermaid-theme-builder ~/.claude/skills/
-
-# Or reference directly in CLAUDE.md
-echo "## Skills\n- skills/okhp3-mermaid-theme-builder/SKILL.md" >> CLAUDE.md
+cp -r skills/okhp3-mermaid-theme-builder ~/.claude/skills/     # personal
+cp -r skills/okhp3-mermaid-theme-builder .claude/skills/       # one project
 ```
 
-### GitHub Copilot (VS Code)
+For other agents, put the folder wherever the agent reads skills, or point its instructions file at `SKILL.md`.
+
+Example prompts: "Apply the OverKill Hill P³ theme to this flowchart", "Make this sequence diagram GitHub-safe", "Check that the diagrams in docs/ follow our theme".
+
+## Enforce a theme
+
+Export your theme from the app as `team.theme.json` and commit it. Then:
 
 ```bash
-# Add to your workspace instructions
-mkdir -p .github/instructions
-cp skills/okhp3-mermaid-theme-builder/SKILL.md .github/instructions/mermaid-theme-builder.instructions.md
+node .claude/skills/okhp3-mermaid-theme-builder/scripts/check-drift.mjs --theme team.theme.json docs README.md
 ```
 
-Add to `.github/copilot-instructions.md`:
-```markdown
-When the user asks to style or theme a Mermaid diagram, follow the instructions in
-.github/instructions/mermaid-theme-builder.instructions.md
+```
+docs/flow.md:12  flowchart  matches
+docs/flow.md:30  sequenceDiagram  different theme
+    themeVariables.actorBkg: expected #111827, actual #ffffff
+docs/new.mmd:1  erDiagram  no theme
+3 diagrams in 2 files: 1 match, 1 no theme, 1 different theme, 0 unreadable settings, 0 fixed.
 ```
 
-### Cursor
+- Meaning is compared, not text. Key order, directive or front matter, metadata comments and the author's own settings are not drift.
+- `--fix` rewrites drifted diagrams only. It leaves unreadable settings, unclosed fences and unknown families for a person.
+- Give the same `--renderer` in CI as you used to theme the files. Text outside shapes has a color that reads on light and dark pages with `--renderer github`, and the theme's own color without a renderer. `--renderer mermaid-live` leaves out what only older Mermaid versions read.
+- A `mermaid` block that is only a fragment is reported as family `unknown`. Tag it `text` to leave it out.
+- `.git`, other dot folders and `node_modules` are skipped unless named. Symlinks inside a folder are not followed.
 
-```bash
-# Add to .cursorrules or .cursor/rules/
-cp skills/okhp3-mermaid-theme-builder/SKILL.md .cursor/rules/mermaid-theme-builder.mdc
+### GitHub Actions
+
+Commit the skill folder to your repository, then add `.github/workflows/diagram-theme.yml`:
+
+```yaml
+name: Diagram theme
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: >
+          node .claude/skills/okhp3-mermaid-theme-builder/scripts/check-drift.mjs
+          --theme team.theme.json .
 ```
 
-### VS Code (Custom Instructions)
+### Pre-commit
 
-Copy the contents of `SKILL.md` into your VS Code GitHub Copilot custom instructions panel (`Ctrl+Shift+P` → "GitHub Copilot: Open Custom Instructions").
+With the [pre-commit](https://pre-commit.com) framework, in `.pre-commit-config.yaml`:
 
-### Gemini CLI
-
-```bash
-# Add SKILL.md to your Gemini CLI context
-gemini --context skills/okhp3-mermaid-theme-builder/SKILL.md "Style this Mermaid diagram with the OverKill Hill P³ palette"
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: diagram-theme
+        name: Diagram theme
+        language: system
+        entry: node .claude/skills/okhp3-mermaid-theme-builder/scripts/check-drift.mjs --theme team.theme.json
+        files: \.(md|mdx|mmd|mermaid)$
 ```
 
----
+Or as a plain `.git/hooks/pre-commit` script (checks the working copy of staged files):
 
-## Example trigger prompts
-
-- "Apply the OverKill Hill P³ theme to this flowchart"
-- "Give me a GitHub-safe themed version of this sequence diagram"
-- "Generate a prompt scaffold for Mermaid diagrams using the AskJamie palette"
-- "Style this architecture diagram with Ocean Depth colors and show the themeVariables"
-- "Create a Mermaid theme block for Obsidian using Violet Mist"
-
----
-
-## Before / after example
-
-**Input (unstyled flowchart):**
-
-```mermaid
-flowchart TD
-    A(["Start"])
-    A --> B{"Decision"}
-    B --> C["Option A"]
-    B --> D["Option B"]
+```sh
+#!/bin/sh
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.md' '*.mdx' '*.mmd' '*.mermaid' |
+  xargs -0 -r node .claude/skills/okhp3-mermaid-theme-builder/scripts/check-drift.mjs --theme team.theme.json --
 ```
 
-**Output (OverKill Hill P³ applied):**
+## Maintaining
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#111827", "primaryTextColor": "#e5e7eb", "primaryBorderColor": "#c46a2c", "lineColor": "#c46a2c", "secondaryColor": "#181f26", "secondaryTextColor": "#e5e7eb", "secondaryBorderColor": "#c46a2c", "tertiaryColor": "#1c3a34", "tertiaryTextColor": "#e5e7eb", "tertiaryBorderColor": "#c46a2c", "textColor": "#e5e7eb", "background": "#111827", "mainBkg": "#111827", "nodeBorder": "#c46a2c", "clusterBkg": "#0d1117", "titleColor": "#c46a2c", "edgeLabelBackground": "#181f26", "fontFamily": "DM Sans, system-ui, sans-serif"}}}%%
-flowchart TD
-    A(["Start"])
-    A --> B{"Decision"}
-    B --> C["Option A"]
-    B --> D["Option B"]
-```
-
----
-
-## Links
-
-- **Live tool:** https://okhp3.github.io/mermaid-theme-builder
-- **GitHub:** https://github.com/OKHP3/mermaid-theme-builder
-- **Project page:** https://overkillhill.com/projects/mermaid-theme-builder/
-- **Reference:** `references/` directory
-- **JSON assets:** `assets/` directory
-- **Scripts:** `scripts/` directory (Node.js, no external deps)
-- **Tests:** `node --test tests/*.test.mjs`
-
----
-
-## Palette IDs
-
-| ID | Name | Best for |
-|---|---|---|
-| `overkill-hill` | OverKill Hill P³ | Technical, architecture, AI tooling |
-| `askjamie` | AskJamie | Support flows, user guidance |
-| `glee-fully` | Glee-fully | Consumer-facing, personal productivity |
-| `ocean-depth` | Ocean Depth | Professional technical docs |
-| `forest-sage` | Forest Sage | Process flows, approachable content |
-| `slate-ember` | Slate Ember | Dark-mode architecture diagrams |
-| `violet-mist` | Violet Mist | Product, UX, creative flows |
+In the app repository, `node scripts/build-skill-core.mjs` regenerates `scripts/lib/theme-core.mjs`, `assets/palettes.json` and `assets/renderer-profiles.json` from `src/`. A unit test fails when they are stale. Skill tests: `node --test tests/*.test.mjs`.

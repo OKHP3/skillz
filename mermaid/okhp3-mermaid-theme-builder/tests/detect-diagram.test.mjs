@@ -6,6 +6,9 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { DIAGRAM_CAPABILITIES } from "../scripts/lib/theme-core.mjs";
 import { detectDiagramFamily } from "../scripts/detect-diagram.mjs";
 
 test("detects flowchart LR", () => {
@@ -100,4 +103,16 @@ test("detects mindmap", () => {
   const result = detectDiagramFamily("mindmap\n  root((Root))");
   assert.equal(result.family, "mindmap");
   assert.equal(result.confidence, "high");
+});
+
+test("knows Mermaid 13 families and reports the declaration it matched", () => {
+  assert.equal(detectDiagramFamily("swimlane-beta\n  A --> B").family, "swimlane");
+  assert.equal(detectDiagramFamily("graph TD\n  A --> B").keyword, "graph");
+});
+
+test("--list prints every family in the registry", () => {
+  const script = fileURLToPath(new URL("../scripts/detect-diagram.mjs", import.meta.url));
+  const output = execFileSync(process.execPath, [script, "--list"], { encoding: "utf8" });
+  assert.match(output, new RegExp(`${DIAGRAM_CAPABILITIES.length} families`));
+  for (const { id } of DIAGRAM_CAPABILITIES) assert.ok(output.includes(`\n${id} | `), id);
 });

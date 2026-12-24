@@ -1,7 +1,11 @@
-# Process Examples
+# Process examples
 
-Validated `.mmd` worked examples go here once authored. Each should be Gate 1/2/3 validated before landing here - this directory is "known-good," not scratch space.
+Each file is drawn with Mermaid 13 in the tests of the owning repository. The `subgraph` files also draw in Mermaid 10.
 
-- `skill-promotion-review-analyst-v1.mmd` — this repo's own skill-promotion review process (Author → Reviewer → Cataloger), documented in `../../examples/WORKED-EXAMPLE-001.md`.
+| File | Shows |
+|---|---|
+| `purchase-approval-analyst-v1.mmd` | Lanes, an exclusive gateway with an amount, a correction loop, a timer |
+| `employee-onboarding-analyst-v1.mmd` | A parallel split and join, a call activity, a data store |
+| `skill-promotion-review-analyst-v1.mmd` | A review gate with colored classes. `examples/WORKED-EXAMPLE-001.md` explains how it was made. |
 
-approval-flow, onboarding, and procurement examples remain open Phase 1 items.
+The processes are invented. Take the patterns from them, not the facts.
