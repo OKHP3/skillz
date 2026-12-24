@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "note": "Known differences between skill copies and their owners. This list may only shrink. Regenerate with scripts/check-skill-surfaces.mjs --write-baseline after a reviewed reconciliation.",
   "commits": {
-    "okhp3/mermaid-theme-builder": "90ce9dbd4fba0d12f13e66d6fc69d1b0e87a4eea",
-    "okhp3/mermaid-diagram-bpmn": "3b9eef5764aa58e52b2f7e5423697445faec26c8",
-    "okhp3/first-diagram-is-a-liar": "6be4f5caea00aa2d435beb95cbde93dbd63baedd",
-    "okhp3/skillz": "17e4a13a2ac59b58a54b3606895561dbeb6d64cc"
+    "okhp3/mermaid-theme-builder": "73dc23f7b84dd5fe458205e25f4527d9f9e5b79a",
+    "okhp3/mermaid-diagram-bpmn": "d9591adb41fcb3425a9a9f3834b628286ce80897",
+    "okhp3/first-diagram-is-a-liar": "100e5a6daa6e1e91a89e9df9d7ae2b38b7ca7ef9",
+    "okhp3/skillz": "c96a69ee7c42979ed70c8b4eeba4eb301fccea45"
   },
   "entries": [
     {
@@ -80,11 +80,6 @@
     },
     {
       "key": "okhp3-as-is-process-capture|OKHP3/skillz|.agents/skills/okhp3-as-is-process-capture",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-as-is-process-capture",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-as-is-process-capture|OKHP3/skillz|process-capture/okhp3-as-is-process-capture",
       "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-as-is-process-capture",
       "difference": "divergent"
     },
@@ -189,11 +184,6 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-decision-model-authoring|OKHP3/skillz|process-capture/okhp3-decision-model-authoring",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-decision-model-authoring",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-elicitation-interviews|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-elicitation-interviews",
       "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-elicitation-interviews",
       "difference": "divergent"
@@ -205,11 +195,6 @@
     },
     {
       "key": "okhp3-elicitation-interviews|OKHP3/skillz|.agents/skills/okhp3-elicitation-interviews",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-elicitation-interviews",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-elicitation-interviews|OKHP3/skillz|process-capture/okhp3-elicitation-interviews",
       "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-elicitation-interviews",
       "difference": "divergent"
     },
@@ -241,11 +226,6 @@
     {
       "key": "okhp3-evidence-standard|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-evidence-standard",
       "owner": "OKHP3/skillz:knowledge-operations/okhp3-evidence-standard",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-future-state-change-strategy|OKHP3/skillz|process-capture/okhp3-future-state-change-strategy",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-future-state-change-strategy",
       "difference": "divergent"
     },
     {
@@ -384,11 +364,6 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-process-gap-exception-analysis|OKHP3/skillz|process-capture/okhp3-process-gap-exception-analysis",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-gap-exception-analysis",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-process-intake-and-scope|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-process-intake-and-scope",
       "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-intake-and-scope",
       "difference": "divergent"
@@ -401,26 +376,6 @@
     {
       "key": "okhp3-process-intake-and-scope|OKHP3/skillz|.agents/skills/okhp3-process-intake-and-scope",
       "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-intake-and-scope",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-process-intake-and-scope|OKHP3/skillz|process-capture/okhp3-process-intake-and-scope",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-intake-and-scope",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-process-measures-controls|OKHP3/skillz|process-capture/okhp3-process-measures-controls",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-measures-controls",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-process-narrative-authoring|OKHP3/skillz|process-capture/okhp3-process-narrative-authoring",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-narrative-authoring",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-process-validation-scoring|OKHP3/skillz|process-capture/okhp3-process-validation-scoring",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-validation-scoring",
       "difference": "divergent"
     },
     {
@@ -439,22 +394,7 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-publication-handoff-packaging|OKHP3/skillz|process-capture/okhp3-publication-handoff-packaging",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-publication-handoff-packaging",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-raci-governance-matrix|OKHP3/skillz|process-capture/okhp3-raci-governance-matrix",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-raci-governance-matrix",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-recurring-task-capture|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-recurring-task-capture",
-      "owner": "OKHP3/skillz:process-capture/okhp3-recurring-task-capture",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-recurring-task-capture|OKHP3/mermaid-diagram-bpmn|skills/okhp3-recurring-task-capture",
       "owner": "OKHP3/skillz:process-capture/okhp3-recurring-task-capture",
       "difference": "divergent"
     },
@@ -609,11 +549,6 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-sipoc-generation|OKHP3/skillz|process-capture/okhp3-sipoc-generation",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-sipoc-generation",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-skill-cataloger|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-skill-cataloger",
       "owner": "OKHP3/skillz:universal/okhp3-skill-cataloger",
       "difference": "divergent"
@@ -674,11 +609,6 @@
       "difference": "frontmatter-only"
     },
     {
-      "key": "okhp3-sop-work-instructions|OKHP3/skillz|process-capture/okhp3-sop-work-instructions",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-sop-work-instructions",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-source-backed-research|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-source-backed-research",
       "owner": "OKHP3/skillz:knowledge-operations/okhp3-source-backed-research",
       "difference": "divergent"
@@ -691,11 +621,6 @@
     {
       "key": "okhp3-source-backed-research|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-source-backed-research",
       "owner": "OKHP3/skillz:knowledge-operations/okhp3-source-backed-research",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-stakeholder-and-role-mapping|OKHP3/skillz|process-capture/okhp3-stakeholder-and-role-mapping",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-stakeholder-and-role-mapping",
       "difference": "divergent"
     },
     {
@@ -766,11 +691,6 @@
     {
       "key": "okhp3-triage-and-file|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-triage-and-file",
       "owner": "OKHP3/skillz:knowledge-operations/okhp3-triage-and-file",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-visual-process-modeling|OKHP3/skillz|process-capture/okhp3-visual-process-modeling",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-visual-process-modeling",
       "difference": "divergent"
     },
     {
