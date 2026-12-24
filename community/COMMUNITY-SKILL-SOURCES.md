@@ -84,10 +84,16 @@ syntax correction is not an upstream release or a security approval.
 - No community package directory exceeds the 36-character local path limit.
 - The catalog check passed and `git diff --check` passed.
 - 103 packages passed the strict structural validator.
-- Four packages retain upstream structural errors: `agent-governance`,
-  `c4-codebase-architecture`, `doc-and-modernize`, and `refactor` have
-  `SKILL.md` bodies above the 500-line progressive-disclosure limit. They are
-  retained as source captures and are not represented as release-ready
-  OKHP3-authored packages.
+- At acquisition, four entry files exceeded the 500-line limit. The original
+  imports remain in Git history. The local adaptations below move detailed
+  instructions into references. The upstream authors retain credit.
+  - [Agent governance](agent-governance/references/framework-integration-and-checklist.md)
+    includes an updated file-reading example that checks path components and
+    explains the limits of that check.
+  - [C4 architecture](c4-codebase-architecture/references/review-and-output-options.md)
+    separates review criteria and delivery options.
+  - [Documentation and modernization](doc-and-modernize/references/modernization-mode.md)
+    loads the planning workflow when the task calls for modernization.
+  - `refactor` is unchanged by these adaptations.
 - Many imported packages omit optional version metadata. Those are catalog
   warnings, not evidence of a current release or a quality endorsement.
