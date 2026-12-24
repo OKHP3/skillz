@@ -6,16 +6,16 @@ compatibility: "Drafting KPIs and controls needs no special runtime. scripts/gen
 metadata:
   bp_skill_version: 0.3.0
   status: "recommended-extension"
-  version: "0.2.0"
-  author: "OverKill Hill P³"
-  project: "BP-SKILL: Business Process Agent Skill Suite"
-  category: "process-governance"
+  version: "0.3.0"
   origin: "OKHP3/mermaid-diagram-bpmn"
   author-github: "https://github.com/OKHP3"
   in_scope: "Process performance measures, KPIs, targets, and compliance controls derived from a validated process narrative."
   out_of_scope: "Unvalidated process redesign, operational control execution, legal certification, or unsupported target claims."
+  author: "OverKill Hill P³"
+  project: "BP-SKILL: Business Process Agent Skill Suite"
+  category: "process-governance"
   standards_refs: "ISO 9001:2015 §9.1 (Monitoring, measurement, analysis and evaluation); COSO Internal Control Integrated Framework 2013; BABOK v3 §7.4 (Assess Solution Limitations); BPM CBOK v4 §8 (Process Performance Management)"
-  produces: "measures-register.yaml, controls-register.yaml"
+  produces: measures-register.yaml, controls-register.yaml
   consumes: pns.yaml
   depends_on: "okhp3-process-narrative-authoring"
   tags: "KPIs, measures, controls, governance, ISO9001, COSO, performance-management, compliance, process-controls"
@@ -48,6 +48,12 @@ Define measurable process KPIs and structured compliance controls, enriching the
 - PNS does not exist or is below quality threshold: complete `okhp3-process-narrative-authoring` first
 - User only needs basic KPIs: use the KPI authoring in `okhp3-process-narrative-authoring` directly
 - Do not invent performance targets without user confirmation: record as `target: TBD` with an open question
+
+---
+
+## Generation
+
+`node scripts/generate-measures-register.mjs pns.yaml --out-dir <folder>` writes measures-register.yaml and controls-register.yaml from the PNS `kpis[]` and `controls_and_compliance[]`. Without `--out-dir` it prints both as one YAML document. It refuses a PNS that has neither. It copies what the PNS holds. A missing `target` is written as `TBD`, and a missing category, control type or frequency as `not recorded`; fill these in by hand from what the user confirms.
 
 ---
 
@@ -137,9 +143,13 @@ Load on demand:
 
 ## Evaluation and release status
 
-No evals.json under `evals/` exists for this skill yet. Its output feeds back into the PNS, so it is indirectly touched by `evals/control-coverage/` once that category's stale `validator_module` path is fixed (see `okhp3-process-narrative-authoring`'s Evaluation section), but nothing evaluates measures-register.yaml or controls-register.yaml directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/measures-register-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
+This package has no evaluation file yet. Its output feeds back into the PNS, so it is indirectly touched by `evals/control-coverage/` because `evals/control-coverage/` checks the PNS, but nothing evaluates measures-register.yaml or controls-register.yaml directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/measures-register-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, the script fallback instruction, and a sharper discovery-time boundary against the PNS's own inline `kpis[]` authoring. Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
+
+Version 0.2.1 corrects the description of the root-level eval categories. Classified patch per the versioning table.
+
+Version 0.3.0 reads one PNS shape, with sections as top-level keys (older spellings are still read), and the command line now reads the whole file; the bundled YAML reader reads inline lists and block text and stops with a line number on YAML it cannot read. The command line writes the two YAML files with `--out-dir` and refuses a PNS with nothing to register. The script no longer makes up a category, control type or frequency. Classified minor per the versioning table.
 
 ---
 

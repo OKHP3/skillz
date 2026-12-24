@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 Process skills at the state of their origin
+
+- Replace the 16 process-capture packages owned by OKHP3/mermaid-diagram-bpmn
+  with exact copies of `b17608e`. The copies here taught an older `bpmn-beta`
+  syntax than the plugin reads.
+- Add two packages from the same origin: `okhp3-bpmn-to-process-narrative` and
+  `okhp3-bpmn-recoverability-audit`.
+- Trim the surface baseline by the differences this removes.
+
 ## 2026-12-23 Skill surface ledger
 
 - Add [`SKILL-SURFACES.md`](SKILL-SURFACES.md), a ledger of every place a
