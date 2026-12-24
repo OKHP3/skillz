@@ -29,3 +29,8 @@ context-extraction/okhp3-thread-extract-grok/evals/evals.json whitespace=cr-at-e
 
 # Preserve recovered historical source bytes.
 docs/archive/local-work-2026-09-20/SKILLZ-FORGE-REPLIT-BUILD-DIRECTIVE.md -text
+# Keep the mirrored BP-SKILL and Mermaid families comparable with their origin
+# repositories (OKHP3/mermaid-diagram-bpmn and OKHP3/mermaid-theme-builder).
+# With CRLF in the index here, identical files compared as changed.
+process-capture/** text=auto eol=lf
+mermaid/** text=auto eol=lf
