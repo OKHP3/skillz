@@ -68,6 +68,21 @@ class SweepTests(unittest.TestCase):
         (stash / 'README.md').write_text('stashed\n')
         cls.git(stash, 'stash', '-q')
         (cls.clone('alpha', 'ignored') / '.env').write_text('PLACEHOLDER=1\n')
+        # Undo history: a commit dropped by a reset, and a file staged but never committed.
+        reset = cls.clone('alpha', 'reset')
+        cls.commit(reset, 'dropped.txt', 'dropped commit\n')
+        cls.git(reset, 'reset', '-q', '--hard', 'HEAD~1')
+        staged = cls.clone('alpha', 'staged')
+        (staged / 'staged.txt').write_text('staged then lost\n')
+        cls.git(staged, 'add', 'staged.txt')
+        cls.git(staged, 'reset', '-q', '--hard')
+        # An ignored folder called worktrees: one holds a note, one only a real checkout.
+        for name in ('ignored-notes', 'ignored-checkout'):
+            path = cls.clone('alpha', name)
+            (path / '.git/info/exclude').write_text('worktrees/\n')
+            (path / 'worktrees').mkdir()
+        (cls.docs / 'ignored-notes/worktrees/notes.txt').write_text('only copy\n')
+        cls.git(cls.docs / 'ignored-checkout', 'worktree', 'add', '-q', '--detach', 'worktrees/real')
         cls.clone('alpha', 'outer')
         (cls.clone('beta', 'outer/inner') / 'n.txt').write_text('nested only\n')
         # Two commits on one file, then squashed on the remote.
@@ -127,8 +142,9 @@ class SweepTests(unittest.TestCase):
     def test_verdicts(self):
         expected = {
             'RESCUE': ['unpushed', 'dirty', 'stash', 'outer/inner', 'ghost', 'alpha-copy', 'noremote'],
-            'REVIEW': ['ignored', 'outer', 'squashed', 'orphan'],
-            'SAFE TO RETIRE': ['clean', 'alpha-main (1)'],
+            'REVIEW': ['ignored', 'outer', 'squashed', 'orphan', 'reset', 'staged',
+                       'ignored-notes', 'ignored-checkout'],
+            'SAFE TO RETIRE': ['clean', 'alpha-main (1)', 'ignored-checkout/worktrees/real'],
         }
         for verdict, names in expected.items():
             for name in names:
@@ -171,8 +187,28 @@ class SweepTests(unittest.TestCase):
                         '--out', str(out)], check=True, capture_output=True, env=self.env)
         text = (out / 'combined-ledger.csv').read_text(encoding='utf-8-sig')
         names = [line.split(',')[0] for line in text.splitlines()[1:]]
-        self.assertIn('alpha', names)
-        self.assertNotIn('gone', names)
+        self.assertIn('owner/alpha', names)
+        self.assertNotIn('owner/gone', names)
+
+    def test_combine_keeps_same_named_repositories_apart(self):
+        source = self.base / 'reports/two-owners.json'
+        row = dict(verdict='RESCUE', kind='clone', canonical='')
+        source.write_text(json.dumps(dict(computer='pc', folders=[
+            dict(row, repo='alice/project', path='a'), dict(row, repo='bob/project', path='b'),
+            dict(row, repo='bob/old', path='c')])))
+        for into, expected in ((['bob/old=bob/project'], ['alice/project', 'bob/project']),
+                               (['old=project'], ['alice/project', 'bob/project']),
+                               (['alice/project=bob/project'], ['bob/old', 'bob/project'])):
+            out = self.base / 'reports' / into[0].replace('/', '_')
+            subprocess.run([sys.executable, str(SCRIPT), '--combine', str(source), '--into', *into,
+                            '--out', str(out)], check=True, capture_output=True, env=self.env)
+            text = (out / 'combined-ledger.csv').read_text(encoding='utf-8-sig')
+            self.assertEqual(sorted(l.split(',')[0] for l in text.splitlines()[1:]), expected, into)
+
+    def test_ignored_folder_holding_only_a_checkout_is_not_reported_as_loose_files(self):
+        rows = {Path(r['path']).name: r for r in self.fetched['folders']}
+        self.assertEqual(rows['ignored-checkout']['ignored'], [])
+        self.assertEqual(rows['ignored-notes']['ignored'], ['worktrees/'])
 
 
 if __name__ == '__main__':

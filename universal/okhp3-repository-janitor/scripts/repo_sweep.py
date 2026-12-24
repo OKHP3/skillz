@@ -234,7 +234,7 @@ def inspect_store(common, sample, args):
     """Facts shared by a clone and all its worktrees (one object database)."""
     s = {"common": common, "sample": sample, "origin": "", "key": "", "remote": "none",
          "tips": [], "missing_tips": 0, "stashes": 0, "branches": [], "error": "",
-         "unreachable": None}
+         "lost_commits": 0, "lost_blobs": []}
     ok, out, err = git(sample, "rev-parse", "--git-dir")
     if not ok:
         s["error"] = err.splitlines()[0] if err else "git could not read this repository"
@@ -272,11 +272,25 @@ def inspect_store(common, sample, args):
         name = re.sub(r"^refs/(heads|remotes)/", "", name)
         s["branches"].append(dict(name=name, sha=sha, upstream=up, gone="gone" in track,
                                   date=date, **local_only(sample, sha, s["tips"])))
-    if args.deep:
-        ok, out, _ = git(sample, "fsck", "--unreachable", "--no-reflogs", "--no-progress",
-                         timeout=1800)
-        s["unreachable"] = sum(" commit " in l for l in out.splitlines())
+    s["lost_commits"], s["lost_blobs"] = undo_history(sample, s["tips"])
     return s
+
+
+def undo_history(cwd, tips):
+    """Commits and file versions no branch, tag, stash or index points to any more."""
+    _, stash, _ = git(cwd, "stash", "list", "--format=%H")
+    ok, out, _ = git(cwd, "rev-list", "--objects", "--no-object-names", "--all",
+                     "--indexed-objects", *tips, *stash.split(), timeout=1800)
+    ok2, every, _ = git(cwd, "cat-file", "--batch-all-objects", "--unordered",
+                        "--batch-check=%(objectname) %(objecttype)", timeout=1800)
+    if not ok or not ok2:
+        return None, None
+    kept, lost = set(out.split()), {"commit": [], "blob": []}
+    for line in every.splitlines():
+        sha, kind = line.split()[:2]
+        if kind in lost and sha not in kept:
+            lost[kind].append(sha)
+    return len(lost["commit"]), lost["blob"]
 
 
 def local_only(cwd, sha, tips):
@@ -369,10 +383,23 @@ def inspect_checkout(path, kind, args):
         parts = [p.lower() for p in rel.strip("/").split("/")]
         if any(p in REGENERABLE for p in parts) or parts[-1].endswith((".log", ".pyc", ".tsbuildinfo")):
             continue
-        if "worktrees" in parts or os.path.exists(os.path.join(path, rel, ".git")):
-            continue
+        if rel.endswith("/") and not has_loose_files(os.path.join(path, rel)):
+            continue                              # only checkouts, each inspected on its own
         c["ignored"].append(rel)
     return c
+
+
+def has_loose_files(path):
+    """True if a folder holds anything outside a checkout, or cannot be fully read."""
+    failed = []
+    for root, dirs, files in os.walk(path, onerror=failed.append):
+        if os.path.lexists(os.path.join(root, ".git")):
+            dirs[:] = []
+            continue
+        if files or any(is_link(os.path.join(root, d)) for d in dirs):
+            return True
+        dirs[:] = [d for d in dirs if d.lower() not in DISPOSABLE]
+    return bool(failed)
 
 
 def hash_tree(path):
@@ -487,8 +514,13 @@ def judge_checkout(c, s, where, canonical_path):
                 look.append(f"{s['linked']} linked worktree(s) depend on this clone")
             if s["dead"]:
                 look.append(f"{s['dead']} dead worktree registration(s)")
-            if s["unreachable"]:
-                look.append(f"{s['unreachable']} commit(s) on no branch")
+            if s["lost_commits"] is None:
+                look.append("undo history could not be checked")
+            else:
+                gone = [b for b in s["lost_blobs"] if b not in where]
+                if s["lost_commits"] or gone:
+                    look.append(f"undo history only: {s['lost_commits']} commit(s) and "
+                                f"{len(gone)} file version(s) on no branch")
     if c["kind"] == "submodule":
         verdict = RESCUE if must else KEEP
         look.insert(0, "owned by its parent repo")
@@ -511,7 +543,6 @@ def main():
     ap.add_argument("--canonical", help="the one folder where clones belong")
     ap.add_argument("--fetch", action="store_true", help="refresh origin refs first (no prune)")
     ap.add_argument("--offline", action="store_true", help="do not contact GitHub")
-    ap.add_argument("--deep", action="store_true", help="also count commits on no branch (slow)")
     ap.add_argument("--no-sizes", dest="sizes", action="store_false", help="skip folder sizes")
     ap.add_argument("--out", help="report folder (default: repo-sweep in your home folder)")
     ap.add_argument("--combine", nargs="+", help="merge sweep.json files from several computers")
@@ -520,6 +551,8 @@ def main():
     args = ap.parse_args()
     if args.offline and args.fetch:
         ap.error("--offline and --fetch do not go together")
+    if any("=" not in pair for pair in args.into):
+        ap.error("--into needs OLD=NEW, for example owner/old=owner/new")
     if args.combine:
         return combine(args)
 
@@ -576,6 +609,7 @@ def main():
 
     wanted = {i for x in checkouts + strays for ids in x["hashes"].values() for i in ids}
     wanted |= {i for s in stores.values() for b in s["branches"] for i in b["blobs"] or []}
+    wanted |= {i for s in stores.values() for i in s["lost_blobs"] or []}
     print(f"  checking {len(wanted)} file versions against GitHub history", flush=True)
     where = on_github(stores.values(), wanted)
 
@@ -609,11 +643,14 @@ def main():
                          size_mb=round(c["size"] / 1048576, 1), why=c["why"],
                          canonical=homes.get(key, ""), unique_files=c["unique_files"],
                          ignored=c["ignored"], origin=s["origin"] if s else ""))
-    names = {k.split("/")[-1]: k for k in {s["key"] for s in stores.values()} if k}
+    names = defaultdict(set)
+    for k in {s["key"] for s in stores.values()} - {""}:
+        names[k.split("/")[-1]].add(k)
     for x in strays:
         unique, match = split_unique(x["hashes"], where)
         n = len(x["hashes"])
-        match = match or names.get(base_name(os.path.basename(x["path"])), "")
+        same_name = names.get(base_name(os.path.basename(x["path"])), set())
+        match = match or (next(iter(same_name)) if len(same_name) == 1 else "")
         nested = [c["path"] for c in checkouts if inside(c["path"], x["path"])]
         why, verdict = [], RETIRE
         if unique:
@@ -711,15 +748,18 @@ def summary(d):
 def combine(args):
     """One row per destination repo, with the kind of thread it deserves."""
     sweeps = [json.loads(Path(p).read_text(encoding="utf-8")) for p in args.combine]
-    into = {}
-    for pair in args.into:
-        old, _, new = pair.lower().partition("=")
-        into[old.split("/")[-1]] = new.split("/")[-1]
+    into = dict(pair.lower().split("=", 1) for pair in args.into)
+
+    def destination(repo):
+        """Follow --into. A bare name matches any owner and keeps that owner."""
+        owner, _, short = repo.rpartition("/")
+        new = into.get(repo) or into.get(short)
+        return repo if not new else new if "/" in new or not owner else f"{owner}/{new}"
+
     groups = defaultdict(list)
     for i, d in enumerate(sweeps):
         for r in d["folders"]:
-            short = r["repo"].split("/")[-1]
-            groups[into.get(short, short) or "(no matching repo)"].append((i, r))
+            groups[destination(r["repo"]) or "(no matching repo)"].append((i, r))
     lanes = {"1 own thread": 0, "2 quick-fix batch": 1, "3 decide batch": 2, "4 clear-out batch": 3, "5 done": 4}
     rows = []
     for k, items in groups.items():

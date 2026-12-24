@@ -75,7 +75,8 @@ python3 scripts/repo_sweep.py --combine PC/sweep.json MAC/sweep.json --into OLD_
 
 Known limits: tested on Linux with synthetic repositories only. Every clone of
 a deleted or renamed repository is reported as RESCUE, even when a consolidated
-repository already holds its files. Reports list private paths and file names;
+repository already holds its files. Git-ignored build folders such as `dist`,
+`build` and `node_modules` are treated as replaceable and not listed. Reports list private paths and file names;
 keep them out of public repositories.
 
 ## Authorized lifecycle execution
