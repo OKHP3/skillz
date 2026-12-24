@@ -20,18 +20,18 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 417,
+  "distributionSkillCount": 419,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 56,
   "maturityCounts": {
-    "draftable": 331,
+    "draftable": 333,
     "skeleton": 81,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 8,
-    "not-run": 235,
+    "not-run": 237,
     "none": 114,
     "local-checks": 39,
     "analytical": 11,
@@ -421,6 +421,8 @@
       "skills": [
         "okhp3-ai-workforce-bench-gate",
         "okhp3-as-is-process-capture",
+        "okhp3-bpmn-recoverability-audit",
+        "okhp3-bpmn-to-process-narrative",
         "okhp3-decision-model-authoring",
         "okhp3-elicitation-interviews",
         "okhp3-future-state-change-strategy",
@@ -607,6 +609,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-24T05:46:36.669Z",
+  "countsGeneratedAt": "2026-12-24T06:09:15.760Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }
