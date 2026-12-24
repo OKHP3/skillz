@@ -1,5 +1,45 @@
 # Changelog
 
+## 2026-12-24 Process skills at the state of their origin
+
+- Replace the 16 process-capture packages owned by OKHP3/mermaid-diagram-bpmn
+  with exact copies of `15d5b1f`. The copies here taught an older `bpmn-beta`
+  syntax than the plugin reads.
+- Add two packages from the same origin: `okhp3-bpmn-to-process-narrative` and
+  `okhp3-bpmn-recoverability-audit`.
+- Trim the surface baseline by the differences this removes.
+
+## 2026-12-24 Catalog discovery and verification
+
+- Cataloger 1.7.1 reports nested skill packages that the selected catalog
+  layout would silently omit. Listing detects those paths without certifying
+  package metadata.
+- Foundry 3.1.2 retains dated synchronization receipts as historical evidence.
+  Preflight checks the current receipt against the current package files.
+- The project catalog now lists 56 support packages. Moving the promotion
+  package up one directory made it discoverable. The distribution count is
+  unchanged.
+
+## 2026-12-24 OpenClaw research packets
+
+- In `okhp3-openclaw-research-packet` 0.1.1, each finding records the population,
+  task, version or time period its source covers. The evaluation checks that
+  scope before a writer reuses the finding.
+
+## 2026-12-24 Lockfile local-tool guard
+
+- Reject pnpm lockfile importers that point into a machine-local pnpm tool
+  installation. These entries are created by a local package-manager bootstrap
+  and do not belong in the workspace lock.
+
+## 2026-12-24 Committed skill comparisons
+
+- Compare Git revisions directly in both skill surface jobs. Record the exact
+  commits and include executable modes and link targets in comparisons.
+- Require an exact match for named mirrors on request. Refuse baseline updates
+  when a comparison disappears, an owner changes, or a difference grows.
+  The [ledger](SKILL-SURFACES.md) explains both checks.
+
 ## 2026-12-23 Skill surface ledger
 
 - Add [`SKILL-SURFACES.md`](SKILL-SURFACES.md), a ledger of every place a

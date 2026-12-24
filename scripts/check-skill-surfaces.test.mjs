@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import test from "node:test";
+import test, { afterEach } from "node:test";
 
 import {
   applyBaseline,
   buildBaseline,
   classifyDifference,
   inspectSurfaces,
+  main,
   readFrontmatter,
   readPackage,
 } from "./check-skill-surfaces.mjs";
@@ -43,9 +44,15 @@ const LEDGER = {
   },
 };
 
+const temporaryRoots = [];
+afterEach(() => {
+  for (const root of temporaryRoots.splice(0)) rmSync(root, { recursive: true, force: true });
+});
+
 function fixture() {
   const registry = mkdtempSync(join(tmpdir(), "surfaces-registry-"));
   const product = mkdtempSync(join(tmpdir(), "surfaces-product-"));
+  temporaryRoots.push(registry, product);
   write(registry, "tools/FAMILY.md", "# tools\n");
   write(registry, "not-a-family/alpha/SKILL.md", skill("alpha"));
   return { registry, product };
@@ -157,6 +164,9 @@ test("the baseline tolerates recorded drift, fails new or widened drift, and rep
   write(repos.registry, ".agents/skills/alpha/SKILL.md", skill("alpha", { body: "Changed.\n" }));
   verdict = applyBaseline(inspect(repos, false).pairs, baseline, ["example/registry"]);
   assert.equal(verdict.widened.length, 1);
+  assert.deepEqual(verdict.retained, baseline.entries);
+  const worse = buildBaseline(inspect(repos, false).pairs, { "example/registry": "abc" }, null);
+  assert.deepEqual(applyBaseline(first.pairs, worse, ["example/registry"]).retained, baseline.entries);
 
   write(repos.registry, ".agents/skills/alpha/SKILL.md", skill("alpha"));
   verdict = applyBaseline(inspect(repos, false).pairs, baseline, ["example/registry"]);
@@ -210,4 +220,63 @@ test("a full rewrite drops an entry once its copy matches the owner", () => {
   assert.equal(before.entries.length, 1);
   write(repos.registry, "tools/alpha/SKILL.md", skill("alpha", { origin: "Example/product", body: "Newer.\n" }));
   assert.equal(buildBaseline(inspect(repos).pairs, commits, before).entries.length, 0);
+});
+
+test("a missing package and a changed owner do not resolve a recorded difference", () => {
+  const repos = fixture();
+  write(repos.registry, "tools/alpha/SKILL.md", skill("alpha", { origin: "Example/product" }));
+  write(repos.product, "skills/alpha/SKILL.md", skill("alpha"));
+  const commits = { "example/registry": "abc", "example/product": "def" };
+  const pairs = inspect(repos).pairs;
+  const baseline = buildBaseline(pairs, commits, null);
+  const inspected = Object.keys(commits);
+  const missing = applyBaseline([], baseline, inspected);
+  assert.deepEqual(missing.resolved, []);
+  assert.deepEqual(missing.missing, baseline.entries);
+  assert.deepEqual(buildBaseline([], commits, baseline).entries, baseline.entries);
+  assert.deepEqual(applyBaseline([], baseline, ["example/registry"]).missing, []);
+  const moved = { ...pairs[0], owner: { ...pairs[0].owner, path: "skills/other" } };
+  assert.deepEqual(applyBaseline([moved], baseline, inspected).reassigned, baseline.entries);
+});
+
+test("the CLI refuses to write over a baseline with new drift or missing copies", () => {
+  const { registry } = fixture();
+  write(registry, "docs/skill-surfaces.json", JSON.stringify(LEDGER));
+  write(registry, "tools/alpha/SKILL.md", skill("alpha"));
+  const baseline = JSON.stringify({
+    entries: [{ key: "beta|Example/registry|.agents/skills/beta", owner: "Example/registry:tools/beta", difference: "divergent" }],
+  });
+  write(registry, "docs/skill-surfaces.baseline.json", baseline);
+  write(registry, ".agents/skills/alpha/SKILL.md", skill("alpha", { body: "Unexpected" }));
+  assert.equal(main(["--write-baseline"], registry), 1);
+  assert.equal(readFileSync(join(registry, "docs/skill-surfaces.baseline.json"), "utf8"), baseline);
+});
+
+test("a requested mirror must match exactly, even when the baseline tolerates its class", () => {
+  const repos = fixture();
+  const { registry, product } = repos;
+  const owner = skill("alpha", { origin: "Example/product" });
+  write(registry, "docs/skill-surfaces.json", JSON.stringify(LEDGER));
+  write(registry, "tools/alpha/SKILL.md", owner);
+  write(product, "skills/alpha/SKILL.md", owner);
+  write(registry, "tools/alpha/extra.md", "Distribution edit");
+  const baseline = buildBaseline(inspect(repos).pairs, { "example/registry": "abc", "example/product": "def" }, null);
+  write(registry, "docs/skill-surfaces.baseline.json", JSON.stringify(baseline));
+  const args = ["--checkout", `Example/product=${product}`];
+  const verify = ["--verify-mirror", "Example/registry:tools/alpha"];
+  assert.equal(main(args, registry), 0);
+  assert.equal(main([...args, ...verify], registry), 1);
+  assert.equal(main(verify, registry), 1);
+  write(product, "skills/alpha/extra.md", "Distribution edit");
+  assert.equal(main([...args, ...verify], registry), 0);
+  assert.equal(main([...args, ...verify, "--verify-mirror", "Example/registry:tools/beta"], registry), 1);
+});
+
+test("an identical support copy cannot prove parity when the declared owner is unavailable", () => {
+  const { registry } = fixture();
+  const text = skill("alpha", { origin: "Example/product" });
+  write(registry, "docs/skill-surfaces.json", JSON.stringify(LEDGER));
+  write(registry, "tools/alpha/SKILL.md", text);
+  write(registry, ".agents/skills/alpha/SKILL.md", text);
+  assert.equal(main(["--verify-mirror", "Example/registry:.agents/skills/alpha"], registry), 1);
 });

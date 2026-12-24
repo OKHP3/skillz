@@ -6,16 +6,16 @@ compatibility: "Prioritising gaps and drafting the change strategy need no speci
 metadata:
   bp_skill_version: 0.3.0
   status: "recommended-extension"
-  version: "0.2.0"
-  author: "OverKill Hill P³"
-  project: "BP-SKILL: Business Process Agent Skill Suite"
-  category: "process-improvement"
+  version: "0.3.0"
   origin: "OKHP3/mermaid-diagram-bpmn"
   author-github: "https://github.com/OKHP3"
   in_scope: "Future-state process design and change strategy grounded in an as-is process and documented gap analysis."
   out_of_scope: "Current-state documentation only, unapproved implementation, unsupported organizational claims, or autonomous change execution."
+  author: "OverKill Hill P³"
+  project: "BP-SKILL: Business Process Agent Skill Suite"
+  category: "process-improvement"
   standards_refs: "BPM CBOK v4 §7 (Process Transformation); BABOK v3 §7.5 (Recommend Actions to Increase Solution Value); Kotter 8-Step Change Model; ADKAR Change Management Model"
-  produces: "future-state.yaml, change-strategy.md"
+  produces: future-state.yaml, change-strategy.md
   consumes: gap-analysis.yaml
   depends_on: "okhp3-process-gap-exception-analysis"
   tags: "future-state, to-be-process, change-strategy, process-redesign, transformation, ADKAR, Kotter, BPM-CBOK"
@@ -107,6 +107,8 @@ Structure the change strategy document with:
 
 ## Output Schema
 
+`node scripts/generate-future-state.mjs gap-analysis.yaml > future-state.yaml` makes a scaffold: one change item for each critical or major gap and exception, and an `open_items[]` list of everything it did not turn into one. `resolved_gaps[]`, `to_be_steps[]` and `open_assumptions[]` come out empty, and `effort`, `risk`, `dependencies` and `owner_role` are placeholders. Complete them by hand. No script writes change-strategy.md; write it from Step 5.
+
 future-state.yaml contains:
 - `process_id`: matches PIR `process_id`
 - `future_state_version`: "0.1-draft" initially
@@ -114,7 +116,8 @@ future-state.yaml contains:
 - `resolved_gaps[]`: each gap from gap-analysis.yaml with its resolution
 - `to_be_steps[]`: `id`, `description`, `actor_role_id`, `systems[]`, `confidence`
 - `open_assumptions[]`: assumed constraints flagged for user confirmation
-- `change_items[]`: each with `change_type`, `effort`, `risk`, `dependencies[]`, `owner_role`
+- `change_items[]`: each with `change_type`, `effort`, `risk`, `dependencies[]`, `owner_role`, and `source_gap_id` or `source_exception_id` with its `source_description`
+- `open_items[]`: minor gaps and exceptions, observations and open questions that are not yet changes
 
 ---
 
@@ -151,9 +154,11 @@ Load on demand:
 
 ## Evaluation and release status
 
-No evals.json under `evals/` exists for this skill yet, and none of the five root-level `evals/` categories cover future-state output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/future-state-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
+This package has no evaluation file yet, and none of the five root-level `evals/` categories cover future-state output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/future-state-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, the script fallback instruction, and a sharper discovery-time boundary against `okhp3-as-is-process-capture`. Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
+
+Version 0.3.0: the command line reads the whole gap analysis. Before, it kept only the process ID and returned no change items. Exceptions become change items, and whatever is left out is listed in `open_items[]`. The command line writes YAML. Classified minor per the versioning table.
 
 ---
 

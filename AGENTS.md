@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 417 distribution skills in 23 active families (catalog audit, 2026-12-18). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 419 distribution skills in 23 active families (catalog audit, 2026-12-24). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
 
 ### Mission: confirmed
@@ -144,6 +144,8 @@ Use `okhp3-process-intake-and-scope` for a new process, then compose downstream 
 | `okhp3-stakeholder-and-role-mapping` | Identify affected parties, influence, interest, engagement, or RACI-ready roles from a process intake. |
 | `okhp3-process-narrative-authoring` | Turn a completed intake and stakeholder register into a Process Narrative Specification. |
 | `okhp3-visual-process-modeling` | Turn a PNS or process notes into a Mermaid-native bpmn-beta diagram, or validate and repair one. |
+| `okhp3-bpmn-to-process-narrative` | Rebuild a draft PNS from an existing `bpmn-beta` diagram, with an open question for everything the diagram does not say. |
+| `okhp3-bpmn-recoverability-audit` | Check which PNS fields a diagram can and cannot carry, before a diagram-derived PNS is treated as complete. |
 | `okhp3-decision-model-authoring` | Convert three or more meaningful gateway decisions or explicit business rules into a DMN-aligned decision model. |
 | `okhp3-process-gap-exception-analysis` | Find deviations, missing steps, breakdowns, and undefined exception paths between current and intended process. |
 | `okhp3-future-state-change-strategy` | Design a target-state process and change strategy from a gap analysis. |
@@ -302,7 +304,7 @@ with a shared `[HANDOFF]` packet.
 | Skill | Persona | Trigger |
 |---|---|---|
 | `okhp3-openclaw-persona-route` | Larry | A request reaches the default agent without a named persona, or work must move between agents. Routes only. |
-| `okhp3-openclaw-research-packet` | Larry | Research or source-gathering before an article, email, or decision. Returns a sourced packet; does not draft. |
+| `okhp3-openclaw-research-packet` | Larry | Gather sources before an article, email, or decision. The packet records what each finding applies to. Drafting is a separate step. |
 | `okhp3-askjamie-email-draft` | AskJamie | Draft or reply to correspondence the owner sends as themselves. Draft-only. |
 | `okhp3-murderbird-thesis-forge` | MurderBird | Build a thesis, outline, hooks, and hard ending from research or a rough idea. |
 | `okhp3-murderbird-argument-audit` | MurderBird | Red-team a draft argument before publication. Not security red teaming. |
@@ -449,12 +451,12 @@ source locale to target locale. Do not collapse or parallelize the two stages.
 
 ### Project-local support skills
 
-`.agents/skills/` contains 55 project-local support skill packages, cataloged in `.agents/skills/README.md`. The operator guide for the repository validators lives in `.agents/skills/VALIDATION.md`. These packages support this project and overlap with some distribution packages. Use the local copy when the task is specifically about this repository's catalog or authoring workflow.
+`.agents/skills/` contains 56 project-local support skill packages, cataloged in `.agents/skills/README.md`. The operator guide for the repository validators lives in `.agents/skills/VALIDATION.md`. These packages support this project and overlap with some distribution packages. Use the local copy when the task is specifically about this repository's catalog or authoring workflow.
 
 ## Technology and runtime
 
 - Markdown, JSON, YAML, Mermaid, and SKILL.md are the primary artifact formats.
-- Node.js runs the 15 process-capture package test suites and JavaScript utilities. The tracked CI LTS pin is `.github/node-version`.
+- Node.js runs the 18 process-capture package test suites and JavaScript utilities. The tracked CI LTS pin is `.github/node-version`.
 - Python runs the cataloger, skill-authoring utilities, MCP examples, and technology inventory script. The tracked CI pin is `.github/python-version`; `.replit` requests Python 3.13.
 - `process-capture/*/package.json` files are private, standalone ESM packages at version `0.1.0` with no npm dependencies and the test script `node --test tests/*.test.mjs`.
 - `artifacts/forge/package.json` is the private Vite/React frontend package for Skillz Forge; its build is deployed to GitHub Pages by `.github/workflows/deploy-pages.yml`.
@@ -521,7 +523,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 417 distribution skills in 23 active families and 55 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 419 distribution skills in 23 active families and 56 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.
@@ -529,7 +531,7 @@ Read only when relevant:
 
 When a skill, family, maturity level, or generated catalog changes, re-run the structural and catalog checks, update this index, and record release-relevant changes in `docs/CHANGELOG.md`. Keep this file factual. Label inferences and unresolved owner decisions rather than filling gaps with assumptions.
 
-Updated: 2026-12-23
+Updated: 2026-12-24
 
 ### Author-omitted attribution links
 

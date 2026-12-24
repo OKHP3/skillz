@@ -127,6 +127,9 @@ jobs:
           node artifacts/forge/scripts/build-catalog.js --check-manifest
           node artifacts/forge/scripts/test-catalog.mjs
 
+      - name: Reject machine-local pnpm lock importers
+        run: node --test scripts/pnpm-lock-hygiene.test.mjs
+
   universe-map-contract:
     name: Check universe-map skill contract
     runs-on: ubuntu-latest
