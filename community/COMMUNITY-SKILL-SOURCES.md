@@ -89,11 +89,14 @@ syntax correction is not an upstream release or a security approval.
   instructions into references. The upstream authors retain credit.
   - [Agent governance](agent-governance/references/framework-integration-and-checklist.md)
     includes an updated file-reading example that checks path components and
-    explains the limits of that check.
+    explains the limits of that check. The local intent example uses host
+    signals and explicit tool policy instead of treating a lack of keyword
+    matches as proof that a request is safe.
   - [C4 architecture](c4-codebase-architecture/references/review-and-output-options.md)
     separates review criteria and delivery options.
   - [Documentation and modernization](doc-and-modernize/references/modernization-mode.md)
-    loads the planning workflow when the task calls for modernization.
+    loads the planning workflow when the task calls for modernization. Its
+    command template asks for verified commands and their prerequisites.
   - `refactor` is unchanged by these adaptations.
 - Many imported packages omit optional version metadata. Those are catalog
   warnings, not evidence of a current release or a quality endorsement.

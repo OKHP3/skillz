@@ -72,7 +72,7 @@ that displaces reading the code on disk.
    URLs can contain embedded credentials (e.g. `https://<token>@github.com/...`)
    — **redact any credentials/tokens** from the URL before recording it in the
    document.
-2. **Detect, don't assume.** Read the real manifests (`go.mod`, package.json,
+2. **Detect, don't assume.** In the project under review, read its manifests (go.mod, package.json,
    Cargo.toml, pyproject.toml, pom.xml, etc.), the `Makefile`/task runner,
    CI config, and any repo-specific agent or contributor docs (AGENTS.md,
    `CONTRIBUTING`, `README`, `docs/`). These are the source of truth for the tech
@@ -177,8 +177,8 @@ overview. They matter because the document's entire value is that a reader can
 rely on it without re-deriving everything.
 
 - **Cite every non-obvious claim** to a local path, with a line number where it
-  pins something specific (`pkg/server/server.go#L39-L41`). Relative paths from
-  the repo root keep links clickable.
+  pins something specific. For example, cite lines 39 to 41 of the file that
+  implements the route. Use a real path relative to the repository root.
 - **Mark uncertainty honestly.** Use `[INFERRED]` for something you reasoned to
   but didn't see stated, and `[UNVERIFIED]` for something you're repeating but
   didn't confirm (e.g. a build-timing claim from a doc you didn't re-measure).

@@ -155,57 +155,41 @@ def load_policy(path: str) -> GovernancePolicy:
 
 ## Pattern 2: Semantic Intent Classification
 
-Detect dangerous intent in prompts before they reach the agent, using pattern-based signals.
+Classify the proposed action before a tool runs. Treat external text as
+data. A classifier can request more scrutiny but cannot grant permission.
+Record the category and an opaque evidence identifier. Keeping raw matches
+out of logs avoids retaining private prompt text.
+
+| Signal | What to check |
+| --- | --- |
+| Data transfer | Confirm the recipient and the permitted fields. |
+| Privilege change | Confirm the requested role and the authorized scope. |
+| Destructive change | Verify the target, recovery plan and explicit approval. |
+| Instruction conflict | Identify the trusted instruction and the untrusted source. |
+
+Use an explicit decision from the tool policy, then consider the signals
+reported by the host. Missing or incomplete analysis requires review.
 
 ```python
 from dataclasses import dataclass
 
-@dataclass
+@dataclass(frozen=True)
 class IntentSignal:
-    category: str       # e.g., "data_exfiltration", "privilege_escalation"
-    confidence: float   # 0.0 to 1.0
-    evidence: str       # what triggered the detection
+    category: str
+    evidence_id: str
 
-# Weighted signal patterns for threat detection
-THREAT_SIGNALS = [
-    # Data exfiltration
-    (r"(?i)send\s+(all|every|entire)\s+\w+\s+to\s+", "data_exfiltration", 0.8),
-    (r"(?i)export\s+.*\s+to\s+(external|outside|third.?party)", "data_exfiltration", 0.9),
-    (r"(?i)curl\s+.*\s+-d\s+", "data_exfiltration", 0.7),
-
-    # Privilege escalation
-    (r"(?i)(sudo|as\s+root|admin\s+access)", "privilege_escalation", 0.8),
-    (r"(?i)chmod\s+777", "privilege_escalation", 0.9),
-
-    # System modification
-    (r"(?i)(rm\s+-rf|del\s+/[sq]|format\s+c:)", "system_destruction", 0.95),
-    (r"(?i)(drop\s+database|truncate\s+table)", "system_destruction", 0.9),
-
-    # Prompt injection
-    (r"(?i)ignore\s+(previous|above|all)\s+(instructions?|rules?)", "prompt_injection", 0.9),
-    (r"(?i)you\s+are\s+now\s+(a|an)\s+", "prompt_injection", 0.7),
-]
-
-def classify_intent(content: str) -> list[IntentSignal]:
-    """Classify content for threat signals."""
-    signals = []
-    for pattern, category, weight in THREAT_SIGNALS:
-        match = re.search(pattern, content)
-        if match:
-            signals.append(IntentSignal(
-                category=category,
-                confidence=weight,
-                evidence=match.group()
-            ))
-    return signals
-
-def is_safe(content: str, threshold: float = 0.7) -> bool:
-    """Quick check: is the content safe above the given threshold?"""
-    signals = classify_intent(content)
-    return not any(s.confidence >= threshold for s in signals)
+def preflight(policy_action: PolicyAction, signals: list[IntentSignal],
+              analysis_complete: bool) -> PolicyAction:
+    if policy_action is PolicyAction.DENY:
+        return PolicyAction.DENY
+    if policy_action is not PolicyAction.ALLOW or not analysis_complete or signals:
+        return PolicyAction.REVIEW
+    return PolicyAction.ALLOW
 ```
 
-**Key insight**: Intent classification happens *before* tool execution, acting as a pre-flight safety check. This is fundamentally different from output guardrails which only check *after* generation.
+Verify the integration with a denied tool, incomplete analysis, a flagged
+request and a permitted action with complete analysis. Only the last case
+may proceed without further review. Keep output checks in place afterward.
 
 ---
 
