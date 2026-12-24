@@ -6,14 +6,14 @@ compatibility: "Reviewing and presenting the table needs no special runtime. scr
 metadata:
   bp_skill_version: 0.3.0
   status: "core"
-  version: "0.2.0"
-  author: "OverKill Hill P³"
-  project: "BP-SKILL: Business Process Agent Skill Suite"
-  category: "process-documentation"
+  version: "0.3.0"
   origin: "OKHP3/mermaid-diagram-bpmn"
   author-github: "https://github.com/OKHP3"
   in_scope: "SIPOC process summaries derived from a validated process narrative."
   out_of_scope: "Detailed stakeholder engagement planning, unvalidated process claims, implementation, or unrelated presentation work."
+  author: "OverKill Hill P³"
+  project: "BP-SKILL: Business Process Agent Skill Suite"
+  category: "process-documentation"
   standards_refs: "Six Sigma DMAIC — Define phase; BPM CBOK v4 §4.1 (Process Context); BABOK v3 §10.46 (Value Stream Mapping)"
   produces: sipoc.md
   consumes: pns.yaml
@@ -53,7 +53,7 @@ Derive a SIPOC table from a validated PNS and render it as a Markdown document. 
 
 ## SIPOC Derivation Rules
 
-`scripts/generate-sipoc.mjs` derives the SIPOC table from the PNS:
+`scripts/generate-sipoc.mjs` derives the SIPOC table from the PNS and prints it as Markdown; redirect it to the file with `node scripts/generate-sipoc.mjs pns.yaml > sipoc.md`. It refuses a PNS with no activities.
 
 | Column | Source |
 |---|---|
@@ -68,7 +68,7 @@ Derive a SIPOC table from a validated PNS and render it as a Markdown document. 
 ## Output Format
 
 ```markdown
-## SIPOC — Purchase Order Approval
+## SIPOC: Purchase Order Approval (proc-purchase-approval)
 
 | Suppliers | Inputs | Process Steps | Outputs | Customers |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Derive a SIPOC table from a validated PNS and render it as a Markdown document. 
 
 - Suppliers and Customers: deduplicated, one per row
 - Process column: numbered in sequence order, each step a single imperative statement
-- Long step lists: truncate to the top 7–9 core activities for readability; note total step count below table
+- Long step lists: the script lists every step. If the page needs 7 to 9 core activities, shorten the table by hand and note the total step count below it
 - Empty cells: leave blank (do not write "N/A")
 
 ---
@@ -131,9 +131,11 @@ Load on demand:
 
 ## Evaluation and release status
 
-No evals.json under `evals/` exists for this skill yet, and none of the five root-level `evals/` categories cover SIPOC output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/sipoc-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
+This package has no evaluation file yet, and none of the five root-level `evals/` categories cover SIPOC output directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/sipoc-example.yaml`. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, the script fallback instruction, and a discovery-time boundary against `okhp3-stakeholder-and-role-mapping` — both skills can answer "who's involved," but this one summarizes the process, not the engagement plan. Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
+
+Version 0.3.0 reads one PNS shape, with sections as top-level keys (older spellings are still read); the bundled YAML reader reads inline lists and block text and stops with a line number on YAML it cannot read. The command line prints the Markdown table and refuses a PNS with no activities. Classified minor per the versioning table.
 
 ---
 

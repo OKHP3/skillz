@@ -6,17 +6,17 @@ compatibility: "Reviewing and distributing the bundle needs no special runtime. 
 metadata:
   bp_skill_version: 0.3.0
   status: "core"
-  version: "0.2.0"
-  author: "OverKill Hill P³"
-  project: "BP-SKILL: Business Process Agent Skill Suite"
-  category: "process-publication"
+  version: "0.3.0"
   origin: "OKHP3/mermaid-diagram-bpmn"
   author-github: "https://github.com/OKHP3"
   in_scope: "Packaging validated process artifacts with manifests, approvals records, and completeness checks."
   out_of_scope: "Packaging without a passing validation report, autonomous publication, secret handling, or release authorization."
+  author: "OverKill Hill P³"
+  project: "BP-SKILL: Business Process Agent Skill Suite"
+  category: "process-publication"
   standards_refs: "ISO 9001:2015 §7.5 (Documented information); ISO 9001:2015 §7.5.3 (Control of documented information); BPM CBOK v4 §9 (Process Documentation)"
-  produces: "MANIFEST.yaml, APPROVALS.yaml, handoff-manifest.yaml"
-  consumes: "pns.yaml, bpmn-beta.mmd, sop.md"
+  produces: MANIFEST.yaml, APPROVALS.yaml
+  consumes: pns.yaml, bpmn-beta.mmd, sop.md
   depends_on: "okhp3-process-narrative-authoring; okhp3-visual-process-modeling; okhp3-sop-work-instructions"
   tags: "publication, handoff, bundle, manifest, approvals, release, ISO9001, documented-information"
   triggers: "package the process docs; publish the process; handoff bundle; release package; create the publication bundle; finalize process documentation; ready to publish"
@@ -123,21 +123,22 @@ For ISO 9001 §7.5.3 document control:
 
 `scripts/build-publication-bundle.mjs` executes:
 
-1. Read validation-report.yaml: abort if `ready_for_publication: false`
+1. Read validation-report.yaml: abort unless it says `ready_for_publication: true`, and abort if the PIR, PNS and report name different `process_id`s
 2. Inventory all artifacts in `process-artifacts/<process-id>/`
-3. Check required artifacts are present
+3. Check required artifacts are present and not empty, and that pir.yaml, pns.yaml and bpmn-beta.mmd still match the `input_hashes` in the report
 4. Compute SHA256 hashes for all present files
-5. Generate MANIFEST.yaml with artifact inventory and quality metadata
-6. Generate APPROVALS.yaml stub with `status: pending` for each required approver
-7. Report `missing_required[]`: must be empty for release
-8. Return `{ valid, errors, warnings, manifest_path, approvals_path }`
+5. Stop, name what is missing, and write nothing while a required artifact is missing or an approval is `rejected`
+6. Write MANIFEST.yaml with the artifact inventory and quality metadata
+7. Write an APPROVALS.yaml stub with `status: pending` for the process owner. Add the other approvers yourself. An existing APPROVALS.yaml is left as it is
 
 ---
 
 ## Publication Gate
 
 Release is blocked if:
-- validation-report.yaml is missing or `ready_for_publication: false`
+- validation-report.yaml is missing or does not say `ready_for_publication: true`
+- A file in the bundle is empty
+- pir.yaml, pns.yaml or bpmn-beta.mmd changed after validation, or the report holds no hash for it
 - Any `missing_required[]` artifact is present in MANIFEST
 - APPROVALS has any entry with `status: rejected`
 
@@ -176,9 +177,11 @@ Load on demand:
 
 ## Evaluation and release status
 
-No evals.json under `evals/` exists for this skill yet, and none of the five root-level `evals/` categories cover bundle assembly directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/handoff-manifest-example.yaml`. This is the terminal step of the entire pipeline, so it inherits every upstream evidence gap this assessment documents. Evidence status: `not-run` for task quality and skill uplift.
+This package has no evaluation file yet, and none of the five root-level `evals/` categories cover bundle assembly directly. The only current check is the maintainer-facing `tests/validate-skill.test.mjs` against `assets/fixtures/handoff-manifest-example.yaml`. This is the terminal step of the entire pipeline, so it inherits every upstream evidence gap this assessment documents. Evidence status: `not-run` for task quality and skill uplift.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration and the script fallback instruction, with an explicit warning against reporting fabricated hash values when the script cannot run. Classified minor per the versioning table, not patch. No regression suite exists to run before this bump; that limitation is disclosed, not implied away.
+
+Version 0.3.0: the command line writes MANIFEST.yaml and the APPROVALS.yaml stub. Before, it only printed a count. A release needs a report that says `ready_for_publication: true`, no empty files and matching process IDs. A changed PIR, PNS or diagram is refused. The report does not cover the SOP or the other documents: generate them from the validated PNS. A PIR, PNS or diagram that changed after validation is refused. Classified minor per the versioning table.
 
 ---
 
