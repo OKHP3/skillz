@@ -3,7 +3,7 @@
 ## 2026-12-24 Process skills at the state of their origin
 
 - Replace the 16 process-capture packages owned by OKHP3/mermaid-diagram-bpmn
-  with exact copies of `b17608e`. The copies here taught an older `bpmn-beta`
+  with exact copies of `15d5b1f`. The copies here taught an older `bpmn-beta`
   syntax than the plugin reads.
 - Add two packages from the same origin: `okhp3-bpmn-to-process-narrative` and
   `okhp3-bpmn-recoverability-audit`.
