@@ -1,16 +1,25 @@
-# Output Format Selection
+# Output formats
 
-TOC for Phase 1 authoring.
+| The user wants | Deliver |
+|---|---|
+| Nothing special | A `.mmd` file, named as in `okhp3-mermaid-core/references/naming-conventions.md` |
+| "Embed it", "add it to the docs", or the target is a `.md` file | A fenced `mermaid` block at the place where the text refers to it |
+| A diagram that is edited later and also read on GitHub | Both. The `.mmd` file is the source, and the block says so in a comment: `%% Source: diagrams/orders.mmd` |
+| A slide, Word file or PDF | PNG. See the note on SVG below. |
+| A website or a design tool that supports CSS variables | SVG |
+| A terminal, a commit message or a code comment | Text (`.txt`) |
 
-## Default: .mmd file
-- [ ] Standalone source file, named per core's naming-conventions.md pattern
+A picture is always an extra. Deliver the source with it, or nobody can change the diagram.
 
-## Fenced block (embed)
-- [ ] Triggers: user says "embed", "add to docs", "in the README", or the target file is already `.md`
-- [ ] Fenced ` ```mermaid ` block inserted at the appropriate location in the target file
+## SVG from Mermaid 13
 
-## Both
-- [ ] When source-of-truth `.mmd` + embedded preview are both wanted (e.g., `.mmd` for editing/re-rendering, `.md` with embed for GitHub preview) - matches the dual-output pattern seen in one reviewed community skill (figures/<name>.mmd + figures/<name>.md with identical content)
+Mermaid 13 writes colors as CSS variables. Browsers draw them. Word, Inkscape, `rsvg-convert` and most PDF converters show solid black shapes instead. For those, use PNG, or the SVG download in [Mermaid Theme Builder](https://okhp3.github.io/mermaid-theme-builder/), which writes plain colors.
 
-## Format vs. MCP publish
-- [ ] These are orthogonal - a diagram can be both a local `.mmd` file AND published via MCP. Output format selection happens regardless of publish path.
+## In Markdown
+
+- Three backticks and `mermaid`, nothing else on that line.
+- One sentence above or below that says what the diagram shows. Screen readers and hosts without Mermaid have only that.
+- Azure DevOps wikis use `::: mermaid` and `:::` in place of the backticks.
+- Check the diagram type against the version that the host runs. `okhp3-mermaid-core/references/type-selection-matrix.md` lists the oldest version for each type.
+
+Publishing a link through Mermaid Chart is a separate step. It does not replace the file.

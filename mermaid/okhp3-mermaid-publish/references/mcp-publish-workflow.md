@@ -1,18 +1,25 @@
-# Mermaid Chart MCP Publish Workflow
+# Publishing through Mermaid Chart
 
-TOC for Phase 1 authoring (this is part of the differentiator - no community skill has this).
+This sends the diagram source to Mermaid Chart, a cloud service. Do it only when the user asked for a link or agreed to it.
 
-## Availability check
-- [ ] How to check whether the Mermaid Chart MCP connector is active in the current session before attempting to use it
-- [ ] Graceful fallback message if not connected: "publish locally instead, or connect Mermaid Chart for a shareable link"
+## 1. Is it available?
 
-## Publish sequence
-- [ ] Validated `.mmd` content -> MCP save call -> returned share link
-- [ ] Error handling - what if the MCP save fails after local validation already passed?
+Look at the tools of this session for one from Mermaid Chart (the name usually contains `Mermaid_Chart` or `mermaid-chart`), and read its description. Tool names and abilities differ between hosts, so do not assume one. Some connectors only check and draw a diagram and cannot save it.
 
-## Registry capture
-- [ ] Write the returned share link into the diagram's `DIAGRAMS.md` row (per core's naming-conventions.md "Mermaid Chart link" column)
-- [ ] Update `Status` from "validated" to "published" on successful MCP save
+If there is none, or it cannot save, say: "I can't create a share link here. The file is ready. You can paste it into mermaid.live, or connect Mermaid Chart." Then deliver the local file.
 
-## Consent for shared/team diagrams
-- [ ] If the Mermaid Chart account is a team/shared account, note this to the user before publishing - same principle as the persistent-storage "shared: true" warning pattern
+## 2. Before sending
+
+- All three gates have passed.
+- The user knows which account or team receives it. Diagrams in a team space are visible to the team.
+- The labels hold nothing that must stay inside the company: host names, customer names, account numbers. If in doubt, show the labels and ask.
+
+## 3. Send
+
+Send the exact content of the validated `.mmd` file. If the tool reports an error, the local file is still good. Do not change the diagram to please the service. Report the message and keep the status `validated`.
+
+## 4. Check and record
+
+1. Use the link that the tool returned. Never build one yourself.
+2. In `DIAGRAMS.md`, put the link in "MC Link", set the status to `published` and update the date.
+3. After a later change, publish again and check whether the link stayed the same.

@@ -1,66 +1,63 @@
 /**
  * normalize-mermaid.mjs
  * Strip Markdown code fences and prose wrappers from Mermaid code.
- * No external dependencies - runs with: node scripts/normalize-mermaid.mjs
+ * Usage: node scripts/normalize-mermaid.mjs <file>
  */
 
-const FENCE_RE = /^```(?:mermaid)?\s*\n([\s\S]*?)```\s*$/;
-const LOOSE_FENCE_RE = /```(?:mermaid)?\s*\n([\s\S]*?)```/;
+import { readFileSync } from "node:fs";
+import { isMain } from "./lib/cli.mjs";
+import { dedent, findDiagrams, splitLines } from "./lib/markdown.mjs";
+import { DIAGRAM_CAPABILITIES } from "./lib/theme-core.mjs";
+
+const UNLABELLED_FENCE = /(?:^|\n)[ \t]*(```|~~~)[ \t]*\n([\s\S]*?)\n[ \t]*\1/;
+// What may follow the keyword on a declaration line. Prose goes on differently.
+const DECLARATION_TAIL =
+  /^(?:\s*(?:TD|TB|BT|LR|RL|title\b.*|showData\b.*|horizontal|vertical))?\s*:?\s*;?$/;
+
+function startsDiagram(line) {
+  if (/^%%/.test(line)) return true;
+  return DIAGRAM_CAPABILITIES.some((cap) => {
+    const match = cap.declarations.exec(line);
+    if (!match || match.index !== 0) return false;
+    const tail = line.slice(match[0].length);
+    return !tail.startsWith(":") && DECLARATION_TAIL.test(tail);
+  });
+}
 
 /**
- * Normalize Mermaid input by stripping Markdown fences and prose wrappers.
- * Preserves %%{init}%% blocks.
- *
- * @param {string} input - Raw input (may be wrapped in code fences or prose)
- * @returns {string} Clean Mermaid code
+ * @param {string} input - Raw input, possibly wrapped in fences or prose
+ * @returns {string} Clean Mermaid code, settings included
  */
 export function normalizeMermaid(input) {
   if (!input || typeof input !== "string") return "";
+  const code = input.replace(/\r\n?/g, "\n").trim();
 
-  let code = input.trim();
-
-  const fenceMatch = code.match(FENCE_RE) || code.match(LOOSE_FENCE_RE);
-  if (fenceMatch) {
-    code = fenceMatch[1].trim();
-    return code;
+  const lines = splitLines(code);
+  const [block] = findDiagrams(lines);
+  if (block) {
+    return lines
+      .slice(block.start, block.end)
+      .map(({ text }) => dedent(text, block.lead))
+      .join("\n")
+      .trim();
   }
+  const unlabelled = UNLABELLED_FENCE.exec(code);
+  if (unlabelled) return unlabelled[2].trim();
 
-  const lines = code.split("\n");
-  const mermaidKeywords = [
-    "flowchart", "graph ", "sequenceDiagram", "classDiagram",
-    "stateDiagram", "erDiagram", "gantt", "pie", "gitGraph",
-    "mindmap", "timeline", "journey", "quadrantChart", "requirementDiagram",
-    "c4Context", "c4Container", "c4Component", "c4Dynamic", "c4Deployment",
-    "block-beta", "sankey-beta", "xychart-beta", "zenuml",
-    "architectureBeta", "kanban", "packet-beta", "%%{init",
-  ];
-
-  let startLine = -1;
-  for (let i = 0; i < lines.length; i++) {
-    const trimmed = lines[i].trimStart();
-    if (mermaidKeywords.some((kw) => trimmed.toLowerCase().startsWith(kw.toLowerCase()))) {
-      startLine = i;
-      break;
-    }
-  }
-
-  if (startLine > 0) {
-    code = lines.slice(startLine).join("\n").trim();
-  }
-
-  return code;
+  const trimmed = code.split("\n").map((line) => line.trim());
+  const start = trimmed.findIndex(
+    (line, i) =>
+      startsDiagram(line) ||
+      (line === "---" && /^(?:title|config|displayMode):/.test(trimmed[i + 1]))
+  );
+  return start > 0 ? code.split("\n").slice(start).join("\n").trim() : code;
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
-  const samples = [
-    "```mermaid\nflowchart TD\n  A --> B\n```",
-    "```\nsequenceDiagram\n  Alice->>Bob: Hi\n```",
-    "Here is your diagram:\n\nflowchart LR\n  X --> Y",
-    "flowchart TD\n  A --> B",
-    "Some prose before.\n\nclassDiagram\n  A <|-- B\n\nSome prose after.",
-  ];
-  for (const s of samples) {
-    console.log("---");
-    console.log(normalizeMermaid(s));
+if (isMain(import.meta.url)) {
+  const [file] = process.argv.slice(2);
+  if (!file) {
+    console.error("Usage: node normalize-mermaid.mjs <file>");
+    process.exit(2);
   }
+  console.log(normalizeMermaid(readFileSync(file, "utf8")));
 }

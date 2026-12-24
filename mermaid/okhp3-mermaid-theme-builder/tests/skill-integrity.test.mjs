@@ -59,13 +59,20 @@ test("frontmatter contains license field", () => {
 
 test("frontmatter contains portable metadata block", () => {
   assert.ok(
-    frontmatter.includes("metadata:") && frontmatter.includes("version: \"0.5.1\""),
+    frontmatter.includes("metadata:") && frontmatter.includes('version: "0.7.0"'),
     "Frontmatter must contain portable metadata with the current version"
   );
 });
 
 test("frontmatter does not contain unsupported top-level fields", () => {
-  const allowed = new Set(["name", "description", "license", "compatibility", "metadata", "allowed-tools"]);
+  const allowed = new Set([
+    "name",
+    "description",
+    "license",
+    "compatibility",
+    "metadata",
+    "allowed-tools",
+  ]);
   for (const line of frontmatter.split("\n")) {
     const match = line.match(/^([A-Za-z0-9_-]+):/);
     if (match) assert.ok(allowed.has(match[1]), `Unsupported top-level field: ${match[1]}`);
@@ -76,15 +83,17 @@ test("frontmatter does not contain unsupported top-level fields", () => {
 
 test("skill version is not stale 0.3.0", () => {
   assert.ok(
-    !skillContent.includes('"0.3.0"') && !skillContent.includes("'0.3.0'") && !skillContent.includes("version: 0.3.0"),
+    !skillContent.includes('"0.3.0"') &&
+      !skillContent.includes("'0.3.0'") &&
+      !skillContent.includes("version: 0.3.0"),
     "Stale version '0.3.0' found in SKILL.md - update to current version"
   );
 });
 
-test("skill version is 0.5.1", () => {
+test("skill version is 0.7.0", () => {
   assert.ok(
-    skillContent.includes('"0.5.1"') || skillContent.includes("version: 0.5.1"),
-    "Expected version '0.5.1' in SKILL.md frontmatter"
+    skillContent.includes('"0.7.0"') || skillContent.includes("version: 0.7.0"),
+    "Expected version '0.7.0' in SKILL.md frontmatter"
   );
 });
 
@@ -98,30 +107,24 @@ test("SKILL.md contains 'When NOT to use' section", () => {
   assert.ok(skillContent.includes("## When NOT to use"), "Missing '## When NOT to use' section");
 });
 
-test("SKILL.md contains workflow section", () => {
-  assert.ok(
-    skillContent.includes("## 7-Step Workflow") || skillContent.includes("## 6-Step Workflow"),
-    "Missing workflow section"
-  );
+test("SKILL.md contains workflow, output mode, security and example sections", () => {
+  for (const heading of [
+    "## 6-step workflow",
+    "## Output modes",
+    "## Security and privacy",
+    "## Worked examples",
+  ]) {
+    assert.ok(skillContent.includes(heading), `Missing '${heading}'`);
+  }
 });
 
-test("SKILL.md contains Output Modes section", () => {
-  assert.ok(skillContent.includes("## Output Modes"), "Missing '## Output Modes' section");
+test("SKILL.md stays small enough to load into context", () => {
+  assert.ok(Buffer.byteLength(skillContent) < 14 * 1024);
 });
 
-test("SKILL.md contains Support Taxonomy section", () => {
-  assert.ok(skillContent.includes("## Support Taxonomy"), "Missing '## Support Taxonomy' section");
-});
-
-test("SKILL.md contains Security and Privacy section", () => {
-  assert.ok(
-    skillContent.includes("## Security and Privacy"),
-    "Missing '## Security and Privacy' section"
-  );
-});
-
-test("SKILL.md contains Worked Examples section", () => {
-  assert.ok(skillContent.includes("## Worked Examples"), "Missing '## Worked Examples' section");
+test("SKILL.md keeps the safety rules", () => {
+  assert.match(skillContent, /untrusted data/);
+  assert.match(skillContent, /destructive actions need an explicit user request/);
 });
 
 test("SKILL.md documents Format A output mode", () => {
@@ -143,7 +146,7 @@ test("SKILL.md documents Format F (renderer compatibility notes)", () => {
   );
 });
 
-// ── look API (Mermaid v11.15.0+) ──────────────────────────────────────────
+// ── look API (Mermaid 13) ──────────────────────────────────────────
 
 test("SKILL.md documents the look parameter", () => {
   assert.ok(
@@ -153,7 +156,10 @@ test("SKILL.md documents the look parameter", () => {
 });
 
 test("SKILL.md documents neo look value", () => {
-  assert.ok(skillContent.includes('"look": "neo"') || skillContent.includes("neo"), "Missing 'neo' look value");
+  assert.ok(
+    skillContent.includes('"look": "neo"') || skillContent.includes("neo"),
+    "Missing 'neo' look value"
+  );
 });
 
 test("SKILL.md documents handDrawn look value", () => {
@@ -163,14 +169,7 @@ test("SKILL.md documents handDrawn look value", () => {
   );
 });
 
-test("SKILL.md renderer table includes Look support column", () => {
-  assert.ok(
-    skillContent.includes("Look support"),
-    "Renderer compatibility table is missing the 'Look support' column"
-  );
-});
-
-test("SKILL.md Output Rules includes look validation rule", () => {
+test("SKILL.md includes a look validation rule", () => {
   assert.ok(
     skillContent.includes("look parameter is requested") || skillContent.includes("look.*renderer"),
     "Output Rules must include look parameter renderer validation rule"
@@ -222,10 +221,7 @@ test("references/scope-firewall.md exists", () => {
 });
 
 test("assets/palettes.json exists", () => {
-  assert.ok(
-    existsSync(join(skillRoot, "assets/palettes.json")),
-    "assets/palettes.json not found"
-  );
+  assert.ok(existsSync(join(skillRoot, "assets/palettes.json")), "assets/palettes.json not found");
 });
 
 test("assets/renderer-profiles.json exists", () => {
@@ -265,12 +261,15 @@ test("assets/palettes.json is valid JSON", () => {
 
 test("assets/palettes.json contains all 7 canonical palette IDs", () => {
   const palettes = JSON.parse(readFileSync(join(skillRoot, "assets/palettes.json"), "utf8"));
-  const paletteIds = Array.isArray(palettes)
-    ? palettes.map((p) => p.id)
-    : Object.keys(palettes);
+  const paletteIds = Array.isArray(palettes) ? palettes.map((p) => p.id) : Object.keys(palettes);
   const expected = [
-    "overkill-hill", "askjamie", "glee-fully",
-    "ocean-depth", "forest-sage", "slate-ember", "violet-mist",
+    "overkill-hill",
+    "askjamie",
+    "glee-fully",
+    "ocean-depth",
+    "forest-sage",
+    "slate-ember",
+    "violet-mist",
   ];
   for (const id of expected) {
     assert.ok(paletteIds.includes(id), `Palette '${id}' missing from assets/palettes.json`);
@@ -295,12 +294,21 @@ test("assets/renderer-profiles.json every renderer has lookSupport field", () =>
   }
 });
 
-test("assets/renderer-profiles.json contains all 7 renderer IDs", () => {
+test("assets/renderer-profiles.json contains all 8 renderer IDs", () => {
   const profiles = JSON.parse(
     readFileSync(join(skillRoot, "assets/renderer-profiles.json"), "utf8")
   );
   const ids = Array.isArray(profiles) ? profiles.map((r) => r.id) : Object.keys(profiles);
-  const expected = ["mermaid-live", "github", "gitlab", "notion", "obsidian", "confluence", "cli"];
+  const expected = [
+    "mermaid-live",
+    "github",
+    "gitlab",
+    "notion",
+    "obsidian",
+    "confluence",
+    "cli",
+    "m365-loop",
+  ];
   for (const id of expected) {
     assert.ok(ids.includes(id), `Renderer '${id}' missing from assets/renderer-profiles.json`);
   }
@@ -317,8 +325,7 @@ test("SKILL.md Output Rules includes theme:base rule", () => {
 
 test("SKILL.md Output Rules forbids hallucinated themeVariable names", () => {
   assert.ok(
-    skillContent.includes("Never invent themeVariable") ||
-      skillContent.includes("hallucinated"),
+    skillContent.includes("Never invent themeVariable") || skillContent.includes("hallucinated"),
     "Output Rules must forbid hallucinated themeVariable names"
   );
 });

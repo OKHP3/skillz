@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "note": "Known differences between skill copies and their owners. This list may only shrink. Regenerate with scripts/check-skill-surfaces.mjs --write-baseline after a reviewed reconciliation.",
   "commits": {
-    "okhp3/mermaid-theme-builder": "90ce9dbd4fba0d12f13e66d6fc69d1b0e87a4eea",
+    "okhp3/mermaid-theme-builder": "8ed5a179aa0c874b305dfee2118fd0c96f466f3f",
     "okhp3/mermaid-diagram-bpmn": "3b9eef5764aa58e52b2f7e5423697445faec26c8",
     "okhp3/first-diagram-is-a-liar": "6be4f5caea00aa2d435beb95cbde93dbd63baedd",
-    "okhp3/skillz": "17e4a13a2ac59b58a54b3606895561dbeb6d64cc"
+    "okhp3/skillz": "unrecorded"
   },
   "entries": [
     {
@@ -284,48 +284,8 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-mermaid-architecture|OKHP3/skillz|mermaid/okhp3-mermaid-architecture",
-      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-architecture",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-mermaid-bpmn|OKHP3/skillz|mermaid/okhp3-mermaid-bpmn",
-      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-bpmn",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-mermaid-core|OKHP3/skillz|mermaid/okhp3-mermaid-core",
-      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-core",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-mermaid-data|OKHP3/skillz|mermaid/okhp3-mermaid-data",
-      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-data",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-mermaid-governance|OKHP3/mermaid-theme-builder|skills/okhp3-mermaid-governance",
       "owner": "OKHP3/skillz:mermaid/okhp3-mermaid-governance",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-mermaid-publish|OKHP3/skillz|mermaid/okhp3-mermaid-publish",
-      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-publish",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-mermaid-repair|OKHP3/skillz|mermaid/okhp3-mermaid-repair",
-      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-repair",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-mermaid-theme-builder|OKHP3/skillz|mermaid/okhp3-mermaid-theme-builder",
-      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-theme-builder",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-mermaid-update|OKHP3/skillz|mermaid/okhp3-mermaid-update",
-      "owner": "OKHP3/mermaid-theme-builder:skills/okhp3-mermaid-update",
       "difference": "divergent"
     },
     {

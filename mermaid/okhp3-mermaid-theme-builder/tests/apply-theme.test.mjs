@@ -29,7 +29,15 @@ test("apply overkill-hill to flowchart fixture - theme is base", () => {
 
 test("apply overkill-hill to flowchart fixture - all required vars present", () => {
   const result = applyTheme(flowchart, "overkill-hill");
-  const required = ["primaryColor", "primaryTextColor", "background", "mainBkg", "nodeBorder", "titleColor", "lineColor"];
+  const required = [
+    "primaryColor",
+    "primaryTextColor",
+    "background",
+    "mainBkg",
+    "nodeBorder",
+    "titleColor",
+    "lineColor",
+  ];
   for (const v of required) {
     assert.ok(result.includes(`"${v}"`), `Result should contain variable "${v}"`);
   }
@@ -37,7 +45,10 @@ test("apply overkill-hill to flowchart fixture - all required vars present", () 
 
 test("apply ocean-depth - init block contains correct primaryColor", () => {
   const result = applyTheme(flowchart, "ocean-depth");
-  assert.ok(result.includes('"primaryColor": "#1a4f8a"'), `Expected ocean-depth primaryColor #1a4f8a`);
+  assert.ok(
+    result.includes('"primaryColor": "#1a4f8a"'),
+    `Expected ocean-depth primaryColor #1a4f8a`
+  );
 });
 
 test("apply askjamie - init block contains correct lineColor", () => {
@@ -73,17 +84,17 @@ test("palette missing required variable - throws error with variable name", () =
   assert.throws(
     () => applyTheme(flowchart, badPalette),
     (err) => {
-      assert.ok(err.message.includes("primaryTextColor"), `Error should mention missing variable name, got: ${err.message}`);
+      assert.ok(
+        err.message.includes("primaryTextColor"),
+        `Error should mention missing variable name, got: ${err.message}`
+      );
       return true;
     }
   );
 });
 
 test("invalid palette ID - throws error", () => {
-  assert.throws(
-    () => applyTheme(flowchart, "nonexistent-palette"),
-    /not found/
-  );
+  assert.throws(() => applyTheme(flowchart, "nonexistent-palette"), /not found/);
 });
 
 test("apply glee-fully - contains correct fontFamily", () => {
@@ -93,13 +104,55 @@ test("apply glee-fully - contains correct fontFamily", () => {
 
 test("apply theme preserves diagram code content", () => {
   const result = applyTheme(flowchart, "slate-ember");
-  assert.ok(result.includes("flowchart TD"), "Result should contain original flowchart declaration");
-  assert.ok(result.includes('A(["Start"])') || result.includes("A"), "Result should contain diagram content");
+  assert.ok(
+    result.includes("flowchart TD"),
+    "Result should contain original flowchart declaration"
+  );
+  assert.ok(
+    result.includes('A(["Start"])') || result.includes("A"),
+    "Result should contain diagram content"
+  );
 });
 
 test("apply all 7 palettes without errors", () => {
-  const ids = ["ocean-depth", "forest-sage", "slate-ember", "violet-mist", "overkill-hill", "glee-fully", "askjamie"];
+  const ids = [
+    "ocean-depth",
+    "forest-sage",
+    "slate-ember",
+    "violet-mist",
+    "overkill-hill",
+    "glee-fully",
+    "askjamie",
+  ];
   for (const id of ids) {
     assert.doesNotThrow(() => applyTheme(flowchart, id), `Should not throw for palette: ${id}`);
   }
+});
+
+test("keeps the author's title, layout and settings", () => {
+  const source = `---\ntitle: Release flow\nconfig:\n  theme: forest\n  layout: elk\n---\n%%{init: {"flowchart": {"curve": "linear"}, "theme": "dark"}}%%\nflowchart TD\n  A --> B`;
+  const result = applyTheme(source, "ocean-depth");
+  assert.match(result, /^---\ntitle: Release flow\nconfig:\n  theme: base\n/);
+  assert.match(result, /\n  layout: elk\n/);
+  assert.match(result, /\n  flowchart:\n    curve: linear\n/);
+  assert.ok(!/forest|dark/.test(result));
+});
+
+test("applying twice gives the same result", () => {
+  const once = applyTheme(flowchart, "overkill-hill");
+  assert.equal(applyTheme(once, "overkill-hill"), once);
+});
+
+test("refuses to drop settings it cannot read", () => {
+  assert.throws(
+    () => applyTheme(`%%{init: {"layout": "elk" "a": 1}}%%\n${flowchart}`, "askjamie"),
+    /cannot be read/
+  );
+});
+
+test("writes for every Mermaid version unless the renderer is Mermaid Live", () => {
+  const look = /look: classic|"look": "classic"/;
+  assert.match(applyTheme(flowchart, "askjamie"), look);
+  assert.match(applyTheme(flowchart, "askjamie", { renderer: "github" }), look);
+  assert.doesNotMatch(applyTheme(flowchart, "askjamie", { renderer: "mermaid-live" }), look);
 });

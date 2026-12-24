@@ -9,8 +9,8 @@
     "supportsCustomFonts": "full",
     "lookSupport": ["classic", "neo", "handDrawn"],
     "riskLevel": "low",
-    "recommendedMode": "formatA",
-    "notes": "Reference renderer. Always runs the latest published Mermaid. All looks, themeVariables, and CSS injection are fully supported. Use this to validate before committing to other renderers."
+    "recommendedMode": "formatB",
+    "notes": "The Builder generates Mermaid 13 configuration for this editor. Verify the deployed editor version and plugin support before sharing a diagram."
   },
   {
     "id": "github",
@@ -20,10 +20,10 @@
     "supportsClassDef": "full",
     "supportsCSSInjection": "none",
     "supportsCustomFonts": "none",
-    "lookSupport": ["classic", "neo-partial"],
+    "lookSupport": ["classic", "neo", "handDrawn"],
     "riskLevel": "low",
-    "recommendedMode": "formatA",
-    "notes": "Renders Mermaid in issues, PRs, markdown files, and wikis. The %%{init}%% directive is respected and themeVariables apply. Mermaid version is pinned to a stable release. Custom web fonts are blocked by CSP. Hand-Drawn look requires Rough.js which GitHub does not bundle."
+    "recommendedMode": "formatB",
+    "notes": "Renders Mermaid in issues, pull requests, Markdown files and wikis. Checked on 2026-12-23 by drawing themed examples with GitHub's own renderer, which reported Mermaid 12.4.1. Init directives, frontmatter, theme variables and all three looks applied. Themes applied at every length tried, up to 50,984 characters. Custom web fonts are blocked by CSP."
   },
   {
     "id": "gitlab",
@@ -33,10 +33,10 @@
     "supportsClassDef": "full",
     "supportsCSSInjection": "none",
     "supportsCustomFonts": "none",
-    "lookSupport": ["classic", "neo-partial"],
+    "lookSupport": ["classic"],
     "riskLevel": "low",
     "recommendedMode": "formatA",
-    "notes": "Similar to GitHub. Mermaid is rendered in markdown files, wikis, and descriptions. themeVariables from %%{init}%% are respected. Self-hosted GitLab instances may use older Mermaid versions. Custom web fonts are blocked by CSP. Hand-Drawn look not available."
+    "notes": "Mermaid is rendered in Markdown files, wikis and descriptions. GitLab's documentation names Mermaid 12 for GitLab.com. Self-managed instances may use an older version. Looks were not tested there. Custom web fonts are blocked by CSP."
   },
   {
     "id": "notion",
@@ -49,20 +49,20 @@
     "lookSupport": ["classic"],
     "riskLevel": "medium",
     "recommendedMode": "formatA",
-    "notes": "Notion embeds Mermaid diagrams in pages. The %%{init}%% directive is parsed but only a subset of themeVariables are applied. Mermaid version is pinned to an older stable release (10.x). Neo and Hand-Drawn looks are not available. Some diagram families may not render."
+    "notes": "Notion embeds Mermaid diagrams in pages. The %%{init}%% directive is parsed but only a subset of themeVariables are applied — colors may differ from other renderers. Mermaid version is pinned to an older stable release — neo and handDrawn looks are unavailable. Some diagram families (beta/experimental) may not render."
   },
   {
     "id": "obsidian",
     "name": "Obsidian",
-    "supportsInitDirective": "full",
-    "supportsThemeVariables": "full",
+    "supportsInitDirective": "partial",
+    "supportsThemeVariables": "partial",
     "supportsClassDef": "full",
     "supportsCSSInjection": "partial",
     "supportsCustomFonts": "partial",
-    "lookSupport": ["classic", "neo-partial", "handDrawn-partial"],
-    "riskLevel": "low",
-    "recommendedMode": "formatA",
-    "notes": "Obsidian supports Mermaid via a built-in renderer and community plugins. themeVariables are respected. CSS injection may work via Obsidian CSS snippets. System fonts work; web fonts require custom snippet. Neo and Hand-Drawn look availability depends on the bundled Mermaid version."
+    "lookSupport": ["classic"],
+    "riskLevel": "medium",
+    "recommendedMode": "formatB",
+    "notes": "Since version 1.15, Obsidian draws Mermaid code with Pele, its own renderer, which follows Mermaid 12.1 syntax. Pele takes colors from CSS variables. From a diagram's theme it reads only the series colors: pie slices, Git branches, the color scale, Venn sets and XY chart series. Node, line and text colors follow the Obsidian theme."
   },
   {
     "id": "confluence",
@@ -75,7 +75,7 @@
     "lookSupport": ["classic"],
     "riskLevel": "high",
     "recommendedMode": "formatA",
-    "notes": "Mermaid in Confluence requires a third-party macro plugin. Plugin quality and Mermaid version vary widely. Most plugins support basic themeVariables; CSS injection is generally not available. Neo and Hand-Drawn looks are not supported."
+    "notes": "Mermaid in Confluence requires a third-party macro plugin (e.g., Mermaid Diagrams, Markdown Macro). Plugin quality and Mermaid version vary. Most plugins support basic themeVariables; CSS injection is generally not available. neo and handDrawn looks are typically unavailable."
   },
   {
     "id": "cli",
@@ -88,6 +88,19 @@
     "lookSupport": ["classic", "neo", "handDrawn"],
     "riskLevel": "low",
     "recommendedMode": "formatA",
-    "notes": "Command-line renderer using Puppeteer + Mermaid. Produces SVG/PNG/PDF. Full feature support including all looks. CSS injection is possible via the --cssFile flag. Best for CI/CD pipelines and batch rendering."
+    "notes": "Command-line renderer using Puppeteer and Mermaid. Produces SVG, PNG and PDF. Version 12.2.0, the latest, installs Mermaid 12, so types that need Mermaid 13 do not draw yet. CSS injection is possible via the --cssFile flag. Suited to CI pipelines and batch rendering."
+  },
+  {
+    "id": "m365-loop",
+    "name": "Microsoft 365 / Loop / Copilot",
+    "supportsInitDirective": "partial",
+    "supportsThemeVariables": "partial",
+    "supportsClassDef": "partial",
+    "supportsCSSInjection": "none",
+    "supportsCustomFonts": "none",
+    "lookSupport": ["classic"],
+    "riskLevel": "high",
+    "recommendedMode": "formatA",
+    "notes": "Microsoft Loop and M365 Copilot embed Mermaid diagrams in pages. Prefer the %%{init}%% directive over YAML frontmatter — Loop may not process frontmatter reliably in all versions. Avoid beta and experimental diagram families. Use look: classic — Neo and Hand-Drawn are not reliably available. Custom fonts are ignored; the platform applies Segoe UI / Calibri / Arial. Mermaid version is pinned internally and may lag behind the current release."
   }
 ]
