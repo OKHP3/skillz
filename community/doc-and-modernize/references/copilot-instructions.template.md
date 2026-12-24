@@ -25,19 +25,23 @@ advance until the current phase's exit criteria are demonstrably met.
 > your ecosystem's real runner (npm/yarn/pnpm, `make`, `just`, `cargo`, `go`,
 > `poetry`/`tox`/`nox`, `gradle`/`mvn`, …). Delete rows that don't apply.
 
-| Action | Command |
-|--------|---------|
-| Install / restore deps | `<install command>` |
-| Build | `<build command>` |
-| Run / serve locally | `<run command>` |
-| Unit tests (all) | `<test command>` |
-| Single test file | `<single-file test command>` |
-| Single test by name | `<single-test-by-name command>` |
-| Lint | `<lint command>` |
-| Format / check | `<format command>` / `<format-check command>` |
-| Typecheck (if applicable) | `<typecheck command>` |
-| End-to-end / smoke (if applicable) | `<e2e command>` |
-| Contract / characterization tests | `<contract test command>` |
+Use one row per verified command. Include the working directory and any
+prerequisites. Mark commands you could not run as unverified and say why.
+Replace the guidance in the second column with the actual command.
+
+| Action | Command and verification |
+|--------|--------------------------|
+| Install / restore deps | Record the reproducible install for the project lockfile. |
+| Build | Use the same build target as CI. |
+| Run / serve locally | Include the local address and readiness check. |
+| Unit tests (all) | Identify the full suite. |
+| Single test file | Use a real test file as an example. |
+| Single test by name | Give the runner’s test-name filter with a real example. |
+| Lint | Record the check used in CI. |
+| Format / check | Separate the check from the command that edits files. |
+| Typecheck (if applicable) | Identify the project or workspace being checked. |
+| End-to-end / smoke (if applicable) | List the service and browser prerequisites. |
+| Contract / characterization tests | Name the contract and its required fixtures. |
 
 CI (`<path to CI workflow>`) runs `<ordered gate list, e.g. lint → typecheck →
 test → e2e>` on `<runtime/version>` for every push and PR. CI was stood up in
