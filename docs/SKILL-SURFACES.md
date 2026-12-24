@@ -1,6 +1,6 @@
 # Skill surfaces: one owner per skill
 
-Reviewed 2026-12-23.
+Reviewed 2026-12-24.
 
 A skill package in the OverKill Hill stack can exist in several places at once.
 This document names those places, states which copy owns each skill, and
@@ -41,7 +41,7 @@ Every other copy is compared with the owner and classified:
 
 | Class | Meaning |
 |---|---|
-| `identical` | Same files, same bytes |
+| `identical` | Same paths and bytes, plus the same Git modes in committed checks |
 | `eol-only` | Same files, differing only in line endings |
 | `frontmatter-only` | Only `SKILL.md` differs, and only above the body |
 | `divergent` | Any other difference, including added or missing files |
@@ -54,33 +54,65 @@ identifier, not evidence.
 
 ```bash
 # Copies inside this repository only. Runs on every pull request.
-node scripts/check-skill-surfaces.mjs --strict
+node scripts/check-skill-surfaces.mjs --committed --strict
 
 # The whole stack, given local checkouts of the sibling repositories.
-node scripts/check-skill-surfaces.mjs \
+node scripts/check-skill-surfaces.mjs --committed \
   --checkout OKHP3/mermaid-theme-builder=../mermaid-theme-builder \
   --checkout OKHP3/mermaid-diagram-bpmn=../mermaid-diagram-bpmn \
   --checkout OKHP3/first-diagram-is-a-liar=../first-diagram-is-a-liar \
   --json validation-reports/skill-surfaces.json
 
 # Tests for the check itself.
-node --test scripts/check-skill-surfaces.test.mjs
+node --test scripts/check-skill-surfaces.test.mjs scripts/committed-skill-files.test.mjs
 ```
 
-The check reads committed files and writes nothing to a skill package. It uses
-Node built-ins only.
+Use `--committed` for release and reconciliation checks. By default this reads
+`HEAD` from each supplied checkout. Use `--commit owner/repository=<ref>` to
+select a different local revision for one repository. This also enables
+committed mode for the entire run. The JSON report names the resolved commits.
+Git reads the package blobs directly, so line ending conversion, untracked
+files and local edits cannot affect the result. Symlinks compare by target
+text. The check rejects submodules inside a package. It writes no skill files.
+
+Omit both revision options to preview working files, including local edits.
+That preview cannot verify Git modes. In either mode the ledger and baseline
+come from the paths on disk.
+
+### Verify one or more mirrors
+
+Add `--verify-mirror` for each copy that must match its owner exactly. A
+missing or ambiguous comparison, an unavailable owner or any difference fails
+this check, even for a known difference. The usual drift checks still apply.
+For example, check a support package against its BPMN source with this command.
+
+```bash
+node scripts/check-skill-surfaces.mjs --committed \
+  --checkout OKHP3/mermaid-diagram-bpmn=../mermaid-diagram-bpmn \
+  --verify-mirror OKHP3/mermaid-diagram-bpmn:.agents/skills/okhp3-elicitation-interviews
+```
+
+The path names the copy, relative to its repository. The checker uses the
+ledger to find the owner. It never copies or promotes the package.
+
+### Maintain the baseline
 
 [`skill-surfaces.baseline.json`](skill-surfaces.baseline.json) lists the
 differences that existed when the check was introduced. The rules:
 
-- A difference recorded in the baseline is tolerated.
+- A difference recorded in the baseline is tolerated at its current severity.
+  Edits within the same class can still change behavior. Use the exact check
+  above before promoting a package.
 - A difference that is not in the baseline fails the check.
 - A recorded difference that becomes more significant fails the check.
 - With `--strict`, a recorded difference that no longer exists also fails, so
   the baseline is trimmed in the same change that fixes the drift.
-- The baseline may only shrink. Regenerate it with `--write-baseline` after a
-  reviewed reconciliation, and pass `--commit owner/repository=<sha>` for each
-  inspected repository so the record names what was measured.
+- If a recorded comparison disappears or its owner changes, review the
+  package locations and ownership. Removing a package cannot resolve drift.
+- The baseline may only shrink. After committing a reviewed reconciliation,
+  rerun the comparison with `--committed --write-baseline`. The checker
+  refuses to rewrite the baseline on failure and records the measured commits
+  automatically. Review the resulting diff before committing it.
 
 A run that cannot see a sibling repository neither clears nor widens drift that
 was measured against that repository. Rewriting the baseline from such a run keeps
@@ -129,8 +161,14 @@ check pass, and do not add a baseline entry to hide new drift.
 
 ## Limits
 
-- The check compares committed bytes. It does not run a skill, score it, or
-  review its safety.
+- The check does not run a skill, score it, or review its safety.
+- Strict mode enforces drift within the supplied scope. Unregistered skills,
+  misnamed directories and registry comparisons made while a sibling is
+  skipped are inventory warnings. A requested mirror must have the expected
+  name and an available owner to pass. Only the full stack run inspects all
+  four repositories.
+- A copy that has never drifted has no baseline entry. Name required copies
+  with `--verify-mirror` to detect their disappearance.
 - It sees only the repositories and surfaces listed in the ledger.
 - The weekly comparison reads sibling default branches. A difference introduced
   in a sibling repository is reported on the next run, not on that
