@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 Lockfile local-tool guard
+
+- Reject pnpm lockfile importers that point into a machine-local pnpm tool
+  installation. These entries are created by a local package-manager bootstrap
+  and do not belong in the workspace lock.
+
 ## 2026-12-23 Skill surface ledger
 
 - Add [`SKILL-SURFACES.md`](SKILL-SURFACES.md), a ledger of every place a
