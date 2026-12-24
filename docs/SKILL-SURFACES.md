@@ -83,7 +83,9 @@ differences that existed when the check was introduced. The rules:
   inspected repository so the record names what was measured.
 
 A run that cannot see a sibling repository neither clears nor widens drift that
-was measured against that repository.
+was measured against that repository. Rewriting the baseline from such a run keeps
+those entries; an entry is replaced only when both its copy and its recorded
+owner were inspected.
 
 `.github/workflows/skill-surface-drift.yml` runs the first command on pull
 requests and pushes to `main`. It runs the stack comparison weekly and on

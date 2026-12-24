@@ -184,3 +184,30 @@ test("rewriting the baseline for one repository keeps entries recorded for repos
   assert.equal(next.entries.length, 1);
   assert.deepEqual(next.commits, { "example/product": "def", "example/registry": "abc" });
 });
+
+test("a registry-only baseline rewrite keeps drift whose recorded owner is an uninspected sibling", () => {
+  const repos = fixture();
+  write(repos.registry, "tools/alpha/SKILL.md", skill("alpha", { origin: "Example/product" }));
+  write(repos.registry, ".agents/skills/alpha/SKILL.md", skill("alpha", { origin: "Example/product", body: "Local edit.\n" }));
+  write(repos.product, "skills/alpha/SKILL.md", skill("alpha", { origin: "Example/product", extra: "  category: tools\n" }));
+  const full = buildBaseline(inspect(repos).pairs, { "example/registry": "abc", "example/product": "def" }, null);
+  assert.equal(full.entries.length, 2);
+
+  const rewritten = buildBaseline(inspect(repos, false).pairs, { "example/registry": "xyz" }, full);
+  assert.deepEqual(rewritten.entries, full.entries);
+  assert.equal(rewritten.commits["example/product"], "def");
+
+  const stack = applyBaseline(inspect(repos).pairs, rewritten, ["example/registry", "example/product"]);
+  assert.deepEqual([stack.fresh.length, stack.widened.length], [0, 0]);
+});
+
+test("a full rewrite drops an entry once its copy matches the owner", () => {
+  const repos = fixture();
+  write(repos.registry, "tools/alpha/SKILL.md", skill("alpha", { origin: "Example/product" }));
+  write(repos.product, "skills/alpha/SKILL.md", skill("alpha", { origin: "Example/product", body: "Newer.\n" }));
+  const commits = { "example/registry": "abc", "example/product": "def" };
+  const before = buildBaseline(inspect(repos).pairs, commits, null);
+  assert.equal(before.entries.length, 1);
+  write(repos.registry, "tools/alpha/SKILL.md", skill("alpha", { origin: "Example/product", body: "Newer.\n" }));
+  assert.equal(buildBaseline(inspect(repos).pairs, commits, before).entries.length, 0);
+});

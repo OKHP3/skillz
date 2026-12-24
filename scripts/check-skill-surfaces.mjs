@@ -268,10 +268,21 @@ export function applyBaseline(pairs, baseline, inspectedRepositories) {
   return { drifting, fresh, widened, resolved };
 }
 
+/**
+ * Rebuild the baseline from the current pairs. An entry is replaced only when both its copy and
+ * its recorded owner were inspected, so a run that cannot see a sibling repository keeps the
+ * drift that was measured against that repository.
+ */
 export function buildBaseline(pairs, commits, previous) {
-  const kept = (previous?.entries ?? []).filter((entry) => !(normalizeRepository(entry.key.split("|")[1]) in commits));
+  const inspected = new Set(Object.keys(commits).map(normalizeRepository));
+  const kept = (previous?.entries ?? []).filter((entry) => {
+    const copyRepository = normalizeRepository(entry.key.split("|")[1]);
+    const ownerRepository = normalizeRepository(entry.owner.split(":")[0]);
+    return !inspected.has(copyRepository) || !inspected.has(ownerRepository);
+  });
+  const keptKeys = new Set(kept.map((entry) => entry.key));
   const current = pairs
-    .filter((pair) => pair.difference !== "identical")
+    .filter((pair) => pair.difference !== "identical" && !keptKeys.has(pair.key))
     .map((pair) => ({ key: pair.key, owner: `${pair.owner.repository}:${pair.owner.path}`, difference: pair.difference }));
   return {
     schema_version: "1.0",
