@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 Project doc audit skill
+
+- Add `okhp3-project-doc-audit` 0.1.0 under `universal/`. It has no evals yet.
+
 ## 2026-12-25 Hermes Agent upkeep
 
 - Add `okhp3-hermes-agent-upkeep` 0.1.0 to `universal/`: check, update, verify,
