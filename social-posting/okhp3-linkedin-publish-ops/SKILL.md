@@ -16,7 +16,7 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.2.0"
+  version: "1.2.1"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Packaging, scheduling, scheduled-queue changes, document attach, and the author's first comment for an already-approved LinkedIn post, with per-action approval and verification."
@@ -155,6 +155,8 @@ them when the adapter's `revalidate_after` date passes or a label is missing.
 | Observed 2026-12: the feed composer remembers the last group posted to. The visibility button can still read "Post to Anyone" while the menu has that group selected. | Open the menu and confirm the selected option before every schedule or post. Verify the scheduled entry's audience icon afterward. |
 | Observed 2026-12: changing the audience of a scheduled post that has media asks to remove the media first. | Images or video: remove, set the audience, confirm the selection, re-attach the same files (and alt text), read the text back, then save. Confirm one entry in the list. A document cannot be re-added to a scheduled post, so a document post goes through the recreate flow instead, with the old copy deleted only on separate approval. |
 | Observed 2026-12: a group post scheduled for a past time can stay in the scheduled list with a group icon. | Treat it as possibly waiting on the group admin, not as stuck. Do not reschedule or delete it without the user's direction. |
+| Observed 2026-12: the scheduled list shows only the audience icon, never the group's name. Modify schedule on a group post can reopen the composer with the last-used group selected instead of that post's group. | Record the target group in the action log when scheduling. Before saving a schedule change, open the visibility menu and set the post's own group again. |
+| Observed 2026-12: opening Edit post on a scheduled entry and then closing with Discard changes drops only the unsaved edit; the scheduled post is unchanged. | Use it to read a queued post's full text. Afterward, confirm the scheduled count is the same as before. |
 
 ## Output contract
 
