@@ -473,6 +473,10 @@ Run from the repository root.
 # Check the full distribution catalog without writing generated files
 python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full --check
 
+# Lint distribution skill names against docs/naming-standard.md (warn mode during migration)
+python3 scripts/lint_skill_names.py
+python3 -m unittest scripts.test_lint_skill_names
+
 # Build isolated Forge data and reject stale source manifest inventory
 node .agents/skills/catalog-integrity/run.mjs
 
@@ -498,6 +502,7 @@ For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.ag
 - Preserve existing user changes and use minimal diffs.
 - A skill has one owner. When you change a package that also exists in `.agents/skills/` or `skills/`, update the copy in the same change or the surface check fails. Never add a baseline entry to hide new drift; see `docs/SKILL-SURFACES.md`.
 - Keep `SKILL.md` and `README.md` uppercase. Skill names use lowercase kebab case and normally match their directory name, including the `okhp3-` prefix for OKHP3 skills.
+- New and renamed distribution skills follow `docs/naming-standard.md`: `noun-verb[-qualifier][-variant]`, from the lists in `docs/naming-vocabulary.json`, with the `okhp3-` prefix kept in `metadata.publisher` instead of the name. Existing `okhp3-` names migrate family by family; `scripts/lint_skill_names.py` reports them as warnings until the migration finishes.
 - Keep every skill package directory at 36 characters or fewer, except direct `copilot/<package>/` host-skill packages, which may use up to 50 characters for the `okhp3-[host]-[object]-[action]` grammar. The portable Agent Skills name maximum is 64. Keep each path element at 64 characters or fewer and each repository-relative skill path at 180 or fewer.
 - Keep domain skills composable. Mermaid domain skills defer audience, naming, registry, and validation to `okhp3-mermaid-core`.
 - `okhp3-mermaid-update` changes content while preserving style. `okhp3-mermaid-repair` fixes syntax with minimum intervention. Do not merge these workflows.
