@@ -1,9 +1,9 @@
 ---
 family: universal
 display_name: Universal
-skill_count: 24
+skill_count: 25
 generated_by: okhp3-skill-cataloger v1.7.1
-generated_at: 2026-12-24T21:51:03Z
+generated_at: 2026-12-25T06:06:26Z
 ---
 
 # universal
@@ -12,10 +12,10 @@ generated_at: 2026-12-24T21:51:03Z
 Cross-project skills for repository maintenance, evidence-led review, integrations, and reusable agent workflows.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (24)
+## Skills (25)
 
 <!-- FAMILY_INVENTORY_START -->
-*24 skills &nbsp;·&nbsp; inventory last updated: **December 24, 2026 at 21:51 UTC***
+*25 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 06:06 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -27,6 +27,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-github-notification-maintainer](okhp3-github-notification-maintainer/SKILL.md) | Triage and maintain GitHub notifications by finding the underlying issue, pull request, review, c... | 1.2.0 |
 | [okhp3-google-gis-client-auth](okhp3-google-gis-client-auth/SKILL.md) | OverKill Hill P³ client-only Google Identity Services (GIS) auth workflow. Use when designing, im... | 1.2.0 |
 | [okhp3-guided-photo-session](okhp3-guided-photo-session/SKILL.md) | Guide a consented still-photo session through verified camera or desktop tools with readiness cue... | 0.1.0 |
+| [okhp3-hermes-agent-upkeep](okhp3-hermes-agent-upkeep/SKILL.md) | Check, update, verify, repair or roll back a self-hosted Nous Hermes Agent on macOS that runs on ... | 0.1.0 |
 | [okhp3-i18n-page-release](okhp3-i18n-page-release/SKILL.md) | Validate and prepare a localized static-web page set for release after its exact-pair translation... | 1.1.0 |
 | [okhp3-i18n-page-sync](okhp3-i18n-page-sync/SKILL.md) | Detect which pages on a static site are missing a translation, or have a translation that has fal... | 1.2.0 |
 | [okhp3-local-ai-stack-upgrade](okhp3-local-ai-stack-upgrade/SKILL.md) | Check, upgrade, verify and document a self-hosted local AI stack on one macOS host: Open WebUI an... | 0.1.1 |
