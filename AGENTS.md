@@ -10,7 +10,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
 - **Current inventory:** 421 distribution skills in 23 active families (catalog audit, 2026-12-25). OpenClaw and persona capability packages remain unbenchmarked candidates.
-- **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
+- **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/skillz-forge/`
 
 ### Mission: confirmed
 

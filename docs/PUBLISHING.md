@@ -135,7 +135,7 @@ Before pursuing automatic or manual marketplace/listing channels:
 
 ## Public surface readiness
 
-Before adding or promoting `overkillhill.com/projects/skillz/`:
+Before adding or promoting `overkillhill.com/skillz-forge/`:
 
 - [ ] GitHub repo has public-surface documentation.
 - [ ] Notion strategy page is current.
@@ -144,6 +144,11 @@ Before adding or promoting `overkillhill.com/projects/skillz/`:
 - [ ] Glee-fully and AskJamie references are framed as contextual touchpoints, not primary homes.
 
 ## Syncing the overkillhill.com dossier
+
+The dossier moved to `overkillhill.com/skillz-forge/`. The old
+`/projects/skillz/` address is now a notice page that points there. The 2026-08
+record below describes the page at its old address; the current source files are
+listed in `docs/PRD-SKILLZ-FORGE-CURRENT.md`.
 
 `overkillhill.com/projects/skillz/` is **not** generated from this repository --
 it lives in the separate `OKHP3/OverKill-Hill` repo as hand-authored static

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 Skillz Forge landing page address
+
+- Name `overkillhill.com/skillz-forge/` as the public landing page in
+  `AGENTS.md`, `docs/PUBLIC_SURFACES.md` and `docs/PUBLISHING.md`.
+
 ## 2026-12-25 Pilot rename of the language-mediation family
 
 - Rename the five translation skills under `docs/naming-standard.md`:
