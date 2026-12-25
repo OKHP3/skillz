@@ -2,8 +2,8 @@
 family: universal
 display_name: Universal
 skill_count: 24
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-10T02:05:21Z
+generated_by: okhp3-skill-cataloger v1.7.1
+generated_at: 2026-12-24T21:51:03Z
 ---
 
 # universal
@@ -15,7 +15,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 ## Skills (24)
 
 <!-- FAMILY_INVENTORY_START -->
-*24 skills &nbsp;·&nbsp; inventory last updated: **December 10, 2026 at 02:05 UTC***
+*24 skills &nbsp;·&nbsp; inventory last updated: **December 24, 2026 at 21:51 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -33,12 +33,12 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-overkill-hill-brand](okhp3-overkill-hill-brand/SKILL.md) | OverKill Hill P³ OverKill Hill SPA styling. Use when a user wants an OverKill Hill application, d... | 1.1.0 |
 | [okhp3-project-compass](okhp3-project-compass/SKILL.md) | Discover what a project folder is for, set up its charter and backlog, or reassess progress again... | 1.3.0 |
 | [okhp3-repository-creator](okhp3-repository-creator/SKILL.md) | Create governed FoundRy child repositories from Custom GPTs, Gemini Gems, Copilot agents, prompt ... | 1.2.0 |
-| [okhp3-repository-janitor](okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.2.1 |
+| [okhp3-repository-janitor](okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.3.0 |
 | [okhp3-repository-organizer](okhp3-repository-organizer/SKILL.md) | OverKill Hill P³ repository organizer for content-first Git repositories. Use when a local Git re... | 1.2.1 |
 | [okhp3-repository-settings](okhp3-repository-settings/SKILL.md) | Audit and configure GitHub repository settings for one owner working with AI agents. Use for bran... | 2.0.0 |
-| [okhp3-skill-cataloger](okhp3-skill-cataloger/SKILL.md) | OverKill Hill P³ skill cataloger. Inventory and validate repository-local Agent Skills, then safe... | 1.7.0 |
+| [okhp3-skill-cataloger](okhp3-skill-cataloger/SKILL.md) | OverKill Hill P³ skill cataloger. Inventory and validate repository-local Agent Skills, then safe... | 1.7.1 |
 | [okhp3-skill-discovery](okhp3-skill-discovery/SKILL.md) | Find, verify, compare, and route to project-local, installed, runtime, or plugin-provided agent s... | 0.2.2 |
-| [okhp3-skill-foundry](okhp3-skill-foundry/SKILL.md) | Create, audit, test, and improve portable Agent Skills with evidence-backed instructions, progres... | 3.1.1 |
+| [okhp3-skill-foundry](okhp3-skill-foundry/SKILL.md) | Create, audit, test, and improve portable Agent Skills with evidence-backed instructions, progres... | 3.1.2 |
 | [okhp3-skill-promotion](okhp3-skill-promotion/SKILL.md) | Promote and synchronize a project-local Agent Skill into a portable, reviewable distribution pack... | 0.1.0 |
 | [okhp3-task-resumption](okhp3-task-resumption/SKILL.md) | Find and resume an interrupted task in its original conversation. Use when restarting an archived... | 0.2.0 |
 | [okhp3-token-aware-routing](okhp3-token-aware-routing/SKILL.md) | Plan which AI tool does which step of a build so that cheap or expiring token capacity reduces am... | 0.1.0 |

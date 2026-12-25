@@ -4,7 +4,7 @@ description: Reconcile a collection of local Git repositories with their GitHub 
 license: MIT
 metadata:
   author: "Jamie Hill (OverKill Hill P³)"
-  version: "0.2.1"
+  version: "0.3.0"
   category: "universal"
   origin: "okhp3/skillz"
   homepage: "https://overkillhill.com"
@@ -50,6 +50,34 @@ branch or invent a new main branch.
 4. Query GitHub for every non-main remote branch: its pull request, whether it is open, closed, or merged, its checks, and whether a newer branch supersedes it. Read `references/branch-lifecycle.md` before classifying candidates.
 5. Produce a decision ledger with one row per candidate: `keep`, `review`, `merge`, `close PR`, `archive`, or `delete`. State the evidence and recovery point.
 6. Stop here in audit mode. Execution is a separate user-authorized phase, never an implicit continuation of the inventory.
+
+## Machine-wide sweep
+
+The mirror audit sees one root. Use `scripts/repo_sweep.py` first when the user
+has stray clones, old copies, or worktrees elsewhere on a computer. It walks the
+home folder and named extra folders, then classes each clone, worktree and
+folder without Git as RESCUE, REVIEW, SAFE TO RETIRE or KEEP.
+
+```text
+python3 scripts/repo_sweep.py --canonical MIRROR_ROOT --out PRIVATE_STATE/this-computer --fetch
+python3 scripts/repo_sweep.py --combine PC/sweep.json MAC/sweep.json --into OLD_REPO=NEW_REPO
+```
+
+1. Run it once per computer, then combine the results. Discovery belongs in one
+   thread because folders cannot be assigned to a repository before it runs.
+2. Resolve in one thread per destination repository, covering every computer.
+   Batch repositories with a single quick fix, and batch those with nothing left
+   to save.
+3. Push rescued work to a named branch. The remote is the meeting point; do not
+   copy folders between computers.
+4. A SAFE TO RETIRE verdict is evidence for a deletion proposal. It grants no
+   authority to delete.
+
+Known limits: tested on Linux with synthetic repositories only. Every clone of
+a deleted or renamed repository is reported as RESCUE, even when a consolidated
+repository already holds its files. Git-ignored build folders such as `dist`,
+`build` and `node_modules` are treated as replaceable and not listed. Reports list private paths and file names;
+keep them out of public repositories.
 
 ## Authorized lifecycle execution
 
@@ -117,6 +145,7 @@ Do not collapse ambiguity into a cleanup recommendation. A clean report is one w
 ## Resources
 
 - `scripts/audit_mirrors.py` — read-only or fetch-only multi-checkout inventory with JSON output.
+- `scripts/repo_sweep.py`: read-only or fetch-only sweep of a whole computer, with a combined multi-computer ledger.
 - `references/branch-lifecycle.md` — evidence required for merge, retention, archival, and deletion decisions.
 
 ## About
