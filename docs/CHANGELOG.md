@@ -1,12 +1,11 @@
 # Changelog
 
-## 2026-12-25 One standalone line in the OpenClaw LinkedIn drop
+## 2026-12-25 Shared library access for local agents
 
-- `okhp3-openclaw-linkedin-drop` 0.1.1 drafts connected paragraphs and allows
-  at most one standalone line. A library search found it still asking for
-  several after the MurderBird change on 2026-12-23.
-- Add a [closeout record](closeouts/assistant-directive-audit-2026-12-25.md)
-  with the method used to audit standing instructions across AI assistants.
+- Add `okhp3-skillz-library` 0.2.0 to `universal/`: search this library, load
+  one skill on demand, and save a draft without publishing it.
+- Structural validation only. The three development cases have not been run.
+- Inventory: 421 distribution skills in 23 active families.
 
 ## 2026-12-25 Hermes Agent upkeep
 
@@ -17,6 +16,14 @@
   never read the .env file, and keep approval on for skill edits.
 - Inventory: 420 distribution skills in 23 active families.
 
+## 2026-12-25 One standalone line in the OpenClaw LinkedIn drop
+
+- `okhp3-openclaw-linkedin-drop` 0.1.1 drafts connected paragraphs and allows
+  at most one standalone line. A library search found it still asking for
+  several after the MurderBird change on 2026-12-23.
+- Add a [closeout record](closeouts/assistant-directive-audit-2026-12-25.md)
+  with the method used to audit standing instructions across AI assistants.
+
 ## 2026-12-24 Machine-wide sweep for the repository janitor
 
 - `okhp3-repository-janitor` 0.3.0 adds `repo_sweep.py`, which finds clones,
@@ -25,6 +32,12 @@
   computers into one ledger.
 - Tested on Linux with synthetic repositories only. Windows and macOS runs, and
   clones whose repository was consolidated elsewhere, remain open limits.
+
+## 2026-12-24: Skill name lint in warn mode
+
+- Add `docs/naming-standard.md`, the frozen verb and noun lists in `docs/naming-vocabulary.json`, `scripts/lint_skill_names.py` with tests, and the `Skill name lint` workflow.
+- The lint starts in warn mode: it annotates non-compliant names and never fails a build. Families migrate one pull request at a time, starting in the repository that owns the skill; removing `mode` from the vocabulary turns the lint into a hard gate.
+- No skill is renamed in this change.
 
 ## 2026-12-24 Process skills at the state of their origin
 
