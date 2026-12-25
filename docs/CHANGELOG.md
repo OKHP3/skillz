@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 Non-skill folders staged for deletion
+
+- Move seven folders without a `SKILL.md` out of the skill families into
+  `docs/pending-deletion/`, keeping their paths. Nothing is deleted. The README
+  there says what to check first.
+
 ## 2026-12-25 Skillz Forge landing page address
 
 - Name `overkillhill.com/skillz-forge/` as the public landing page in
