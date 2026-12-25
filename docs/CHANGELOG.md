@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 Mermaid skills visible to installers
+
+- Add `.claude-plugin/marketplace.json`, which declares the ten Mermaid family
+  skills. The default `npx skills add` listing showed none of them before.
+- Add an install section with one BPMN diagram to the README.
+
 ## 2026-12-25 Texas property tax records skill (seed)
 
 - Add `propertytax-find-records-texas` 0.1.0 under `glee-fully/`, with its
@@ -44,6 +50,14 @@
 - The security scan reports PE3 and RA1. Both match safety rules in the text:
   never read the .env file, and keep approval on for skill edits.
 - Inventory: 420 distribution skills in 23 active families.
+
+## 2026-12-25 One standalone line in the OpenClaw LinkedIn drop
+
+- `okhp3-openclaw-linkedin-drop` 0.1.1 drafts connected paragraphs and allows
+  at most one standalone line. A library search found it still asking for
+  several after the MurderBird change on 2026-12-23.
+- Add a [closeout record](closeouts/assistant-directive-audit-2026-12-25.md)
+  with the method used to audit standing instructions across AI assistants.
 
 ## 2026-12-25 LinkedIn scheduled-queue readback
 

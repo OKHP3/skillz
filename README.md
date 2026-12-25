@@ -19,6 +19,53 @@ NVIDIA SkillSpector while application-only changes skip scanner setup and execut
 See [the security integration](docs/SKILL-SECURITY-INFRASTRUCTURE.md) for scope,
 automatic vendor updates, and report limitations.
 
+## Install the Mermaid skills
+
+BPMN-style process diagrams as Mermaid text, so they read and diff in Markdown.
+`okhp3-mermaid-core`, `okhp3-mermaid-bpmn` and `okhp3-mermaid-publish` are marked
+**usable**. They are not yet validated.
+
+```bash
+npx skills add OKHP3/skillz --skill okhp3-mermaid-core --skill okhp3-mermaid-bpmn --skill okhp3-mermaid-publish
+```
+
+In Claude Code, the whole Mermaid family installs as one plugin:
+
+```text
+/plugin marketplace add OKHP3/skillz
+/plugin install okhp3-mermaid@okhp3-skillz
+```
+
+An invented process from the [BPMN process examples](mermaid/okhp3-mermaid-bpmn/references/process-examples/README.md):
+
+```mermaid
+---
+title: Employee onboarding
+---
+flowchart LR
+  subgraph hr ["Human resources"]
+    s1(("Offer accepted")) --> t1("Create the employee file")
+    t1 -.-> ds1[("Employee records")]
+    t1 --> g1{"+"}
+    c1[["Calls: Check references (HR-007)"]]
+    c1 --> g2{"+"}
+    g2 --> t5("Hold the first-day meeting")
+    t5 --> e1(("Employee started")):::endEvent
+  end
+  subgraph it ["IT"]
+    t2("Service: create accounts") --> t3("Prepare the laptop")
+  end
+  subgraph lead ["Team lead"]
+    t4("Plan the first week")
+  end
+  g1 --> c1
+  g1 --> t2
+  g1 --> t4
+  t3 --> g2
+  t4 --> g2
+  classDef endEvent stroke-width:4px
+```
+
 ## Artifacts in this monorepo
 
 | Artifact | Directory | Purpose |
@@ -466,7 +513,7 @@ Ko-fi, In... |
 | Skill | Description | Version |
 |---|---|---|
 | [okhp3-openclaw-capture-note](openclaw/okhp3-openclaw-capture-note/SKILL.md) | Append a quick capture note to a dated local inbox file, for later triage into Notion. Use when J... | 0.1.0 |
-| [okhp3-openclaw-linkedin-drop](openclaw/okhp3-openclaw-linkedin-drop/SKILL.md) | Turn a rough brain-dump into a reviewable LinkedIn draft file in a drop folder, using the OKHP3 b... | 0.1.0 |
+| [okhp3-openclaw-linkedin-drop](openclaw/okhp3-openclaw-linkedin-drop/SKILL.md) | Turn a rough brain-dump into a reviewable LinkedIn draft file in a drop folder, using the OKHP3 b... | 0.1.1 |
 | [okhp3-openclaw-mermaid-lint](openclaw/okhp3-openclaw-mermaid-lint/SKILL.md) | Check a Mermaid file against documented renderer gotchas before it goes into a repo or gets publi... | 0.1.0 |
 | [okhp3-openclaw-persona-route](openclaw/okhp3-openclaw-persona-route/SKILL.md) | Decide which OpenClaw agent persona should own a request (Larry, AskJamie, MurderBird, or Glee-fu... | 0.1.0 |
 | [okhp3-openclaw-repo-pulse](openclaw/okhp3-openclaw-repo-pulse/SKILL.md) | Sweep the OKHP3 GitHub mirrors for uncommitted changes, unpushed commits, and stale .git locks; s... | 0.1.0 |
