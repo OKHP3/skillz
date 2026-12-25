@@ -51,6 +51,14 @@
   never read the .env file, and keep approval on for skill edits.
 - Inventory: 420 distribution skills in 23 active families.
 
+## 2026-12-25 One standalone line in the OpenClaw LinkedIn drop
+
+- `okhp3-openclaw-linkedin-drop` 0.1.1 drafts connected paragraphs and allows
+  at most one standalone line. A library search found it still asking for
+  several after the MurderBird change on 2026-12-23.
+- Add a [closeout record](closeouts/assistant-directive-audit-2026-12-25.md)
+  with the method used to audit standing instructions across AI assistants.
+
 ## 2026-12-24 Machine-wide sweep for the repository janitor
 
 - `okhp3-repository-janitor` 0.3.0 adds `repo_sweep.py`, which finds clones,

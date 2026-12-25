@@ -4,7 +4,7 @@ description: Turn a rough brain-dump into a reviewable LinkedIn draft file in a 
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.1.0"
+  version: "0.1.1"
   category: openclaw
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -35,10 +35,10 @@ reframed as a lesson-learned post.
 1. Identify the angle: what's the one idea worth a post here. Don't try to
    cover everything he said; ROY applies (understanding produced divided by
    explanation invested) -- pick the sharpest single thread.
-2. Draft in the established brand voice: punchy standalone lines as rhythm
-   devices where they land naturally, no em dashes, paragraphs consolidated
-   for LinkedIn's double-line-break renderer, hard close on the last line
-   with no softening question tacked on afterward.
+2. Draft in the established brand voice: connected paragraphs consolidated
+   for LinkedIn's double-line-break renderer, at most one standalone line,
+   saved for the sentence that has to land, no em dashes, and a hard close on
+   the last line with no softening question tacked on afterward.
 3. Write the draft plus two or three alternate angles as a short list at the
    bottom (titles only, one line each) in case the main draft misses.
 4. Save it to `~/.openclaw/workspace/linkedin-drafts/<YYYY-MM-DD>-<slug>.md`
