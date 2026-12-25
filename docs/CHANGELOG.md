@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 Project doc audit skill
+
+- Add `okhp3-project-doc-audit` 0.1.0 under `universal/`. It has no evals yet.
+
 ## 2026-12-25 Texas property tax records skill (seed)
 
 - Add `propertytax-find-records-texas` 0.1.0 under `glee-fully/`, with its
