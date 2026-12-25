@@ -20,19 +20,19 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 420,
+  "distributionSkillCount": 421,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 56,
   "maturityCounts": {
-    "draftable": 336,
+    "draftable": 337,
     "skeleton": 79,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 10,
     "not-run": 233,
-    "none": 114,
+    "none": 115,
     "local-checks": 39,
     "analytical": 14,
     "live": 10
@@ -578,6 +578,7 @@
         "okhp3-local-ai-stack-upgrade",
         "okhp3-overkill-hill-brand",
         "okhp3-project-compass",
+        "okhp3-project-doc-audit",
         "okhp3-repository-creator",
         "okhp3-repository-janitor",
         "okhp3-repository-organizer",
@@ -610,6 +611,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-25T06:07:45.802Z",
+  "countsGeneratedAt": "2026-12-25T07:12:02.353Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }
