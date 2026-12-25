@@ -2,8 +2,8 @@
 family: openclaw
 display_name: OpenClaw Agent Skills
 skill_count: 8
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-10-25T13:53:09Z
+generated_by: okhp3-skill-cataloger v1.7.1
+generated_at: 2026-12-25T06:43:44Z
 ---
 
 # openclaw
@@ -133,12 +133,12 @@ Host-oriented Agent Skills for OpenClaw-branded runtimes (Larry on Mac Studio, G
 ## Skills (8)
 
 <!-- FAMILY_INVENTORY_START -->
-*8 skills &nbsp;·&nbsp; inventory last updated: **October 25, 2026 at 13:53 UTC***
+*8 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 06:43 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [okhp3-openclaw-capture-note](okhp3-openclaw-capture-note/SKILL.md) | Append a quick capture note to a dated local inbox file, for later triage into Notion. Use when J... | 0.1.0 |
-| [okhp3-openclaw-linkedin-drop](okhp3-openclaw-linkedin-drop/SKILL.md) | Turn a rough brain-dump into a reviewable LinkedIn draft file in a drop folder, using the OKHP3 b... | 0.1.0 |
+| [okhp3-openclaw-linkedin-drop](okhp3-openclaw-linkedin-drop/SKILL.md) | Turn a rough brain-dump into a reviewable LinkedIn draft file in a drop folder, using the OKHP3 b... | 0.1.1 |
 | [okhp3-openclaw-mermaid-lint](okhp3-openclaw-mermaid-lint/SKILL.md) | Check a Mermaid file against documented renderer gotchas before it goes into a repo or gets publi... | 0.1.0 |
 | [okhp3-openclaw-persona-route](okhp3-openclaw-persona-route/SKILL.md) | Decide which OpenClaw agent persona should own a request (Larry, AskJamie, MurderBird, or Glee-fu... | 0.1.0 |
 | [okhp3-openclaw-repo-pulse](okhp3-openclaw-repo-pulse/SKILL.md) | Sweep the OKHP3 GitHub mirrors for uncommitted changes, unpushed commits, and stale .git locks; s... | 0.1.0 |
