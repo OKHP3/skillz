@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 Project doc audit skill
+
+- Add `okhp3-project-doc-audit` 0.1.0 under `universal/`. It has no evals yet.
+
 ## 2026-12-24 Machine-wide sweep for the repository janitor
 
 - `okhp3-repository-janitor` 0.3.0 adds `repo_sweep.py`, which finds clones,
