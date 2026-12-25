@@ -6,6 +6,13 @@
   skills. The default `npx skills add` listing showed none of them before.
 - Add an install section with one BPMN diagram to the README.
 
+## 2026-12-25 Shared library access for local agents
+
+- Add `okhp3-skillz-library` 0.2.0 to `universal/`: search this library, load
+  one skill on demand, and save a draft without publishing it.
+- Structural validation only. The three development cases have not been run.
+- Inventory: 421 distribution skills in 23 active families.
+
 ## 2026-12-25 Hermes Agent upkeep
 
 - Add `okhp3-hermes-agent-upkeep` 0.1.0 to `universal/`: check, update, verify,
@@ -23,6 +30,12 @@
   computers into one ledger.
 - Tested on Linux with synthetic repositories only. Windows and macOS runs, and
   clones whose repository was consolidated elsewhere, remain open limits.
+
+## 2026-12-24: Skill name lint in warn mode
+
+- Add `docs/naming-standard.md`, the frozen verb and noun lists in `docs/naming-vocabulary.json`, `scripts/lint_skill_names.py` with tests, and the `Skill name lint` workflow.
+- The lint starts in warn mode: it annotates non-compliant names and never fails a build. Families migrate one pull request at a time, starting in the repository that owns the skill; removing `mode` from the vocabulary turns the lint into a hard gate.
+- No skill is renamed in this change.
 
 ## 2026-12-24 Process skills at the state of their origin
 

@@ -1,9 +1,9 @@
 ---
 family: universal
 display_name: Universal
-skill_count: 25
+skill_count: 26
 generated_by: okhp3-skill-cataloger v1.7.1
-generated_at: 2026-12-25T06:06:26Z
+generated_at: 2026-12-25T07:06:25Z
 ---
 
 # universal
@@ -12,10 +12,10 @@ generated_at: 2026-12-25T06:06:26Z
 Cross-project skills for repository maintenance, evidence-led review, integrations, and reusable agent workflows.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (25)
+## Skills (26)
 
 <!-- FAMILY_INVENTORY_START -->
-*25 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 06:06 UTC***
+*26 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:06 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -41,6 +41,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-skill-discovery](okhp3-skill-discovery/SKILL.md) | Find, verify, compare, and route to project-local, installed, runtime, or plugin-provided agent s... | 0.2.2 |
 | [okhp3-skill-foundry](okhp3-skill-foundry/SKILL.md) | Create, audit, test, and improve portable Agent Skills with evidence-backed instructions, progres... | 3.1.2 |
 | [okhp3-skill-promotion](okhp3-skill-promotion/SKILL.md) | Promote and synchronize a project-local Agent Skill into a portable, reviewable distribution pack... | 0.1.0 |
+| [okhp3-skillz-library](okhp3-skillz-library/SKILL.md) | Find, read and contribute to the shared OKHP3/skillz library from any local agent. Use before sta... | 0.2.0 |
 | [okhp3-task-resumption](okhp3-task-resumption/SKILL.md) | Find and resume an interrupted task in its original conversation. Use when restarting an archived... | 0.2.0 |
 | [okhp3-token-aware-routing](okhp3-token-aware-routing/SKILL.md) | Plan which AI tool does which step of a build so that cheap or expiring token capacity reduces am... | 0.1.0 |
 | [okhp3-vite-github-pages](okhp3-vite-github-pages/SKILL.md) | OverKill Hill P³ Vite-to-GitHub-Pages deployment runbook. Use when deploying or troubleshooting t... | 1.1.0 |
