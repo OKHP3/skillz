@@ -43,9 +43,9 @@ local copy alone.
 
 ## 1. Recon
 
-- Read root `README*`, package manifests, compose files, `Makefile`,
-  `.env.example`, and `LICENSE`.
-- Check for root `AGENTS.md` and `CLAUDE.md`; note copies that live elsewhere.
+- Read root README*, package manifests, compose files, Makefile,
+  .env.example, and LICENSE.
+- Check for root AGENTS.md and CLAUDE.md; note copies that live elsewhere.
 - Skim the tree 2 to 3 levels. Find entry points, main modules, tests, and CI.
 - Read about 30 commits and any changelog. Classify the repository as active,
   dormant or rebooting, prototype, or archived.
@@ -59,12 +59,12 @@ and lifecycle stage, architecture snapshot, and a verdict of **CLEAR** or
 
 ## 3. Audit the docs
 
-Judge `AGENTS.md` and `CLAUDE.md` separately:
+Judge AGENTS.md and CLAUDE.md separately:
 
 - **Missing**
 - **Weak:** boilerplate, stale, under about 15 substantive lines, no
   build/test/run commands, no directory map, or contradicted by the code. A
-  short `CLAUDE.md` pointer is not weak for being short.
+  short CLAUDE.md pointer is not weak for being short.
 - **Solid:** say so and leave it alone.
 
 ## 4. Dependency and CI check
@@ -75,11 +75,11 @@ visibly broken last run.
 
 ## 5. Seed or patch
 
-- `AGENTS.md` is canonical: purpose, setup, commands, directory map,
+- AGENTS.md is canonical: purpose, setup, commands, directory map,
   conventions, gotchas, and reboot notes when relevant.
-- `CLAUDE.md` is a short pointer. Its first line is `@AGENTS.md` (an import,
-  outside backticks), followed by Claude Code specific notes only if needed.
-  Never replace an existing import with prose.
+- CLAUDE.md is a short pointer. Its first line is @AGENTS.md on its own, as an
+  import with no code formatting, followed by Claude Code specific notes only
+  if needed. Never replace an existing import with prose.
 
 Patch only weak sections and state exactly what changed. A date bump alone is
 not a patch.
