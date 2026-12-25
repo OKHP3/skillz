@@ -9,6 +9,13 @@
   post and then discarding leaves a scheduled post unchanged, which makes it a
   safe way to read queued text.
 
+## 2026-12-25 Shared library access for local agents
+
+- Add `okhp3-skillz-library` 0.2.0 to `universal/`: search this library, load
+  one skill on demand, and save a draft without publishing it.
+- Structural validation only. The three development cases have not been run.
+- Inventory: 421 distribution skills in 23 active families.
+
 ## 2026-12-25 Hermes Agent upkeep
 
 - Add `okhp3-hermes-agent-upkeep` 0.1.0 to `universal/`: check, update, verify,
@@ -26,6 +33,12 @@
   computers into one ledger.
 - Tested on Linux with synthetic repositories only. Windows and macOS runs, and
   clones whose repository was consolidated elsewhere, remain open limits.
+
+## 2026-12-24: Skill name lint in warn mode
+
+- Add `docs/naming-standard.md`, the frozen verb and noun lists in `docs/naming-vocabulary.json`, `scripts/lint_skill_names.py` with tests, and the `Skill name lint` workflow.
+- The lint starts in warn mode: it annotates non-compliant names and never fails a build. Families migrate one pull request at a time, starting in the repository that owns the skill; removing `mode` from the vocabulary turns the lint into a hard gate.
+- No skill is renamed in this change.
 
 ## 2026-12-24 Process skills at the state of their origin
 
@@ -433,7 +446,6 @@
 - Include a relocation record, 13 synthetic development cases, and an analytical
   Equilibrium Review. Live host benchmarking and a protected holdout remain open.
 - Refresh the distribution inventory to 341 skills across 22 active families.
-
 
 ## 2026-11-09: follow-up and activity reconciliation
 
@@ -857,7 +869,6 @@ This project's release history follows Keep a Changelog conventions.
   [v2 evidence and handoff](repo-settings-v2/README.md). Hosted execution and
   unseen-holdout performance remain unverified; no workflow is activated by routing.
 
-
 ### Added
 
 - Added `universal/okhp3-repo-settings` 0.1.0 as a local candidate companion to
@@ -1198,16 +1209,13 @@ See `universe-map-validation-2026-09-06.md` for actual checks and limitations.
 Version 0.1.1 enforces LF within the package so Git checkout preserves exact
 core-file equality across the canonical and three installed copies.
 
-
 ### Universe map 0.1.2 regression fixes
 
 Canonicalize origin-only homepage URLs and reject output directories anywhere inside the skill package. All 13 regression tests pass, including duplicate homepage detection and nested package output rejection in write/check modes. All 12 core files synchronized to the three site repositories.
 
-
 ### Universe map 0.1.3 overlay normalization
 
 Normalize homepage URLs consistently across index, overlay keys, page parents, and concept parents. Reject duplicate canonical overlay keys and foreign-origin references. All 15 regression tests pass, including uppercase HTTPS origins and default-port normalization. Canonical origins are applied consistently to indexes and overlays; whitespace remains explicitly rejected. Site copies synchronize after review.
-
 
 ### Universe map 0.1.4 loose-end review
 

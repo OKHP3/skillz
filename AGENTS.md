@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 420 distribution skills in 23 active families (catalog audit, 2026-12-25). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 421 distribution skills in 23 active families (catalog audit, 2026-12-25). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/projects/skillz/`
 
 ### Mission: confirmed
@@ -433,6 +433,7 @@ production-readiness, legal, or behavioral-uplift claims from their presence.
 | `okhp3-task-resumption` | Find and restore the exact original interrupted task, preserve completed work, and verify continuation outcomes. Requires supported host capabilities for direct restart. |
 | `okhp3-skill-foundry` | Create, hone, evaluate, benchmark, brand, or polish a production-quality Agent Skill using the eight-phase Foundry method, evidence ledger, conditional dissent review, and enforced current-state evidence integrity for material releases. |
 | `okhp3-skill-promotion` | Promote and synchronize a project-local skill into a verified `skills/` publication mirror and a reviewable canonical `skillz` handoff without blind overwrites or autonomous publication. |
+| `okhp3-skillz-library` | Search this library, load one skill on demand, and save a draft contribution from a local agent. Use `okhp3-skill-discovery` to compare candidates across installed and external sources. Draftable; development cases not run. |
 | `okhp3-vite-github-pages` | Deploy or repair a React or Vue Vite SPA on GitHub Pages, especially base path, router, and gh-pages issues. |
 
 ### Language-mediation family
@@ -473,6 +474,10 @@ Run from the repository root.
 # Check the full distribution catalog without writing generated files
 python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full --check
 
+# Lint distribution skill names against docs/naming-standard.md (warn mode during migration)
+python3 scripts/lint_skill_names.py
+python3 -m unittest scripts.test_lint_skill_names
+
 # Build isolated Forge data and reject stale source manifest inventory
 node .agents/skills/catalog-integrity/run.mjs
 
@@ -498,6 +503,7 @@ For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.ag
 - Preserve existing user changes and use minimal diffs.
 - A skill has one owner. When you change a package that also exists in `.agents/skills/` or `skills/`, update the copy in the same change or the surface check fails. Never add a baseline entry to hide new drift; see `docs/SKILL-SURFACES.md`.
 - Keep `SKILL.md` and `README.md` uppercase. Skill names use lowercase kebab case and normally match their directory name, including the `okhp3-` prefix for OKHP3 skills.
+- New and renamed distribution skills follow `docs/naming-standard.md`: `noun-verb[-qualifier][-variant]`, from the lists in `docs/naming-vocabulary.json`, with the `okhp3-` prefix kept in `metadata.publisher` instead of the name. Existing `okhp3-` names migrate family by family; `scripts/lint_skill_names.py` reports them as warnings until the migration finishes.
 - Keep every skill package directory at 36 characters or fewer, except direct `copilot/<package>/` host-skill packages, which may use up to 50 characters for the `okhp3-[host]-[object]-[action]` grammar. The portable Agent Skills name maximum is 64. Keep each path element at 64 characters or fewer and each repository-relative skill path at 180 or fewer.
 - Keep domain skills composable. Mermaid domain skills defer audience, naming, registry, and validation to `okhp3-mermaid-core`.
 - `okhp3-mermaid-update` changes content while preserving style. `okhp3-mermaid-repair` fixes syntax with minimum intervention. Do not merge these workflows.
@@ -524,7 +530,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 420 distribution skills in 23 active families and 56 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 421 distribution skills in 23 active families and 56 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.
