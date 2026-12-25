@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 Texas property tax records skill (seed)
+
+- Add `propertytax-find-records-texas` 0.1.0 under `glee-fully/`, with its
+  research notes from `glee-fully/organized-life/`. It sends a Texas homeowner
+  to the official county and state records and stops at a checklist. A fuller
+  skill follows later. No evaluation has been run.
+
 ## 2026-12-25 Non-skill folders staged for deletion
 
 - Move seven folders without a `SKILL.md` out of the skill families into
