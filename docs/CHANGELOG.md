@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 Shared library access for local agents
+
+- Add `okhp3-skillz-library` 0.2.0 to `universal/`: search this library, load
+  one skill on demand, and save a draft without publishing it.
+- Structural validation only. The three development cases have not been run.
+- Inventory: 420 distribution skills in 23 active families.
+
 ## 2026-12-24 Machine-wide sweep for the repository janitor
 
 - `okhp3-repository-janitor` 0.3.0 adds `repo_sweep.py`, which finds clones,

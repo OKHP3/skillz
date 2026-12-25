@@ -20,18 +20,18 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 419,
+  "distributionSkillCount": 420,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 56,
   "maturityCounts": {
-    "draftable": 335,
+    "draftable": 336,
     "skeleton": 79,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 10,
-    "not-run": 232,
+    "not-run": 233,
     "none": 114,
     "local-checks": 39,
     "analytical": 14,
@@ -585,6 +585,7 @@
         "okhp3-skill-discovery",
         "okhp3-skill-foundry",
         "okhp3-skill-promotion",
+        "okhp3-skillz-library",
         "okhp3-task-resumption",
         "okhp3-token-aware-routing",
         "okhp3-vite-github-pages"
@@ -609,6 +610,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-24T19:21:00.037Z",
+  "countsGeneratedAt": "2026-12-25T06:13:49.782Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }
