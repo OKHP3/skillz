@@ -10,20 +10,20 @@
   "plugins": [
     {
       "name": "okhp3-mermaid",
-      "source": "./",
+      "source": "./mermaid",
       "strict": false,
       "description": "Mermaid diagram skills: core, BPMN, architecture, data, publish, repair, update, governance, theming.",
       "skills": [
-        "./mermaid/okhp3-mermaid-architecture",
-        "./mermaid/okhp3-mermaid-bpmn",
-        "./mermaid/okhp3-mermaid-core",
-        "./mermaid/okhp3-mermaid-data",
-        "./mermaid/okhp3-mermaid-governance",
-        "./mermaid/okhp3-mermaid-publish",
-        "./mermaid/okhp3-mermaid-repair",
-        "./mermaid/okhp3-mermaid-theme-builder",
-        "./mermaid/okhp3-mermaid-update",
-        "./mermaid/okhp3-universe-map"
+        "./okhp3-mermaid-architecture",
+        "./okhp3-mermaid-bpmn",
+        "./okhp3-mermaid-core",
+        "./okhp3-mermaid-data",
+        "./okhp3-mermaid-governance",
+        "./okhp3-mermaid-publish",
+        "./okhp3-mermaid-repair",
+        "./okhp3-mermaid-theme-builder",
+        "./okhp3-mermaid-update",
+        "./okhp3-universe-map"
       ]
     }
   ]
