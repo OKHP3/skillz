@@ -6,6 +6,15 @@
   skills. The default `npx skills add` listing showed none of them before.
 - Add an install section with one BPMN diagram to the README.
 
+## 2026-12-25 Hermes Agent upkeep
+
+- Add `okhp3-hermes-agent-upkeep` 0.1.0 to `universal/`: check, update, verify,
+  repair or roll back a self-hosted Hermes Agent on macOS with a local model.
+- Structural validation only. The three development cases have not been run.
+- The security scan reports PE3 and RA1. Both match safety rules in the text:
+  never read the .env file, and keep approval on for skill edits.
+- Inventory: 420 distribution skills in 23 active families.
+
 ## 2026-12-24 Machine-wide sweep for the repository janitor
 
 - `okhp3-repository-janitor` 0.3.0 adds `repo_sweep.py`, which finds clones,
