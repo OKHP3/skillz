@@ -9,6 +9,12 @@
 - Tested on Linux with synthetic repositories only. Windows and macOS runs, and
   clones whose repository was consolidated elsewhere, remain open limits.
 
+## 2026-12-24: Skill name lint in warn mode
+
+- Add `docs/naming-standard.md`, the frozen verb and noun lists in `docs/naming-vocabulary.json`, `scripts/lint_skill_names.py` with tests, and the `Skill name lint` workflow.
+- The lint starts in warn mode: it annotates non-compliant names and never fails a build. Families migrate one pull request at a time, starting in the repository that owns the skill; removing `mode` from the vocabulary turns the lint into a hard gate.
+- No skill is renamed in this change.
+
 ## 2026-12-24 Process skills at the state of their origin
 
 - Replace the 16 process-capture packages owned by OKHP3/mermaid-diagram-bpmn
