@@ -1,0 +1,93 @@
+---
+name: okhp3-hermes-agent-upkeep
+description: Check, update, verify, repair or roll back a self-hosted Nous Hermes Agent on macOS that runs on a local Ollama model, and keep its model and settings to the owner's standard. Use for Hermes updates, errors, health checks or a local model change.
+license: MIT
+metadata:
+  author: Jamie Hill (OverKill Hill P³)
+  version: "0.1.0"
+  maturity: draftable
+  category: universal
+  origin: okhp3/skillz
+  homepage: https://overkillhill.com
+  author-github: https://github.com/OKHP3
+  in_scope: "Version checks, updates, verification, settings drift, local model changes, rollback and troubleshooting for Hermes Agent on one Mac."
+  out_of_scope: "Other stack components (use okhp3-local-ai-stack-upgrade), sign-ins, and connecting chat platforms."
+---
+
+# okhp3-hermes-agent-upkeep
+
+**OverKill Hill P³** · [overkillhill.com](https://overkillhill.com) · [github.com/OKHP3](https://github.com/OKHP3)
+
+Keep Hermes Agent current and working on one Mac. For Open WebUI, Ollama, LM Studio, Qdrant, SearXNG, OpenClaw or Tailscale, use `okhp3-local-ai-stack-upgrade`.
+
+## Safety rules
+
+1. Check freely. Change the host only when the owner asks, one component at a time.
+2. Never read, print, type or store the contents of the .env or auth.json files in the Hermes home folder, or any key, token or password. The owner signs in.
+3. Never run Hermes with `--yolo`, and never set `approvals.mode` to `off`.
+4. Don't use `hermes update --force` for a routine update. It interrupts running work.
+5. Don't connect a chat platform unless a user allowlist and an isolated terminal (`terminal.backend: docker`) are set first.
+6. Never delete the Hermes home folder (.hermes in the user's home). It holds memory, sessions, skills and sign-ins.
+7. Keep `skills.write_approval: true`. Hermes can edit skills it reads from a shared folder.
+
+## Find the setup first
+
+- Confirm the install type, version and gateway: `hermes --version`, `hermes gateway status`.
+- Read the main model from `hermes config get model.default`. Don't assume a model name; the owner may have changed it.
+- Look for the owner's own setup scripts and notes. Prefer them over hand edits.
+- If your shell is not on the Mac itself, give the owner the commands and read back the results.
+
+## Update
+
+1. **Check.** `hermes update --check`, plus any settings that drifted from the owner's standard.
+2. **Read the release notes** at github.com/NousResearch/hermes-agent/releases for every version in between. Flag config migrations, removed settings, and changes to approvals, sign-in or the custom model provider. Report before changing anything.
+3. **Update.** Show `hermes update --plan`. After the owner agrees, take `hermes backup --quick`, then update. Ask the owner to quit the Hermes app first.
+4. **Verify.** Gateway running, settings unchanged, web search answering, nothing listening on the network, and one real task: the model reads a random code from a file with its terminal tool. Then review `hermes doctor`.
+5. **Check the fallback** if one is set: `hermes fallback check`.
+6. **Record** the version before and after, the result, and anything odd.
+
+## Change the local model
+
+A replacement must support tool calls, offer at least 64,000 tokens of context, and run fully on the GPU. Test it on the owner's real jobs against the current model before switching. Back up config.yaml, set `model.default`, `model.context_length` and `model.ollama_num_ctx` together, restart the gateway, then run the verify step. Restore the backup if it fails.
+
+## Roll back
+
+For a bad settings change, restore the saved config.yaml and restart the gateway.
+
+For a bad version, confirm these steps against the current Updating page in the Hermes docs first. Sessions created after the update are not in the snapshot.
+
+1. `hermes gateway stop`
+2. Check out the previous release tag in the managed source folder and reinstall dependencies as the docs describe.
+3. Restore the pre-update snapshot or full backup.
+4. `hermes gateway start`, then verify.
+
+## Troubleshooting
+
+| Symptom | Look at |
+|---|---|
+| Model rejected, or forgets quickly | Context below 64,000. `ollama ps` shows the size in use |
+| Very slow | `ollama ps` not at 100% GPU. Unload other large models |
+| Falls back to a cloud model | Ollama down or model missing: `ollama list` |
+| Cloud sign-in unavailable | The owner signs in again with `hermes auth add` |
+| Web search fails with 403 | SearXNG settings.yml lost `json` under `search: formats:` |
+| Gateway not running after a restart | FileVault needs a login first. Then `hermes gateway status` and the gateway error log |
+| Update stopped partway | The update.log in the Hermes logs folder, then `hermes doctor` |
+
+## Report
+
+One-sentence outcome, then a table: Component, Before, After, Result, Rollback. Then what the owner will notice, anything deferred with the reason, and the next action.
+
+## Validation and known limits
+
+Development cases are in [evals/evals.json](evals/evals.json). They have not
+been run. Version 0.1.0 is draftable: it was written from one working macOS
+setup on Hermes Agent 1.0.8, and no update or rollback has been carried out by
+following it. Commands and settings change between releases, so check them
+against `hermes --help` and the current Hermes docs before acting.
+
+## About
+
+Built by [Jamie Hill](https://overkillhill.com) · [OverKill Hill P³](https://overkillhill.com)
+Published at [github.com/OKHP3](https://github.com/OKHP3)
+Part of the [OKHP3/skillz](https://github.com/OKHP3/skillz) Agent Skill library.
+MIT License -- free to use, fork, and adapt. A nod to the source is appreciated.
