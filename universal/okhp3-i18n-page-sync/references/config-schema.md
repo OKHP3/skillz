@@ -13,9 +13,9 @@ ever writes this file.
   "state_file": "i18n/sync-state.json",
   "in_scope_routes": ["/", "/about/", "/contact/", "/projects/"],
   "target_locales": {
-    "fr": {"locale": "fr-FR", "root": "fr", "skill": "okhp3-translation-en-us-fr-fr"},
-    "de": {"locale": "de-DE", "root": "de", "skill": "okhp3-translation-en-us-de-de"},
-    "es": {"locale": "es-ES", "root": "es", "skill": "okhp3-translation-en-us-es-es"}
+    "fr": {"locale": "fr-FR", "root": "fr", "skill": "locale-translate-fr-fr"},
+    "de": {"locale": "de-DE", "root": "de", "skill": "locale-translate-de-de"},
+    "es": {"locale": "es-ES", "root": "es", "skill": "locale-translate-es-es"}
   }
 }
 ```
@@ -51,7 +51,7 @@ ever writes this file.
     and exclude already-localized URLs (`/fr/...`) from its own English
     source discovery, so a target locale never gets mistaken for an
     additional English page.
-  - `skill`: the exact-pair `okhp3-translation-en-us-<pair>` skill that
+  - `skill`: the exact-pair `locale-translate-<target>` skill that
     owns drafting or updating this locale. The drift report names it
     directly next to every flagged route so the next step is unambiguous.
 
@@ -96,7 +96,7 @@ translation was last confirmed.
 ## After a translation is drafted or updated
 
 Whoever completes the actual translation (a human, or an agent running the
-matching `okhp3-translation-en-us-<pair>` skill) should run:
+matching `locale-translate-<target>` skill) should run:
 
 ```bash
 python3 scripts/i18n-page-sync.py --root . --mode adopt --routes "/about/"

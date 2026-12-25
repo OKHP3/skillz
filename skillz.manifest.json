@@ -20,19 +20,19 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 421,
+  "distributionSkillCount": 422,
   "activeFamilyCount": 23,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 56,
   "maturityCounts": {
     "draftable": 337,
-    "skeleton": 79,
+    "skeleton": 80,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 10,
     "not-run": 234,
-    "none": 114,
+    "none": 115,
     "local-checks": 39,
     "analytical": 14,
     "live": 10
@@ -308,7 +308,8 @@
         "okhp3-glee-fully-foundry",
         "okhp3-glee-fully-gpt-builder",
         "okhp3-glee-fully-gpt-readiness",
-        "okhp3-glee-fully-wwgd-review"
+        "okhp3-glee-fully-wwgd-review",
+        "propertytax-find-records-texas"
       ]
     },
     {
@@ -334,11 +335,11 @@
     {
       "name": "language-mediation",
       "skills": [
-        "okhp3-translation-en-us-de-de",
-        "okhp3-translation-en-us-en-uk",
-        "okhp3-translation-en-us-es-es",
-        "okhp3-translation-en-us-es-mx",
-        "okhp3-translation-en-us-fr-fr"
+        "locale-translate-de-de",
+        "locale-translate-en-gb",
+        "locale-translate-es-es",
+        "locale-translate-es-mx",
+        "locale-translate-fr-fr"
       ]
     },
     {
@@ -611,6 +612,6 @@
     ]
   },
   "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-25T07:07:37.276Z",
+  "countsGeneratedAt": "2026-12-25T07:24:07.509Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

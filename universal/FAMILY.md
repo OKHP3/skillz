@@ -3,7 +3,7 @@ family: universal
 display_name: Universal
 skill_count: 26
 generated_by: okhp3-skill-cataloger v1.7.1
-generated_at: 2026-12-25T07:06:25Z
+generated_at: 2026-12-25T07:21:57Z
 ---
 
 # universal
@@ -15,7 +15,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 ## Skills (26)
 
 <!-- FAMILY_INVENTORY_START -->
-*26 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:06 UTC***
+*26 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:21 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -28,8 +28,8 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-google-gis-client-auth](okhp3-google-gis-client-auth/SKILL.md) | OverKill Hill P³ client-only Google Identity Services (GIS) auth workflow. Use when designing, im... | 1.2.0 |
 | [okhp3-guided-photo-session](okhp3-guided-photo-session/SKILL.md) | Guide a consented still-photo session through verified camera or desktop tools with readiness cue... | 0.1.0 |
 | [okhp3-hermes-agent-upkeep](okhp3-hermes-agent-upkeep/SKILL.md) | Check, update, verify, repair or roll back a self-hosted Nous Hermes Agent on macOS that runs on ... | 0.1.0 |
-| [okhp3-i18n-page-release](okhp3-i18n-page-release/SKILL.md) | Validate and prepare a localized static-web page set for release after its exact-pair translation... | 1.1.0 |
-| [okhp3-i18n-page-sync](okhp3-i18n-page-sync/SKILL.md) | Detect which pages on a static site are missing a translation, or have a translation that has fal... | 1.2.0 |
+| [okhp3-i18n-page-release](okhp3-i18n-page-release/SKILL.md) | Validate and prepare a localized static-web page set for release after its exact-pair translation... | 1.1.1 |
+| [okhp3-i18n-page-sync](okhp3-i18n-page-sync/SKILL.md) | Detect which pages on a static site are missing a translation, or have a translation that has fal... | 1.2.1 |
 | [okhp3-local-ai-stack-upgrade](okhp3-local-ai-stack-upgrade/SKILL.md) | Check, upgrade, verify and document a self-hosted local AI stack on one macOS host: Open WebUI an... | 0.1.1 |
 | [okhp3-overkill-hill-brand](okhp3-overkill-hill-brand/SKILL.md) | OverKill Hill P³ OverKill Hill SPA styling. Use when a user wants an OverKill Hill application, d... | 1.1.0 |
 | [okhp3-project-compass](okhp3-project-compass/SKILL.md) | Discover what a project folder is for, set up its charter and backlog, or reassess progress again... | 1.3.0 |
