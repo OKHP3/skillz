@@ -41,6 +41,12 @@ link both stages and preserve the source and intermediate artifact hashes.
 - Specialist-to-plain work must not present itself as legal, medical,
   engineering, or other professional advice.
 
+An exact pair may also be a same-language regional adaptation, such as US to
+British English. It keeps the same source, dictionary, protected-token, and
+review gates, and changes only the spelling, vocabulary, and locale conventions
+that differ. `okhp3-translation-en-us-en-uk` is the example: its folder says
+`en-uk`, while its machine locale tag is `en-GB`.
+
 ## Current decision
 
 `okhp3-translation-en-us-fr-fr` is the first family package. It accepts only
