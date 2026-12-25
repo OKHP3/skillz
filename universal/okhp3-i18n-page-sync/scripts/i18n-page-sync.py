@@ -26,7 +26,7 @@ Three modes:
              invents or edits page content.
 
 A route flagged ``missing`` or ``stale`` should be handed to the matching
-``okhp3-translation-en-us-<pair>`` skill to produce or update the draft, then
+``locale-translate-<target>`` skill to produce or update the draft, then
 confirmed here with --adopt. This script performs the detection stage only;
 it does not perform or substitute for the translation stage.
 """

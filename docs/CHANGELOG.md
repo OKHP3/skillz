@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-25 Texas property tax records skill (seed)
+
+- Add `propertytax-find-records-texas` 0.1.0 under `glee-fully/`, with its
+  research notes from `glee-fully/organized-life/`. It sends a Texas homeowner
+  to the official county and state records and stops at a checklist. A fuller
+  skill follows later. No evaluation has been run.
+
+## 2026-12-25 Non-skill folders staged for deletion
+
+- Move seven folders without a `SKILL.md` out of the skill families into
+  `docs/pending-deletion/`, keeping their paths. Nothing is deleted. The README
+  there says what to check first.
+
+## 2026-12-25 Skillz Forge landing page address
+
+- Name `overkillhill.com/skillz-forge/` as the public landing page in
+  `AGENTS.md`, `docs/PUBLIC_SURFACES.md` and `docs/PUBLISHING.md`.
+
+## 2026-12-25 Pilot rename of the language-mediation family
+
+- Rename the five translation skills under `docs/naming-standard.md`:
+  `okhp3-translation-en-us-<pair>` becomes `locale-translate-<target>`. The
+  British English skill now ends in `en-gb`, its real locale tag.
+- Keep each old name in `metadata.legacy-names` and add one-hop redirects to
+  `docs/skill-migrations.json`. Installed copies keep their old names until
+  they are reinstalled.
+- `okhp3-i18n-page-sync` and `okhp3-i18n-page-release` now point to the new
+  names. Dated records keep the names they were written with.
+
 ## 2026-12-25 Shared library access for local agents
 
 - Add `okhp3-skillz-library` 0.2.0 to `universal/`: search this library, load

@@ -545,6 +545,61 @@
         "name": "okhp3-network-referral-tracker"
       },
       "reason": "Gather career skills in the Career Canon family; location only."
+    },
+    {
+      "from": {
+        "family": "language-mediation",
+        "name": "okhp3-translation-en-us-de-de"
+      },
+      "to": {
+        "family": "language-mediation",
+        "name": "locale-translate-de-de"
+      },
+      "reason": "Pilot of the noun-verb naming standard; the publisher prefix moves to metadata."
+    },
+    {
+      "from": {
+        "family": "language-mediation",
+        "name": "okhp3-translation-en-us-en-uk"
+      },
+      "to": {
+        "family": "language-mediation",
+        "name": "locale-translate-en-gb"
+      },
+      "reason": "Pilot of the noun-verb naming standard; the publisher prefix moves to metadata."
+    },
+    {
+      "from": {
+        "family": "language-mediation",
+        "name": "okhp3-translation-en-us-es-es"
+      },
+      "to": {
+        "family": "language-mediation",
+        "name": "locale-translate-es-es"
+      },
+      "reason": "Pilot of the noun-verb naming standard; the publisher prefix moves to metadata."
+    },
+    {
+      "from": {
+        "family": "language-mediation",
+        "name": "okhp3-translation-en-us-es-mx"
+      },
+      "to": {
+        "family": "language-mediation",
+        "name": "locale-translate-es-mx"
+      },
+      "reason": "Pilot of the noun-verb naming standard; the publisher prefix moves to metadata."
+    },
+    {
+      "from": {
+        "family": "language-mediation",
+        "name": "okhp3-translation-en-us-fr-fr"
+      },
+      "to": {
+        "family": "language-mediation",
+        "name": "locale-translate-fr-fr"
+      },
+      "reason": "Pilot of the noun-verb naming standard; the publisher prefix moves to metadata."
     }
   ]
 }

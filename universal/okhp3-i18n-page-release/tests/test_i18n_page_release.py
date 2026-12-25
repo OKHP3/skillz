@@ -37,7 +37,7 @@ class I18nPageReleaseTests(unittest.TestCase):
             "schema_version": "1.0",
             "site_origin": "https://example.com",
             "default_locale": {"tag": "en-US", "x_default_url": "/"},
-            "locales": {"fr-FR": {"root": "fr", "direction": "ltr", "label": "Français", "translation_skill": "okhp3-translation-en-us-fr-fr"}},
+            "locales": {"fr-FR": {"root": "fr", "direction": "ltr", "label": "Français", "translation_skill": "locale-translate-fr-fr"}},
             "routes": [{"source": {"path": "about/index.html", "url": "/about/"}, "targets": {"fr-FR": {"path": "fr/about/index.html", "url": "/fr/about/", "state": french_state}}}],
         }
         (root / "i18n").mkdir()

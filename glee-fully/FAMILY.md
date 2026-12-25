@@ -1,9 +1,9 @@
 ---
 family: glee-fully
 display_name: Glee-fully
-skill_count: 6
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-10-25T13:53:09Z
+skill_count: 7
+generated_by: okhp3-skill-cataloger v1.7.1
+generated_at: 2026-12-25T07:22:02Z
 ---
 
 # glee-fully
@@ -63,10 +63,10 @@ The README-only old locations are compatibility pointers, not additional skills.
 Conversion target for the Glee-fully custom GPT catalog (~42 GPTs from the `Glee-fullyTools-FoundRy` inventory). Earlier analysis concluded the right packaging is neither 1 family nor a fixed 7 — cohesion (shared tool/MCP affinity, workflow proximity) should determine the cluster count, working estimate 4-6 sub-families.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (6)
+## Skills (7)
 
 <!-- FAMILY_INVENTORY_START -->
-*6 skills &nbsp;·&nbsp; inventory last updated: **October 25, 2026 at 13:53 UTC***
+*7 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:22 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -76,4 +76,5 @@ Conversion target for the Glee-fully custom GPT catalog (~42 GPTs from the `Glee
 | [okhp3-glee-fully-gpt-builder](okhp3-glee-fully-gpt-builder/SKILL.md) | >- | 1.0.0 |
 | [okhp3-glee-fully-gpt-readiness](okhp3-glee-fully-gpt-readiness/SKILL.md) | >- | 1.0.0 |
 | [okhp3-glee-fully-wwgd-review](okhp3-glee-fully-wwgd-review/SKILL.md) | Run a WWGD (What Would Glee Do, Say, Think, Feel) reception check on a draft email, post, article... | 0.1.0 |
+| [propertytax-find-records-texas](propertytax-find-records-texas/SKILL.md) | Guide a Texas homeowner to find and read the official county and state records behind a property ... | 0.1.0 |
 <!-- FAMILY_INVENTORY_END -->
