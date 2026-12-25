@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25 LinkedIn scheduled-queue readback
+
+- `okhp3-linkedin-publish-ops` 1.2.1 adds two observed behaviors. The scheduled
+  list shows only an audience icon, and Modify schedule on a group post can
+  reopen with the last-used group selected, so the target group is now logged
+  at scheduling time and reset before a schedule change is saved. Opening Edit
+  post and then discarding leaves a scheduled post unchanged, which makes it a
+  safe way to read queued text.
+
 ## 2026-12-24 Machine-wide sweep for the repository janitor
 
 - `okhp3-repository-janitor` 0.3.0 adds `repo_sweep.py`, which finds clones,
