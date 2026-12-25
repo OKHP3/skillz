@@ -55,16 +55,18 @@ local copy alone.
 
 Report in the response, not a file: purpose and reason, what it does, context
 and lifecycle stage, architecture snapshot, and a verdict of **CLEAR** or
-**AMBIGUOUS**. For AMBIGUOUS, name what is missing or contradictory.
+**NEEDS INPUT**. For NEEDS INPUT, name what is missing or contradictory and ask
+the question that would resolve it.
 
 ## 3. Audit the docs
 
 Judge AGENTS.md and CLAUDE.md separately:
 
 - **Missing**
-- **Weak:** boilerplate, stale, under about 15 substantive lines, no
-  build/test/run commands, no directory map, or contradicted by the code. A
-  short CLAUDE.md pointer is not weak for being short.
+- **Weak:** boilerplate, stale, or contradicted by the code. AGENTS.md is also
+  weak when it is under about 15 substantive lines or has no build/test/run
+  commands or directory map. A short CLAUDE.md whose @AGENTS.md line imports it
+  is solid. One that only mentions AGENTS.md is weak.
 - **Solid:** say so and leave it alone.
 
 ## 4. Dependency and CI check
@@ -92,7 +94,8 @@ not a patch.
 - Anything the repository alone cannot answer, marked `TBD`.
 - If the user keeps an audit tracker, one row: `Repo name | Local path | Date
   run | Clarity verdict | AGENTS.md status | CLAUDE.md status | Dependency/CI
-  flags | Notes`.
+  flags | Notes`. Status values for both files: `created`, `patched`, `ok`, or
+  `missing-unaddressed`.
 
 Spot-check delegated findings before relaying them.
 
