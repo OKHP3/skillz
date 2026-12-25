@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 Mermaid skills visible to installers
+
+- Add `.claude-plugin/marketplace.json`, which declares the ten Mermaid family
+  skills. The default `npx skills add` listing showed none of them before.
+- Add an install section with one BPMN diagram to the README.
+
 ## 2026-12-25 Texas property tax records skill (seed)
 
 - Add `propertytax-find-records-texas` 0.1.0 under `glee-fully/`, with its
