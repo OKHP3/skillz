@@ -62,7 +62,7 @@ catalog:
   tailwind-merge: ^3.7.3
   tailwindcss: ^4.3.5
   tsx: ^4.23.16
-  vite: ^8.4.4
+  vite: ^8.4.5
   wouter: ^3.13.0
   zod: ^4.6.7
 
