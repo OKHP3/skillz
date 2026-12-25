@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-25 Decision memos and model answer comparison
+
+- Add `record-author-decision` 0.1.0 to `universal/`: a decision memo with one
+  recommendation, or a record of a decision already made, in any host.
+- Add `localai-compare-answers` 0.1.0 to `universal/`: score model answers to
+  the same prompt and pick a model for that task type.
+- Both come from the unpublished September Open WebUI family, rewritten without
+  that host's tool names. Structural validation only. The six development cases
+  have not been run.
+- Inventory: 424 distribution skills in 23 active families.
+
 ## 2026-12-25 Mermaid skills visible to installers
 
 - Add `.claude-plugin/marketplace.json`, which declares the ten Mermaid family
