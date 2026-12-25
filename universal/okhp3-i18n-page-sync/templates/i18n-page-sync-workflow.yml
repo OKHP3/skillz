@@ -46,7 +46,7 @@ jobs:
         run: |
           echo "One or more in-scope pages are missing a translation or have"
           echo "drifted from a changed English source. For each flagged"
-          echo "route, run the named okhp3-translation-en-us-<pair> skill to"
+          echo "route, run the named locale-translate-<target> skill to"
           echo "produce or update the draft, then confirm it with:"
           echo "  python3 .agents/skills/okhp3-i18n-page-sync/scripts/i18n-page-sync.py --mode adopt --routes \"<route>\""
           exit 1

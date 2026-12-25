@@ -2,8 +2,8 @@
 family: language-mediation
 display_name: Language Mediation
 skill_count: 5
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-10-25T13:53:09Z
+generated_by: okhp3-skill-cataloger v1.7.1
+generated_at: 2026-12-25T07:21:57Z
 ---
 
 # language-mediation
@@ -34,7 +34,7 @@ link both stages and preserve the source and intermediate artifact hashes.
 
 ## Package boundaries
 
-- Exact-pair packages use `okhp3-translation-<source-locale>-<target-locale>`.
+- Exact-pair packages use `locale-translate-<target-locale>`. The source is always `en-US`.
 - Register packages name the source domain and plain-language target locale.
 - No package supports hidden reverse translation, generic copyediting, or
   automatic publication.
@@ -44,12 +44,12 @@ link both stages and preserve the source and intermediate artifact hashes.
 An exact pair may also be a same-language regional adaptation, such as US to
 British English. It keeps the same source, dictionary, protected-token, and
 review gates, and changes only the spelling, vocabulary, and locale conventions
-that differ. `okhp3-translation-en-us-en-uk` is the example: its folder says
-`en-uk`, while its machine locale tag is `en-GB`.
+that differ. `locale-translate-en-gb` is the example: its folder
+and its machine locale tag both use `en-GB`.
 
 ## Current decision
 
-`okhp3-translation-en-us-fr-fr` is the first family package. It accepts only
+`locale-translate-fr-fr` is the first family package. It accepts only
 plainspoken `en-US` and produces `fr-FR`. The former generic
 `okhp3-webpage-localization` package is intentionally not retained: a
 multi-target webpage router would weaken exact-pair dictionaries, controlled
@@ -85,13 +85,13 @@ authority, technical meaning, or uncertainty.
 ## Skills (5)
 
 <!-- FAMILY_INVENTORY_START -->
-*5 skills &nbsp;·&nbsp; inventory last updated: **October 25, 2026 at 13:53 UTC***
+*5 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:21 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
-| [okhp3-translation-en-us-de-de](okhp3-translation-en-us-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.0 |
-| [okhp3-translation-en-us-en-uk](okhp3-translation-en-us-en-uk/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.0 |
-| [okhp3-translation-en-us-es-es](okhp3-translation-en-us-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.0 |
-| [okhp3-translation-en-us-es-mx](okhp3-translation-en-us-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.0 |
-| [okhp3-translation-en-us-fr-fr](okhp3-translation-en-us-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.1 |
+| [locale-translate-de-de](locale-translate-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.1 |
+| [locale-translate-en-gb](locale-translate-en-gb/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.1 |
+| [locale-translate-es-es](locale-translate-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.1 |
+| [locale-translate-es-mx](locale-translate-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.1 |
+| [locale-translate-fr-fr](locale-translate-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.2 |
 <!-- FAMILY_INVENTORY_END -->

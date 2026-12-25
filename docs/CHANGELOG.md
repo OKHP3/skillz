@@ -1,13 +1,33 @@
 # Changelog
 
-## 2026-12-25 LinkedIn scheduled-queue readback
+## 2026-12-25 Texas property tax records skill (seed)
 
-- `okhp3-linkedin-publish-ops` 1.2.1 adds two observed behaviors. The scheduled
-  list shows only an audience icon, and Modify schedule on a group post can
-  reopen with the last-used group selected, so the target group is now logged
-  at scheduling time and reset before a schedule change is saved. Opening Edit
-  post and then discarding leaves a scheduled post unchanged, which makes it a
-  safe way to read queued text.
+- Add `propertytax-find-records-texas` 0.1.0 under `glee-fully/`, with its
+  research notes from `glee-fully/organized-life/`. It sends a Texas homeowner
+  to the official county and state records and stops at a checklist. A fuller
+  skill follows later. No evaluation has been run.
+
+## 2026-12-25 Non-skill folders staged for deletion
+
+- Move seven folders without a `SKILL.md` out of the skill families into
+  `docs/pending-deletion/`, keeping their paths. Nothing is deleted. The README
+  there says what to check first.
+
+## 2026-12-25 Skillz Forge landing page address
+
+- Name `overkillhill.com/skillz-forge/` as the public landing page in
+  `AGENTS.md`, `docs/PUBLIC_SURFACES.md` and `docs/PUBLISHING.md`.
+
+## 2026-12-25 Pilot rename of the language-mediation family
+
+- Rename the five translation skills under `docs/naming-standard.md`:
+  `okhp3-translation-en-us-<pair>` becomes `locale-translate-<target>`. The
+  British English skill now ends in `en-gb`, its real locale tag.
+- Keep each old name in `metadata.legacy-names` and add one-hop redirects to
+  `docs/skill-migrations.json`. Installed copies keep their old names until
+  they are reinstalled.
+- `okhp3-i18n-page-sync` and `okhp3-i18n-page-release` now point to the new
+  names. Dated records keep the names they were written with.
 
 ## 2026-12-25 Shared library access for local agents
 
@@ -24,6 +44,15 @@
 - The security scan reports PE3 and RA1. Both match safety rules in the text:
   never read the .env file, and keep approval on for skill edits.
 - Inventory: 420 distribution skills in 23 active families.
+
+## 2026-12-25 LinkedIn scheduled-queue readback
+
+- `okhp3-linkedin-publish-ops` 1.2.1 adds two observed behaviors. The scheduled
+  list shows only an audience icon, and Modify schedule on a group post can
+  reopen with the last-used group selected, so the target group is now logged
+  at scheduling time and reset before a schedule change is saved. Opening Edit
+  post and then discarding leaves a scheduled post unchanged, which makes it a
+  safe way to read queued text.
 
 ## 2026-12-24 Machine-wide sweep for the repository janitor
 
@@ -447,6 +476,7 @@
   Equilibrium Review. Live host benchmarking and a protected holdout remain open.
 - Refresh the distribution inventory to 341 skills across 22 active families.
 
+
 ## 2026-11-09: follow-up and activity reconciliation
 
 - Add `okhp3-activity-reconciliation` 0.1.0 to Knowledge Operations for
@@ -869,6 +899,7 @@ This project's release history follows Keep a Changelog conventions.
   [v2 evidence and handoff](repo-settings-v2/README.md). Hosted execution and
   unseen-holdout performance remain unverified; no workflow is activated by routing.
 
+
 ### Added
 
 - Added `universal/okhp3-repo-settings` 0.1.0 as a local candidate companion to
@@ -1209,13 +1240,16 @@ See `universe-map-validation-2026-09-06.md` for actual checks and limitations.
 Version 0.1.1 enforces LF within the package so Git checkout preserves exact
 core-file equality across the canonical and three installed copies.
 
+
 ### Universe map 0.1.2 regression fixes
 
 Canonicalize origin-only homepage URLs and reject output directories anywhere inside the skill package. All 13 regression tests pass, including duplicate homepage detection and nested package output rejection in write/check modes. All 12 core files synchronized to the three site repositories.
 
+
 ### Universe map 0.1.3 overlay normalization
 
 Normalize homepage URLs consistently across index, overlay keys, page parents, and concept parents. Reject duplicate canonical overlay keys and foreign-origin references. All 15 regression tests pass, including uppercase HTTPS origins and default-port normalization. Canonical origins are applied consistently to indexes and overlays; whitespace remains explicitly rejected. Site copies synchronize after review.
+
 
 ### Universe map 0.1.4 loose-end review
 

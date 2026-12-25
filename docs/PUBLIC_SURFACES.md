@@ -7,7 +7,7 @@ This document captures the public information architecture for `OKHP3/skillz`: w
 Create one canonical public landing page for `skillz` under OverKill Hill, then add lightweight contextual touchpoints on Glee-fully and AskJamie.
 
 ```text
-overkillhill.com/projects/skillz/
+overkillhill.com/skillz-forge/
 ```
 
 Contextual touchpoints:
@@ -23,7 +23,7 @@ The GitHub repository remains the installable source of truth. Notion remains th
 
 | Surface | Role | Depth | Primary CTA |
 |---|---|---:|---|
-| OverKill Hill `/projects/skillz/` | Canonical public landing page | High | View repo, browse skill families, install/use |
+| OverKill Hill `/skillz-forge/` | Canonical public landing page | High | View repo, browse skill families, install/use |
 | GitHub `OKHP3/skillz` | Source of truth and installable artifact | Highest | Clone, inspect, contribute, install |
 | Notion `skillz` page | Strategy, decision log, roadmap | Highest but operational | Planning and long-form context |
 | Glee-fully Toolbox | Consumer-friendly mention of future Glee skills | Low to medium | Learn about OKHP3 `skillz` |
@@ -36,7 +36,7 @@ The GitHub repository remains the installable source of truth. Notion remains th
 The correct canonical home is:
 
 ```text
-overkillhill.com/projects/skillz/
+overkillhill.com/skillz-forge/
 ```
 
 OverKill Hill is the forge, project hub, and protocol surface. `skillz` belongs there because Agent Skills are reusable delegation contracts, not end-user tool pages.
@@ -128,7 +128,7 @@ Suggested copy:
 CTA:
 
 ```text
-Learn about OKHP3 skillz → overkillhill.com/projects/skillz/
+Learn about OKHP3 skillz → overkillhill.com/skillz-forge/
 ```
 
 ## AskJamie Lens System touchpoint
@@ -146,7 +146,7 @@ Suggested copy:
 CTA:
 
 ```text
-See the OKHP3 skillz project → overkillhill.com/projects/skillz/
+See the OKHP3 skillz project → overkillhill.com/skillz-forge/
 ```
 
 ## Operating rule

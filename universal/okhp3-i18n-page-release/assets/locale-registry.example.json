@@ -15,13 +15,13 @@
       "root": "fr",
       "direction": "ltr",
       "label": "Français",
-      "translation_skill": "okhp3-translation-en-us-fr-fr"
+      "translation_skill": "locale-translate-fr-fr"
     },
     "de-DE": {
       "root": "de",
       "direction": "ltr",
       "label": "Deutsch",
-      "translation_skill": "okhp3-translation-en-us-de-de"
+      "translation_skill": "locale-translate-de-de"
     }
   },
   "routes": [
