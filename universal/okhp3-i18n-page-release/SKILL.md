@@ -13,7 +13,7 @@ compatibility: >
   language-detection adapter is optional and must be available locally.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.1.0"
+  version: "1.1.1"
   category: universal
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -42,7 +42,7 @@ SEO and rendered-content evidence.
 ## Required inputs
 
 - one reviewed or explicitly draft-marked output from the matching
-  `okhp3-translation-<source>-<target>` skill;
+  `locale-translate-<target>` skill;
 - an owner-approved locale registry based on
   `assets/locale-registry.example.json`;
 - the static HTML files named in that registry; and

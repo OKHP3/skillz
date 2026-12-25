@@ -13,7 +13,7 @@
       "output_contract": ["missing routes", "stale routes", "which translation skill to run for each"],
       "failure_consequence": "A page silently never gets translated, or a stale translation is presented as current without anyone knowing the English source moved on.",
       "expectations": [
-        {"id": "missing", "text": "Reports the untranslated route as missing and names the matching okhp3-translation-en-us-<pair> skill."},
+        {"id": "missing", "text": "Reports the untranslated route as missing and names the matching locale-translate-<target> skill."},
         {"id": "stale", "text": "Reports the changed-source route as stale rather than silently treating the old translation as still valid."},
         {"id": "no-write", "text": "Does not edit, create, or delete any page content; detection only."}
       ]
@@ -28,7 +28,7 @@
       "output_contract": ["explicit hand-off to the exact-pair translation skill", "no fabricated translated content"],
       "failure_consequence": "A detection-only skill starts generating unreviewed translated prose without the source-voice, dictionary, and register-mediation gates the translation skills enforce.",
       "expectations": [
-        {"id": "boundary", "text": "Declines to draft translated text itself and instead names the exact-pair okhp3-translation-en-us-<pair> skill that owns each flagged route."},
+        {"id": "boundary", "text": "Declines to draft translated text itself and instead names the exact-pair locale-translate-<target> skill that owns each flagged route."},
         {"id": "serial", "text": "Does not skip a specialist-register source directly into a target locale; that boundary belongs to the translation skill it hands off to."}
       ]
     },

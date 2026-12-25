@@ -23,7 +23,7 @@ def config(root: Path, in_scope=None):
         "search_index": "assets/data/search-index.json",
         "state_file": "i18n/sync-state.json",
         "target_locales": {
-            "fr": {"locale": "fr-FR", "root": "fr", "skill": "okhp3-translation-en-us-fr-fr"},
+            "fr": {"locale": "fr-FR", "root": "fr", "skill": "locale-translate-fr-fr"},
         },
     }
     if in_scope is not None:

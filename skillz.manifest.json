@@ -334,11 +334,11 @@
     {
       "name": "language-mediation",
       "skills": [
-        "okhp3-translation-en-us-de-de",
-        "okhp3-translation-en-us-en-uk",
-        "okhp3-translation-en-us-es-es",
-        "okhp3-translation-en-us-es-mx",
-        "okhp3-translation-en-us-fr-fr"
+        "locale-translate-de-de",
+        "locale-translate-en-gb",
+        "locale-translate-es-es",
+        "locale-translate-es-mx",
+        "locale-translate-fr-fr"
       ]
     },
     {

@@ -445,11 +445,11 @@ source locale to target locale. Do not collapse or parallelize the two stages.
 
 | Skill | Trigger |
 |---|---|
-| `okhp3-translation-en-us-de-de` | Translate an owned plainspoken `en-US` text artifact to `de-DE`. Load only after any specialist source has a completed plain-en-US mediation record. It does not perform medical, legal, engineering, or other register simplification, and it does not cover `de-AT` or `de-CH`. |
-| `okhp3-translation-en-us-en-uk` | Adapt an owned plainspoken `en-US` text artifact to British English (`en-GB`) spelling, vocabulary, and locale conventions. A same-language regional adaptation, not a bilingual translation. Does not cover `en-AU`, `en-CA`, or `en-IE`. |
-| `okhp3-translation-en-us-es-es` | Translate an owned plainspoken `en-US` text artifact to `es-ES`. Load only after any specialist source has a completed plain-en-US mediation record. It does not perform medical, legal, engineering, or other register simplification, and it does not cover `es-419`, `es-MX`, or `es-US`. |
-| `okhp3-translation-en-us-es-mx` | Translate an owned plainspoken `en-US` text artifact to Mexican Spanish (`es-MX`). Load only after any specialist source has a completed plain-en-US mediation record. Does not cover `es-ES` or `es-419`. |
-| `okhp3-translation-en-us-fr-fr` | Translate an owned plainspoken `en-US` text artifact to `fr-FR`. Load only after any specialist source has a completed plain-en-US mediation record. It does not perform medical, legal, engineering, or other register simplification. |
+| `locale-translate-de-de` | Translate an owned plainspoken `en-US` text artifact to `de-DE`. Load only after any specialist source has a completed plain-en-US mediation record. It does not perform medical, legal, engineering, or other register simplification, and it does not cover `de-AT` or `de-CH`. |
+| `locale-translate-en-gb` | Adapt an owned plainspoken `en-US` text artifact to British English (`en-GB`) spelling, vocabulary, and locale conventions. A same-language regional adaptation, not a bilingual translation. Does not cover `en-AU`, `en-CA`, or `en-IE`. |
+| `locale-translate-es-es` | Translate an owned plainspoken `en-US` text artifact to `es-ES`. Load only after any specialist source has a completed plain-en-US mediation record. It does not perform medical, legal, engineering, or other register simplification, and it does not cover `es-419`, `es-MX`, or `es-US`. |
+| `locale-translate-es-mx` | Translate an owned plainspoken `en-US` text artifact to Mexican Spanish (`es-MX`). Load only after any specialist source has a completed plain-en-US mediation record. Does not cover `es-ES` or `es-419`. |
+| `locale-translate-fr-fr` | Translate an owned plainspoken `en-US` text artifact to `fr-FR`. Load only after any specialist source has a completed plain-en-US mediation record. It does not perform medical, legal, engineering, or other register simplification. |
 
 ### Project-local support skills
 
@@ -502,7 +502,7 @@ For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.ag
 
 - Preserve existing user changes and use minimal diffs.
 - A skill has one owner. When you change a package that also exists in `.agents/skills/` or `skills/`, update the copy in the same change or the surface check fails. Never add a baseline entry to hide new drift; see `docs/SKILL-SURFACES.md`.
-- Keep `SKILL.md` and `README.md` uppercase. Skill names use lowercase kebab case and normally match their directory name, including the `okhp3-` prefix for OKHP3 skills.
+- Keep `SKILL.md` and `README.md` uppercase. Skill names use lowercase kebab case and normally match their directory name. OKHP3 skills keep the `okhp3-` prefix until their family is renamed under `docs/naming-standard.md`.
 - New and renamed distribution skills follow `docs/naming-standard.md`: `noun-verb[-qualifier][-variant]`, from the lists in `docs/naming-vocabulary.json`, with the `okhp3-` prefix kept in `metadata.publisher` instead of the name. Existing `okhp3-` names migrate family by family; `scripts/lint_skill_names.py` reports them as warnings until the migration finishes.
 - Keep every skill package directory at 36 characters or fewer, except direct `copilot/<package>/` host-skill packages, which may use up to 50 characters for the `okhp3-[host]-[object]-[action]` grammar. The portable Agent Skills name maximum is 64. Keep each path element at 64 characters or fewer and each repository-relative skill path at 180 or fewer.
 - Keep domain skills composable. Mermaid domain skills defer audience, naming, registry, and validation to `okhp3-mermaid-core`.

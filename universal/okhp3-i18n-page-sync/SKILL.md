@@ -4,7 +4,7 @@ description: >
   Detect which pages on a static site are missing a translation, or have a
   translation that has fallen behind a changed English source, by reusing
   the site's own generated search index as the page inventory. Reports drift
-  and names the exact-pair okhp3-translation-en-us-<pair> skill that owns
+  and names the exact-pair locale-translate-<target> skill that owns
   each flagged route. Never drafts, edits, or publishes a translated page
   itself, and never fails a build over a page the site has not declared in
   scope for translation.
@@ -16,7 +16,7 @@ compatibility: >
   index and compares file hashes.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.2.0"
+  version: "1.2.1"
   category: universal
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -52,13 +52,13 @@ never one compounded skill.
 | Reading a site's generated search index as the English page inventory | Crawling the filesystem or a live site to discover pages itself |
 | Comparing each in-scope page's source hash against a persisted ledger, per configured target locale | Deciding what "in scope" means; that is an explicit, owner-set config field |
 | A read-only `--report`/`--check` mode safe for CI, and an explicit `--adopt` mode that only ever records a baseline | Drafting, editing, or publishing any translated page content |
-| Naming the exact-pair `okhp3-translation-en-us-<pair>` skill responsible for each flagged route | Performing that translation itself, or any specialist-register simplification |
+| Naming the exact-pair `locale-translate-<target>` skill responsible for each flagged route | Performing that translation itself, or any specialist-register simplification |
 
 ## Required inputs
 
 - The site's own generated search index (a JSON file the consuming site already builds, commonly a search-index.json file in the site's assets/data folder; the exact path is set by that site's own `search_index` config field, not fixed by this package), already current. This skill does not build or refresh it.
 - sync.config.json under `i18n/` in the consuming repository (see `references/config-schema.md`). Its absence is a valid, expected state for a site that has not started translating yet: every mode exits 0 and says so.
-- One `okhp3-translation-en-us-<pair>` skill per configured target locale, available to whoever acts on the drift report.
+- One `locale-translate-<target>` skill per configured target locale, available to whoever acts on the drift report.
 
 ## Procedure
 
@@ -68,7 +68,7 @@ never one compounded skill.
 4. For each in-scope English page and each configured target locale, compare the target file's presence and the ledger's recorded `synced_source_sha256` against the current source-page bytes to classify it `missing`, `stale`, `needs_baseline` (a translation exists but was never confirmed in the ledger), or `in_sync`.
 5. Also report `orphan`: a ledger entry whose English source page no longer appears in the search index at all. This is a warning, not build-breaking drift; a page can be legitimately retired.
 6. In `--check` mode (the one wired into CI), exit 1 only when `missing` or `stale` routes exist. `needs_baseline` and `orphan` are surfaced but never fail the build; they need a one-time `--adopt` or a human decision, not an emergency.
-7. Never translate. For every `missing` or `stale` route, name the exact `okhp3-translation-en-us-<pair>` skill from the config and stop. Handing that route to the named translation skill is a separate step. A first baseline uses `--adopt`; replacing a stale baseline requires the deliberate `--adopt --refresh-stale --routes "<route>"` acknowledgement after review-confirmed content lands.
+7. Never translate. For every `missing` or `stale` route, name the exact `locale-translate-<target>` skill from the config and stop. Handing that route to the named translation skill is a separate step. A first baseline uses `--adopt`; replacing a stale baseline requires the deliberate `--adopt --refresh-stale --routes "<route>"` acknowledgement after review-confirmed content lands.
 
 ## Format-adapter boundary
 
