@@ -1,9 +1,9 @@
 ---
 family: universal
 display_name: Universal
-skill_count: 25
+skill_count: 26
 generated_by: okhp3-skill-cataloger v1.7.1
-generated_at: 2026-12-25T06:06:26Z
+generated_at: 2026-12-25T07:10:43Z
 ---
 
 # universal
@@ -12,10 +12,10 @@ generated_at: 2026-12-25T06:06:26Z
 Cross-project skills for repository maintenance, evidence-led review, integrations, and reusable agent workflows.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (25)
+## Skills (26)
 
 <!-- FAMILY_INVENTORY_START -->
-*25 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 06:06 UTC***
+*26 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:10 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -33,6 +33,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-local-ai-stack-upgrade](okhp3-local-ai-stack-upgrade/SKILL.md) | Check, upgrade, verify and document a self-hosted local AI stack on one macOS host: Open WebUI an... | 0.1.1 |
 | [okhp3-overkill-hill-brand](okhp3-overkill-hill-brand/SKILL.md) | OverKill Hill P³ OverKill Hill SPA styling. Use when a user wants an OverKill Hill application, d... | 1.1.0 |
 | [okhp3-project-compass](okhp3-project-compass/SKILL.md) | Discover what a project folder is for, set up its charter and backlog, or reassess progress again... | 1.3.0 |
+| [okhp3-project-doc-audit](okhp3-project-doc-audit/SKILL.md) | Audit a code repository for a clear stated purpose, then seed or patch root AGENTS.md and CLAUDE.... | 0.1.0 |
 | [okhp3-repository-creator](okhp3-repository-creator/SKILL.md) | Create governed FoundRy child repositories from Custom GPTs, Gemini Gems, Copilot agents, prompt ... | 1.2.0 |
 | [okhp3-repository-janitor](okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.3.0 |
 | [okhp3-repository-organizer](okhp3-repository-organizer/SKILL.md) | OverKill Hill P³ repository organizer for content-first Git repositories. Use when a local Git re... | 1.2.1 |
