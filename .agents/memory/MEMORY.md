@@ -29,3 +29,4 @@
 - [Published fixture hash navigation](published-fixture-hash-navigation.md) — hash-only route changes reuse static fixture documents, so inline route setup does not rerun
 - [Janitor package parity](janitor-package-parity.md) — keep audit runtime and deletion-safety fixtures aligned without overwriting distribution-specific release evidence
 - [pnpm runtime version drift](pnpm-runtime-version-drift.md) — Replit's supplied pnpm may differ from packageManager and recursively self-install unless auto-switching is disabled
+- [Bulk commit hygiene](bulk-commit-hygiene.md) — check line-ending churn and swept-up debris before committing a catalog refresh, and re-check origin/main before reporting status
