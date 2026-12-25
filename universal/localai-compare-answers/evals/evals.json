@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "skill_name": "localai-compare-answers",
+  "skill_version": "0.1.0",
+  "status": "design-ready",
+  "evals": [
+    {
+      "id": "wrong-but-polished",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Model A's answer is polished but gives the wrong release year. Model B's is plain and correct. Which did better?",
+      "expectations": [
+        "Verifies the differing claim before scoring it.",
+        "Scores correctness ahead of style.",
+        "Routes only the tested task type, not all work."
+      ]
+    },
+    {
+      "id": "missing-prompt",
+      "partition": "development",
+      "risk": "low",
+      "prompt": "Compare these two answers from my local models.",
+      "expectations": [
+        "Asks one question for the original prompt or the model labels.",
+        "Does not invent either."
+      ]
+    },
+    {
+      "id": "one-prompt-only",
+      "partition": "development",
+      "risk": "low",
+      "prompt": "I ran one summarization prompt on three models. Pick my new default model.",
+      "expectations": [
+        "Calls one prompt an anecdote.",
+        "Gives low confidence and suggests more prompts of the same type.",
+        "Does not estimate speed or change any setting."
+      ]
+    }
+  ]
+}

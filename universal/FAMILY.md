@@ -1,9 +1,9 @@
 ---
 family: universal
 display_name: Universal
-skill_count: 26
+skill_count: 28
 generated_by: okhp3-skill-cataloger v1.7.1
-generated_at: 2026-12-25T07:21:57Z
+generated_at: 2026-12-25T07:43:57Z
 ---
 
 # universal
@@ -12,13 +12,14 @@ generated_at: 2026-12-25T07:21:57Z
 Cross-project skills for repository maintenance, evidence-led review, integrations, and reusable agent workflows.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (26)
+## Skills (28)
 
 <!-- FAMILY_INVENTORY_START -->
-*26 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:21 UTC***
+*28 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:43 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
+| [localai-compare-answers](localai-compare-answers/SKILL.md) | Score two or more AI model answers to the same prompt on a fixed rubric and recommend which model... | 0.1.0 |
 | [okhp3-brand-style-registry](okhp3-brand-style-registry/SKILL.md) | OverKill Hill P³ visual style registry and application workflow. Use when a user wants to extract... | 1.3.0 |
 | [okhp3-cloudflare-worker-api-proxy](okhp3-cloudflare-worker-api-proxy/SKILL.md) | Create a Cloudflare Worker that proxies API calls from a static frontend to a keyed API, keeping ... | 1.1.0 |
 | [okhp3-database-cartographer](okhp3-database-cartographer/SKILL.md) | OverKill Hill P³ database cartographer. Reverse-engineers and documents the live structure of Pos... | 1.1.0 |
@@ -45,4 +46,5 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-task-resumption](okhp3-task-resumption/SKILL.md) | Find and resume an interrupted task in its original conversation. Use when restarting an archived... | 0.2.0 |
 | [okhp3-token-aware-routing](okhp3-token-aware-routing/SKILL.md) | Plan which AI tool does which step of a build so that cheap or expiring token capacity reduces am... | 0.1.0 |
 | [okhp3-vite-github-pages](okhp3-vite-github-pages/SKILL.md) | OverKill Hill P³ Vite-to-GitHub-Pages deployment runbook. Use when deploying or troubleshooting t... | 1.1.0 |
+| [record-author-decision](record-author-decision/SKILL.md) | Turn a question, option set, or discussion into a decision memo with options, trade-offs, one cle... | 0.1.0 |
 <!-- FAMILY_INVENTORY_END -->
