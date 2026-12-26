@@ -4,12 +4,13 @@
   "canonical_repository": "OKHP3/askjamie-foundry",
   "canonical_branch": "codex/linkedin-search-feedback",
   "canonical_commit": "31b8fc0be9550b8ac0766a3d8eb90fc8a07ffb14",
+  "canonical_pull_request": "https://github.com/OKHP3/askjamie-foundry/pull/276",
   "canonical_base": "b718855439745cfc52a716b8b0c1af47333904c4",
   "mirror_repository": "OKHP3/skillz",
   "mirror_base": "e0c3c5ab9672d0fbcc86cc43a5ed0afca21b396e",
   "scope": "LinkedIn Job Search 0.2.0 adds supervised discovery, Premium evidence, save verification and private search feedback.",
   "verification": "SHA-256 covers the committed package bytes. Compare the Git trees to check paths and modes as well.",
-  "evidence_limit": "The source reference identifies the local task branch at synchronization time. Synthetic tests exercise the counter. No live search performance or release is asserted.",
+  "evidence_limit": "The source reference identifies the reviewed PR revision at synchronization time. Synthetic tests exercise the counter. No live search performance or release is asserted.",
   "packages": {
     "okhp3-linkedin-job-search": {
       "kind": "exact-mirror",
