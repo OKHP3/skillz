@@ -25,7 +25,8 @@ re-mirrors have their own records, most recently
 [the capacity and evidence sync](../docs/career-canon-capacity-sync-2026-12-18.json),
 [the preparation filing sync](../docs/career-canon-prep-sync-2026-12-18.json),
 [the truth and pairing sync](../docs/career-canon-truth-sync-2026-12-18.json),
-and [the small-count sync](../docs/career-canon-count-boundaries-sync-2026-12-19.json)).
+[the small-count sync](../docs/career-canon-count-boundaries-sync-2026-12-19.json),
+and [the search feedback sync](../docs/career-canon-search-feedback-sync-2026-12-25.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
@@ -143,7 +144,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-lifetime-career-reference](okhp3-lifetime-career-reference/SKILL.md) | Compile a private lifetime career reference or super master from an existing career claim ledger.... | 0.2.0 |
 | [okhp3-linkedin-application-route](okhp3-linkedin-application-route/SKILL.md) | Classify a LinkedIn job's apply route and run the LinkedIn-specific part of an approved applicati... | 0.1.1 |
 | [okhp3-linkedin-candidate-profile](okhp3-linkedin-candidate-profile/SKILL.md) | Line up a job seeker's LinkedIn profile, master résumés and search criteria so that the titles re... | 0.1.0 |
-| [okhp3-linkedin-job-search](okhp3-linkedin-job-search/SKILL.md) | Turn a candidate's target criteria into LinkedIn job searches and alert specs, then turn alert em... | 0.1.1 |
+| [okhp3-linkedin-job-search](okhp3-linkedin-job-search/SKILL.md) | Search LinkedIn for new jobs, check Premium match details and screen openings for a candidate's r... | 0.2.0 |
 | [okhp3-monster-job-board](okhp3-monster-job-board/SKILL.md) | Run a candidate's job search on Monster (monster.com) with the platform's own rules in view: prof... | 0.1.1 |
 | [okhp3-network-referral-tracker](okhp3-network-referral-tracker/SKILL.md) | Track people who offered a referral, reference, introduction, comment, or call during a job searc... | 1.0.1 |
 | [okhp3-offer-decision](okhp3-offer-decision/SKILL.md) | Compare job offers and prepare negotiation priorities using salary, benefits, flexibility, role f... | 1.0.1 |

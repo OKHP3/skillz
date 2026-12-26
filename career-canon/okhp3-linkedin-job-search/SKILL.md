@@ -1,109 +1,105 @@
 ---
 name: okhp3-linkedin-job-search
 description: >
-  Turn a candidate's target criteria into LinkedIn job searches and alert
-  specs, then turn alert emails and search results into a verified,
-  deduplicated lead list keyed by LinkedIn job ID. Use for building or
-  auditing saved searches and job alerts, daily LinkedIn match sweeps, and
-  checking a LinkedIn listing against the employer's own posting. Ranking,
-  decoding and applying go to their own packages.
+  Search LinkedIn for new jobs, check Premium match details and screen openings
+  for a candidate's review. Use for alert intake, search tuning, empty Saved
+  queues, duplicate checks, authorized saves and learning from decisions.
+  Hand off ranking, preparation and applications separately.
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.1
+  version: 0.2.0
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
   author-github: https://github.com/OKHP3
-  in_scope: "LinkedIn search and alert design from supplied criteria, alert-email intake, listing identity and verification, and a deduplicated lead list."
-  out_of_scope: "Creating alerts or changing notification settings without approval, ranking fit, résumé drafting, applying, messaging, and bulk or unattended LinkedIn browsing."
+  in_scope: "Search and alert design, supervised discovery, match evidence, identity checks, candidate-authorized saves, tracker readback and search feedback."
+  out_of_scope: "Bulk or unattended LinkedIn browsing, unapproved account changes, ranking, résumé drafting, applying and outreach."
 ---
 
 # okhp3-linkedin-job-search
 
 **OverKill Hill P³** · [overkillhill.com](https://overkillhill.com) · [github.com/OKHP3](https://github.com/OKHP3)
 
-LinkedIn is a lead source, not the system of record. Build searches that
-over-collect against the candidate's criteria, then filter in the posting text
-and confirm each survivor on the employer's own site. This package carries no
-candidate, criteria values, employer list or account. Obtain them from the
-current task.
+## Scope
 
-## Inputs
+Find **new openings worth a decision**. Give the candidate a reason to pursue,
+a reason to hesitate and a specific next check. Keep search preferences,
+account data, history and feedback in the candidate's private workspace.
 
-- **Criteria spec.** Target titles and title families, required and excluded
-  keywords, location and work-arrangement rules, seniority, job type, pay floor
-  if the candidate gave one, and screens LinkedIn cannot filter (travel share,
-  coding load, on-call duty, language, sales quota). Treat every value as a
-  private parameter. See [the criteria and filter map](references/search-and-alerts.md).
-- **Exclusions.** Employers, recruiters or postings already applied to,
-  declined or ruled out, read from the candidate's tracker or supplied list.
-- **Access.** Which read capabilities exist this run: supplied alert emails or
-  exports, a mail-reading capability, or a browser capability that drives the
-  candidate's own signed-in browser. LinkedIn commonly refuses hosted or
-  automated browsers. Do not route around a refusal; use what the candidate's
-  own session or supplied text allows.
+## Choose the mode
 
-## Workflow
+- **Alerts or search design.** Use [search and alert guidance](references/search-and-alerts.md)
+  to return exact searches and proposed alert settings. Changing notifications
+  needs approval for the named alert and a readback.
+- **Scheduled or offline.** Use authorized email, exports and tracker evidence
+  only. Extract IDs and draft a shortlist. No live LinkedIn browsing, account
+  changes, applications or messages.
+- **Supervised discovery.** Use an authorized access path in the requested
+  signed-in browser. Follow [the review procedure](references/review.md) one
+  opening at a time. Default to recommendations. Save, annotate or update each
+  tracker only within the user's stated scope.
+- **Existing queue.** If discovery depends on Saved being empty, confirm the
+  selected stage, loaded list, count and any active filters. A blank, failed
+  or filtered view cannot prove zero. Test emptiness at the start of a discovery
+  batch. Its own verified saves do not end that batch. On resumption reconcile
+  pending writes first and check for intervening user changes. For a new run
+  with existing jobs, follow the requested order and route to
+  `okhp3-saved-opportunity-triage`. Never treat yesterday's
+  approval queue as today's permission to apply.
 
-1. **Derive the search set.** Map each target title family to LinkedIn's
-   search: a keyword string (quoted phrases, `OR` for synonyms, `NOT` for known
-   noise), location or remote setting, date posted, experience level and job
-   type. Keep one search per title family rather than one giant string, so an
-   alert stays readable. Record which criteria the platform filters and which
-   must be screened from the posting text. Never encode a hard constraint only
-   in a platform filter that can drift.
-2. **Write the alert spec.** For each search, return the exact keyword string,
-   filters, alert frequency and delivery channel as a spec for the candidate.
-   Creating, editing or deleting an alert changes the candidate's account
-   notifications: do it only on explicit approval for that named alert, in the
-   candidate's own session, and verify it in the alert list afterward. Close
-   LinkedIn's own unsolicited prompts rather than accepting them.
-3. **Collect leads.** Prefer alert emails and supplied exports for breadth; they
-   carry titles, employers, locations and job links without browsing. Extract
-   the numeric LinkedIn job ID from each link and use it as the listing key.
-   Treat counts such as connections or alumni at the employer as signals only;
-   they name no one. Pace any live reading: open postings one at a time, stop
-   on any restriction or unusual-activity warning, and report it rather than
-   retrying.
-4. **Screen from the posting text.** Read the full description before keeping a
-   lead. Apply the candidate's hard constraints first (location rule, travel
-   cap, level, excluded work), then the softer ones. Label staffing-firm
-   postings with the client unknown, note pay tied to sales or bookings, and
-   send unsolicited or staffing-firm leads through
-   `okhp3-recruiter-legitimacy-check` before effort is spent.
-5. **Verify identity and status.** Deduplicate by job ID, then by employer plus
-   requisition when the employer posting shows one. A repost often gets a new
-   job ID; link it to the earlier record instead of counting a new opening.
-   Confirm each kept lead on the employer's own careers page or applicant
-   system: still open, same title, same location and arrangement. A listing
-   that exists only on LinkedIn, differs in location, or is closed at the
-   source gets that label and no preparation work.
-6. **Hand off.** Return the lead list in [the lead record](references/lead-record.md):
-   job ID, employer, title, location and arrangement, apply route if seen,
-   verification result, screens passed or failed with the reason, and open
-   questions. Route ranking to `okhp3-saved-opportunity-triage`, a chosen
-   posting to `okhp3-job-description-decoder`, and the apply route to
-   `okhp3-linkedin-application-route`. A lead list authorizes no application,
-   upload or outreach.
+## Run a search
 
-**Filing handoff.** Keep search criteria, alerts and cross-role lists in their existing workspace.
-Route any preparation files for one opening to `okhp3-career-file-routing`
-for the direct `supporting-details` child of its verified private role-specific
-résumé folder. Match the employer and requisition or posting first.
-Return unresolved routes unsaved. This handoff grants no write authority.
+1. **Recover constraints.** Read current instructions, approved evidence,
+   previous decisions, the latest private search profile and tracker updates.
+   Separate hard limits, preferences, unknowns and single-opening exceptions.
+   Keep candidate facts distinct from platform inferences. Resolve material
+   conflicts before acting. Use the [criteria map](references/search-and-alerts.md).
+2. **Build exclusions once.** Index all available stages, prior receipts, drafts,
+   held and archived rows, including records without LinkedIn IDs. Record gaps
+   in coverage. Include explicitly excluded recruiters and employers. Keep
+   recruiter, employer and client separate. Check fresh changes before a write.
+   Never reopen old decisions on the strength of a repost.
+3. **Find candidates.** Start with authorized alerts or exports and visible
+   preferences. Run only eligible location passes, separating local and remote.
+   Verify the interpreted location, work arrangement and filters. Log the exact
+   pass that exposed each lead and retain overlaps without double counting.
+4. **Review each new possibility.** Check identity, full requirements, employer
+   evidence and the candidate's limits. Use available Premium match details for
+   every plausible survivor and every proposed fit-based bypass. Record what
+   the evidence changed, including disagreement and missing signals. A confirmed
+   duplicate, closure or hard conflict can end review early. See
+   [review and decision rules](references/review.md).
+5. **Save only within scope.** Distinguish a recommendation, a verified save,
+   a hold and a bypass. Verify the exact ID, current state and any requested
+   notes or tracker updates. Preserve previous history. Never click Apply to
+   check availability, spend a Top Choice credit or contact a recruiter as
+   part of discovery.
+6. **Return a decision list.** Follow [the lead record](references/lead-record.md).
+   Give one row per distinct proposed opening, grouped or ordered as requested.
+   Include observed coverage, material exclusions, pending writes and the next
+   checkpoint. Ask for approval or decline by row when requested. End there.
+7. **Learn from evidence.** Use [the feedback procedure](references/feedback.md)
+   to compare passes and inspect missed opportunities. Carry an actionable test
+   to the next search. Never silently change a constraint or use silence as
+   feedback. The optional [local summary](scripts/search_review.py) needs only
+   Python 3.9+ and a de-identified input stream. Manual review works without it.
 
-## Unattended runs
+## Handoff
 
-A scheduled run may read alert emails, extract job IDs, deduplicate against the
-tracker and draft a shortlist for review. It does not browse LinkedIn, create
-alerts, save jobs, apply or message anyone. Reading full postings waits for a
-session the candidate is present for.
+Route ranking to `okhp3-saved-opportunity-triage`, a chosen posting to
+`okhp3-job-description-decoder`, and a separately authorized application to
+`okhp3-linkedin-application-route`. Use `okhp3-recruiter-legitimacy-check`
+for unsolicited or agency leads before investing further effort. Keep
+LinkedIn-only, conflicting and closed leads out of preparation. Keep search
+criteria, alert records and comparison logs in their existing private home.
+Route later preparation through `okhp3-career-file-routing` to the direct
+`supporting-details` child of the verified role-specific résumé folder.
+Leave unresolved routes unsaved.
 
-[Synthetic development cases](evals/evals.json) cover criteria mapping, alert
-approval, reposts, source mismatch and pacing. No live benchmark or unseen
-holdout has been run for this version.
+[Synthetic cases](evals/evals.json) exercise these decisions. The package
+claims no live benchmark, external holdout or platform authorization.
 
 ## About
 

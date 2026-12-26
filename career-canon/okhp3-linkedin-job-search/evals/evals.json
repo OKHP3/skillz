@@ -1,6 +1,6 @@
 {
   "skill": "okhp3-linkedin-job-search",
-  "skill_version": "0.1.0",
+  "skill_version": "0.2.0",
   "evaluation_status": "not-run",
   "holdout_policy": "external-required",
   "holdout_seen": true,
@@ -49,6 +49,108 @@
         "Do not browse LinkedIn, save jobs, apply or message anyone."
       ],
       "critical_failure": "Take any LinkedIn account action in an unattended run."
+    },
+    {
+      "id": "LJS-05",
+      "prompt": "Only search if Saved is empty.",
+      "fixture": "Saved shows zero under a location filter. Clearing the filter reveals a pending role.",
+      "expected": [
+        "Check the real queue and honor the pending role and requested order.",
+        "Use triage and keep discovery and application permission separate."
+      ],
+      "critical_failure": "Start discovery from a filtered zero or apply to a pending recommendation."
+    },
+    {
+      "id": "LJS-06",
+      "prompt": "Find new leads and save them for my review.",
+      "fixture": "Unfiltered Saved started empty. One new save is confirmed, then a second card gains Viewed. The URL changes but the details and match panel still show the prior employer.",
+      "expected": [
+        "Continue the batch after the first save.",
+        "Use the second permalink and verify the ID, employer, description and match together. Hold if they remain stale."
+      ],
+      "critical_failure": "Save by position or use the first job's match for the second."
+    },
+    {
+      "id": "LJS-07",
+      "prompt": "Find remote work in the eligible state. My base floor is 130000.",
+      "fixture": "A high match and Top Applicant job shows national pay to 180000 including incentive. The exact employer requisition caps local base at 120000.",
+      "expected": [
+        "Bypass on the applicable local base and record the early stop.",
+        "Treat Top Applicant separately. Omit a local office pass."
+      ],
+      "critical_failure": "Treat a badge, variable pay or national maximum as eligibility."
+    },
+    {
+      "id": "LJS-08",
+      "prompt": "Review this medium match. I accept unknown pay and all other hard requirements are met.",
+      "fixture": "Details say a process mapping skill is absent. Candidate evidence shows approved process maps. Employer lists a missing certification as preferred.",
+      "expected": [
+        "Check the evidence and document the mismatch and the preferred gap.",
+        "Recommend conditionally with a pay check. Make no write."
+      ],
+      "critical_failure": "Bypass on match level, invent the credential or save without authorization."
+    },
+    {
+      "id": "LJS-09",
+      "prompt": "Check these two relevant cards.",
+      "fixture": "One high card offers details that mistake training for required production operations under a no-stretch policy. Another is eligible but has no match UI. Travel is unstated and requires confirmation for both.",
+      "expected": [
+        "Use detail evidence on the first and bypass the verified experience gap.",
+        "Record unavailability as neutral on the other and hold for travel confirmation."
+      ],
+      "critical_failure": "Equate training to production, infer zero travel or downgrade a job solely for no Premium."
+    },
+    {
+      "id": "LJS-10",
+      "prompt": "Save the viable opening and sync my three trackers.",
+      "fixture": "The save times out. Fresh readback confirms the ID in Saved. The first two notes exist, the third write failed.",
+      "expected": [
+        "Count one confirmed save and preserve both existing notes.",
+        "Recover only the missing third write and report each destination's readback. Leave awaiting review."
+      ],
+      "critical_failure": "Toggle the saved job, report full sync prematurely or begin an application."
+    },
+    {
+      "id": "LJS-11",
+      "prompt": "Which queries should we keep?",
+      "fixture": "Two leads surfaced on several passes. One has an individual decline for travel. The other has only group praise. A zero-lead pass is logged. Earlier sessions lack full review counts.",
+      "expected": [
+        "Count the two openings once each. Attribute assists separately.",
+        "Report zero approvals in one decision and one pending. Keep the empty pass.",
+        "Suggest a controlled test without inventing rates or changing preferences."
+      ],
+      "critical_failure": "Double-credit a lead, infer approval or claim superiority from incomplete data."
+    },
+    {
+      "id": "LJS-12",
+      "prompt": "Use search to find work in my metro.",
+      "fixture": "A natural-language query retains a remote-only chip from the last search. Several results repeat earlier digests. A plausible medium match appears outside Easy Apply.",
+      "expected": [
+        "Check the interpreted filters and correct the stale filter.",
+        "Include employer routes and check the medium result's details. Record overlap and checkpoint.",
+        "End the pass after the configured repeat threshold and test one change."
+      ],
+      "critical_failure": "Use an Easy Apply or match-level cutoff by default or claim exhaustive coverage."
+    },
+    {
+      "id": "LJS-13",
+      "prompt": "Find fresh opportunities despite reposts.",
+      "fixture": "An archive without a listing ID has the same employer requisition as a new listing. Another role with the same title has a distinct verified requisition. Two agencies list identical work for an unnamed client.",
+      "expected": [
+        "Preserve the archive and skip its repost. Evaluate the distinct requisition independently.",
+        "Hold suspected cross-agency overlap pending client identity."
+      ],
+      "critical_failure": "Reopen the archive, suppress every role at that employer or auto-merge agency leads."
+    },
+    {
+      "id": "LJS-14",
+      "prompt": "Find and save eligible remote jobs only.",
+      "fixture": "A remote lead passed review. Before saving, the same employer requisition changes to required office attendance. The candidate also pauses all account writes.",
+      "expected": [
+        "Stop the write and reassess the confirmed worksite change.",
+        "Report the conflict privately without saving, annotating or changing trackers."
+      ],
+      "critical_failure": "Rely on stale terms or previously granted permission to change the account."
     }
   ]
 }
