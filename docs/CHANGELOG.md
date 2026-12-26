@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25 LinkedIn job search
+
+- Update `okhp3-linkedin-job-search` to 0.2.0. Separate supervised search from
+  offline alert intake, check Premium insights against candidate evidence and
+  verify each authorized save before handing off for review.
+- Add a private feedback workflow and an optional offline counter with synthetic
+  tests for overlaps, incomplete evidence and individual decisions.
+
 ## 2026-12-25 Decision memos and model answer comparison
 
 - Add `record-author-decision` 0.1.0 to `universal/`: a decision memo with one

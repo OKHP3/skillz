@@ -229,7 +229,7 @@ Ko-fi, In... |
 | [okhp3-lifetime-career-reference](career-canon/okhp3-lifetime-career-reference/SKILL.md) | Compile a private lifetime career reference or super master from an existing career claim ledger.... | 0.2.0 |
 | [okhp3-linkedin-application-route](career-canon/okhp3-linkedin-application-route/SKILL.md) | Classify a LinkedIn job's apply route and run the LinkedIn-specific part of an approved applicati... | 0.1.1 |
 | [okhp3-linkedin-candidate-profile](career-canon/okhp3-linkedin-candidate-profile/SKILL.md) | Line up a job seeker's LinkedIn profile, master résumés and search criteria so that the titles re... | 0.1.0 |
-| [okhp3-linkedin-job-search](career-canon/okhp3-linkedin-job-search/SKILL.md) | Turn a candidate's target criteria into LinkedIn job searches and alert specs, then turn alert em... | 0.1.1 |
+| [okhp3-linkedin-job-search](career-canon/okhp3-linkedin-job-search/SKILL.md) | Search LinkedIn for new jobs, check Premium match details and screen openings for a candidate's r... | 0.2.0 |
 | [okhp3-monster-job-board](career-canon/okhp3-monster-job-board/SKILL.md) | Run a candidate's job search on Monster (monster.com) with the platform's own rules in view: prof... | 0.1.1 |
 | [okhp3-network-referral-tracker](career-canon/okhp3-network-referral-tracker/SKILL.md) | Track people who offered a referral, reference, introduction, comment, or call during a job searc... | 1.0.1 |
 | [okhp3-offer-decision](career-canon/okhp3-offer-decision/SKILL.md) | Compare job offers and prepare negotiation priorities using salary, benefits, flexibility, role f... | 1.0.1 |
