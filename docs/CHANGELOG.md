@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 Project doc audit skill
+
+- Add `okhp3-project-doc-audit` 0.1.0 under `universal/`. It has no evals yet.
+- Inventory: 425 distribution skills in 23 active families.
+
 ## 2026-12-26 Catalog descriptions and stale guidance
 
 - Cataloger 1.7.2 reads YAML block scalars with indicators, such as `>-`.
