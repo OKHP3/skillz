@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 423 distribution skills in 23 active families (catalog audit, 2026-12-25). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 425 distribution skills in 23 active families (catalog audit, 2026-12-26). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/skillz-forge/`
 
 ### Mission: confirmed
@@ -55,6 +55,8 @@ Do not add employer-specific confidential material, private credentials, tokens,
 | `glee-fully/` | Glee-fully Tool and Tool-ette skill architecture, Persona Density, hierarchy, and future consumer-skill conversions |
 | `askjamie/` | AskJamie Custom GPT creation and correspondence skills |
 | `career-canon/` | Career evidence canon, résumé generation and quality gates, applications, interviews and offers; mostly exact mirrors of AskJamie FoundRy Resume Representative |
+| `red-teaming/` | Defensive agentic security assessment: capability inventory, baselining, detection, response, and governance; see `red-teaming/FAMILY.md` |
+| `replit/` | Building, presenting, deploying, and maintaining projects on Replit; see `replit/FAMILY.md` |
 | `openclaw/` | Host-oriented OpenClaw skills and the default agent's (Larry's) research and persona-routing capabilities |
 | `murderbird/` | Editorial red-team and thesis-building capabilities for the MurderBird agent persona |
 | `.agents/skills/` | Local support skills and the bundled catalog/authoring utilities |
@@ -357,7 +359,7 @@ role-specific résumé folder. Final résumés stay at the role root.
 | `okhp3-professional-headshot` | Create a realistic portrait from authorized photos with explicit likeness and reference roles. Skillz-canonical. |
 | `okhp3-caricature-brief` | Write a privacy-safe prompt for an illustrated role-and-hobbies caricature with no fabricated details, employer marks, or identifying family details. Skillz-canonical. |
 | `okhp3-linkedin-candidate-profile` | Align search criteria, the LinkedIn profile and master résumés; map Open to Work titles; return a field-level change list for approval. |
-| `okhp3-linkedin-job-search` | Turn criteria into LinkedIn search and alert specs and alert emails into a verified lead list keyed by job ID. |
+| `okhp3-linkedin-job-search` | Design searches and alerts, verify openings and Premium evidence, confirm authorized saves and use decisions to improve future searches. |
 | `okhp3-linkedin-application-route` | Classify Easy Apply versus company-site apply, stop at the review screen, and read LinkedIn's Applied label correctly. |
 
 The remaining Career Canon packages are routed by `career-canon/FAMILY.md`.
@@ -436,6 +438,8 @@ production-readiness, legal, or behavioral-uplift claims from their presence.
 | `okhp3-skill-foundry` | Create, hone, evaluate, benchmark, brand, or polish a production-quality Agent Skill using the eight-phase Foundry method, evidence ledger, conditional dissent review, and enforced current-state evidence integrity for material releases. |
 | `okhp3-skill-promotion` | Promote and synchronize a project-local skill into a verified `skills/` publication mirror and a reviewable canonical `skillz` handoff without blind overwrites or autonomous publication. |
 | `okhp3-skillz-library` | Search this library, load one skill on demand, and save a draft contribution from a local agent. Use `okhp3-skill-discovery` to compare candidates across installed and external sources. Draftable; development cases not run. |
+| `localai-compare-answers` | Score two or more model answers to the same prompt on a fixed rubric and pick a model for that task type. Verifies differing claims before scoring. Draftable; development cases not run. |
+| `record-author-decision` | Write a decision memo with one recommendation, or record a decision already made, in any chat or agent host. Use `okhp3-cowork-decision-record` inside Microsoft Copilot Cowork. Draftable; development cases not run. |
 | `okhp3-vite-github-pages` | Deploy or repair a React or Vue Vite SPA on GitHub Pages, especially base path, router, and gh-pages issues. |
 
 ### Language-mediation family
@@ -532,7 +536,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 423 distribution skills in 23 active families and 56 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 425 distribution skills in 23 active families and 56 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.

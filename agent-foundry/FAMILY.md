@@ -2,8 +2,8 @@
 family: agent-foundry
 display_name: Agent Foundry
 skill_count: 4
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-11-19T23:24:41Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-26T02:42:27Z
 ---
 
 # agent-foundry
@@ -28,12 +28,12 @@ The agent-foundry family covers the creation, readiness assessment, and portabil
 ## Skills (4)
 
 <!-- FAMILY_INVENTORY_START -->
-*4 skills &nbsp;·&nbsp; inventory last updated: **November 19, 2026 at 23:24 UTC***
+*4 skills &nbsp;·&nbsp; inventory last updated: **December 26, 2026 at 02:42 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
-| [okhp3-custom-gpt-builder](okhp3-custom-gpt-builder/SKILL.md) | >- | 1.3.0 |
-| [okhp3-custom-gpt-readiness](okhp3-custom-gpt-readiness/SKILL.md) | >- | 1.2.0 |
-| [okhp3-gpt-behavior-baseline](okhp3-gpt-behavior-baseline/SKILL.md) | >- | 1.0.0 |
-| [okhp3-gpt-skill-conversion-plan](okhp3-gpt-skill-conversion-plan/SKILL.md) | >- | 1.2.0 |
+| [okhp3-custom-gpt-builder](okhp3-custom-gpt-builder/SKILL.md) | Build, audit, and improve OpenAI Custom GPTs with production-grade methodology. Use this skill wh... | 1.3.0 |
+| [okhp3-custom-gpt-readiness](okhp3-custom-gpt-readiness/SKILL.md) | Assess an incomplete or newly proposed Custom GPT concept for build readiness. Use when a user ha... | 1.2.0 |
+| [okhp3-gpt-behavior-baseline](okhp3-gpt-behavior-baseline/SKILL.md) | Capture a Custom GPT's live configuration and run a scored behavior baseline (on-topic, off-topic... | 1.0.0 |
+| [okhp3-gpt-skill-conversion-plan](okhp3-gpt-skill-conversion-plan/SKILL.md) | Plan conversion of an existing Custom GPT into a portable Agent Skill. Use when a GPT already has... | 1.2.0 |
 <!-- FAMILY_INVENTORY_END -->

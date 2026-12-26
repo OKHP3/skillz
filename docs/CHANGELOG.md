@@ -1,8 +1,43 @@
 # Changelog
 
-## 2026-12-25 Project doc audit skill
+## 2026-12-26 Project doc audit skill
 
 - Add `okhp3-project-doc-audit` 0.1.0 under `universal/`. It has no evals yet.
+- Inventory: 425 distribution skills in 23 active families.
+
+## 2026-12-26 Catalog descriptions and stale guidance
+
+- Cataloger 1.7.2 reads YAML block scalars with indicators, such as `>-`.
+  Thirteen README rows showed `>-` in place of a description.
+- Add `red-teaming/` and `replit/` to the repository map in `AGENTS.md`.
+- Correct `docs/BACKLOG.md` notes that described old family contents and the
+  removed `SKILLS.md` catalog. Maturity levels were not reassessed.
+- Remove the README claim that the Review Desk has no tests or CI coverage.
+
+## 2026-12-25 LinkedIn job search
+
+- Update `okhp3-linkedin-job-search` to 0.2.0. Separate supervised search from
+  offline alert intake, check Premium insights against candidate evidence and
+  verify each authorized save before handing off for review.
+- Add a private feedback workflow and an optional offline counter with synthetic
+  tests for overlaps, incomplete evidence and individual decisions.
+
+## 2026-12-25 Decision memos and model answer comparison
+
+- Add `record-author-decision` 0.1.0 to `universal/`: a decision memo with one
+  recommendation, or a record of a decision already made, in any host.
+- Add `localai-compare-answers` 0.1.0 to `universal/`: score model answers to
+  the same prompt and pick a model for that task type.
+- Both come from the unpublished September Open WebUI family, rewritten without
+  that host's tool names. Structural validation only. The six development cases
+  have not been run.
+- Inventory: 424 distribution skills in 23 active families.
+
+## 2026-12-25 Mermaid skills visible to installers
+
+- Add `.claude-plugin/marketplace.json`, which declares the ten Mermaid family
+  skills. The default `npx skills add` listing showed none of them before.
+- Add an install section with one BPMN diagram to the README.
 
 ## 2026-12-25 Texas property tax records skill (seed)
 
@@ -48,6 +83,23 @@
 - The security scan reports PE3 and RA1. Both match safety rules in the text:
   never read the .env file, and keep approval on for skill edits.
 - Inventory: 420 distribution skills in 23 active families.
+
+## 2026-12-25 One standalone line in the OpenClaw LinkedIn drop
+
+- `okhp3-openclaw-linkedin-drop` 0.1.1 drafts connected paragraphs and allows
+  at most one standalone line. A library search found it still asking for
+  several after the MurderBird change on 2026-12-23.
+- Add a [closeout record](closeouts/assistant-directive-audit-2026-12-25.md)
+  with the method used to audit standing instructions across AI assistants.
+
+## 2026-12-25 LinkedIn scheduled-queue readback
+
+- `okhp3-linkedin-publish-ops` 1.2.1 adds two observed behaviors. The scheduled
+  list shows only an audience icon, and Modify schedule on a group post can
+  reopen with the last-used group selected, so the target group is now logged
+  at scheduling time and reset before a schedule change is saved. Opening Edit
+  post and then discarding leaves a scheduled post unchanged, which makes it a
+  safe way to read queued text.
 
 ## 2026-12-24 Machine-wide sweep for the repository janitor
 

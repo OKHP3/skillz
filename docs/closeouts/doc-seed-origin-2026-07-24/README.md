@@ -20,7 +20,7 @@ In this repository, commit `392d408d` replaced the single line `@AGENTS.md` with
 
 ## Repair status
 
-23 publicly cloneable OKHP3 repositories were checked on December 24, 2026. Ten had a `CLAUDE.md` with no import. Pull requests opened for nine, none merged when this was written:
+23 publicly cloneable OKHP3 repositories were checked on December 24, 2026. Ten had a `CLAUDE.md` with no import. Pull requests were opened for nine. All nine were merged on December 25, 2026, and a rescan that day found the import on each default branch:
 
 | Repository | Pull request |
 |---|---|
@@ -38,7 +38,7 @@ The tenth, `murderbird-uncaged`, is held: its `CLAUDE.md` requires explicit owne
 
 ## Known gaps in the packaged skill
 
-The prompt was later packaged as an account skill, `project-doc-audit`, which is not part of this catalog. A portable version has been prepared separately and has not been pushed. It was not checked against this list.
+The prompt was later packaged as an account skill, `project-doc-audit`, which is not part of this catalog. A portable version, `okhp3-project-doc-audit`, is proposed in [pull request 385](https://github.com/OKHP3/skillz/pull/385). It already covered gaps 1 and 5 and part of 3. Commit `13289f1` on that branch added 2, 4 and the rest of 3. It was not merged when this was written.
 
 | # | Gap | Proposed change |
 |---|---|---|

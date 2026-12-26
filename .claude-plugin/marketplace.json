@@ -1,0 +1,30 @@
+{
+  "name": "okhp3-skillz",
+  "owner": {
+    "name": "Jamie Hill",
+    "url": "https://github.com/OKHP3"
+  },
+  "metadata": {
+    "description": "Agent Skills by OverKill Hill P³. The Mermaid diagram family is declared here so installers can find it."
+  },
+  "plugins": [
+    {
+      "name": "okhp3-mermaid",
+      "source": "./mermaid",
+      "strict": false,
+      "description": "Mermaid diagram skills: core, BPMN, architecture, data, publish, repair, update, governance, theming.",
+      "skills": [
+        "./okhp3-mermaid-architecture",
+        "./okhp3-mermaid-bpmn",
+        "./okhp3-mermaid-core",
+        "./okhp3-mermaid-data",
+        "./okhp3-mermaid-governance",
+        "./okhp3-mermaid-publish",
+        "./okhp3-mermaid-repair",
+        "./okhp3-mermaid-theme-builder",
+        "./okhp3-mermaid-update",
+        "./okhp3-universe-map"
+      ]
+    }
+  ]
+}

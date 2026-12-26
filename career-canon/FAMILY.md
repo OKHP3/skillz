@@ -2,8 +2,8 @@
 family: career-canon
 display_name: Career Canon
 skill_count: 56
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-19T01:54:35Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-26T02:42:27Z
 ---
 
 # career-canon
@@ -25,7 +25,8 @@ re-mirrors have their own records, most recently
 [the capacity and evidence sync](../docs/career-canon-capacity-sync-2026-12-18.json),
 [the preparation filing sync](../docs/career-canon-prep-sync-2026-12-18.json),
 [the truth and pairing sync](../docs/career-canon-truth-sync-2026-12-18.json),
-and [the small-count sync](../docs/career-canon-count-boundaries-sync-2026-12-19.json)).
+[the small-count sync](../docs/career-canon-count-boundaries-sync-2026-12-19.json),
+and [the search feedback sync](../docs/career-canon-search-feedback-sync-2026-12-25.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
@@ -107,11 +108,11 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 ## Skills (56)
 
 <!-- FAMILY_INVENTORY_START -->
-*56 skills &nbsp;·&nbsp; inventory last updated: **December 19, 2026 at 01:54 UTC***
+*56 skills &nbsp;·&nbsp; inventory last updated: **December 26, 2026 at 02:42 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
-| [concept-first-outreach](concept-first-outreach/SKILL.md) | >- | 1.0.1 |
+| [concept-first-outreach](concept-first-outreach/SKILL.md) | Plan and draft a concept-first approach to a decision maker at a target organization, leading wit... | 1.0.1 |
 | [okhp3-agency-representation-gate](okhp3-agency-representation-gate/SKILL.md) | Decide whether a staffing agency, contract firm or third-party recruiter may represent a candidat... | 0.1.1 |
 | [okhp3-application-action-gates](okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.1.1 |
 | [okhp3-application-answer-bank](okhp3-application-answer-bank/SKILL.md) | Keep a private bank of the candidate's own answers to recurring application and profile questions... | 0.2.1 |
@@ -143,7 +144,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-lifetime-career-reference](okhp3-lifetime-career-reference/SKILL.md) | Compile a private lifetime career reference or super master from an existing career claim ledger.... | 0.2.0 |
 | [okhp3-linkedin-application-route](okhp3-linkedin-application-route/SKILL.md) | Classify a LinkedIn job's apply route and run the LinkedIn-specific part of an approved applicati... | 0.1.1 |
 | [okhp3-linkedin-candidate-profile](okhp3-linkedin-candidate-profile/SKILL.md) | Line up a job seeker's LinkedIn profile, master résumés and search criteria so that the titles re... | 0.1.0 |
-| [okhp3-linkedin-job-search](okhp3-linkedin-job-search/SKILL.md) | Turn a candidate's target criteria into LinkedIn job searches and alert specs, then turn alert em... | 0.1.1 |
+| [okhp3-linkedin-job-search](okhp3-linkedin-job-search/SKILL.md) | Search LinkedIn for new jobs, check Premium match details and screen openings for a candidate's r... | 0.2.0 |
 | [okhp3-monster-job-board](okhp3-monster-job-board/SKILL.md) | Run a candidate's job search on Monster (monster.com) with the platform's own rules in view: prof... | 0.1.1 |
 | [okhp3-network-referral-tracker](okhp3-network-referral-tracker/SKILL.md) | Track people who offered a referral, reference, introduction, comment, or call during a job searc... | 1.0.1 |
 | [okhp3-offer-decision](okhp3-offer-decision/SKILL.md) | Compare job offers and prepare negotiation priorities using salary, benefits, flexibility, role f... | 1.0.1 |
@@ -157,7 +158,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-resume-screen-simulation](okhp3-resume-screen-simulation/SKILL.md) | Simulate how an employer's AI ranking layer might read one tailored résumé against one posting: p... | 0.1.1 |
 | [okhp3-role-master-resumes](okhp3-role-master-resumes/SKILL.md) | Create reusable role-family master resumes from an existing career evidence library. Use for seve... | 0.3.2 |
 | [okhp3-role-success-discovery](okhp3-role-success-discovery/SKILL.md) | Prepare hiring-manager questions about role expectations, authority, AI tools, compute, budgets, ... | 1.0.1 |
-| [okhp3-role-to-practice](okhp3-role-to-practice/SKILL.md) | >- | 1.0.1 |
+| [okhp3-role-to-practice](okhp3-role-to-practice/SKILL.md) | Turn job requirements and a candidate's actual experience into a role-fit, credential-gap, and ha... | 1.0.1 |
 | [okhp3-saved-opportunity-triage](okhp3-saved-opportunity-triage/SKILL.md) | Review and rank saved job openings, update authorized private tracker notes, and group opportunit... | 1.2.1 |
 | [okhp3-shared-application-files](okhp3-shared-application-files/SKILL.md) | Assess how a shared résumé, profile default, copied cover letter or full attachment library affec... | 0.1.0 |
 | [okhp3-snagajob-job-board](okhp3-snagajob-job-board/SKILL.md) | Run a candidate's job search on Snagajob, an hourly-first US job board: profile setup, résumé fit... | 0.1.1 |
@@ -166,5 +167,5 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-ziprecruiter-job-board](okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.1 |
 | [referral-follow-up](referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.1 |
 | [resume-evidence-reconciliation](resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.1.0 |
-| [resume-representative](resume-representative/SKILL.md) | >- | 0.1.1-candidate.4 |
+| [resume-representative](resume-representative/SKILL.md) | Draft and review evidence-grounded resumes, cover letters, and career narratives. Use for role-sp... | 0.1.1-candidate.4 |
 <!-- FAMILY_INVENTORY_END -->

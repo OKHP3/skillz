@@ -1,6 +1,6 @@
 # Promotion Plan, 2026-12-24
 
-Status: proposed, not yet accepted. Nothing has been posted or submitted to any channel. Repo figures checked against `main` at `76c5ad5` (2026-12-24).
+Status: accepted 2026-12-24. The install fix shipped 2026-12-25 (PRs [#382](https://github.com/OKHP3/skillz/pull/382) and [#388](https://github.com/OKHP3/skillz/pull/388)): the default listing now shows 66 skills, including all ten Mermaid skills. Nothing has been posted or submitted to any channel. The findings below describe `main` at `76c5ad5` (2026-12-24), before the fix.
 
 Updates `docs/archive/planning-2026-08/PROMOTION-STRATEGY-2026-08-06.md` and `docs/COMPETITIVE-LANDSCAPE-SCAN-2026-08-06.md`.
 
@@ -83,9 +83,10 @@ LinkedIn says comments [posted with a browser extension, script, or third-party 
 
 ## Next actions
 
-- [ ] Add the install command and one rendered diagram to the README
-- [ ] Fix default discovery. Candidates, untested: declare the Mermaid paths in `.claude-plugin/marketplace.json`, and mark support skills `internal`
-- [ ] Recheck with `npx skills add OKHP3/skillz --list` until Mermaid appears
+- [x] Add the install command and one rendered diagram to the README
+- [x] Fix default discovery: Mermaid paths declared in `.claude-plugin/marketplace.json` (marking support skills `internal` wasn't needed)
+- [x] Recheck with `npx skills add OKHP3/skillz --list` until Mermaid appears
+- [ ] When the Mermaid family is renamed, update `marketplace.json` and the README install command in the same change
 - [ ] Run the repo-wide safety items in `docs/PUBLISHING.md` (not checked here: secrets and employer scrub, Notion page currency)
 - [ ] Cut `v0.2.0` through the release gate and align the manifest version
 - [ ] Post, then submit to awesomeskills.dev

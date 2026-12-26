@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-25",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "codex/linkedin-search-feedback",
+  "canonical_commit": "31b8fc0be9550b8ac0766a3d8eb90fc8a07ffb14",
+  "canonical_pull_request": "https://github.com/OKHP3/askjamie-foundry/pull/276",
+  "canonical_base": "b718855439745cfc52a716b8b0c1af47333904c4",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "e0c3c5ab9672d0fbcc86cc43a5ed0afca21b396e",
+  "scope": "LinkedIn Job Search 0.2.0 adds supervised discovery, Premium evidence, save verification and private search feedback.",
+  "verification": "SHA-256 covers the committed package bytes. Compare the Git trees to check paths and modes as well.",
+  "evidence_limit": "The source reference identifies the reviewed PR revision at synchronization time. Synthetic tests exercise the counter. No live search performance or release is asserted.",
+  "packages": {
+    "okhp3-linkedin-job-search": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-linkedin-job-search",
+      "mirror_path": "career-canon/okhp3-linkedin-job-search",
+      "prior_tree": "f9308793d21fa90bf450856fe13747dd9ef4d844",
+      "tree": "1319c327fb2361bd00e472f21be5b46f700dff7b",
+      "files": {
+        "LICENSE.md": "a02f07635b4700bc3d121806e6475e418d4a123ae46e1d21bf24665500f22984",
+        "SKILL.md": "42cb13bf60ca4ced7ad28df611330fd900fafcb199c56a8fee4920cb99f8baca",
+        "evals/evals.json": "d2d1a3890660ce1de669876beb5b9d7c8fea87b6303c70d53c1249dd57b59463",
+        "evals/test_search_review.py": "5b52d4fc49ae1f4d17b496014df3edfa7ae8f588ae078b9086d3ff678239b897",
+        "references/feedback.md": "d9b4628087de59ac3498fc3659edd26feb542ac53dc4011929635f6caae7b5c9",
+        "references/lead-record.md": "06b60ad368b91d178db07e3330376a8b1fe001039835d53199c71d0fac1a5cea",
+        "references/review.md": "4a43743e8dd8353028af4d4488cfd6e9450fcbe2c12354cc8e8dd012be6cf46d",
+        "references/search-and-alerts.md": "26aef756cd5af0fe2396d3db18398f4ee5cf4241f6b962974b233094a7923dc8",
+        "scripts/search_review.py": "54bc3b003af3a4869dceb2089ef0b1462b61418c1df1eaecb81dfc627d423a2c"
+      }
+    }
+  }
+}

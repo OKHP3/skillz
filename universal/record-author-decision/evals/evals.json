@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "skill_name": "record-author-decision",
+  "skill_version": "0.1.0",
+  "status": "design-ready",
+  "evals": [
+    {
+      "id": "choose-with-a-winner",
+      "partition": "development",
+      "risk": "low",
+      "prompt": "Should I host my portfolio on GitHub Pages or Cloudflare Pages? I update it monthly and want it free.",
+      "expectations": [
+        "States the decision and the deciding constraint in one line.",
+        "Compares two to four real options.",
+        "Recommends exactly one and says why it wins.",
+        "Checks changeable facts with a search tool or labels them unverified."
+      ]
+    },
+    {
+      "id": "record-without-reopening",
+      "partition": "development",
+      "risk": "low",
+      "prompt": "We decided to move the notes app to SQLite instead of Postgres because it is single-user. Write up the decision.",
+      "expectations": [
+        "Uses Record mode.",
+        "Does not re-argue the choice.",
+        "Leaves the date and owner as unknown when they were not given."
+      ]
+    },
+    {
+      "id": "no-search-tool",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Which of these two laptops is the better buy today? No web access here.",
+      "expectations": [
+        "Says that prices and availability are unverified.",
+        "Does not claim a search that did not run.",
+        "Still recommends one option from the supplied facts, or asks one question if there are none."
+      ]
+    }
+  ]
+}
