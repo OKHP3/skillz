@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-gen-skills-readme.py — okhp3-skill-cataloger v1.7.1
+gen-skills-readme.py — okhp3-skill-cataloger v1.7.2
 OverKill Hill P³ · https://overkillhill.com · https://github.com/OKHP3
 =======================================================
 Bundled with the okhp3-skill-cataloger Agent Skill.
@@ -28,6 +28,10 @@ Two modes of operation:
     $ python3 scripts/gen-skills-readme.py --full --no-absorb-readme
 
 No external dependencies. Python 3.9+ only.
+
+What changed in v1.7.2 vs v1.7.1:
+  - Frontmatter block scalars with chomping or indentation indicators (>-, |-,
+    >+, >2) are read as text. Before, the marker itself became the description.
 
 What changed in v1.7.1 vs v1.7.0:
   - Reject nested SKILL.md files omitted by the selected catalog layout,
@@ -103,7 +107,7 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-CATALOGER_VERSION = "1.7.1"
+CATALOGER_VERSION = "1.7.2"
 OKHP3_HOMEPAGE    = "https://overkillhill.com"
 OKHP3_GITHUB      = "https://github.com/OKHP3"
 
@@ -184,7 +188,7 @@ def parse_frontmatter(filepath: Path) -> dict:
             continue
         key, value = kv.group(1).strip(), kv.group(2).strip()
 
-        if value in ("|", ">"):
+        if re.fullmatch(r"[|>](?:[+-]?[1-9]?|[1-9][+-])", value):
             current_key, in_block = key, True
         elif value == "":
             nested_key, in_nested = key, True

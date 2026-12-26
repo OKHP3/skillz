@@ -2,8 +2,8 @@
 family: glee-fully
 display_name: Glee-fully
 skill_count: 7
-generated_by: okhp3-skill-cataloger v1.7.1
-generated_at: 2026-12-25T07:22:02Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-26T02:42:27Z
 ---
 
 # glee-fully
@@ -66,15 +66,15 @@ Conversion target for the Glee-fully custom GPT catalog (~42 GPTs from the `Glee
 ## Skills (7)
 
 <!-- FAMILY_INVENTORY_START -->
-*7 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:22 UTC***
+*7 skills &nbsp;·&nbsp; inventory last updated: **December 26, 2026 at 02:42 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [glee-fully-repo-standardizer](glee-fully-repo-standardizer/SKILL.md) | Scaffold and standardize any Glee-fully child repository (Toolbox, Tool, or Tool-ette tier). When... | 1.1.0 |
 | [okhp3-glee-fully-brand](okhp3-glee-fully-brand/SKILL.md) | OverKill Hill P³ Glee-fully SPA styling. Use when a user wants a Glee-fully application, document... | 1.1.0 |
 | [okhp3-glee-fully-foundry](okhp3-glee-fully-foundry/SKILL.md) | Design, author, audit, and canon-seal portable Glee-fully Agent Skills across the Trunk, Branch, ... | 1.0.0 |
-| [okhp3-glee-fully-gpt-builder](okhp3-glee-fully-gpt-builder/SKILL.md) | >- | 1.0.0 |
-| [okhp3-glee-fully-gpt-readiness](okhp3-glee-fully-gpt-readiness/SKILL.md) | >- | 1.0.0 |
+| [okhp3-glee-fully-gpt-builder](okhp3-glee-fully-gpt-builder/SKILL.md) | Build, audit, and improve Glee-fully Custom GPT Tools and Tool-ettes with production-grade method... | 1.0.0 |
+| [okhp3-glee-fully-gpt-readiness](okhp3-glee-fully-gpt-readiness/SKILL.md) | Assess an incomplete or newly proposed Glee-fully Tool or Tool-ette for build readiness. Use when... | 1.0.0 |
 | [okhp3-glee-fully-wwgd-review](okhp3-glee-fully-wwgd-review/SKILL.md) | Run a WWGD (What Would Glee Do, Say, Think, Feel) reception check on a draft email, post, article... | 0.1.0 |
 | [propertytax-find-records-texas](propertytax-find-records-texas/SKILL.md) | Guide a Texas homeowner to find and read the official county and state records behind a property ... | 0.1.0 |
 <!-- FAMILY_INVENTORY_END -->

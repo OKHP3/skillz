@@ -2,8 +2,8 @@
 family: askjamie
 display_name: AskJamie
 skill_count: 4
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-09T04:33:26Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-26T02:42:27Z
 ---
 
 # askjamie
@@ -65,12 +65,12 @@ One of the three OKHP3 sub-brands. AskJamie is the calm, architected AI helpdesk
 ## Skills (4)
 
 <!-- FAMILY_INVENTORY_START -->
-*4 skills &nbsp;·&nbsp; inventory last updated: **December 9, 2026 at 04:33 UTC***
+*4 skills &nbsp;·&nbsp; inventory last updated: **December 26, 2026 at 02:42 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [okhp3-askjamie-brand](okhp3-askjamie-brand/SKILL.md) | OverKill Hill P³ AskJamie SPA styling. Use when a user wants an AskJamie application, documentati... | 1.1.0 |
 | [okhp3-askjamie-email-draft](okhp3-askjamie-email-draft/SKILL.md) | Draft an email or direct message the owner will send as themselves, using the AskJamie lens metho... | 0.1.0 |
-| [okhp3-askjamie-gpt-builder](okhp3-askjamie-gpt-builder/SKILL.md) | >- | 1.0.0 |
-| [okhp3-askjamie-gpt-readiness](okhp3-askjamie-gpt-readiness/SKILL.md) | >- | 1.0.0 |
+| [okhp3-askjamie-gpt-builder](okhp3-askjamie-gpt-builder/SKILL.md) | Build, audit, and improve AskJamie Custom GPTs as calm, architected AI helpdesk experiences. Use ... | 1.0.0 |
+| [okhp3-askjamie-gpt-readiness](okhp3-askjamie-gpt-readiness/SKILL.md) | Assess an incomplete or newly proposed AskJamie lens or Custom GPT for build readiness. Use when ... | 1.0.0 |
 <!-- FAMILY_INVENTORY_END -->
