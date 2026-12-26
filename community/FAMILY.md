@@ -2,8 +2,8 @@
 family: community
 display_name: Community
 skill_count: 97
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-10-25T13:53:09Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-26T02:42:27Z
 ---
 
 # community
@@ -15,7 +15,7 @@ A family of 97 community-originated skills spanning codebase discovery, architec
 ## Skills (97)
 
 <!-- FAMILY_INVENTORY_START -->
-*97 skills &nbsp;·&nbsp; inventory last updated: **October 25, 2026 at 13:53 UTC***
+*97 skills &nbsp;·&nbsp; inventory last updated: **December 26, 2026 at 02:42 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -41,7 +41,7 @@ A family of 97 community-originated skills spanning codebase discovery, architec
 | [code-linting](code-linting/SKILL.md) | Sets up, fixes, or tunes linting and formatting for a project in any language — Python, JavaScrip... | — |
 | [code-review](code-review/SKILL.md) | Reviews a change — a diff, a PR, a branch, or uncommitted work — for correctness, risk, and maint... | — |
 | [code-tour](code-tour/SKILL.md) | Use this skill to create CodeTour .tour files — persona-targeted, step-by-step walkthroughs that ... | — |
-| [codebase-architecture](codebase-architecture/SKILL.md) | >- | — |
+| [codebase-architecture](codebase-architecture/SKILL.md) | Designs, deepens, and hardens TypeScript codebase architecture in three modes: folder structures,... | — |
 | [codebase-discovery](codebase-discovery/SKILL.md) | Extract domain, architecture, business rules, workflows and a business glossary from an existing ... | — |
 | [codebase-memory-mcp](codebase-memory-mcp/SKILL.md) | Use when exploring unfamiliar code, mapping architecture, finding symbols or relationships, traci... | — |
 | [containerize-aspnet-framework](containerize-aspnet-framework/SKILL.md) | Containerize an ASP.NET .NET Framework project by creating Dockerfile and .dockerfile files custo... | — |
@@ -61,7 +61,7 @@ A family of 97 community-originated skills spanning codebase discovery, architec
 | [deployment-strategies](deployment-strategies/SKILL.md) | Gets a change into production safely — blue-green, canary, rolling, feature flags, and the rollba... | — |
 | [devops-rollout-plan](devops-rollout-plan/SKILL.md) | Generate comprehensive rollout plans with preflight checks, step-by-step deployment, verification... | — |
 | [diagramming](diagramming/SKILL.md) | Draws architecture and flow diagrams as code — Mermaid, C4, sequence, ER, and state diagrams that... | — |
-| [doc-and-modernize](doc-and-modernize/SKILL.md) | >- | — |
+| [doc-and-modernize](doc-and-modernize/SKILL.md) | Two related workflows for a locally-cloned codebase, in one skill. Documentation mode produces a ... | — |
 | [documentation-writer](documentation-writer/SKILL.md) | Diátaxis Documentation Expert. An expert technical writer specializing in creating high-quality s... | — |
 | [dotnet-best-practices](dotnet-best-practices/SKILL.md) | Ensure .NET/C# code meets best practices for the solution/project. | — |
 | [dotnet-design-pattern-review](dotnet-design-pattern-review/SKILL.md) | Review the C#/.NET code for design pattern implementation and suggest improvements. | — |
