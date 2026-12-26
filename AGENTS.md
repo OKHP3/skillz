@@ -55,6 +55,8 @@ Do not add employer-specific confidential material, private credentials, tokens,
 | `glee-fully/` | Glee-fully Tool and Tool-ette skill architecture, Persona Density, hierarchy, and future consumer-skill conversions |
 | `askjamie/` | AskJamie Custom GPT creation and correspondence skills |
 | `career-canon/` | Career evidence canon, résumé generation and quality gates, applications, interviews and offers; mostly exact mirrors of AskJamie FoundRy Resume Representative |
+| `red-teaming/` | Defensive agentic security assessment: capability inventory, baselining, detection, response, and governance; see `red-teaming/FAMILY.md` |
+| `replit/` | Building, presenting, deploying, and maintaining projects on Replit; see `replit/FAMILY.md` |
 | `openclaw/` | Host-oriented OpenClaw skills and the default agent's (Larry's) research and persona-routing capabilities |
 | `murderbird/` | Editorial red-team and thesis-building capabilities for the MurderBird agent persona |
 | `.agents/skills/` | Local support skills and the bundled catalog/authoring utilities |

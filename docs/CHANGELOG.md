@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-26 Catalog descriptions and stale guidance
+
+- Cataloger 1.7.2 reads YAML block scalars with indicators, such as `>-`.
+  Thirteen README rows showed `>-` in place of a description.
+- Add `red-teaming/` and `replit/` to the repository map in `AGENTS.md`.
+- Correct `docs/BACKLOG.md` notes that described old family contents and the
+  removed `SKILLS.md` catalog. Maturity levels were not reassessed.
+- Remove the README claim that the Review Desk has no tests or CI coverage.
+
 ## 2026-12-25 LinkedIn job search
 
 - Update `okhp3-linkedin-job-search` to 0.2.0. Separate supervised search from
