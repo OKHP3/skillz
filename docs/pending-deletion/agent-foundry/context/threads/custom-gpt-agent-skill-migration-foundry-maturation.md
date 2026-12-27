@@ -97,7 +97,7 @@ The Notion page provides corroborating project context. It records the `custom-g
 | E019 | T004 | file group | user | referenced-not-supplied | Claude attachment inventory: DOCX files | Open questions | flag-missing |
 | E020 | T004 | image group | user | referenced-not-supplied | Claude attachment inventory: 30 JPGs | Open questions | flag-missing |
 | E021 | T004 | artifact group | user/assistant | referenced-not-supplied | Claude artifact cards including Evals and Custom GPT Builder skill | Normalization exceptions | flag-missing |
-| E022 | T005 | Notion page | tool | text-extracted | fetched page `https://app.notion.com/p/375812e0ced4813191cae9d5673390c2` | Source synopsis; Reusable methods | retain |
+| E022 | T005 | Notion page | tool | text-extracted | fetched page, now titled Portfolio migration: GPTs and prototypes to skills and plugins | Source synopsis; Reusable methods | retain |
 | E023 | T005 | linked extracts | tool | metadata-only | six linked Notion extract pages | Reusable methods; Open questions | retain as references |
 | E024 | T005 | linked GitHub artifacts | tool | metadata-only | three FoundRy repository paths | Actionable handoff | retain as references |
 | E025 | T006 | destination authorization | user | text-extracted | current request | Artifact metadata and output path | retain |
