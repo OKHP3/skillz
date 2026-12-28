@@ -29,30 +29,14 @@ A skill family is a set of related contracts that compose into a coherent system
 
 ## Stack Map
 
-```
-ReFolDec
-  Recursive folding/unfolding theory and transformation grammar.
-  Names the operations. Does not execute them.
+The one map of how the OKHP³ projects fit together is the [family map](https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.md#the-family-map) in the ReFolDec repository. This page covers only `skillz`.
 
-skillz
-  Packages ReFolDec transformations into agent-executable contracts.
-  The execution layer.
+`skillz` is the public catalog. It packages methods as agent skills. Each skill is edited in the repository that owns it. See [`SKILL-SURFACES.md`](SKILL-SURFACES.md).
 
-Mermaid Theme Builder
-  Visual governance layer.
-  Defines palette tokens, semantic class bundles, and renderer profiles.
-  okhp3-mermaid-core pulls its classDef recipes from here.
+Two Mermaid skills draw on sibling projects:
 
-BPMN for Mermaid
-  Process-structure and notation layer.
-  Vocabulary catalog for BPMN 2.0 semantics expressed in Mermaid syntax.
-  okhp3-mermaid-bpmn draws its element patterns from here.
-
-PathScrib-R / Flowpilot Scribbler
-  Process-capture agent lineage.
-  The recurring work that okhp3-recurring-task-capture and the BPMN family formalize.
-  Treated as ancestry, not as a live component.
-```
+- `okhp3-mermaid-core` pulls its classDef recipes from Mermaid Theme Builder.
+- `okhp3-mermaid-bpmn` draws its element patterns from BPMN for Mermaid.
 
 ---
 
@@ -72,14 +56,10 @@ The `process-capture/` family executes fold operations in the process domain.
 
 ---
 
-## Visual Language Stack: Layer Responsibilities
+## Mermaid skills: what each one governs
 
-| Layer | What it governs | Where it lives |
+| Skill | What it governs | Where it lives |
 |---|---|---|
-| ReFolDec | Transformation theory | `refolddec/` family + docs |
-| skillz | Execution contracts | This repo |
-| Mermaid Theme Builder | Visual palette + renderer profiles | External repo (OKHP3/mermaid-theme-builder) |
-| BPMN for Mermaid | Process notation vocabulary | External repo (OKHP3/mermaid-diagram-bpmn) |
 | okhp3-mermaid-core | Audience, type selection, design system, validation | `mermaid/okhp3-mermaid-core/` |
 | okhp3-mermaid-bpmn | BPMN semantics in Mermaid | `mermaid/okhp3-mermaid-bpmn/` |
 | okhp3-mermaid-publish | Render, export, MCP publish | `mermaid/okhp3-mermaid-publish/` |
