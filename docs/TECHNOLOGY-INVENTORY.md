@@ -108,9 +108,9 @@ and fully yanked releases. `gensync` currently has no stable release, and is rep
 such rather than inventing one. The JSON records input hashes normalized for line endings.
 
 <!-- technology-latest:start -->
-Last successful verification: 2026-12-21 (UTC).
+Last successful verification: 2026-12-28 (UTC).
 
-Coverage: **114 direct, catalog, script, CI and tool entries**, **397 additional transitive package names**, **511 lockfile package/version entries**, **33 active package manifests**.
+Coverage: **115 direct, catalog, script, CI and tool entries**, **399 additional transitive package names**, **510 lockfile package/version entries**, **35 active package manifests**.
 
 All npm lockfile entries are inventoried, including optional platform packages. Resolution does not prove installation or runtime use. Python requirements and action SHAs are declarations, not installed version claims.
 
@@ -125,7 +125,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 
 | Technology | Declared | Locked / referenced | Latest stable | Assessment |
 | --- | --- | --- | --- | --- |
-| github / OKHP3/skillz-shield | aef7272da8ff3ca3315dc963e152259a35490788 | SHA (release name unresolved) | [1.1.0](https://github.com/OKHP3/skillz-shield/releases/tag/v1.1.0) | Dependabot SHA update; review release |
+| github / OKHP3/skillz-shield | 5f71d73e8bf10111bca317e19d0fd7d41364f0db | SHA (release name unresolved) | [1.1.0](https://github.com/OKHP3/skillz-shield/releases/tag/v1.1.0) | Dependabot SHA update; review release |
 | github / actions/cache | 55cc8345863c7cc4c66a329aec7e433d2d1c52a9 | v6, v6.1.0 | [6.1.0](https://github.com/actions/cache/releases/tag/v6.1.0) | current release |
 | github / actions/checkout | 3d3c42e5aac5ba805825da76410c181273ba90b1 | v7, v7.0.1 | [7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) | current release |
 | github / actions/deploy-pages | 368f82528645a54fb793d4d04e342629a3f51346 | v5, v5.0.1 | [5.0.1](https://github.com/actions/deploy-pages/releases/tag/v5.0.1) | current release |
@@ -133,46 +133,46 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | github / actions/setup-node | 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce | v7, v7.2.0 | [7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0) | current release |
 | github / actions/setup-python | 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 | v7, v7.1.0 | [7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0) | current release |
 | github / actions/upload-artifact | cf430e030ddbb5b0abf93d22962f4752f3646cd9, ea165f8d65b6e75b540449e92b4886f43607fa02 | v4, v4.6.2, v7, v7.0.2 | [7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) | current release |
-| github / actions/upload-pages-artifact | fc324d3547104276b827a68afc52ff2a11cc49c9 | v5.0.0 | [5.0.1](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.1) | Dependabot SHA update; review release |
+| github / actions/upload-pages-artifact | 184611a949513b20f61dfa428290541c8711cfdf | v5, v5.0.1 | [5.0.1](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.1) | current release |
 | github / peter-evans/create-pull-request | 197560e40247a4a511e4a792e6dbcfbcabd37b03 | v8, v8.1.4 | [8.1.4](https://github.com/peter-evans/create-pull-request/releases/tag/v8.1.4) | current release |
 | github / pnpm/action-setup | 73e46992e05b19abd31f2f3c20e0e7370d762115 | v6, v6.1.1 | [6.1.1](https://github.com/pnpm/action-setup/releases/tag/v6.1.1) | current release |
 | github / rhysd/actionlint | v1.7.7 | v1.7.7 | [1.7.12](https://github.com/rhysd/actionlint/releases/tag/v1.7.12) | manual tool-pin PR; not managed by Dependabot |
-| npm / @hookform/resolvers | ^7.0.20 | 7.0.20 | [7.0.24](https://registry.npmjs.org/%40hookform%2Fresolvers) | update available |
-| npm / @mermaid-js/mermaid-cli | 12.0.0 | not locked | [12.2.0](https://registry.npmjs.org/%40mermaid-js%2Fmermaid-cli) | declared only; installed version unknown |
-| npm / @radix-ui/react-accordion | ^1.3.4 | 1.3.4 | [1.3.6](https://registry.npmjs.org/%40radix-ui%2Freact-accordion) | update available |
-| npm / @radix-ui/react-alert-dialog | ^1.2.4 | 1.2.4 | [1.2.6](https://registry.npmjs.org/%40radix-ui%2Freact-alert-dialog) | update available |
-| npm / @radix-ui/react-aspect-ratio | ^1.2.3 | 1.2.3 | [1.2.4](https://registry.npmjs.org/%40radix-ui%2Freact-aspect-ratio) | update available |
-| npm / @radix-ui/react-avatar | ^1.3.4 | 1.3.4 | [1.3.5](https://registry.npmjs.org/%40radix-ui%2Freact-avatar) | update available |
-| npm / @radix-ui/react-checkbox | ^1.4.4 | 1.4.4 | [1.4.6](https://registry.npmjs.org/%40radix-ui%2Freact-checkbox) | update available |
-| npm / @radix-ui/react-collapsible | ^1.2.4 | 1.2.4 | [1.2.6](https://registry.npmjs.org/%40radix-ui%2Freact-collapsible) | update available |
-| npm / @radix-ui/react-context-menu | ^2.4.4 | 2.4.4 | [2.5.1](https://registry.npmjs.org/%40radix-ui%2Freact-context-menu) | update available |
-| npm / @radix-ui/react-dialog | ^1.3.4 | 1.3.4 | [1.3.6](https://registry.npmjs.org/%40radix-ui%2Freact-dialog) | update available |
-| npm / @radix-ui/react-dropdown-menu | ^2.2.4 | 2.2.4 | [2.3.1](https://registry.npmjs.org/%40radix-ui%2Freact-dropdown-menu) | update available |
-| npm / @radix-ui/react-hover-card | ^1.2.4 | 1.2.4 | [1.3.1](https://registry.npmjs.org/%40radix-ui%2Freact-hover-card) | update available |
-| npm / @radix-ui/react-label | ^2.1.20 | 2.1.20 | [2.1.21](https://registry.npmjs.org/%40radix-ui%2Freact-label) | update available |
-| npm / @radix-ui/react-menubar | ^1.2.4 | 1.2.4 | [1.3.1](https://registry.npmjs.org/%40radix-ui%2Freact-menubar) | update available |
-| npm / @radix-ui/react-navigation-menu | ^1.4.4 | 1.4.4 | [1.4.6](https://registry.npmjs.org/%40radix-ui%2Freact-navigation-menu) | update available |
-| npm / @radix-ui/react-popover | ^1.3.4 | 1.3.4 | [1.4.1](https://registry.npmjs.org/%40radix-ui%2Freact-popover) | update available |
-| npm / @radix-ui/react-progress | ^1.2.4 | 1.2.4 | [1.2.5](https://registry.npmjs.org/%40radix-ui%2Freact-progress) | update available |
-| npm / @radix-ui/react-radio-group | ^1.5.4 | 1.5.4 | [1.5.6](https://registry.npmjs.org/%40radix-ui%2Freact-radio-group) | update available |
-| npm / @radix-ui/react-scroll-area | ^1.4.3 | 1.4.3 | [1.4.5](https://registry.npmjs.org/%40radix-ui%2Freact-scroll-area) | update available |
-| npm / @radix-ui/react-select | ^2.4.4 | 2.4.4 | [2.5.1](https://registry.npmjs.org/%40radix-ui%2Freact-select) | update available |
-| npm / @radix-ui/react-separator | ^1.2.3 | 1.2.3 | [1.2.4](https://registry.npmjs.org/%40radix-ui%2Freact-separator) | update available |
-| npm / @radix-ui/react-slider | ^1.6.4 | 1.6.4 | [1.7.1](https://registry.npmjs.org/%40radix-ui%2Freact-slider) | update available |
-| npm / @radix-ui/react-slot | ^1.5.3 | 1.3.3, 1.5.3 | [1.5.4](https://registry.npmjs.org/%40radix-ui%2Freact-slot) | update available |
-| npm / @radix-ui/react-switch | ^1.4.4 | 1.4.4 | [1.4.6](https://registry.npmjs.org/%40radix-ui%2Freact-switch) | update available |
-| npm / @radix-ui/react-tabs | ^1.2.4 | 1.2.4 | [1.2.6](https://registry.npmjs.org/%40radix-ui%2Freact-tabs) | update available |
-| npm / @radix-ui/react-toast | ^1.3.4 | 1.3.4 | [1.3.6](https://registry.npmjs.org/%40radix-ui%2Freact-toast) | update available |
-| npm / @radix-ui/react-toggle | ^1.2.4 | 1.2.4 | [1.2.5](https://registry.npmjs.org/%40radix-ui%2Freact-toggle) | update available |
-| npm / @radix-ui/react-toggle-group | ^1.2.4 | 1.2.4 | [1.2.6](https://registry.npmjs.org/%40radix-ui%2Freact-toggle-group) | update available |
-| npm / @radix-ui/react-tooltip | ^1.4.4 | 1.4.4 | [1.5.1](https://registry.npmjs.org/%40radix-ui%2Freact-tooltip) | update available |
-| npm / @replit/connectors-sdk | ^0.8.0 | 0.8.0 | [0.9.0](https://registry.npmjs.org/%40replit%2Fconnectors-sdk) | update available |
+| npm / @hookform/resolvers | ^7.0.24 | 7.0.24 | [7.0.37](https://registry.npmjs.org/%40hookform%2Fresolvers) | update available |
+| npm / @mermaid-js/mermaid-cli | 12.2.0 | not locked | [12.2.0](https://registry.npmjs.org/%40mermaid-js%2Fmermaid-cli) | declared only; installed version unknown |
+| npm / @radix-ui/react-accordion | ^1.3.6 | 1.3.6 | [1.3.8](https://registry.npmjs.org/%40radix-ui%2Freact-accordion) | update available |
+| npm / @radix-ui/react-alert-dialog | ^1.2.6 | 1.2.6 | [1.2.8](https://registry.npmjs.org/%40radix-ui%2Freact-alert-dialog) | update available |
+| npm / @radix-ui/react-aspect-ratio | ^1.2.4 | 1.2.4 | [1.2.6](https://registry.npmjs.org/%40radix-ui%2Freact-aspect-ratio) | update available |
+| npm / @radix-ui/react-avatar | ^1.3.5 | 1.3.5 | [1.3.7](https://registry.npmjs.org/%40radix-ui%2Freact-avatar) | update available |
+| npm / @radix-ui/react-checkbox | ^1.4.6 | 1.4.6 | [1.4.8](https://registry.npmjs.org/%40radix-ui%2Freact-checkbox) | update available |
+| npm / @radix-ui/react-collapsible | ^1.2.6 | 1.2.6 | [1.2.8](https://registry.npmjs.org/%40radix-ui%2Freact-collapsible) | update available |
+| npm / @radix-ui/react-context-menu | ^2.5.1 | 2.5.1 | [2.5.3](https://registry.npmjs.org/%40radix-ui%2Freact-context-menu) | update available |
+| npm / @radix-ui/react-dialog | ^1.3.6 | 1.3.6 | [1.3.8](https://registry.npmjs.org/%40radix-ui%2Freact-dialog) | update available |
+| npm / @radix-ui/react-dropdown-menu | ^2.3.1 | 2.3.1 | [2.3.3](https://registry.npmjs.org/%40radix-ui%2Freact-dropdown-menu) | update available |
+| npm / @radix-ui/react-hover-card | ^1.3.1 | 1.3.1 | [1.3.3](https://registry.npmjs.org/%40radix-ui%2Freact-hover-card) | update available |
+| npm / @radix-ui/react-label | ^2.1.21 | 2.1.21 | [2.1.23](https://registry.npmjs.org/%40radix-ui%2Freact-label) | update available |
+| npm / @radix-ui/react-menubar | ^1.3.1 | 1.3.1 | [1.3.3](https://registry.npmjs.org/%40radix-ui%2Freact-menubar) | update available |
+| npm / @radix-ui/react-navigation-menu | ^1.4.6 | 1.4.6 | [1.4.8](https://registry.npmjs.org/%40radix-ui%2Freact-navigation-menu) | update available |
+| npm / @radix-ui/react-popover | ^1.4.1 | 1.4.1 | [1.5.1](https://registry.npmjs.org/%40radix-ui%2Freact-popover) | update available |
+| npm / @radix-ui/react-progress | ^1.2.5 | 1.2.5 | [1.2.7](https://registry.npmjs.org/%40radix-ui%2Freact-progress) | update available |
+| npm / @radix-ui/react-radio-group | ^1.5.6 | 1.5.6 | [1.5.8](https://registry.npmjs.org/%40radix-ui%2Freact-radio-group) | update available |
+| npm / @radix-ui/react-scroll-area | ^1.4.5 | 1.4.5 | [1.4.7](https://registry.npmjs.org/%40radix-ui%2Freact-scroll-area) | update available |
+| npm / @radix-ui/react-select | ^2.5.1 | 2.5.1 | [2.5.3](https://registry.npmjs.org/%40radix-ui%2Freact-select) | update available |
+| npm / @radix-ui/react-separator | ^1.2.4 | 1.2.4 | [1.2.6](https://registry.npmjs.org/%40radix-ui%2Freact-separator) | update available |
+| npm / @radix-ui/react-slider | ^1.7.1 | 1.7.1 | [1.7.3](https://registry.npmjs.org/%40radix-ui%2Freact-slider) | update available |
+| npm / @radix-ui/react-slot | ^1.5.4 | 1.3.3, 1.5.4 | [1.5.6](https://registry.npmjs.org/%40radix-ui%2Freact-slot) | update available |
+| npm / @radix-ui/react-switch | ^1.4.6 | 1.4.6 | [1.4.8](https://registry.npmjs.org/%40radix-ui%2Freact-switch) | update available |
+| npm / @radix-ui/react-tabs | ^1.2.6 | 1.2.6 | [1.2.8](https://registry.npmjs.org/%40radix-ui%2Freact-tabs) | update available |
+| npm / @radix-ui/react-toast | ^1.3.6 | 1.3.6 | [1.3.8](https://registry.npmjs.org/%40radix-ui%2Freact-toast) | update available |
+| npm / @radix-ui/react-toggle | ^1.2.5 | 1.2.5 | [1.2.7](https://registry.npmjs.org/%40radix-ui%2Freact-toggle) | update available |
+| npm / @radix-ui/react-toggle-group | ^1.2.6 | 1.2.6 | [1.2.8](https://registry.npmjs.org/%40radix-ui%2Freact-toggle-group) | update available |
+| npm / @radix-ui/react-tooltip | ^1.5.1 | 1.5.1 | [1.5.3](https://registry.npmjs.org/%40radix-ui%2Freact-tooltip) | update available |
+| npm / @replit/connectors-sdk | ^0.9.0 | 0.9.0 | [0.9.0](https://registry.npmjs.org/%40replit%2Fconnectors-sdk) | current |
 | npm / @replit/vite-plugin-cartographer | ^0.6.1 | 0.6.1 | [0.6.1](https://registry.npmjs.org/%40replit%2Fvite-plugin-cartographer) | current |
 | npm / @replit/vite-plugin-dev-banner | ^0.1.1 | 0.1.2 | [0.1.2](https://registry.npmjs.org/%40replit%2Fvite-plugin-dev-banner) | current |
 | npm / @replit/vite-plugin-runtime-error-modal | ^0.0.6 | 0.0.6 | [0.0.6](https://registry.npmjs.org/%40replit%2Fvite-plugin-runtime-error-modal) | current |
 | npm / @tailwindcss/typography | ^0.5.15 | 0.5.20 | [0.5.20](https://registry.npmjs.org/%40tailwindcss%2Ftypography) | current |
 | npm / @tailwindcss/vite | ^4.3.5 | 4.3.5 | [4.3.5](https://registry.npmjs.org/%40tailwindcss%2Fvite) | current |
-| npm / @tanstack/react-query | ^5.108.7 | 5.108.7 | [5.108.9](https://registry.npmjs.org/%40tanstack%2Freact-query) | update available |
+| npm / @tanstack/react-query | ^5.108.9 | 5.108.9 | [5.109.0](https://registry.npmjs.org/%40tanstack%2Freact-query) | update available |
 | npm / @types/cookie-parser | ^1.4.10 | 1.4.10 | [1.4.10](https://registry.npmjs.org/%40types%2Fcookie-parser) | current |
 | npm / @types/cors | ^2.8.19 | 2.8.19 | [2.8.19](https://registry.npmjs.org/%40types%2Fcors) | current |
 | npm / @types/express | ^5.0.6 | 5.0.6 | [5.0.6](https://registry.npmjs.org/%40types%2Fexpress) | current |
@@ -180,7 +180,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / @types/pg | ^8.23.1 | 8.23.1 | [8.23.1](https://registry.npmjs.org/%40types%2Fpg) | current |
 | npm / @types/react | ^19.3.4 | 19.3.4 | [19.3.4](https://registry.npmjs.org/%40types%2Freact) | current |
 | npm / @types/react-dom | ^19.3.0 | 19.3.0 | [19.3.0](https://registry.npmjs.org/%40types%2Freact-dom) | current |
-| npm / @vitejs/plugin-react | ^6.3.1 | 6.3.1 | [6.3.1](https://registry.npmjs.org/%40vitejs%2Fplugin-react) | current |
+| npm / @vitejs/plugin-react | ^6.3.1 | 6.3.1 | [6.4.0](https://registry.npmjs.org/%40vitejs%2Fplugin-react) | update available |
 | npm / chokidar | ^6.0.1 | 5.0.0, 6.0.1 | [6.0.1](https://registry.npmjs.org/chokidar) | major upgrade review |
 | npm / class-variance-authority | ^0.7.1 | 0.7.1 | [0.7.1](https://registry.npmjs.org/class-variance-authority) | current |
 | npm / clsx | ^2.1.1 | 2.1.1 | [2.1.1](https://registry.npmjs.org/clsx) | current |
@@ -196,28 +196,29 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / esbuild-plugin-pino | ^2.3.3 | 2.3.3 | [2.3.3](https://registry.npmjs.org/esbuild-plugin-pino) | current |
 | npm / express | ^5.3.0 | 5.3.0 | [5.3.0](https://registry.npmjs.org/express) | current |
 | npm / fast-glob | ^3.3.3 | 3.3.3 | [3.3.3](https://registry.npmjs.org/fast-glob) | current |
-| npm / framer-motion | ^15.0.2 | 15.0.2 | [15.0.3](https://registry.npmjs.org/framer-motion) | update available |
+| npm / framer-motion | ^15.0.3 | 15.0.3 | [15.0.3](https://registry.npmjs.org/framer-motion) | current |
 | npm / fuse.js | ^7.5.0 | 7.5.0 | [7.5.0](https://registry.npmjs.org/fuse.js) | current |
 | npm / input-otp | ^1.5.0 | 1.5.0 | [1.5.0](https://registry.npmjs.org/input-otp) | current |
-| npm / lucide-react | ^1.91.0 | 1.91.0 | [1.94.0](https://registry.npmjs.org/lucide-react) | update available |
+| npm / lucide-react | ^1.94.0 | 1.94.0 | [1.96.0](https://registry.npmjs.org/lucide-react) | update available |
+| npm / mermaid | 13.0.0 | not locked | [13.0.0](https://registry.npmjs.org/mermaid) | declared only; installed version unknown |
 | npm / next-themes | ^0.4.6 | 0.4.6 | [0.4.6](https://registry.npmjs.org/next-themes) | current |
 | npm / npm | transitive | not locked | [12.2.3](https://registry.npmjs.org/npm) | declared only; installed version unknown |
-| npm / orval | ^8.53.0 | 8.53.0 | [8.55.0](https://registry.npmjs.org/orval) | update available |
+| npm / orval | ^8.55.0 | 8.55.0 | [8.57.0](https://registry.npmjs.org/orval) | update available |
 | npm / pg | ^8.23.1 | 8.23.1 | [8.23.1](https://registry.npmjs.org/pg) | current |
 | npm / pino | ^10.4.0 | 10.4.0 | [10.4.0](https://registry.npmjs.org/pino) | current |
 | npm / pino-http | ^11.0.0 | 11.0.0 | [11.0.0](https://registry.npmjs.org/pino-http) | current |
 | npm / pino-pretty | ^13.2.0 | 13.2.0 | [13.2.0](https://registry.npmjs.org/pino-pretty) | current |
-| npm / playwright | ^1.66.0 | 1.66.0 | [1.66.1](https://registry.npmjs.org/playwright) | update available |
-| npm / pnpm | pnpm@10.34.10 | not locked | [12.30.1](https://registry.npmjs.org/pnpm) | track 10.x (10.34.10); latest major requires migration |
+| npm / playwright | ^1.66.1 | 1.66.1 | [1.66.1](https://registry.npmjs.org/playwright) | current |
+| npm / pnpm | pnpm@10.34.10 | not locked | [12.31.0](https://registry.npmjs.org/pnpm) | track 10.x (10.34.10); latest major requires migration |
 | npm / prettier | ^3.10.3 | 3.10.3 | [3.10.3](https://registry.npmjs.org/prettier) | current |
 | npm / react | 19.3.1; >=18 | 19.3.1 | [19.3.1](https://registry.npmjs.org/react) | current |
 | npm / react-day-picker | ^10.0.3 | 10.0.3 | [10.0.3](https://registry.npmjs.org/react-day-picker) | current |
 | npm / react-dom | 19.3.1 | 19.3.1 | [19.3.1](https://registry.npmjs.org/react-dom) | current |
-| npm / react-hook-form | ^7.93.0 | 7.93.0 | [7.94.0](https://registry.npmjs.org/react-hook-form) | update available |
+| npm / react-hook-form | ^7.94.0 | 7.94.0 | [7.94.0](https://registry.npmjs.org/react-hook-form) | current |
 | npm / react-icons | ^5.4.0 | 5.7.0 | [5.7.0](https://registry.npmjs.org/react-icons) | current |
 | npm / react-is | 19.3.1 | 19.3.1 | [19.3.1](https://registry.npmjs.org/react-is) | current |
-| npm / react-resizable-panels | ^4.27.3 | 4.27.3 | [4.27.7](https://registry.npmjs.org/react-resizable-panels) | update available |
-| npm / react-router-dom | ^7.18.7 | 7.18.7 | [7.18.8](https://registry.npmjs.org/react-router-dom) | update available |
+| npm / react-resizable-panels | ^4.27.7 | 4.27.7 | [4.28.1](https://registry.npmjs.org/react-resizable-panels) | update available |
+| npm / react-router-dom | ^7.18.8 | 7.18.8 | [7.18.8](https://registry.npmjs.org/react-router-dom) | current |
 | npm / recharts | ^3.11.3 | 3.11.3 | [3.11.3](https://registry.npmjs.org/recharts) | current |
 | npm / sonner | ^2.0.8 | 2.0.8 | [2.0.8](https://registry.npmjs.org/sonner) | current |
 | npm / tailwind-merge | ^3.7.3 | 3.7.3 | [3.7.3](https://registry.npmjs.org/tailwind-merge) | current |
@@ -225,17 +226,17 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / tailwindcss-animate | ^1.0.7 | 1.0.7 | [1.0.7](https://registry.npmjs.org/tailwindcss-animate) | current |
 | npm / thread-stream | 4.2.1 | 4.2.1 | [4.2.1](https://registry.npmjs.org/thread-stream) | current |
 | npm / tsx | ^4.21.0; ^4.23.16 | 4.23.15, 4.23.16 | [4.23.16](https://registry.npmjs.org/tsx) | update available |
-| npm / tw-animate-css | ^1.4.0 | 1.4.0 | [1.5.0](https://registry.npmjs.org/tw-animate-css) | update available |
-| npm / typescript | ~7.0.2 | 7.0.2 | [7.1.2](https://registry.npmjs.org/typescript) | update available |
+| npm / tw-animate-css | ^1.5.0 | 1.5.0 | [1.5.0](https://registry.npmjs.org/tw-animate-css) | current |
+| npm / typescript | ~7.1.2 | 7.1.2 | [7.1.2](https://registry.npmjs.org/typescript) | current |
 | npm / vaul | ^1.1.2 | 1.1.2 | [1.1.2](https://registry.npmjs.org/vaul) | current |
-| npm / vite | ^8.4.3 | 8.4.3 | [8.4.5](https://registry.npmjs.org/vite) | update available |
+| npm / vite | ^8.4.5 | 8.4.5 | [8.4.6](https://registry.npmjs.org/vite) | update available |
 | npm / vitest | ^5.1.2 | 5.1.2 | [5.1.2](https://registry.npmjs.org/vitest) | current |
 | npm / wouter | ^3.13.0 | 3.13.0 | [3.13.0](https://registry.npmjs.org/wouter) | current |
 | npm / zod | ^4.6.7 | 4.6.7 | [4.6.7](https://registry.npmjs.org/zod) | current |
 | pypi / PyYAML | ==6.0.5; >=6.0.5; unversioned import | not locked | [6.0.5](https://pypi.org/pypi/PyYAML/json) | declared only; installed version unknown |
-| pypi / anthropic | >=2.21.0; unversioned import | not locked | [2.23.0](https://pypi.org/pypi/anthropic/json) | declared only; installed version unknown |
-| pypi / httpx2 | <3.0,>=2.18.1 | not locked | [2.18.1](https://pypi.org/pypi/httpx2/json) | declared only; installed version unknown |
-| pypi / mcp | <3.0,>=2.3.0; unversioned import | not locked | [2.4.0](https://pypi.org/pypi/mcp/json) | declared only; installed version unknown |
+| pypi / anthropic | ==2.24.0; unversioned import | not locked | [2.25.0](https://pypi.org/pypi/anthropic/json) | declared only; installed version unknown |
+| pypi / httpx2 | ==2.18.1 | not locked | [2.18.4](https://pypi.org/pypi/httpx2/json) | declared only; installed version unknown |
+| pypi / mcp | ==2.4.0; unversioned import | not locked | [2.4.1](https://pypi.org/pypi/mcp/json) | declared only; installed version unknown |
 | pypi / mssql-python | unversioned import | not locked | [1.20.0](https://pypi.org/pypi/mssql-python/json) | declared only; installed version unknown |
 | pypi / packaging | ==26.4; unversioned import | not locked | [26.4](https://pypi.org/pypi/packaging/json) | declared only; installed version unknown |
 | pypi / pandas | unversioned import | not locked | [3.1.2](https://pypi.org/pypi/pandas/json) | declared only; installed version unknown |
@@ -257,10 +258,10 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / @date-fns/tz | transitive | 1.5.0 | [1.5.0](https://registry.npmjs.org/%40date-fns%2Ftz) | current |
 | npm / @drizzle-team/brocli | transitive | 0.10.2 | [0.12.1](https://registry.npmjs.org/%40drizzle-team%2Fbrocli) | update available |
 | npm / @esbuild/linux-x64 | transitive | 0.28.2 | [0.28.2](https://registry.npmjs.org/%40esbuild%2Flinux-x64) | current |
-| npm / @floating-ui/core | transitive | 1.8.0 | [1.8.1](https://registry.npmjs.org/%40floating-ui%2Fcore) | update available |
-| npm / @floating-ui/dom | transitive | 1.8.0 | [1.8.1](https://registry.npmjs.org/%40floating-ui%2Fdom) | update available |
-| npm / @floating-ui/react-dom | transitive | 2.1.9 | [2.1.10](https://registry.npmjs.org/%40floating-ui%2Freact-dom) | update available |
-| npm / @floating-ui/utils | transitive | 0.2.12 | [0.2.13](https://registry.npmjs.org/%40floating-ui%2Futils) | update available |
+| npm / @floating-ui/core | transitive | 1.8.1 | [1.8.1](https://registry.npmjs.org/%40floating-ui%2Fcore) | current |
+| npm / @floating-ui/dom | transitive | 1.8.1 | [1.8.1](https://registry.npmjs.org/%40floating-ui%2Fdom) | current |
+| npm / @floating-ui/react-dom | transitive | 2.1.10 | [2.1.10](https://registry.npmjs.org/%40floating-ui%2Freact-dom) | current |
+| npm / @floating-ui/utils | transitive | 0.2.13 | [0.2.13](https://registry.npmjs.org/%40floating-ui%2Futils) | current |
 | npm / @jridgewell/gen-mapping | transitive | 0.3.13 | [0.3.13](https://registry.npmjs.org/%40jridgewell%2Fgen-mapping) | current |
 | npm / @jridgewell/remapping | transitive | 2.3.5 | [2.3.5](https://registry.npmjs.org/%40jridgewell%2Fremapping) | current |
 | npm / @jridgewell/resolve-uri | transitive | 3.1.2 | [3.1.3](https://registry.npmjs.org/%40jridgewell%2Fresolve-uri) | update available |
@@ -269,91 +270,91 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / @nodelib/fs.scandir | transitive | 2.1.5 | [4.0.1](https://registry.npmjs.org/%40nodelib%2Ffs.scandir) | major upgrade review |
 | npm / @nodelib/fs.stat | transitive | 2.0.5 | [4.0.0](https://registry.npmjs.org/%40nodelib%2Ffs.stat) | major upgrade review |
 | npm / @nodelib/fs.walk | transitive | 1.2.8 | [3.0.1](https://registry.npmjs.org/%40nodelib%2Ffs.walk) | major upgrade review |
-| npm / @orval/angular | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fangular) | update available |
-| npm / @orval/axios | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Faxios) | update available |
-| npm / @orval/core | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fcore) | update available |
-| npm / @orval/effect | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Feffect) | update available |
-| npm / @orval/fetch | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Ffetch) | update available |
-| npm / @orval/hono | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fhono) | update available |
-| npm / @orval/mcp | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fmcp) | update available |
-| npm / @orval/mock | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fmock) | update available |
-| npm / @orval/pinia-colada | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fpinia-colada) | update available |
-| npm / @orval/query | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fquery) | update available |
-| npm / @orval/solid-start | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fsolid-start) | update available |
-| npm / @orval/swr | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fswr) | update available |
-| npm / @orval/valibot | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fvalibot) | update available |
-| npm / @orval/zod | transitive | 8.53.0 | [8.55.0](https://registry.npmjs.org/%40orval%2Fzod) | update available |
-| npm / @oxc-parser/binding-android-arm-eabi | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-android-arm-eabi) | update available |
-| npm / @oxc-parser/binding-android-arm64 | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-android-arm64) | update available |
-| npm / @oxc-parser/binding-darwin-arm64 | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-darwin-arm64) | update available |
-| npm / @oxc-parser/binding-darwin-x64 | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-darwin-x64) | update available |
-| npm / @oxc-parser/binding-freebsd-x64 | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-freebsd-x64) | update available |
-| npm / @oxc-parser/binding-linux-arm-gnueabihf | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm-gnueabihf) | update available |
-| npm / @oxc-parser/binding-linux-arm-musleabihf | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm-musleabihf) | update available |
-| npm / @oxc-parser/binding-linux-arm64-gnu | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm64-gnu) | update available |
-| npm / @oxc-parser/binding-linux-arm64-musl | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm64-musl) | update available |
-| npm / @oxc-parser/binding-linux-ppc64-gnu | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-ppc64-gnu) | update available |
-| npm / @oxc-parser/binding-linux-riscv64-gnu | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-riscv64-gnu) | update available |
-| npm / @oxc-parser/binding-linux-riscv64-musl | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-riscv64-musl) | update available |
-| npm / @oxc-parser/binding-linux-s390x-gnu | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-s390x-gnu) | update available |
-| npm / @oxc-parser/binding-linux-x64-gnu | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-x64-gnu) | update available |
-| npm / @oxc-parser/binding-linux-x64-musl | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-x64-musl) | update available |
-| npm / @oxc-parser/binding-openharmony-arm64 | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-openharmony-arm64) | update available |
-| npm / @oxc-parser/binding-win32-arm64-msvc | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-win32-arm64-msvc) | update available |
-| npm / @oxc-parser/binding-win32-ia32-msvc | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-win32-ia32-msvc) | update available |
-| npm / @oxc-parser/binding-win32-x64-msvc | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/%40oxc-parser%2Fbinding-win32-x64-msvc) | update available |
-| npm / @oxc-project/types | transitive | 0.159.0, 0.161.0 | [0.163.0](https://registry.npmjs.org/%40oxc-project%2Ftypes) | update available |
+| npm / @orval/angular | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fangular) | update available |
+| npm / @orval/axios | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Faxios) | update available |
+| npm / @orval/core | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fcore) | update available |
+| npm / @orval/effect | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Feffect) | update available |
+| npm / @orval/fetch | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Ffetch) | update available |
+| npm / @orval/hono | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fhono) | update available |
+| npm / @orval/mcp | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fmcp) | update available |
+| npm / @orval/mock | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fmock) | update available |
+| npm / @orval/pinia-colada | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fpinia-colada) | update available |
+| npm / @orval/query | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fquery) | update available |
+| npm / @orval/solid-start | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fsolid-start) | update available |
+| npm / @orval/swr | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fswr) | update available |
+| npm / @orval/valibot | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fvalibot) | update available |
+| npm / @orval/zod | transitive | 8.55.0 | [8.57.0](https://registry.npmjs.org/%40orval%2Fzod) | update available |
+| npm / @oxc-parser/binding-android-arm-eabi | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-android-arm-eabi) | update available |
+| npm / @oxc-parser/binding-android-arm64 | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-android-arm64) | update available |
+| npm / @oxc-parser/binding-darwin-arm64 | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-darwin-arm64) | update available |
+| npm / @oxc-parser/binding-darwin-x64 | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-darwin-x64) | update available |
+| npm / @oxc-parser/binding-freebsd-x64 | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-freebsd-x64) | update available |
+| npm / @oxc-parser/binding-linux-arm-gnueabihf | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm-gnueabihf) | update available |
+| npm / @oxc-parser/binding-linux-arm-musleabihf | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm-musleabihf) | update available |
+| npm / @oxc-parser/binding-linux-arm64-gnu | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm64-gnu) | update available |
+| npm / @oxc-parser/binding-linux-arm64-musl | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-arm64-musl) | update available |
+| npm / @oxc-parser/binding-linux-ppc64-gnu | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-ppc64-gnu) | update available |
+| npm / @oxc-parser/binding-linux-riscv64-gnu | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-riscv64-gnu) | update available |
+| npm / @oxc-parser/binding-linux-riscv64-musl | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-riscv64-musl) | update available |
+| npm / @oxc-parser/binding-linux-s390x-gnu | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-s390x-gnu) | update available |
+| npm / @oxc-parser/binding-linux-x64-gnu | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-x64-gnu) | update available |
+| npm / @oxc-parser/binding-linux-x64-musl | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-x64-musl) | update available |
+| npm / @oxc-parser/binding-openharmony-arm64 | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-openharmony-arm64) | update available |
+| npm / @oxc-parser/binding-win32-arm64-msvc | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-win32-arm64-msvc) | update available |
+| npm / @oxc-parser/binding-win32-ia32-msvc | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-win32-ia32-msvc) | update available |
+| npm / @oxc-parser/binding-win32-x64-msvc | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/%40oxc-parser%2Fbinding-win32-x64-msvc) | update available |
+| npm / @oxc-project/types | transitive | 0.159.0, 0.163.0 | [0.165.1](https://registry.npmjs.org/%40oxc-project%2Ftypes) | update available |
 | npm / @pinojs/redact | transitive | 0.4.0 | [0.4.0](https://registry.npmjs.org/%40pinojs%2Fredact) | current |
-| npm / @radix-ui/react-arrow | transitive | 1.1.20 | [1.1.21](https://registry.npmjs.org/%40radix-ui%2Freact-arrow) | update available |
-| npm / @radix-ui/react-collection | transitive | 1.2.3 | [1.2.4](https://registry.npmjs.org/%40radix-ui%2Freact-collection) | update available |
+| npm / @radix-ui/react-arrow | transitive | 1.1.21 | [1.1.23](https://registry.npmjs.org/%40radix-ui%2Freact-arrow) | update available |
+| npm / @radix-ui/react-collection | transitive | 1.2.4 | [1.2.6](https://registry.npmjs.org/%40radix-ui%2Freact-collection) | update available |
 | npm / @radix-ui/react-compose-refs | transitive | 1.1.5, 1.1.7 | [1.1.7](https://registry.npmjs.org/%40radix-ui%2Freact-compose-refs) | update available |
 | npm / @radix-ui/react-context | transitive | 1.3.2 | [1.3.2](https://registry.npmjs.org/%40radix-ui%2Freact-context) | current |
 | npm / @radix-ui/react-direction | transitive | 1.2.2 | [1.2.2](https://registry.npmjs.org/%40radix-ui%2Freact-direction) | current |
-| npm / @radix-ui/react-dismissable-layer | transitive | 1.2.4 | [1.2.5](https://registry.npmjs.org/%40radix-ui%2Freact-dismissable-layer) | update available |
-| npm / @radix-ui/react-focus-guards | transitive | 1.2.2 | [1.2.2](https://registry.npmjs.org/%40radix-ui%2Freact-focus-guards) | current |
-| npm / @radix-ui/react-focus-scope | transitive | 1.3.4 | [1.3.5](https://registry.npmjs.org/%40radix-ui%2Freact-focus-scope) | update available |
-| npm / @radix-ui/react-id | transitive | 1.1.4, 1.1.6 | [1.1.7](https://registry.npmjs.org/%40radix-ui%2Freact-id) | update available |
-| npm / @radix-ui/react-menu | transitive | 2.2.4 | [2.3.1](https://registry.npmjs.org/%40radix-ui%2Freact-menu) | update available |
-| npm / @radix-ui/react-popper | transitive | 1.4.3 | [1.5.1](https://registry.npmjs.org/%40radix-ui%2Freact-popper) | update available |
-| npm / @radix-ui/react-portal | transitive | 1.2.3 | [1.3.1](https://registry.npmjs.org/%40radix-ui%2Freact-portal) | update available |
-| npm / @radix-ui/react-presence | transitive | 1.1.13 | [1.1.15](https://registry.npmjs.org/%40radix-ui%2Freact-presence) | update available |
-| npm / @radix-ui/react-primitive | transitive | 2.1.10, 2.2.3 | [2.2.4](https://registry.npmjs.org/%40radix-ui%2Freact-primitive) | update available |
-| npm / @radix-ui/react-roving-focus | transitive | 1.2.4 | [1.2.6](https://registry.npmjs.org/%40radix-ui%2Freact-roving-focus) | update available |
-| npm / @radix-ui/react-use-callback-ref | transitive | 1.1.7 | [1.1.7](https://registry.npmjs.org/%40radix-ui%2Freact-use-callback-ref) | current |
-| npm / @radix-ui/react-use-controllable-state | transitive | 1.3.3 | [1.3.4](https://registry.npmjs.org/%40radix-ui%2Freact-use-controllable-state) | update available |
-| npm / @radix-ui/react-use-effect-event | transitive | 0.0.7 | [0.0.7](https://registry.npmjs.org/%40radix-ui%2Freact-use-effect-event) | current |
+| npm / @radix-ui/react-dismissable-layer | transitive | 1.2.5 | [1.3.1](https://registry.npmjs.org/%40radix-ui%2Freact-dismissable-layer) | update available |
+| npm / @radix-ui/react-focus-guards | transitive | 1.2.2 | [1.2.4](https://registry.npmjs.org/%40radix-ui%2Freact-focus-guards) | update available |
+| npm / @radix-ui/react-focus-scope | transitive | 1.3.5 | [1.4.1](https://registry.npmjs.org/%40radix-ui%2Freact-focus-scope) | update available |
+| npm / @radix-ui/react-id | transitive | 1.1.4, 1.1.7 | [1.1.9](https://registry.npmjs.org/%40radix-ui%2Freact-id) | update available |
+| npm / @radix-ui/react-menu | transitive | 2.3.1 | [2.3.3](https://registry.npmjs.org/%40radix-ui%2Freact-menu) | update available |
+| npm / @radix-ui/react-popper | transitive | 1.5.1 | [1.5.3](https://registry.npmjs.org/%40radix-ui%2Freact-popper) | update available |
+| npm / @radix-ui/react-portal | transitive | 1.3.1 | [1.3.3](https://registry.npmjs.org/%40radix-ui%2Freact-portal) | update available |
+| npm / @radix-ui/react-presence | transitive | 1.1.15 | [1.1.17](https://registry.npmjs.org/%40radix-ui%2Freact-presence) | update available |
+| npm / @radix-ui/react-primitive | transitive | 2.1.10, 2.2.4 | [2.2.6](https://registry.npmjs.org/%40radix-ui%2Freact-primitive) | update available |
+| npm / @radix-ui/react-roving-focus | transitive | 1.2.6 | [1.3.1](https://registry.npmjs.org/%40radix-ui%2Freact-roving-focus) | update available |
+| npm / @radix-ui/react-use-callback-ref | transitive | 1.1.7 | [1.1.9](https://registry.npmjs.org/%40radix-ui%2Freact-use-callback-ref) | update available |
+| npm / @radix-ui/react-use-controllable-state | transitive | 1.3.4 | [1.3.6](https://registry.npmjs.org/%40radix-ui%2Freact-use-controllable-state) | update available |
+| npm / @radix-ui/react-use-effect-event | transitive | 0.0.7 | [0.0.9](https://registry.npmjs.org/%40radix-ui%2Freact-use-effect-event) | update available |
 | npm / @radix-ui/react-use-is-hydrated | transitive | 0.1.5 | [0.1.5](https://registry.npmjs.org/%40radix-ui%2Freact-use-is-hydrated) | current |
-| npm / @radix-ui/react-use-layout-effect | transitive | 1.1.4, 1.1.6 | [1.1.6](https://registry.npmjs.org/%40radix-ui%2Freact-use-layout-effect) | update available |
+| npm / @radix-ui/react-use-layout-effect | transitive | 1.1.4, 1.1.6 | [1.1.8](https://registry.npmjs.org/%40radix-ui%2Freact-use-layout-effect) | update available |
 | npm / @radix-ui/react-use-previous | transitive | 1.1.6 | [1.1.6](https://registry.npmjs.org/%40radix-ui%2Freact-use-previous) | current |
-| npm / @radix-ui/react-use-size | transitive | 1.1.7 | [1.1.8](https://registry.npmjs.org/%40radix-ui%2Freact-use-size) | update available |
-| npm / @radix-ui/react-visually-hidden | transitive | 1.2.16 | [1.2.17](https://registry.npmjs.org/%40radix-ui%2Freact-visually-hidden) | update available |
-| npm / @radix-ui/utils | transitive | 0.0.5 | [0.0.6](https://registry.npmjs.org/%40radix-ui%2Futils) | update available |
-| npm / @reduxjs/toolkit | transitive | 2.16.0 | [2.16.0](https://registry.npmjs.org/%40reduxjs%2Ftoolkit) | current |
-| npm / @rolldown/binding-android-arm-eabi | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-android-arm-eabi) | update available |
-| npm / @rolldown/binding-android-arm64 | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-android-arm64) | update available |
-| npm / @rolldown/binding-darwin-arm64 | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-darwin-arm64) | update available |
-| npm / @rolldown/binding-darwin-x64 | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-darwin-x64) | update available |
-| npm / @rolldown/binding-freebsd-x64 | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-freebsd-x64) | update available |
-| npm / @rolldown/binding-linux-arm-gnueabihf | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-arm-gnueabihf) | update available |
-| npm / @rolldown/binding-linux-arm64-gnu | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-arm64-gnu) | update available |
-| npm / @rolldown/binding-linux-arm64-musl | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-arm64-musl) | update available |
-| npm / @rolldown/binding-linux-ppc64-gnu | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-ppc64-gnu) | update available |
-| npm / @rolldown/binding-linux-s390x-gnu | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-s390x-gnu) | update available |
-| npm / @rolldown/binding-linux-x64-gnu | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-x64-gnu) | update available |
-| npm / @rolldown/binding-linux-x64-musl | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-x64-musl) | update available |
-| npm / @rolldown/binding-openharmony-arm64 | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-openharmony-arm64) | update available |
-| npm / @rolldown/binding-wasm32-wasi | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-wasm32-wasi) | update available |
-| npm / @rolldown/binding-win32-arm64-msvc | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-win32-arm64-msvc) | update available |
-| npm / @rolldown/binding-win32-x64-msvc | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/%40rolldown%2Fbinding-win32-x64-msvc) | update available |
+| npm / @radix-ui/react-use-size | transitive | 1.1.8 | [1.1.10](https://registry.npmjs.org/%40radix-ui%2Freact-use-size) | update available |
+| npm / @radix-ui/react-visually-hidden | transitive | 1.2.17 | [1.2.19](https://registry.npmjs.org/%40radix-ui%2Freact-visually-hidden) | update available |
+| npm / @radix-ui/utils | transitive | 0.0.6 | [0.0.8](https://registry.npmjs.org/%40radix-ui%2Futils) | update available |
+| npm / @reduxjs/toolkit | transitive | 2.16.0 | [2.17.0](https://registry.npmjs.org/%40reduxjs%2Ftoolkit) | update available |
+| npm / @rolldown/binding-android-arm-eabi | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-android-arm-eabi) | update available |
+| npm / @rolldown/binding-android-arm64 | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-android-arm64) | update available |
+| npm / @rolldown/binding-darwin-arm64 | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-darwin-arm64) | update available |
+| npm / @rolldown/binding-darwin-x64 | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-darwin-x64) | update available |
+| npm / @rolldown/binding-freebsd-x64 | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-freebsd-x64) | update available |
+| npm / @rolldown/binding-linux-arm-gnueabihf | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-arm-gnueabihf) | update available |
+| npm / @rolldown/binding-linux-arm64-gnu | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-arm64-gnu) | update available |
+| npm / @rolldown/binding-linux-arm64-musl | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-arm64-musl) | update available |
+| npm / @rolldown/binding-linux-ppc64-gnu | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-ppc64-gnu) | update available |
+| npm / @rolldown/binding-linux-s390x-gnu | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-s390x-gnu) | update available |
+| npm / @rolldown/binding-linux-x64-gnu | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-x64-gnu) | update available |
+| npm / @rolldown/binding-linux-x64-musl | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-linux-x64-musl) | update available |
+| npm / @rolldown/binding-openharmony-arm64 | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-openharmony-arm64) | update available |
+| npm / @rolldown/binding-wasm32-wasi | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-wasm32-wasi) | update available |
+| npm / @rolldown/binding-win32-arm64-msvc | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-win32-arm64-msvc) | update available |
+| npm / @rolldown/binding-win32-x64-msvc | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/%40rolldown%2Fbinding-win32-x64-msvc) | update available |
 | npm / @rolldown/pluginutils | transitive | 1.1.1 | [1.1.2](https://registry.npmjs.org/%40rolldown%2Fpluginutils) | update available |
-| npm / @scalar/helpers | transitive | 0.16.4, 0.21.2 | [0.21.5](https://registry.npmjs.org/%40scalar%2Fhelpers) | update available |
-| npm / @scalar/json-magic | transitive | 0.16.1, 0.24.4 | [0.24.7](https://registry.npmjs.org/%40scalar%2Fjson-magic) | update available |
-| npm / @scalar/json-schema-validator | transitive | 0.1.31 | [0.1.34](https://registry.npmjs.org/%40scalar%2Fjson-schema-validator) | update available |
-| npm / @scalar/openapi-parser | transitive | 0.29.35 | [0.29.38](https://registry.npmjs.org/%40scalar%2Fopenapi-parser) | update available |
+| npm / @scalar/helpers | transitive | 0.21.5 | [0.21.5](https://registry.npmjs.org/%40scalar%2Fhelpers) | current |
+| npm / @scalar/json-magic | transitive | 0.24.7 | [0.24.7](https://registry.npmjs.org/%40scalar%2Fjson-magic) | current |
+| npm / @scalar/json-schema-validator | transitive | 0.1.34 | [0.1.34](https://registry.npmjs.org/%40scalar%2Fjson-schema-validator) | current |
+| npm / @scalar/openapi-parser | transitive | 0.29.38 | [0.29.38](https://registry.npmjs.org/%40scalar%2Fopenapi-parser) | current |
 | npm / @scalar/openapi-types | transitive | 0.9.10, 0.9.8 | [0.9.10](https://registry.npmjs.org/%40scalar%2Fopenapi-types) | update available |
-| npm / @scalar/openapi-upgrader | transitive | 0.5.7 | [0.5.10](https://registry.npmjs.org/%40scalar%2Fopenapi-upgrader) | update available |
-| npm / @scalar/openapi-validator | transitive | 0.1.32 | [0.1.35](https://registry.npmjs.org/%40scalar%2Fopenapi-validator) | update available |
-| npm / @scalar/types | transitive | 0.36.0 | [0.37.0](https://registry.npmjs.org/%40scalar%2Ftypes) | update available |
+| npm / @scalar/openapi-upgrader | transitive | 0.5.10 | [0.5.10](https://registry.npmjs.org/%40scalar%2Fopenapi-upgrader) | current |
+| npm / @scalar/openapi-validator | transitive | 0.1.35 | [0.1.35](https://registry.npmjs.org/%40scalar%2Fopenapi-validator) | current |
+| npm / @scalar/types | transitive | 0.37.0 | [0.37.0](https://registry.npmjs.org/%40scalar%2Ftypes) | current |
 | npm / @sec-ant/readable-stream | transitive | 0.4.1 | [0.7.1](https://registry.npmjs.org/%40sec-ant%2Freadable-stream) | update available |
 | npm / @sindresorhus/merge-streams | transitive | 4.0.0 | [4.0.0](https://registry.npmjs.org/%40sindresorhus%2Fmerge-streams) | current |
 | npm / @standard-schema/spec | transitive | 1.1.0 | [1.1.0](https://registry.npmjs.org/%40standard-schema%2Fspec) | current |
@@ -362,7 +363,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / @tailwindcss/oxide | transitive | 4.3.5 | [4.3.5](https://registry.npmjs.org/%40tailwindcss%2Foxide) | current |
 | npm / @tailwindcss/oxide-linux-x64-gnu | transitive | 4.3.5 | [4.3.5](https://registry.npmjs.org/%40tailwindcss%2Foxide-linux-x64-gnu) | current |
 | npm / @tailwindcss/oxide-wasm32-wasi | transitive | 4.3.5 | [4.3.5](https://registry.npmjs.org/%40tailwindcss%2Foxide-wasm32-wasi) | current |
-| npm / @tanstack/query-core | transitive | 5.108.7 | [5.108.9](https://registry.npmjs.org/%40tanstack%2Fquery-core) | update available |
+| npm / @tanstack/query-core | transitive | 5.108.9 | [5.109.0](https://registry.npmjs.org/%40tanstack%2Fquery-core) | update available |
 | npm / @types/body-parser | transitive | 1.19.6 | [2.2.0](https://registry.npmjs.org/%40types%2Fbody-parser) | major upgrade review |
 | npm / @types/chai | transitive | 5.2.3 | [5.2.3](https://registry.npmjs.org/%40types%2Fchai) | current |
 | npm / @types/connect | transitive | 3.4.38 | [3.4.38](https://registry.npmjs.org/%40types%2Fconnect) | current |
@@ -384,31 +385,32 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / @types/send | transitive | 1.2.1 | [1.2.1](https://registry.npmjs.org/%40types%2Fsend) | current |
 | npm / @types/serve-static | transitive | 2.2.0 | [2.2.0](https://registry.npmjs.org/%40types%2Fserve-static) | current |
 | npm / @types/use-sync-external-store | transitive | 0.0.6 | [1.7.0](https://registry.npmjs.org/%40types%2Fuse-sync-external-store) | major upgrade review |
-| npm / @typescript/typescript-aix-ppc64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-aix-ppc64) | update available |
-| npm / @typescript/typescript-darwin-arm64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-darwin-arm64) | update available |
-| npm / @typescript/typescript-darwin-x64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-darwin-x64) | update available |
-| npm / @typescript/typescript-freebsd-arm64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-freebsd-arm64) | update available |
-| npm / @typescript/typescript-freebsd-x64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-freebsd-x64) | update available |
-| npm / @typescript/typescript-linux-arm | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-arm) | update available |
-| npm / @typescript/typescript-linux-arm64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-arm64) | update available |
-| npm / @typescript/typescript-linux-loong64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-loong64) | update available |
-| npm / @typescript/typescript-linux-mips64el | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-mips64el) | update available |
-| npm / @typescript/typescript-linux-ppc64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-ppc64) | update available |
-| npm / @typescript/typescript-linux-riscv64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-riscv64) | update available |
-| npm / @typescript/typescript-linux-s390x | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-s390x) | update available |
-| npm / @typescript/typescript-linux-x64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-x64) | update available |
-| npm / @typescript/typescript-netbsd-arm64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-netbsd-arm64) | update available |
-| npm / @typescript/typescript-netbsd-x64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-netbsd-x64) | update available |
-| npm / @typescript/typescript-openbsd-arm64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-openbsd-arm64) | update available |
-| npm / @typescript/typescript-openbsd-x64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-openbsd-x64) | update available |
-| npm / @typescript/typescript-sunos-x64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-sunos-x64) | update available |
-| npm / @typescript/typescript-win32-arm64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-win32-arm64) | update available |
-| npm / @typescript/typescript-win32-x64 | transitive | 7.0.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-win32-x64) | update available |
+| npm / @typescript/typescript-aix-ppc64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-aix-ppc64) | current |
+| npm / @typescript/typescript-android-arm64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-android-arm64) | current |
+| npm / @typescript/typescript-darwin-arm64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-darwin-arm64) | current |
+| npm / @typescript/typescript-darwin-x64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-darwin-x64) | current |
+| npm / @typescript/typescript-freebsd-arm64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-freebsd-arm64) | current |
+| npm / @typescript/typescript-freebsd-x64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-freebsd-x64) | current |
+| npm / @typescript/typescript-linux-arm | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-arm) | current |
+| npm / @typescript/typescript-linux-arm64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-arm64) | current |
+| npm / @typescript/typescript-linux-loong64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-loong64) | current |
+| npm / @typescript/typescript-linux-mips64el | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-mips64el) | current |
+| npm / @typescript/typescript-linux-ppc64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-ppc64) | current |
+| npm / @typescript/typescript-linux-riscv64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-riscv64) | current |
+| npm / @typescript/typescript-linux-s390x | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-s390x) | current |
+| npm / @typescript/typescript-linux-x64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-linux-x64) | current |
+| npm / @typescript/typescript-netbsd-arm64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-netbsd-arm64) | current |
+| npm / @typescript/typescript-netbsd-x64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-netbsd-x64) | current |
+| npm / @typescript/typescript-openbsd-arm64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-openbsd-arm64) | current |
+| npm / @typescript/typescript-openbsd-x64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-openbsd-x64) | current |
+| npm / @typescript/typescript-sunos-x64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-sunos-x64) | current |
+| npm / @typescript/typescript-win32-arm64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-win32-arm64) | current |
+| npm / @typescript/typescript-win32-x64 | transitive | 7.1.2 | [7.1.2](https://registry.npmjs.org/%40typescript%2Ftypescript-win32-x64) | current |
 | npm / @vitest/mocker | transitive | 5.1.2 | [5.1.2](https://registry.npmjs.org/%40vitest%2Fmocker) | current |
 | npm / @vitest/spy | transitive | 5.1.2 | [5.1.2](https://registry.npmjs.org/%40vitest%2Fspy) | current |
 | npm / accepts | transitive | 2.0.0 | [1.3.9](https://registry.npmjs.org/accepts) | ahead of latest tag; review (never downgrade) |
 | npm / acorn | transitive | 8.19.2 | [8.19.2](https://registry.npmjs.org/acorn) | current |
-| npm / ajv | transitive | 8.20.0 | [8.20.0](https://registry.npmjs.org/ajv) | current |
+| npm / ajv | transitive | 8.20.0 | [8.21.0](https://registry.npmjs.org/ajv) | update available |
 | npm / ajv-draft-04 | transitive | 1.0.0 | [1.0.0](https://registry.npmjs.org/ajv-draft-04) | current |
 | npm / ajv-formats | transitive | 3.0.1 | [3.0.1](https://registry.npmjs.org/ajv-formats) | current |
 | npm / argparse | transitive | 2.0.1 | [3.0.5](https://registry.npmjs.org/argparse) | major upgrade review |
@@ -469,7 +471,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / execa | transitive | 9.6.1 | [10.2.1](https://registry.npmjs.org/execa) | major upgrade review |
 | npm / expect-type | transitive | 1.4.0 | [1.4.0](https://registry.npmjs.org/expect-type) | current |
 | npm / fast-copy | transitive | 4.2.0 | [4.3.6](https://registry.npmjs.org/fast-copy) | update available |
-| npm / fast-deep-equal | transitive | 3.1.3 | [3.1.3](https://registry.npmjs.org/fast-deep-equal) | current |
+| npm / fast-deep-equal | transitive | 3.1.3 | [3.1.5](https://registry.npmjs.org/fast-deep-equal) | update available |
 | npm / fast-safe-stringify | transitive | 2.1.1 | [2.1.1](https://registry.npmjs.org/fast-safe-stringify) | current |
 | npm / fast-uri | transitive | 3.1.9 | [4.2.4](https://registry.npmjs.org/fast-uri) | major upgrade review |
 | npm / fastq | transitive | 1.20.1 | [1.20.5](https://registry.npmjs.org/fastq) | update available |
@@ -482,13 +484,13 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / fsevents | transitive | 2.3.3 | [2.3.3](https://registry.npmjs.org/fsevents) | current |
 | npm / function-bind | transitive | 1.1.2 | [1.1.2](https://registry.npmjs.org/function-bind) | current |
 | npm / get-caller-file | transitive | 2.0.5 | [2.0.5](https://registry.npmjs.org/get-caller-file) | current |
-| npm / get-intrinsic | transitive | 1.3.0 | [1.3.0](https://registry.npmjs.org/get-intrinsic) | current |
+| npm / get-intrinsic | transitive | 1.3.0 | [1.3.2](https://registry.npmjs.org/get-intrinsic) | update available |
 | npm / get-nonce | transitive | 1.0.1 | [1.0.1](https://registry.npmjs.org/get-nonce) | current |
 | npm / get-proto | transitive | 1.0.1 | [1.0.1](https://registry.npmjs.org/get-proto) | current |
 | npm / get-stream | transitive | 9.0.1 | [9.0.1](https://registry.npmjs.org/get-stream) | current |
-| npm / get-tsconfig | transitive | 4.14.7 | [4.14.8](https://registry.npmjs.org/get-tsconfig) | update available |
+| npm / get-tsconfig | transitive | 4.14.8 | [4.14.8](https://registry.npmjs.org/get-tsconfig) | current |
 | npm / glob-parent | transitive | 5.1.2 | [7.0.0](https://registry.npmjs.org/glob-parent) | major upgrade review |
-| npm / globals | transitive | 17.15.0 | [17.15.0](https://registry.npmjs.org/globals) | current |
+| npm / globals | transitive | 17.15.1 | [17.15.1](https://registry.npmjs.org/globals) | current |
 | npm / gopd | transitive | 1.2.0 | [1.2.0](https://registry.npmjs.org/gopd) | current |
 | npm / graceful-fs | transitive | 4.2.11 | [4.2.12](https://registry.npmjs.org/graceful-fs) | update available |
 | npm / has-symbols | transitive | 1.1.0 | [1.1.0](https://registry.npmjs.org/has-symbols) | current |
@@ -497,7 +499,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / http-errors | transitive | 2.0.1 | [2.0.1](https://registry.npmjs.org/http-errors) | current |
 | npm / human-signals | transitive | 8.0.1 | [8.0.1](https://registry.npmjs.org/human-signals) | current |
 | npm / iconv-lite | transitive | 0.7.3 | [0.7.3](https://registry.npmjs.org/iconv-lite) | current |
-| npm / immer | transitive | 11.2.14 | [11.2.15](https://registry.npmjs.org/immer) | update available |
+| npm / immer | transitive | 11.2.14 | [11.2.26](https://registry.npmjs.org/immer) | update available |
 | npm / inherits | transitive | 2.0.4 | [2.0.4](https://registry.npmjs.org/inherits) | current |
 | npm / internmap | transitive | 2.0.3 | [2.0.3](https://registry.npmjs.org/internmap) | current |
 | npm / ipaddr.js | transitive | 1.9.1 | [2.5.0](https://registry.npmjs.org/ipaddr.js) | major upgrade review |
@@ -512,13 +514,13 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / jiti | transitive | 2.7.0 | [2.7.0](https://registry.npmjs.org/jiti) | current |
 | npm / joycon | transitive | 3.1.1 | [3.1.1](https://registry.npmjs.org/joycon) | current |
 | npm / js-tokens | transitive | 4.0.0 | [10.0.3](https://registry.npmjs.org/js-tokens) | major upgrade review |
-| npm / js-yaml | transitive | 4.3.2 | [5.6.1](https://registry.npmjs.org/js-yaml) | major upgrade review |
+| npm / js-yaml | transitive | 4.3.2 | [5.6.2](https://registry.npmjs.org/js-yaml) | major upgrade review |
 | npm / jsesc | transitive | 3.1.0 | [3.1.0](https://registry.npmjs.org/jsesc) | current |
 | npm / json-schema-traverse | transitive | 1.0.0 | [1.0.0](https://registry.npmjs.org/json-schema-traverse) | current |
 | npm / json5 | transitive | 2.2.3 | [2.2.3](https://registry.npmjs.org/json5) | current |
 | npm / lightningcss | transitive | 1.33.0 | [1.33.0](https://registry.npmjs.org/lightningcss) | current |
 | npm / lightningcss-linux-x64-gnu | transitive | 1.33.0 | [1.33.0](https://registry.npmjs.org/lightningcss-linux-x64-gnu) | current |
-| npm / magic-string | transitive | 0.30.21, 1.4.5 | [1.5.2](https://registry.npmjs.org/magic-string) | major upgrade review |
+| npm / magic-string | transitive | 0.30.21, 1.4.5 | [1.5.3](https://registry.npmjs.org/magic-string) | major upgrade review |
 | npm / math-intrinsics | transitive | 1.1.0 | [1.1.0](https://registry.npmjs.org/math-intrinsics) | current |
 | npm / media-typer | transitive | 1.1.1 | [2.0.0](https://registry.npmjs.org/media-typer) | major upgrade review |
 | npm / merge-descriptors | transitive | 2.0.0 | [2.0.0](https://registry.npmjs.org/merge-descriptors) | current |
@@ -528,7 +530,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / mime-types | transitive | 3.0.2 | [3.0.2](https://registry.npmjs.org/mime-types) | current |
 | npm / minimist | transitive | 1.2.8 | [1.2.8](https://registry.npmjs.org/minimist) | current |
 | npm / modern-screenshot | transitive | 4.7.0 | [4.7.0](https://registry.npmjs.org/modern-screenshot) | current |
-| npm / motion-dom | transitive | 15.0.2 | [15.0.3](https://registry.npmjs.org/motion-dom) | update available |
+| npm / motion-dom | transitive | 15.0.3 | [15.0.3](https://registry.npmjs.org/motion-dom) | current |
 | npm / motion-utils | transitive | 15.0.0 | [15.0.0](https://registry.npmjs.org/motion-utils) | current |
 | npm / ms | transitive | 2.1.3 | [2.1.3](https://registry.npmjs.org/ms) | current |
 | npm / nanoid | transitive | 3.3.20, 6.0.2 | [6.0.2](https://registry.npmjs.org/nanoid) | major upgrade review |
@@ -541,7 +543,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / on-exit-leak-free | transitive | 2.1.2 | [2.1.2](https://registry.npmjs.org/on-exit-leak-free) | current |
 | npm / on-finished | transitive | 2.4.1 | [2.4.2](https://registry.npmjs.org/on-finished) | update available |
 | npm / once | transitive | 1.4.0 | [1.4.0](https://registry.npmjs.org/once) | current |
-| npm / oxc-parser | transitive | 0.159.0 | [0.163.0](https://registry.npmjs.org/oxc-parser) | update available |
+| npm / oxc-parser | transitive | 0.159.0 | [0.165.1](https://registry.npmjs.org/oxc-parser) | update available |
 | npm / parse-ms | transitive | 4.0.0 | [5.0.0](https://registry.npmjs.org/parse-ms) | major upgrade review |
 | npm / parseurl | transitive | 1.3.3 | [1.3.3](https://registry.npmjs.org/parseurl) | current |
 | npm / path-key | transitive | 3.1.1, 4.0.0 | [4.0.0](https://registry.npmjs.org/path-key) | major upgrade review |
@@ -552,19 +554,19 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / pg-int8 | transitive | 1.0.1 | [1.0.1](https://registry.npmjs.org/pg-int8) | current |
 | npm / pg-pool | transitive | 3.14.0 | [3.14.0](https://registry.npmjs.org/pg-pool) | current |
 | npm / pg-protocol | transitive | 1.16.0, 1.16.1 | [1.16.1](https://registry.npmjs.org/pg-protocol) | update available |
-| npm / pg-types | transitive | 2.2.0 | [4.1.0](https://registry.npmjs.org/pg-types) | major upgrade review |
+| npm / pg-types | transitive | 2.2.0 | [4.1.1](https://registry.npmjs.org/pg-types) | major upgrade review |
 | npm / pgpass | transitive | 1.0.5 | [1.0.6](https://registry.npmjs.org/pgpass) | update available |
 | npm / picocolors | transitive | 1.1.1 | [1.1.1](https://registry.npmjs.org/picocolors) | current |
 | npm / picomatch | transitive | 2.3.2, 4.0.7 | [4.0.7](https://registry.npmjs.org/picomatch) | major upgrade review |
 | npm / pino-abstract-transport | transitive | 3.0.0 | [3.0.0](https://registry.npmjs.org/pino-abstract-transport) | current |
 | npm / pino-std-serializers | transitive | 7.1.0 | [7.1.0](https://registry.npmjs.org/pino-std-serializers) | current |
-| npm / playwright-core | transitive | 1.66.0 | [1.66.1](https://registry.npmjs.org/playwright-core) | update available |
+| npm / playwright-core | transitive | 1.66.1 | [1.66.1](https://registry.npmjs.org/playwright-core) | current |
 | npm / postcss | transitive | 8.5.35 | [8.5.35](https://registry.npmjs.org/postcss) | current |
 | npm / postcss-selector-parser | transitive | 6.0.10 | [7.2.1](https://registry.npmjs.org/postcss-selector-parser) | major upgrade review |
-| npm / postgres-array | transitive | 2.0.0 | [3.0.4](https://registry.npmjs.org/postgres-array) | major upgrade review |
+| npm / postgres-array | transitive | 2.0.0 | [4.0.1](https://registry.npmjs.org/postgres-array) | major upgrade review |
 | npm / postgres-bytea | transitive | 1.0.1 | [3.0.1](https://registry.npmjs.org/postgres-bytea) | major upgrade review |
-| npm / postgres-date | transitive | 1.0.7 | [2.1.1](https://registry.npmjs.org/postgres-date) | major upgrade review |
-| npm / postgres-interval | transitive | 1.2.0 | [4.1.1](https://registry.npmjs.org/postgres-interval) | major upgrade review |
+| npm / postgres-date | transitive | 1.0.7 | [2.1.2](https://registry.npmjs.org/postgres-date) | major upgrade review |
+| npm / postgres-interval | transitive | 1.2.0 | [4.2.0](https://registry.npmjs.org/postgres-interval) | major upgrade review |
 | npm / pretty-ms | transitive | 9.3.1 | [10.0.0](https://registry.npmjs.org/pretty-ms) | major upgrade review |
 | npm / process-warning | transitive | 5.0.0 | [6.0.0](https://registry.npmjs.org/process-warning) | major upgrade review |
 | npm / proxy-addr | transitive | 2.0.8 | [2.0.8](https://registry.npmjs.org/proxy-addr) | current |
@@ -574,10 +576,10 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / quick-format-unescaped | transitive | 4.0.4 | [4.0.4](https://registry.npmjs.org/quick-format-unescaped) | current |
 | npm / range-parser | transitive | 1.3.0 | [2.0.0](https://registry.npmjs.org/range-parser) | major upgrade review |
 | npm / raw-body | transitive | 3.0.2 | [4.0.0](https://registry.npmjs.org/raw-body) | major upgrade review |
-| npm / react-redux | transitive | 9.3.1 | [9.3.2](https://registry.npmjs.org/react-redux) | update available |
+| npm / react-redux | transitive | 9.3.1 | [9.3.3](https://registry.npmjs.org/react-redux) | update available |
 | npm / react-remove-scroll | transitive | 2.7.2 | [2.7.2](https://registry.npmjs.org/react-remove-scroll) | current |
-| npm / react-remove-scroll-bar | transitive | 2.3.8 | [2.3.9](https://registry.npmjs.org/react-remove-scroll-bar) | update available |
-| npm / react-router | transitive | 7.18.7 | [8.5.5](https://registry.npmjs.org/react-router) | major upgrade review |
+| npm / react-remove-scroll-bar | transitive | 2.3.9 | [2.3.9](https://registry.npmjs.org/react-remove-scroll-bar) | current |
+| npm / react-router | transitive | 7.18.8 | [8.5.5](https://registry.npmjs.org/react-router) | major upgrade review |
 | npm / react-style-singleton | transitive | 2.2.3 | [2.2.3](https://registry.npmjs.org/react-style-singleton) | current |
 | npm / readdirp | transitive | 5.1.1 | [5.1.1](https://registry.npmjs.org/readdirp) | current |
 | npm / real-require | transitive | 1.0.0 | [1.0.0](https://registry.npmjs.org/real-require) | current |
@@ -588,7 +590,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / reselect | transitive | 5.2.0 | [5.4.0](https://registry.npmjs.org/reselect) | update available |
 | npm / resolve-pkg-maps | transitive | 1.0.0 | [1.0.0](https://registry.npmjs.org/resolve-pkg-maps) | current |
 | npm / reusify | transitive | 1.1.0 | [1.1.0](https://registry.npmjs.org/reusify) | current |
-| npm / rolldown | transitive | 1.4.0 | [1.5.1](https://registry.npmjs.org/rolldown) | update available |
+| npm / rolldown | transitive | 1.5.1 | [1.6.0](https://registry.npmjs.org/rolldown) | update available |
 | npm / router | transitive | 2.2.0 | [2.3.0](https://registry.npmjs.org/router) | update available |
 | npm / run-parallel | transitive | 1.2.0 | [1.2.0](https://registry.npmjs.org/run-parallel) | current |
 | npm / safe-stable-stringify | transitive | 2.5.0 | [3.0.1](https://registry.npmjs.org/safe-stable-stringify) | major upgrade review |
@@ -617,7 +619,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / tagged-tag | transitive | 1.0.0 | [1.0.0](https://registry.npmjs.org/tagged-tag) | current |
 | npm / tapable | transitive | 2.3.3 | [2.3.6](https://registry.npmjs.org/tapable) | update available |
 | npm / tiny-invariant | transitive | 1.3.3 | [1.3.3](https://registry.npmjs.org/tiny-invariant) | current |
-| npm / tinybench | transitive | 6.2.5 | [6.2.5](https://registry.npmjs.org/tinybench) | current |
+| npm / tinybench | transitive | 6.2.5 | [6.2.6](https://registry.npmjs.org/tinybench) | update available |
 | npm / tinyexec | transitive | 1.4.0 | [1.6.0](https://registry.npmjs.org/tinyexec) | update available |
 | npm / tinyglobby | transitive | 0.2.17 | [0.2.17](https://registry.npmjs.org/tinyglobby) | current |
 | npm / to-regex-range | transitive | 5.0.1 | [5.0.1](https://registry.npmjs.org/to-regex-range) | current |
@@ -625,7 +627,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / tslib | transitive | 2.9.1 | [2.9.1](https://registry.npmjs.org/tslib) | current |
 | npm / type-fest | transitive | 5.10.0 | [6.0.3](https://registry.npmjs.org/type-fest) | major upgrade review |
 | npm / type-is | transitive | 2.1.0 | [3.0.0](https://registry.npmjs.org/type-is) | major upgrade review |
-| npm / undici | transitive | 7.30.1, 8.14.1 | [8.14.1](https://registry.npmjs.org/undici) | major upgrade review |
+| npm / undici | transitive | 8.14.1 | [8.14.1](https://registry.npmjs.org/undici) | current |
 | npm / undici-types | transitive | 8.9.0 | [8.14.1](https://registry.npmjs.org/undici-types) | update available |
 | npm / unicorn-magic | transitive | 0.3.0 | [0.4.1](https://registry.npmjs.org/unicorn-magic) | update available |
 | npm / unpipe | transitive | 1.0.0 | [1.0.0](https://registry.npmjs.org/unpipe) | current |
@@ -635,6 +637,7 @@ All npm lockfile entries are inventoried, including optional platform packages. 
 | npm / util-deprecate | transitive | 1.0.2 | [1.0.2](https://registry.npmjs.org/util-deprecate) | current |
 | npm / vary | transitive | 1.1.2 | [2.0.0](https://registry.npmjs.org/vary) | major upgrade review |
 | npm / victory-vendor | transitive | 38.1.1 | [38.2.1](https://registry.npmjs.org/victory-vendor) | update available |
+| npm / vscode-jsonrpc | transitive | 10.0.2 | [10.0.2](https://registry.npmjs.org/vscode-jsonrpc) | current |
 | npm / which | transitive | 2.0.2 | [7.0.0](https://registry.npmjs.org/which) | major upgrade review |
 | npm / why-is-node-running | transitive | 3.2.1 | [3.2.3](https://registry.npmjs.org/why-is-node-running) | update available |
 | npm / wrappy | transitive | 1.0.2 | [1.0.2](https://registry.npmjs.org/wrappy) | current |
