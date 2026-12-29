@@ -13,7 +13,7 @@ compatibility: >
   from pasted text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.1
+  version: 0.1.2
   maturity: draftable
   category: personal-operations
   publisher: okhp3
@@ -22,7 +22,7 @@ metadata:
   homepage: https://overkillhill.com
   author-github: https://github.com/OKHP3
   in_scope: "Checking that a row is assigned to this executor, working its next action inside the brief, and reporting a truthful end state with evidence."
-  out_of_scope: "Choosing what to work on across the hub, changing an assignment, performing gated acts and closing rows."
+  out_of_scope: "Choosing what to work on across the hub, changing an assignment, performing a gated act without the owner's yes to it, and closing rows."
 ---
 
 # Dispatch claim
@@ -106,7 +106,7 @@ couldn't check for a newer edit or another claim.
 
 ## Validation
 
-Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.1 is
+Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.2 is
 draftable. No benchmark or unseen holdout has been run.
 
 ## About

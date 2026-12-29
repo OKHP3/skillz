@@ -1,16 +1,16 @@
 {
   "skill_name": "dispatch-route",
-  "skill_version": "0.1.1",
+  "skill_version": "0.1.2",
   "decision": "approve-with-limits",
   "evidence_status": "analytical",
   "review_date": "2026-12-29",
   "decision_question": "Is this candidate suitable for source distribution as a draftable skill?",
   "artifact_sha256": {
-    "SKILL.md": "cbaa37a24322db3683b0a04e7860b906cd5fd51fa7e64507da7ebaeabfa88ecb",
-    "evals/evals.json": "6bcba1de94c5a6b041dfd96556df214a4a5d5303af321936d6b179626e46b0dc",
+    "SKILL.md": "b22554a31136a44ea8c9f5ca2c79b9ae4a593c6f4670d06bf4324f24bc389cfe",
+    "evals/evals.json": "de1469a9d3074157cd61d569e8c80da7f076d936e9d25cbe4ff8ddb8ce426f9c",
     "references/dispatch-card.md": "a35df456c540915bab5ebf5b5394c82890a19867c4af52bbcfa39a2a548706d9",
-    "references/hub-contract.md": "7929d701ded5307d53ae481e570b23692e16bcb2ff95adda0cb4539395303042",
-    "references/routing-ladder.md": "f2850789ff5059ded6fc211396038c30dbd584851f87ecd0f9039457a247f908"
+    "references/hub-contract.md": "048728035c2282293bff9ed2f56fa1d5564be577a66061fb1707af4d20051db7",
+    "references/routing-ladder.md": "f9fe19a7e680ca89c0efdd5e3ef0e22de4e0145490b8f02f5c7f45dd4d547472"
   },
   "claim_ledger": [
     {
@@ -53,13 +53,13 @@
       "role": "simulation",
       "execution": "separate agent contexts, same model family, without the expectations",
       "status": "analytical",
-      "finding": "Two rounds of simulated answers to every case, plus two end-to-end runs on a synthetic hub file. Contradictions found in each round were fixed. The fixes after the second round were not simulated again."
+      "finding": "Three rounds of simulated answers, plus two end-to-end runs on a synthetic hub file. The third round ran the 29 cases of plugin 0.1.1 and met their expectations. Rule gaps it turned up were fixed in plugin 0.1.2, and the Route and Review cases then met their expectations. Three small wording fixes after that were not simulated."
     },
     {
       "role": "external",
       "execution": "automated Codex code review of 0.1.0",
       "status": "analytical",
-      "finding": "The pasted card asked for approval only for listed or unknown gates. Fixed in 0.1.1. The simulations above ran before this fix."
+      "finding": "The pasted card asked for approval only for listed or unknown gates. Fixed in 0.1.1."
     }
   ],
   "independence_limits": "All reviewers share one model family. One agent played every role in the end-to-end runs. No real hub, second assistant or outside act was involved.",

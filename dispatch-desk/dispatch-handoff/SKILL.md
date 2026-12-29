@@ -13,7 +13,7 @@ compatibility: >
   from pasted text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.1
+  version: 0.1.2
   maturity: draftable
   category: personal-operations
   publisher: okhp3
@@ -130,7 +130,7 @@ received, so report it as pending.
 
 ## Validation
 
-Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.1 is
+Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.2 is
 draftable. No benchmark or unseen holdout has been run.
 
 ## About

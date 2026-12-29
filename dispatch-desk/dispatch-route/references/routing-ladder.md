@@ -6,11 +6,16 @@ Ask the four questions in order and stop at the first yes.
 |---|---|---|
 | 1 | Is the next action a gated act, or does it need the owner's presence, judgment or sign-in? | Owner only |
 | 2 | Can a local or free executor do it well enough, and hasn't already failed at it? | Local first |
-| 3 | Can more than one frontier assistant do it equally well? | Any frontier |
+| 3 | Can a frontier assistant do it without something only one platform has? One on the roster is enough. | Any frontier |
 | 4 | Does it need something only one platform has? | Frontier required |
 
-If all four answers are no, nothing on the roster can do the step. Say what's
-missing and don't route it.
+A person other than the owner, such as a printer or a bookkeeper, has no tier.
+Propose them when the step is theirs to do, leave Capability tier empty and give
+the reason in Routing note. If they aren't on the roster, ask the owner to add
+them, and leave Proposed executor empty until then.
+
+If all four answers are no and no such person can do it, nothing on the roster
+can do the step. Say what's missing and don't route it.
 
 ## When local is enough
 
@@ -28,7 +33,12 @@ owner, whatever the other answers are.
 
 ## Choosing between executors
 
-Use these in order. Go to the next only when the one before leaves a tie.
+The tier comes first. A Local first step goes to a local or free executor, even
+when the category's default is a frontier assistant. If none is free to take it,
+use the next tier up and say why.
+
+Among the executors that fit the tier, use these in order. Go to the next only
+when the one before leaves a tie.
 
 1. **Capability:** it can do this step at the quality the Done when checks need.
 2. **Access:** it holds the connector, files or runtime the step needs, or a

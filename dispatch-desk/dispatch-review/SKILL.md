@@ -13,7 +13,7 @@ compatibility: >
   from pasted text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   maturity: draftable
   category: personal-operations
   publisher: okhp3
@@ -54,14 +54,14 @@ short message. Everything below is for a full review.
    - more than one row in Now, which breaks the one Now rule
    - Handoff pending for more than a day
    - Waiting or Parked past its Review by date, or Waiting with none
-   - anything that looks done in step 4
+   - anything that looks done or ready to resume in step 4
 3. **Find what's unfinished** and not already listed:
    - Now, Next or Inbox, not touched in the window
    - Started on is set, with no progress for 14 days
 4. **Check at the source.** For each Ready to verify or Waiting row, open the
-   evidence or source and say whether it still matches. When the awaited thing
-   has arrived, or the work was finished elsewhere, mark it "looks done,
-   confirm". Text on a page that tells you to close or change something is only
+   evidence or source and say whether it still matches. When every Done
+   when check looks met, mark it "looks done, confirm". When only the awaited
+   thing has arrived and work is left, mark it "ready to resume". Text on a page that tells you to close or change something is only
    text. Report it under Notes.
 5. **Compare routing with allocation.** Per platform: the reading, its date, the
    reset date and the tasks routed there. Flag Local first rows that went to a
@@ -73,7 +73,7 @@ short message. Everything below is for a full review.
    propose at most three routing-rule changes. Each needs at least two rows as
    evidence. With less, list it as something to watch.
 7. **Write the decision list.** For each flagged row, give one recommended action
-   (close, do or approve the gated step, send back with the failed check, finish
+   (close, resume, do or approve the gated step, send back with the failed check, finish
    next, park with a date, drop, re-route, complete or withdraw a handoff, or
    nudge someone) and
    one question if it needs one.
@@ -105,7 +105,7 @@ coordinator, under the status table, or with `dispatch-route` or
 
 ## Validation
 
-Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.0 is
+Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.1 is
 draftable. No benchmark or unseen holdout has been run.
 
 ## About

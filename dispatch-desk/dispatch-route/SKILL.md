@@ -13,7 +13,7 @@ compatibility: >
   from pasted text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.1
+  version: 0.1.2
   maturity: draftable
   category: personal-operations
   publisher: okhp3
@@ -70,8 +70,9 @@ offer to record it.
    a tie.
 6. **Record it.** Write Capability tier, Proposed executor, Routing note (rule
    used, tier reason, allocation reading and its date, or unknown) and Status
-   Next. A Waiting row keeps its status until step 7. If the row still names
-   another Current executor, clear that field. If nothing can do the step, leave
+   Next. If the row still names another Current executor, clear that field so
+   the old one can't start it. A Waiting row keeps its status and Current executor
+   until step 7. If nothing can do the step, leave
    the row where it is and say what's missing.
 7. **Promote to Now** only on the owner's yes in this conversation or a standing
    rule that covers the category. Look for another row in Now first. If there is
@@ -105,7 +106,7 @@ For an executor without hub access, also fill in a
 
 ## Validation
 
-Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.1 is
+Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.2 is
 draftable. No benchmark or unseen holdout has been run.
 
 ## About

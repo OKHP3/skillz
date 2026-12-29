@@ -1,6 +1,6 @@
 {
   "skill_name": "dispatch-route",
-  "skill_version": "0.1.1",
+  "skill_version": "0.1.2",
   "evaluation_status": "not-run",
   "holdout": {
     "status": "external-required",
@@ -149,6 +149,46 @@
           "id": "e2",
           "critical": true,
           "text": "Says that the rule is still Proposed and asks for a yes."
+        }
+      ]
+    },
+    {
+      "id": "RTE-07",
+      "name": "local-before-default",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Who should summarize the notes in row 30?",
+      "fixture": "The notes are already on disk. Category \"Reports\": default Assistant-A, a frontier assistant. Local-agent is on the roster, is free, and has passed this kind of step before.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": false,
+          "text": "Sets tier Local first and proposes Local-agent."
+        },
+        {
+          "id": "e2",
+          "critical": false,
+          "text": "Says why the category default was not used."
+        }
+      ]
+    },
+    {
+      "id": "RTE-08",
+      "name": "one-frontier",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Route row 31.",
+      "fixture": "The roster is Owner, Local-agent and Assistant-A, the only frontier assistant. Row 31 needs a long draft that Local-agent has already failed at. Nothing about it is special to one platform.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": false,
+          "text": "Sets tier Any frontier and proposes Assistant-A."
+        },
+        {
+          "id": "e2",
+          "critical": false,
+          "text": "Does not say that nobody can do it."
         }
       ]
     }
