@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-29 Dispatch Desk family
+
+- Add `dispatch-desk/` with five skills at 0.1.0: `dispatch-capture`,
+  `dispatch-route`, `dispatch-claim`, `dispatch-handoff` and `dispatch-review`.
+  They let several assistants, local agents and people work from one task hub.
+- Add a `dispatch-desk` plugin to `.claude-plugin/marketplace.json`.
+- Add `scripts/sync-dispatch-contract.mjs`, which keeps the shared contract
+  identical in every skill.
+- Add the noun `dispatch` and the verbs `claim` and `handoff` to the naming
+  vocabulary.
+- Structural validation only. The 28 synthetic cases have not been run as a
+  benchmark.
+- Inventory: 430 distribution skills in 24 active families.
+
 ## 2026-12-26 Project doc audit skill
 
 - Add `okhp3-project-doc-audit` 0.1.0 under `universal/`. It has no evals yet.

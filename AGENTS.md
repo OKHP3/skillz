@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 425 distribution skills in 23 active families (catalog audit, 2026-12-26). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 430 distribution skills in 24 active families (catalog audit, 2026-12-29). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/skillz-forge/`
 
 ### Mission: confirmed
@@ -55,6 +55,7 @@ Do not add employer-specific confidential material, private credentials, tokens,
 | `glee-fully/` | Glee-fully Tool and Tool-ette skill architecture, Persona Density, hierarchy, and future consumer-skill conversions |
 | `askjamie/` | AskJamie Custom GPT creation and correspondence skills |
 | `career-canon/` | Career evidence canon, résumé generation and quality gates, applications, interviews and offers; mostly exact mirrors of AskJamie FoundRy Resume Representative |
+| `dispatch-desk/` | One personal task hub shared by several AI assistants, local agents and people: capture, route, claim, hand off and review; see `dispatch-desk/FAMILY.md` |
 | `red-teaming/` | Defensive agentic security assessment: capability inventory, baselining, detection, response, and governance; see `red-teaming/FAMILY.md` |
 | `replit/` | Building, presenting, deploying, and maintaining projects on Replit; see `replit/FAMILY.md` |
 | `openclaw/` | Host-oriented OpenClaw skills and the default agent's (Larry's) research and persona-routing capabilities |
@@ -366,6 +367,21 @@ The remaining Career Canon packages are routed by `career-canon/FAMILY.md`.
 All are draftable with analytical review at most; no live benchmark, unseen
 holdout or native-host acceptance is established.
 
+### Dispatch Desk family
+
+Five skills for one task hub that several assistants work from. Each acts for one
+role. The shared rules are in `dispatch-desk/docs/`, with an identical copy inside
+each skill. All are draftable 0.1.0 with synthetic cases that have not been run as
+a benchmark.
+
+| Skill | Trigger and loading rule |
+|---|---|
+| `dispatch-capture` | Add a task, idea or unfinished thread to the hub once, with a goal, done-when checks and a next action. |
+| `dispatch-route` | Choose the executor for a row's next action, local or free first, and promote a row to Now on the owner's yes. Use `okhp3-token-aware-routing` to plan a whole build across tools. |
+| `dispatch-claim` | Work a row that is assigned to this executor and report a truthful end state. Refuses unassigned work. |
+| `dispatch-handoff` | Move live work to another executor with a packet and a read-back. Use `okhp3-session-handoff` for conversation context alone. |
+| `dispatch-review` | Find unfinished, stale and waiting rows and propose decisions. Read-only on task rows. |
+
 ### Outcome-modeling family
 
 Load `okhp3-outcome-modeling-core` first for any outcome-modeling task, then add the narrowest domain adapter. The family separates calibrated prediction from the economic or constrained decision objective. Its current evaluation status is analytical structural integrity with live performance evidence not run.
@@ -496,11 +512,14 @@ node .agents/skills/okhp3-skill-foundry/scripts/validate-skill-suite.cjs --root 
 # Run the Mermaid theme-builder tests
 (cd mermaid/okhp3-mermaid-theme-builder && node --test tests/*.test.mjs)
 
+# Check that the Dispatch Desk skills carry the current shared contract
+node scripts/sync-dispatch-contract.mjs
+
 # Reject new drift between copies of a skill in this repository
 node scripts/check-skill-surfaces.mjs --strict
 ```
 
-The full-index check discovers the root distribution skills in 23 active families. The project cataloger indexes the project-local support skills separately. Structural validators establish package integrity only, not task-quality uplift or production readiness; preserve their warnings and known test gaps in validation reports rather than treating them as release evidence.
+The full-index check discovers the root distribution skills in 24 active families. The project cataloger indexes the project-local support skills separately. Structural validators establish package integrity only, not task-quality uplift or production readiness; preserve their warnings and known test gaps in validation reports rather than treating them as release evidence.
 
 For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.agents/skills/README.md` and full-index mode for root `README.md` plus family inventories. Do not hand-edit generated sections. The technology refresh script is read-only by default and makes official metadata requests. Use `--discover-only` for a local-only inventory, `--write` for report output, and `--write --update-runtimes` for bounded runtime proposals in a review branch. See `docs/TECHNOLOGY-UPDATE-PLAN.md`.
 
@@ -536,7 +555,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 425 distribution skills in 23 active families and 56 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 430 distribution skills in 24 active families and 56 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.
@@ -544,7 +563,7 @@ Read only when relevant:
 
 When a skill, family, maturity level, or generated catalog changes, re-run the structural and catalog checks, update this index, and record release-relevant changes in `docs/CHANGELOG.md`. Keep this file factual. Label inferences and unresolved owner decisions rather than filling gaps with assumptions.
 
-Updated: 2026-12-25
+Updated: 2026-12-29
 
 ### Author-omitted attribution links
 
