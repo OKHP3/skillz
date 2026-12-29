@@ -2,8 +2,8 @@
 family: process-capture
 display_name: Process Capture
 skill_count: 20
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-24T14:10:08Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-29T02:21:32Z
 ---
 
 # process-capture
@@ -27,7 +27,7 @@ The family includes `okhp3-recurring-task-capture` as its meta-layer.
 ## Skills (20)
 
 <!-- FAMILY_INVENTORY_START -->
-*20 skills &nbsp;·&nbsp; inventory last updated: **December 24, 2026 at 14:10 UTC***
+*20 skills &nbsp;·&nbsp; inventory last updated: **December 29, 2026 at 02:21 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -36,10 +36,10 @@ The family includes `okhp3-recurring-task-capture` as its meta-layer.
 | [okhp3-bpmn-recoverability-audit](okhp3-bpmn-recoverability-audit/SKILL.md) | Audit a diagram-derived pns.yaml — lacking a companion pir.yaml, typically from okhp3-bpmn-to-pro... | 0.3.1 |
 | [okhp3-bpmn-to-process-narrative](okhp3-bpmn-to-process-narrative/SKILL.md) | Reconstruct a traceable draft Process Narrative Specification from a textual bpmn-beta diagram. U... | 0.2.2 |
 | [okhp3-decision-model-authoring](okhp3-decision-model-authoring/SKILL.md) | Author and validate decision models from PNS decision points using DMN-aligned rule tables. Use t... | 0.3.0 |
-| [okhp3-elicitation-interviews](okhp3-elicitation-interviews/SKILL.md) | Plan and facilitate structured elicitation sessions using BABOK v3 interview and workshop techniq... | 0.3.0 |
+| [okhp3-elicitation-interviews](okhp3-elicitation-interviews/SKILL.md) | Use an existing Process Intake Record (PIR) to plan interviews and workshops. Check one case with... | 0.5.0 |
 | [okhp3-future-state-change-strategy](okhp3-future-state-change-strategy/SKILL.md) | Design a target-state process and a structured change strategy from a gap analysis. Use this skil... | 0.3.0 |
 | [okhp3-process-gap-exception-analysis](okhp3-process-gap-exception-analysis/SKILL.md) | Identify deviations, gaps, and exception paths between an as-is process capture and its intended ... | 0.3.0 |
-| [okhp3-process-intake-and-scope](okhp3-process-intake-and-scope/SKILL.md) | Conduct structured process intake and scope definition using BABOK v3 elicitation techniques. Use... | 0.3.0 |
+| [okhp3-process-intake-and-scope](okhp3-process-intake-and-scope/SKILL.md) | Document a new business process from a conversation, notes, a photo or a sketch. Establish scope,... | 0.5.0 |
 | [okhp3-process-measures-controls](okhp3-process-measures-controls/SKILL.md) | Define process performance measures, KPIs, and compliance controls for a validated PNS. Use this ... | 0.3.0 |
 | [okhp3-process-narrative-authoring](okhp3-process-narrative-authoring/SKILL.md) | Author and validate a Process Narrative Specification (PNS) from a PIR and stakeholder register. ... | 0.3.0 |
 | [okhp3-process-validation-scoring](okhp3-process-validation-scoring/SKILL.md) | Orchestrate the full V1–V9 validation suite across all BP-SKILL process artifacts and produce a 0... | 0.3.0 |
@@ -50,5 +50,5 @@ The family includes `okhp3-recurring-task-capture` as its meta-layer.
 | [okhp3-sop-work-instructions](okhp3-sop-work-instructions/SKILL.md) | Generate Standard Operating Procedures (SOPs) and work instructions from a validated PNS. Use thi... | 0.3.0 |
 | [okhp3-stakeholder-and-role-mapping](okhp3-stakeholder-and-role-mapping/SKILL.md) | Derive and validate a structured stakeholder register from a completed Process Intake Record. Use... | 0.3.0 |
 | [okhp3-success-reconstruction](okhp3-success-reconstruction/SKILL.md) | Reconstruct a successful one-off and design tests for a repeatable success class. Use for "bottle... | 0.1.0 |
-| [okhp3-visual-process-modeling](okhp3-visual-process-modeling/SKILL.md) | Generate, validate, normalise, and explain Mermaid-native bpmn-beta diagrams from a Process Narra... | 0.4.0 |
+| [okhp3-visual-process-modeling](okhp3-visual-process-modeling/SKILL.md) | Check readiness and choose a diagram type. Use a validated PNS to draw a BPMN process or skill wo... | 0.5.0 |
 <!-- FAMILY_INVENTORY_END -->

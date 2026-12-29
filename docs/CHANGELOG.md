@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-28 Process worksheets and role interviews
+
+- Mirror the four process worksheets from [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/462519632ed1984ce7e420276ad314a3225344c4).
+  The interview skill includes the interview prompt and open questions template.
+  Visual modeling includes the readiness checklist and diagram type picker.
+- Keep role interviews, photo and sketch intake, gap analysis and validation
+  aligned with those worksheets. Update the shared diagram reader in modeling,
+  validation and reverse conversion so the three skills agree on folded views
+  and nested lanes.
+- Refresh the local interview and intake packages and both catalogs.
+  The distribution still contains 425 skills across 23 active families.
+
 ## 2026-12-26 Project doc audit skill
 
 - Add `okhp3-project-doc-audit` 0.1.0 under `universal/`. It has no evals yet.

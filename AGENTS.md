@@ -133,7 +133,7 @@ Social-posting cross-cutting rules: identify acting account, destination, audien
 
 ### Process-capture family
 
-Use `okhp3-process-intake-and-scope` for a new process, then compose downstream skills as the artifact matures. Use `okhp3-recurring-task-capture` for the meta-task of recognizing a recurring workflow and capturing it as backlog or a new skill skeleton.
+Use `okhp3-process-intake-and-scope` for a new process, then compose downstream skills as the artifact matures. For the four worksheets, use the interview prompt and open questions template in `okhp3-elicitation-interviews`, then the readiness checklist and diagram type picker in `okhp3-visual-process-modeling`. Keep practice cases separate from process evidence. Use `okhp3-recurring-task-capture` for the meta-task of recognizing a recurring workflow and capturing it as backlog or a new skill skeleton.
 
 | Skill | Trigger |
 |---|---|

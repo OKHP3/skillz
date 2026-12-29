@@ -3,9 +3,9 @@
   "note": "Known differences between skill copies and their owners. This list may only shrink. Regenerate with scripts/check-skill-surfaces.mjs --write-baseline after a reviewed reconciliation.",
   "commits": {
     "okhp3/mermaid-theme-builder": "a91ecbc0e67e6606e7e3dd8e357a79274bffd2bc",
-    "okhp3/mermaid-diagram-bpmn": "15d5b1ffebeb9076f7e666e17ab36d7063803d01",
+    "okhp3/mermaid-diagram-bpmn": "462519632ed1984ce7e420276ad314a3225344c4",
     "okhp3/first-diagram-is-a-liar": "100e5a6daa6e1e91a89e9df9d7ae2b38b7ca7ef9",
-    "okhp3/skillz": "b5edc34a8c5fb979b693e209dcfec2292c3799ec"
+    "okhp3/skillz": "f417b7a4363931b8eccc6ad5a1fced2520a9365b"
   },
   "entries": [
     {
@@ -194,11 +194,6 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-elicitation-interviews|OKHP3/skillz|.agents/skills/okhp3-elicitation-interviews",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-elicitation-interviews",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-equilibrium-review|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-equilibrium-review",
       "owner": "OKHP3/skillz:universal/okhp3-equilibrium-review",
       "difference": "divergent"
@@ -330,11 +325,6 @@
     },
     {
       "key": "okhp3-process-intake-and-scope|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-process-intake-and-scope",
-      "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-intake-and-scope",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-process-intake-and-scope|OKHP3/skillz|.agents/skills/okhp3-process-intake-and-scope",
       "owner": "OKHP3/mermaid-diagram-bpmn:skills/okhp3-process-intake-and-scope",
       "difference": "divergent"
     },
