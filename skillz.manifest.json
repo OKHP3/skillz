@@ -20,18 +20,18 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 425,
-  "activeFamilyCount": 23,
+  "distributionSkillCount": 430,
+  "activeFamilyCount": 24,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 56,
   "maturityCounts": {
-    "draftable": 340,
+    "draftable": 345,
     "skeleton": 80,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 10,
-    "not-run": 236,
+    "not-run": 241,
     "none": 116,
     "local-checks": 39,
     "analytical": 14,
@@ -297,6 +297,17 @@
         "okhp3-sharepoint-list-sla-breach-watchlist",
         "okhp3-sharepoint-list-vendor-obligation-review",
         "okhp3-sharepoint-skill-foundry"
+      ]
+    },
+    {
+      "name": "dispatch-desk",
+      "status": "draftable",
+      "skills": [
+        "dispatch-capture",
+        "dispatch-claim",
+        "dispatch-handoff",
+        "dispatch-review",
+        "dispatch-route"
       ]
     },
     {
@@ -614,7 +625,7 @@
       "AskJamie Lens System"
     ]
   },
-  "distributionFamilyCount": 23,
-  "countsGeneratedAt": "2026-12-26T23:36:09.445Z",
+  "distributionFamilyCount": 24,
+  "countsGeneratedAt": "2026-12-29T03:12:53.058Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

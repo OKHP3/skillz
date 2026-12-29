@@ -88,7 +88,7 @@ Per the Agent Skills specification, `metadata` is a string-to-string map. Every 
 
 ## Verb vocabulary
 
-47 verbs, plus the `core` exception. Pick the verb whose definition fits; do not invent a synonym.
+49 verbs, plus the `core` exception. Pick the verb whose definition fits; do not invent a synonym.
 
 | Verb | Definition |
 |---|---|
@@ -100,6 +100,7 @@ Per the Agent Skills specification, `metadata` is a string-to-string map. Every 
 | `build` | Produce a working thing (app, GPT, repo, container, proxy) |
 | `capture` | Preserve raw input with provenance before interpretation |
 | `catalog` | Inventory and index a collection of skills or styles |
+| `claim` | Accept an assigned task, work it inside its brief and report the outcome |
 | `classify` | Assign categories or tiers from a taxonomy |
 | `clean` | Prune and tidy without losing work (janitor) |
 | `compare` | Side-by-side or reconciliation of two or more sources |
@@ -114,6 +115,7 @@ Per the Agent Skills specification, `metadata` is a string-to-string map. Every 
 | `find` | Locate the right item or answer with citations |
 | `generate` | Derive an artifact mechanically from an existing source (SIPOC from PNS, ERD from model) |
 | `govern` | Define or enforce policy, authorization, or controls |
+| `handoff` | Transfer live work from one holder to another with a confirmed receipt |
 | `lookup` | Retrieve a reference fact or passage |
 | `map` | Inventory and relate parts of a system |
 | `migrate` | Move between platforms or versions |
@@ -142,7 +144,7 @@ Per the Agent Skills specification, `metadata` is a string-to-string map. Every 
 
 ## Noun registry
 
-92 nouns: `abrahamic`, `adr`, `agent`, `agentsec`, `api`, `appsec`, `artifact`, `askjamie`, `auth`, `azure`, `brand`, `browser`, `career`, `chatgpt`, `cloudflare`, `code`, `codebase`, `copilot`, `data`, `database`, `dependency`, `deploy`, `diagram`, `discord`, `docker`, `docs`, `domain`, `dotnet`, `evidence`, `facebook`, `frontend`, `gis`, `github`, `gleefully`, `google`, `gpt`, `idea`, `inbox`, `incident`, `instagram`, `interview`, `job`, `kofi`, `legacy`, `lifetrkr`, `linkedin`, `localai`, `locale`, `logs`, `lsp`, `m365`, `mcp`, `mermaid`, `murderbird`, `notion`, `openclaw`, `outcome`, `patreon`, `photo`, `pinterest`, `process`, `project`, `propertytax`, `react`, `reactnative`, `record`, `reddit`, `refolddec`, `replit`, `repo`, `research`, `resume`, `secrets`, `security`, `session`, `sharepoint`, `skill`, `slack`, `social`, `spec`, `sql`, `teams`, `telegram`, `test`, `thread`, `threat`, `tiktok`, `tldr`, `twitter`, `vite`, `voice`, `youtube`.
+93 nouns: `abrahamic`, `adr`, `agent`, `agentsec`, `api`, `appsec`, `artifact`, `askjamie`, `auth`, `azure`, `brand`, `browser`, `career`, `chatgpt`, `cloudflare`, `code`, `codebase`, `copilot`, `data`, `database`, `dependency`, `deploy`, `diagram`, `discord`, `dispatch`, `docker`, `docs`, `domain`, `dotnet`, `evidence`, `facebook`, `frontend`, `gis`, `github`, `gleefully`, `google`, `gpt`, `idea`, `inbox`, `incident`, `instagram`, `interview`, `job`, `kofi`, `legacy`, `lifetrkr`, `linkedin`, `localai`, `locale`, `logs`, `lsp`, `m365`, `mcp`, `mermaid`, `murderbird`, `notion`, `openclaw`, `outcome`, `patreon`, `photo`, `pinterest`, `process`, `project`, `propertytax`, `react`, `reactnative`, `record`, `reddit`, `refolddec`, `replit`, `repo`, `research`, `resume`, `secrets`, `security`, `session`, `sharepoint`, `skill`, `slack`, `social`, `spec`, `sql`, `teams`, `telegram`, `test`, `thread`, `threat`, `tiktok`, `tldr`, `twitter`, `vite`, `voice`, `youtube`.
 
 ## Changing the vocabulary
 

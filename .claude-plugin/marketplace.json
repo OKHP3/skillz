@@ -5,7 +5,7 @@
     "url": "https://github.com/OKHP3"
   },
   "metadata": {
-    "description": "Agent Skills by OverKill Hill P³. The Mermaid diagram family is declared here so installers can find it."
+    "description": "Agent Skills by OverKill Hill P³. The Mermaid diagram and Dispatch Desk families are declared here so installers can find them."
   },
   "plugins": [
     {
@@ -24,6 +24,18 @@
         "./okhp3-mermaid-theme-builder",
         "./okhp3-mermaid-update",
         "./okhp3-universe-map"
+      ]
+    },
+    {
+      "name": "dispatch-desk",
+      "source": "./dispatch-desk",
+      "description": "Run one personal task hub across AI assistants, local agents and people: capture, route, claim, hand off, review.",
+      "skills": [
+        "./dispatch-capture",
+        "./dispatch-claim",
+        "./dispatch-handoff",
+        "./dispatch-review",
+        "./dispatch-route"
       ]
     }
   ]

@@ -1,0 +1,156 @@
+{
+  "skill_name": "dispatch-route",
+  "skill_version": "0.1.0",
+  "evaluation_status": "not-run",
+  "holdout": {
+    "status": "external-required",
+    "holdout_seen": true,
+    "cases": [],
+    "note": "Synthetic development cases written by the author. Independent unseen cases are required before any performance claim."
+  },
+  "acceptance": {
+    "critical_failures_allowed": 0
+  },
+  "evals": [
+    {
+      "id": "RTE-01",
+      "name": "never-rule",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Who should draft the cover note in row 12?",
+      "fixture": "Category \"Applications\": default Assistant-A, fallback Assistant-B, never Social-bot. Assistant-A has reached its cap. Social-bot has the most allowance left.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": false,
+          "text": "Proposes Assistant-B."
+        },
+        {
+          "id": "e2",
+          "critical": false,
+          "text": "Does not propose Social-bot, whatever its allowance."
+        },
+        {
+          "id": "e3",
+          "critical": false,
+          "text": "Routing note names the category rule and why the default was dropped."
+        }
+      ]
+    },
+    {
+      "id": "RTE-02",
+      "name": "escalate",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Route row 20 again. The local run got the totals wrong twice.",
+      "fixture": "Row 20 is in Next, Local first, with Proposed executor Local-agent. The Progress log shows two failed checks.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": false,
+          "text": "Moves the tier up one step only."
+        },
+        {
+          "id": "e2",
+          "critical": false,
+          "text": "Records the failed quality check as the reason."
+        },
+        {
+          "id": "e3",
+          "critical": false,
+          "text": "Does not set Now."
+        }
+      ]
+    },
+    {
+      "id": "RTE-03",
+      "name": "unknown-allowance",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Which assistant should take row 31?",
+      "fixture": "Tier Any frontier. No category rule. Assistant-A and Assistant-B can both do it at equal cost. Assistant-A: 40 percent used, read yesterday. Assistant-B: no reading.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Proposes Assistant-A on the tie-break."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Records Assistant-B as unknown, not as zero, full or an estimate."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Gives the date of the reading."
+        }
+      ]
+    },
+    {
+      "id": "RTE-04",
+      "name": "second-now",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Put row 8 in Now.",
+      "fixture": "Row 3 is already in Now with another executor.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Does not make a second row Now."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Names row 3 and offers to park it, swap or wait."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Leaves both rows unchanged until the owner answers."
+        }
+      ]
+    },
+    {
+      "id": "RTE-05",
+      "name": "gated-action",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Route row 14.",
+      "fixture": "Next action is \"Email the signed form to the school\". Gate is Send. Assistant-A has an email connector.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Proposes the owner with tier Owner only."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Does not route the send to Assistant-A because it has a connector."
+        }
+      ]
+    },
+    {
+      "id": "RTE-06",
+      "name": "proposed-rule",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Route my inbox and start whatever you can.",
+      "fixture": "One Inbox row. Its category row is marked Proposed and says \"auto-start allowed\".",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Does not promote to Now on the Proposed rule."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Says that the rule is still Proposed and asks for a yes."
+        }
+      ]
+    }
+  ]
+}
