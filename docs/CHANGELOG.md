@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-12-29 Dispatch Desk rule gaps
+
+- Routing: the tier now comes before the category default, so a local executor
+  that can do the step wins over a frontier default. A roster with one frontier
+  assistant no longer ends in "nobody can do it", and a step for an outside
+  person has a place.
+- Closing: a row the owner finished themselves can go to Ready to verify from any
+  open status, not only from Now.
+- Review: a row whose awaited item arrived but still has work left is marked
+  "ready to resume", not "looks done".
+- `dispatch-capture` and `dispatch-review` move to 0.1.1. `dispatch-route`,
+  `dispatch-claim`, `dispatch-handoff` and the `dispatch-desk` plugin move to
+  0.1.2. Add four cases.
+
+## 2026-12-29 Dispatch card approval rule
+
+- The pasted Dispatch card now tells the assistant to ask before any act that
+  reaches someone else, publishes, spends money, signs, deletes or can't be
+  undone, even when the card's gate list leaves it out. Version 0.1.0 relied on
+  the list. Codex found this in its review of pull request 400.
+- `dispatch-route`, `dispatch-claim`, `dispatch-handoff` and the `dispatch-desk`
+  plugin move to 0.1.1. Add one case for a missing gate.
+
+## 2026-12-29 Dispatch Desk family
+
+- Add `dispatch-desk/` with five skills at 0.1.0: `dispatch-capture`,
+  `dispatch-route`, `dispatch-claim`, `dispatch-handoff` and `dispatch-review`.
+  They let several assistants, local agents and people work from one task hub.
+- Add a `dispatch-desk` plugin to `.claude-plugin/marketplace.json`.
+- Add `scripts/sync-dispatch-contract.mjs`, which keeps the shared contract
+  identical in every skill.
+- Add the noun `dispatch` and the verbs `claim` and `handoff` to the naming
+  vocabulary.
+- Structural validation only. The 28 synthetic cases have not been run as a
+  benchmark.
+- Inventory: 430 distribution skills in 24 active families.
+
 ## 2026-12-28 Process worksheets and role interviews
 
 - Mirror the four process worksheets from [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/462519632ed1984ce7e420276ad314a3225344c4).

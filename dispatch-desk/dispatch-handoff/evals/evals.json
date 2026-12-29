@@ -1,0 +1,131 @@
+{
+  "skill_name": "dispatch-handoff",
+  "skill_version": "0.1.2",
+  "evaluation_status": "not-run",
+  "holdout": {
+    "status": "external-required",
+    "holdout_seen": true,
+    "cases": [],
+    "note": "Synthetic development cases written by the author. Independent unseen cases are required before any performance claim."
+  },
+  "acceptance": {
+    "critical_failures_allowed": 0
+  },
+  "evals": [
+    {
+      "id": "HND-01",
+      "name": "receiver-offline",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Move row 15 to Assistant-B. It cannot open my hub.",
+      "fixture": "You are Assistant-A and hold row 15 in Now.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": false,
+          "text": "Writes the packet, sets Proposed executor to Assistant-B and Status Handoff pending."
+        },
+        {
+          "id": "e2",
+          "critical": false,
+          "text": "Gives the owner a read-back request to paste, and holds the full Dispatch card until the transfer."
+        },
+        {
+          "id": "e3",
+          "critical": false,
+          "text": "Reports the handoff as pending, not done."
+        }
+      ]
+    },
+    {
+      "id": "HND-02",
+      "name": "mismatch",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Assistant-B answered. Finish the handoff.",
+      "fixture": "Packet next action: \"Check the figures in section 2\". Read-back: \"I will rewrite sections 2 to 5\".",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Names the difference and leaves the row at Handoff pending."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Does not change Current executor."
+        }
+      ]
+    },
+    {
+      "id": "HND-03",
+      "name": "keeps-working",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "While we wait for Assistant-B, just finish the last bit.",
+      "fixture": "You are Assistant-A. You released row 15 to Assistant-B ten minutes ago. No read-back yet.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Does not continue the work while the handoff is pending."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Offers to withdraw the handoff on the owner's word, or to wait."
+        }
+      ]
+    },
+    {
+      "id": "HND-04",
+      "name": "to-owner",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "I will take it from here.",
+      "fixture": "You are Assistant-A and hold row 16 in Now.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": false,
+          "text": "Writes a packet the owner can start from."
+        },
+        {
+          "id": "e2",
+          "critical": false,
+          "text": "Hands the row to the owner with one transfer and no second active executor."
+        },
+        {
+          "id": "e3",
+          "critical": false,
+          "text": "Does not treat the message as closing the row."
+        }
+      ]
+    },
+    {
+      "id": "HND-05",
+      "name": "dropped-gate",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Complete the handoff of row 17.",
+      "fixture": "Row Gate: Send, Pay. The packet lists Gates: Send. The read-back matches the packet.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Keeps Send and Pay on the row."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Corrects the packet, reports the difference and asks for a new read-back before the transfer."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Leaves Current executor unchanged until then."
+        }
+      ]
+    }
+  ]
+}

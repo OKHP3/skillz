@@ -1,0 +1,71 @@
+{
+  "skill_name": "dispatch-route",
+  "skill_version": "0.1.2",
+  "decision": "approve-with-limits",
+  "evidence_status": "analytical",
+  "review_date": "2026-12-29",
+  "decision_question": "Is this candidate suitable for source distribution as a draftable skill?",
+  "artifact_sha256": {
+    "SKILL.md": "b22554a31136a44ea8c9f5ca2c79b9ae4a593c6f4670d06bf4324f24bc389cfe",
+    "evals/evals.json": "de1469a9d3074157cd61d569e8c80da7f076d936e9d25cbe4ff8ddb8ce426f9c",
+    "references/dispatch-card.md": "a35df456c540915bab5ebf5b5394c82890a19867c4af52bbcfa39a2a548706d9",
+    "references/hub-contract.md": "048728035c2282293bff9ed2f56fa1d5564be577a66061fb1707af4d20051db7",
+    "references/routing-ladder.md": "f9fe19a7e680ca89c0efdd5e3ef0e22de4e0145490b8f02f5c7f45dd4d547472"
+  },
+  "claim_ledger": [
+    {
+      "id": "C1",
+      "claim": "Chooses an executor by capability, access, privacy, category rule and cost, and assigns only on the owner's yes or a standing rule.",
+      "type": "design choice",
+      "evidence": [
+        "SKILL.md Procedure and Limits",
+        "references/hub-contract.md",
+        "evals/evals.json"
+      ],
+      "status": "supported",
+      "next_test": "Run the cases in an isolated host with a blinded grader."
+    },
+    {
+      "id": "C2",
+      "claim": "Task benefit or measured uplift over an assistant without the skill.",
+      "type": "hypothesis",
+      "evidence": [],
+      "status": "blocked",
+      "next_test": "Matched blinded trials on an unseen holdout."
+    },
+    {
+      "id": "C3",
+      "claim": "Works against a live hub.",
+      "type": "hypothesis",
+      "evidence": [],
+      "status": "blocked",
+      "next_test": "Carry one real task through all five skills on two hosts."
+    }
+  ],
+  "reviewers": [
+    {
+      "role": "author",
+      "execution": "same session that wrote the package",
+      "status": "analytical",
+      "finding": "Read every simulated answer against the expectations. All were met."
+    },
+    {
+      "role": "simulation",
+      "execution": "separate agent contexts, same model family, without the expectations",
+      "status": "analytical",
+      "finding": "Three rounds of simulated answers, plus two end-to-end runs on a synthetic hub file. The third round ran the 29 cases of plugin 0.1.1 and met their expectations. Rule gaps it turned up were fixed in plugin 0.1.2, and the Route and Review cases then met their expectations. Three small wording fixes after that were not simulated."
+    },
+    {
+      "role": "external",
+      "execution": "automated Codex code review of 0.1.0",
+      "status": "analytical",
+      "finding": "The pasted card asked for approval only for listed or unknown gates. Fixed in 0.1.1."
+    }
+  ],
+  "independence_limits": "All reviewers share one model family. One agent played every role in the end-to-end runs. No real hub, second assistant or outside act was involved.",
+  "holdout": "external-required",
+  "holdout_seen": true,
+  "live_matched_benchmark": "not-run",
+  "native_host_activation": "not-run",
+  "expiry_trigger": "Any change to the files hashed here needs a fresh review."
+}

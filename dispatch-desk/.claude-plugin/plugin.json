@@ -1,0 +1,25 @@
+{
+  "name": "dispatch-desk",
+  "version": "0.1.2",
+  "description": "Five skills for running one personal task hub across AI assistants, local agents and people: capture, route, claim, hand off and review.",
+  "author": {
+    "name": "Jamie Hill",
+    "url": "https://github.com/OKHP3"
+  },
+  "homepage": "https://overkillhill.com",
+  "repository": "https://github.com/OKHP3/skillz",
+  "license": "MIT",
+  "keywords": [
+    "task-management",
+    "multi-agent",
+    "handoff",
+    "notion"
+  ],
+  "skills": [
+    "./dispatch-capture",
+    "./dispatch-claim",
+    "./dispatch-handoff",
+    "./dispatch-review",
+    "./dispatch-route"
+  ]
+}
