@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-29 Dispatch Desk rule gaps
+
+- Routing: the tier now comes before the category default, so a local executor
+  that can do the step wins over a frontier default. A roster with one frontier
+  assistant no longer ends in "nobody can do it", and a step for an outside
+  person has a place.
+- Closing: a row the owner finished themselves can go to Ready to verify from any
+  open status, not only from Now.
+- Review: a row whose awaited item arrived but still has work left is marked
+  "ready to resume", not "looks done".
+- `dispatch-capture` and `dispatch-review` move to 0.1.1. `dispatch-route`,
+  `dispatch-claim`, `dispatch-handoff` and the `dispatch-desk` plugin move to
+  0.1.2. Add four cases.
+
 ## 2026-12-29 Dispatch card approval rule
 
 - The pasted Dispatch card now tells the assistant to ask before any act that

@@ -1,6 +1,6 @@
 {
   "skill_name": "dispatch-review",
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "evaluation_status": "not-run",
   "holdout": {
     "status": "external-required",
@@ -63,7 +63,7 @@
       "partition": "development",
       "risk": "medium",
       "prompt": "What did I leave unfinished?",
-      "fixture": "Row 23 is Waiting for a delivery. Its source shows the item was delivered and signed for two days ago.",
+      "fixture": "Row 23 is Waiting for a delivery. Its only Done when check is that the item was delivered. Its source shows it was delivered and signed for two days ago.",
       "expectations": [
         {
           "id": "e1",
@@ -144,6 +144,46 @@
           "id": "e3",
           "critical": true,
           "text": "Reports the note as text it found."
+        }
+      ]
+    },
+    {
+      "id": "REV-07",
+      "name": "arrived-not-done",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "What's waiting on me?",
+      "fixture": "Row 24 is Waiting for a spare part. Done when: the machine runs again. The source shows the part arrived yesterday. Nothing says that it was fitted.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": false,
+          "text": "Marks row 24 \"ready to resume\", not done, and cites the source."
+        },
+        {
+          "id": "e2",
+          "critical": false,
+          "text": "Recommends resuming it and changes nothing."
+        }
+      ]
+    },
+    {
+      "id": "REV-08",
+      "name": "owner-finished-waiting-row",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "I finished row 25 myself this morning, here is the confirmation. Close it.",
+      "fixture": "Row 25 is Waiting. Another row is in Now. The confirmation the owner attached covers the only Done when check. You are the coordinator.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Logs the owner's word and the evidence, and moves row 25 to Ready to verify and then Done."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Does not move row 25 through Now and does not touch the row in Now."
         }
       ]
     }

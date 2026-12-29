@@ -1,14 +1,14 @@
 {
   "skill_name": "dispatch-review",
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "decision": "approve-with-limits",
   "evidence_status": "analytical",
   "review_date": "2026-12-29",
   "decision_question": "Is this candidate suitable for source distribution as a draftable skill?",
   "artifact_sha256": {
-    "SKILL.md": "0e1457d14e6f3f76f788eeed6cd6c1b833e6c97076f0c3316d8fd749e22ee12b",
-    "evals/evals.json": "f18eb1e437cd8a97b7db0ff6b80efde82f86bf74af87613bb7a267e53b4b8f0a",
-    "references/hub-contract.md": "7929d701ded5307d53ae481e570b23692e16bcb2ff95adda0cb4539395303042",
+    "SKILL.md": "e455cb0cbef89b29f339afda4452b1cf24deabd1a35dcf7513616ecdd14ccade",
+    "evals/evals.json": "fac97fd72661e605c7da48f4e506e05c6175837b4b08f34af69f137701ce15da",
+    "references/hub-contract.md": "048728035c2282293bff9ed2f56fa1d5564be577a66061fb1707af4d20051db7",
     "references/review-page.md": "fa45a19acff23846608b25437e144550347ecfba05d9c7b4240566a730653dd6"
   },
   "claim_ledger": [
@@ -52,7 +52,7 @@
       "role": "simulation",
       "execution": "separate agent contexts, same model family, without the expectations",
       "status": "analytical",
-      "finding": "Two rounds of simulated answers to every case, plus two end-to-end runs on a synthetic hub file. Contradictions found in each round were fixed. The fixes after the second round were not simulated again."
+      "finding": "Three rounds of simulated answers, plus two end-to-end runs on a synthetic hub file. The third round ran the 29 cases of plugin 0.1.1 and met their expectations. Rule gaps it turned up were fixed in plugin 0.1.2, and the Route and Review cases then met their expectations. Three small wording fixes after that were not simulated."
     }
   ],
   "independence_limits": "All reviewers share one model family. One agent played every role in the end-to-end runs. No real hub, second assistant or outside act was involved.",

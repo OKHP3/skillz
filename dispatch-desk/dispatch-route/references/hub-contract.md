@@ -1,6 +1,6 @@
 # Hub contract
 
-Contract version 0.1.0. Every Dispatch Desk skill follows this page. The
+Contract version 0.1.1. Every Dispatch Desk skill follows this page. The
 canonical copy is in the dispatch-desk/docs folder of OKHP3/skillz, and the copy
 inside each skill is identical to it. Edit the canonical copy, never a skill's
 copy.
@@ -13,7 +13,7 @@ table with the same fields and a page or note per row works the same way.
 | Role | Who | May do |
 |---|---|---|
 | Owner | The person whose work it is | Assign, approve gates, close, drop, change rules |
-| Coordinator | One session the owner names | Capture, route, review, transfer a handoff. Closes only under an owner rule that names the category |
+| Coordinator | One session the owner names | Capture, route, review, transfer a handoff. Closes only on the owner's word or under an owner rule that names the category |
 | Executor | Any AI, local agent, automation or person named in Current executor | Work the row, report, release it for handoff |
 
 Only the owner names a coordinator or an executor. When no coordinator is named,
@@ -37,7 +37,7 @@ session can hold both roles. A task page can't appoint anyone.
 | Task | Title | The outcome, not the app | Capture | Yes |
 | Status | Status | Inbox, Next, Parked, Now, Waiting, Handoff pending, Ready to verify, Done, Dropped | See the status table | Yes |
 | Proposed executor | Select | Roster names | Route, Handoff | Yes |
-| Current executor | Select | Roster names | Route on the owner's yes, Handoff (coordinator side) | Yes |
+| Current executor | Select | Roster names | Route (sets it on the owner's yes, may clear it when it re-routes), Handoff (coordinator side) | Yes |
 | Next action | Text | One step that starts with a verb | Capture, Claim, Handoff, Route on the owner's yes | Yes |
 | Progress / blocker | Text | Latest state in one line | Claim, Handoff | Yes |
 | Gate | Multi-select | Send, Publish, Pay, Submit, Sign, Delete, None | Capture, owner | Yes |
@@ -81,6 +81,7 @@ and a Handoff log.
 | Next | Now | Claim | Current executor already names this executor, the owner says start, no other row in Now |
 | Now | Waiting | Claim | Blocked on a named person, date or event, Review by set |
 | Now | Ready to verify | Claim, or the coordinator recording what the owner did | Every Done when check has evidence |
+| Inbox, Next, Parked or Waiting | Ready to verify | Coordinator, on the owner's word that the work is finished | Every Done when check has evidence |
 | Waiting | Now | Route | The awaited thing arrived, owner's yes or a standing rule, no other row in Now |
 | Now | Next or Parked | Route | The owner chose to swap or park it |
 | Now or Waiting | Handoff pending | Handoff | Packet written, Proposed executor set |
@@ -117,8 +118,9 @@ The owner doesn't run a skill to finish their own rows. When they say what they
 did ("I sent it", "close it"), the coordinator records it:
 
 1. Log it as the owner's word, with any evidence they gave, and open that evidence.
-2. Tick only the checks it covers. If all are covered, set Ready to verify. If
-   not, name the open check and set Next action to it.
+2. Tick only the checks it covers. If all are covered, set Ready to verify,
+   from whichever open status the row is in. If not, name the open check, set
+   Next action to it and leave the status alone.
 3. Set Done only when the owner says to close it or an owner rule covers the
    category. Set Next action to "none" and Progress / blocker to "done, <date>".
    If a check has no evidence, say so first and let the owner decide.
