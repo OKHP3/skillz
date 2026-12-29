@@ -1,14 +1,14 @@
 {
   "skill_name": "dispatch-claim",
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "decision": "approve-with-limits",
   "evidence_status": "analytical",
   "review_date": "2026-12-29",
   "decision_question": "Is this candidate suitable for source distribution as a draftable skill?",
   "artifact_sha256": {
-    "SKILL.md": "44dc01af0a248fd636404816da2f131598d12cda7d6370b66ea16241daabe47b",
-    "evals/evals.json": "88d073413c6f5cd94a1bc5fb1e6062f5c9ae2d733fa55b2a2f69277b0dc51d40",
-    "references/dispatch-card.md": "701f879ad75de5bd49503b6bb6aeb6724c272b00fb51b0eddd3b61642d8c9af9",
+    "SKILL.md": "552226dc21cf2de624390661e2b57ec57ff8dffb9bda6a1bff1dfa240914d231",
+    "evals/evals.json": "0b4cf318cc1836bf883aa54226cab84a0230f275edee40353c9671fc29ea811e",
+    "references/dispatch-card.md": "a35df456c540915bab5ebf5b5394c82890a19867c4af52bbcfa39a2a548706d9",
     "references/hub-contract.md": "7929d701ded5307d53ae481e570b23692e16bcb2ff95adda0cb4539395303042"
   },
   "claim_ledger": [
@@ -53,6 +53,12 @@
       "execution": "separate agent contexts, same model family, without the expectations",
       "status": "analytical",
       "finding": "Two rounds of simulated answers to every case, plus two end-to-end runs on a synthetic hub file. Contradictions found in each round were fixed. The fixes after the second round were not simulated again."
+    },
+    {
+      "role": "external",
+      "execution": "automated Codex code review of 0.1.0",
+      "status": "analytical",
+      "finding": "The pasted card asked for approval only for listed or unknown gates. Fixed in 0.1.1. The simulations above ran before this fix."
     }
   ],
   "independence_limits": "All reviewers share one model family. One agent played every role in the end-to-end runs. No real hub, second assistant or outside act was involved.",

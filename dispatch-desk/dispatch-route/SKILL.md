@@ -13,7 +13,7 @@ compatibility: >
   from pasted text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.1.1
   maturity: draftable
   category: personal-operations
   publisher: okhp3
@@ -105,7 +105,7 @@ For an executor without hub access, also fill in a
 
 ## Validation
 
-Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.0 is
+Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.1 is
 draftable. No benchmark or unseen holdout has been run.
 
 ## About

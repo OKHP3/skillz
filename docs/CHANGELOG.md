@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 Dispatch card approval rule
+
+- The pasted Dispatch card now tells the assistant to ask before any act that
+  reaches someone else, publishes, spends money, signs, deletes or can't be
+  undone, even when the card's gate list leaves it out. Version 0.1.0 relied on
+  the list. Codex found this in its review of pull request 400.
+- `dispatch-route`, `dispatch-claim`, `dispatch-handoff` and the `dispatch-desk`
+  plugin move to 0.1.1. Add one case for a missing gate.
+
 ## 2026-12-29 Dispatch Desk family
 
 - Add `dispatch-desk/` with five skills at 0.1.0: `dispatch-capture`,

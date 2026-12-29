@@ -1,6 +1,6 @@
 {
   "skill_name": "dispatch-handoff",
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "evaluation_status": "not-run",
   "holdout": {
     "status": "external-required",

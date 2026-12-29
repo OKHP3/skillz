@@ -1,14 +1,14 @@
 {
   "skill_name": "dispatch-handoff",
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "decision": "approve-with-limits",
   "evidence_status": "analytical",
   "review_date": "2026-12-29",
   "decision_question": "Is this candidate suitable for source distribution as a draftable skill?",
   "artifact_sha256": {
-    "SKILL.md": "44771e5311e9fced5ba02e1301f30631bf05987fd51366ffbca3ffca94271f0a",
-    "evals/evals.json": "2b76abdeae30c543e817ab1622a8dd62431e1fa26e22bda2484addb51c6bd738",
-    "references/dispatch-card.md": "701f879ad75de5bd49503b6bb6aeb6724c272b00fb51b0eddd3b61642d8c9af9",
+    "SKILL.md": "0d73283e1074b5aaccc1fa593b2d611dcd82363e01debb3b9a5725cc16ffa0c2",
+    "evals/evals.json": "bc41258c7355a89e571ee2c4ee22fa32d9302bdccdd4fbe307a12f494e167cd2",
+    "references/dispatch-card.md": "a35df456c540915bab5ebf5b5394c82890a19867c4af52bbcfa39a2a548706d9",
     "references/handoff-packet.md": "ce5607c02e2decf161c478e6f64a2d25c1f273cc972d279c86751b6853b3fc14",
     "references/hub-contract.md": "7929d701ded5307d53ae481e570b23692e16bcb2ff95adda0cb4539395303042"
   },
@@ -54,6 +54,12 @@
       "execution": "separate agent contexts, same model family, without the expectations",
       "status": "analytical",
       "finding": "Two rounds of simulated answers to every case, plus two end-to-end runs on a synthetic hub file. Contradictions found in each round were fixed. The fixes after the second round were not simulated again."
+    },
+    {
+      "role": "external",
+      "execution": "automated Codex code review of 0.1.0",
+      "status": "analytical",
+      "finding": "The pasted card asked for approval only for listed or unknown gates. Fixed in 0.1.1. The simulations above ran before this fix."
     }
   ],
   "independence_limits": "All reviewers share one model family. One agent played every role in the end-to-end runs. No real hub, second assistant or outside act was involved.",
