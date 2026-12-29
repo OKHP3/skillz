@@ -3,12 +3,12 @@ family: dispatch-desk
 display_name: Dispatch Desk
 skill_count: 5
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-29T03:11:27Z
+generated_at: 2026-12-29T05:00:52Z
 ---
 
 # dispatch-desk
 
-**Status: draftable.** All five packages are at 0.1.0. Their cases are synthetic
+**Status: draftable.** All five packages are early drafts. Their cases are synthetic
 and have not been run as a benchmark.
 
 ## How the skills fit together
@@ -95,13 +95,13 @@ hub: capture a task, route it, claim it, hand it off and review what's left unfi
 ## Skills (5)
 
 <!-- FAMILY_INVENTORY_START -->
-*5 skills &nbsp;·&nbsp; inventory last updated: **December 29, 2026 at 03:11 UTC***
+*5 skills &nbsp;·&nbsp; inventory last updated: **December 29, 2026 at 05:00 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [dispatch-capture](dispatch-capture/SKILL.md) | Capture a task, idea or unfinished thread into a personal task hub as one row with a goal, done-w... | 0.1.0 |
-| [dispatch-claim](dispatch-claim/SKILL.md) | Claim and work an assigned task from a personal task hub, then report progress, blockers and evid... | 0.1.0 |
-| [dispatch-handoff](dispatch-handoff/SKILL.md) | Hand a task off between AI platforms, local agents or people through a personal task hub: checkpo... | 0.1.0 |
+| [dispatch-claim](dispatch-claim/SKILL.md) | Claim and work an assigned task from a personal task hub, then report progress, blockers and evid... | 0.1.1 |
+| [dispatch-handoff](dispatch-handoff/SKILL.md) | Hand a task off between AI platforms, local agents or people through a personal task hub: checkpo... | 0.1.1 |
 | [dispatch-review](dispatch-review/SKILL.md) | Review a personal task hub for unfinished, stale, waiting and ready-to-close work, check routing ... | 0.1.0 |
-| [dispatch-route](dispatch-route/SKILL.md) | Route a captured task to an executor by category, capability tier and access, local or free first... | 0.1.0 |
+| [dispatch-route](dispatch-route/SKILL.md) | Route a captured task to an executor by category, capability tier and access, local or free first... | 0.1.1 |
 <!-- FAMILY_INVENTORY_END -->

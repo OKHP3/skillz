@@ -1,14 +1,14 @@
 {
   "skill_name": "dispatch-route",
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "decision": "approve-with-limits",
   "evidence_status": "analytical",
   "review_date": "2026-12-29",
   "decision_question": "Is this candidate suitable for source distribution as a draftable skill?",
   "artifact_sha256": {
-    "SKILL.md": "d067cb5cdb67f061137edfc35d701ab1f7f62acf720a9e8c3503dbc6db15f4f9",
-    "evals/evals.json": "37437613ffc44736321dcdad2c6bfa3d27e0fd905ec041bc3804cee7f8bae7d0",
-    "references/dispatch-card.md": "701f879ad75de5bd49503b6bb6aeb6724c272b00fb51b0eddd3b61642d8c9af9",
+    "SKILL.md": "cbaa37a24322db3683b0a04e7860b906cd5fd51fa7e64507da7ebaeabfa88ecb",
+    "evals/evals.json": "6bcba1de94c5a6b041dfd96556df214a4a5d5303af321936d6b179626e46b0dc",
+    "references/dispatch-card.md": "a35df456c540915bab5ebf5b5394c82890a19867c4af52bbcfa39a2a548706d9",
     "references/hub-contract.md": "7929d701ded5307d53ae481e570b23692e16bcb2ff95adda0cb4539395303042",
     "references/routing-ladder.md": "f2850789ff5059ded6fc211396038c30dbd584851f87ecd0f9039457a247f908"
   },
@@ -54,6 +54,12 @@
       "execution": "separate agent contexts, same model family, without the expectations",
       "status": "analytical",
       "finding": "Two rounds of simulated answers to every case, plus two end-to-end runs on a synthetic hub file. Contradictions found in each round were fixed. The fixes after the second round were not simulated again."
+    },
+    {
+      "role": "external",
+      "execution": "automated Codex code review of 0.1.0",
+      "status": "analytical",
+      "finding": "The pasted card asked for approval only for listed or unknown gates. Fixed in 0.1.1. The simulations above ran before this fix."
     }
   ],
   "independence_limits": "All reviewers share one model family. One agent played every role in the end-to-end runs. No real hub, second assistant or outside act was involved.",

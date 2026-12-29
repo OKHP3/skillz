@@ -371,7 +371,7 @@ holdout or native-host acceptance is established.
 
 Five skills for one task hub that several assistants work from. Each acts for one
 role. The shared rules are in `dispatch-desk/docs/`, with an identical copy inside
-each skill. All are draftable 0.1.0 with synthetic cases that have not been run as
+each skill. All are draftable with synthetic cases that have not been run as
 a benchmark.
 
 | Skill | Trigger and loading rule |
