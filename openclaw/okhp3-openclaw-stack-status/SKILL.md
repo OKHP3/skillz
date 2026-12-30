@@ -13,7 +13,10 @@ metadata:
   out_of_scope: "Restarting, stopping, or reconfiguring services without an explicit request."
   openclaw:
     requires:
-      bins: [curl, docker, jq]
+      bins:
+        - curl
+        - docker
+        - jq
 ---
 
 # Stack Status

@@ -11,8 +11,6 @@ metadata:
   author-github: https://github.com/OKHP3
   in_scope: "Append user-supplied notes to the local OpenClaw inbox."
   out_of_scope: "Task execution, automatic Notion publication, and external posting."
-  openclaw:
-    requires: {}
 ---
 
 # Capture Note

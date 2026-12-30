@@ -13,7 +13,10 @@ metadata:
   out_of_scope: "Automatic commits, pushes, and hand-edited skill repairs."
   openclaw:
     requires:
-      bins: [git, node, python3]
+      bins:
+        - git
+        - node
+        - python3
 ---
 
 # Skillz Catalog Sync

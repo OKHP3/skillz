@@ -11,8 +11,6 @@ metadata:
   author-github: https://github.com/OKHP3
   in_scope: "Classify a request, pick the owning agent persona, and emit a handoff packet."
   out_of_scope: "Executing the routed task, changing agent bindings or config, and cross-agent messaging that the owner has not enabled."
-  openclaw:
-    requires: {}
 ---
 
 # Persona Route

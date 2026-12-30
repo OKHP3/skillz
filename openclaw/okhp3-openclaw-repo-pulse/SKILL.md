@@ -13,7 +13,9 @@ metadata:
   out_of_scope: "Committing, pushing, stashing, resetting, or deleting repository work."
   openclaw:
     requires:
-      bins: [git, find]
+      bins:
+        - git
+        - find
 ---
 
 # Repo Pulse
