@@ -84,12 +84,11 @@ def discover(root: Path) -> tuple[list[tuple[str, Path]], list[Path]]:
     skills: list[tuple[str, Path]] = []
     nested: list[Path] = []
     for fam in sorted(p for p in root.iterdir() if p.is_dir()):
-        if fam.name in SKIP_DIRS or fam.name.startswith("."):
+        if fam.name in SKIP_DIRS or fam.name.startswith(".") or fam.is_symlink():
             continue
         direct = [d for d in sorted(fam.iterdir()) if d.is_dir() and (d / "SKILL.md").is_file()]
-        if not direct and not (fam / "FAMILY.md").is_file():
-            continue
         skills.extend((fam.name, d) for d in direct)
+        # A new family may contain only misplaced packages and no FAMILY.md yet.
         for md in fam.rglob("SKILL.md"):
             rel = md.relative_to(fam)
             if len(rel.parts) <= 2 or "node_modules" in rel.parts:

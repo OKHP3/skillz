@@ -116,6 +116,20 @@ class LintTreeTests(unittest.TestCase):
         r = self.run_lint()
         self.assertTrue(any("nested" in p for e in r["errors"] for p in e["problems"]))
 
+    def test_nested_only_family_without_marker_is_reported(self):
+        make_skill(self.root / "new-family", "group", "gpt-build")
+        r = self.run_lint()
+        self.assertEqual(r["checked"], 0)
+        self.assertEqual(len(r["errors"]), 1)
+        error = r["errors"][0]
+        self.assertEqual(error["family"], "new-family")
+        self.assertEqual(error["name"], "group/gpt-build/SKILL.md")
+        self.assertTrue(error["problems"][0].startswith("nested:"))
+
+    def test_dependency_skills_outside_families_are_ignored(self):
+        make_skill(self.root / "app", "node_modules", "gpt-build")
+        self.assertEqual(self.run_lint()["errors"], [])
+
     def test_skill_md_inside_package_content_is_not_nested(self):
         make_skill(self.root, "social", "linkedin-draft-post")
         ref = self.root / "social" / "linkedin-draft-post" / "references" / "example"
