@@ -44,6 +44,8 @@ const ARTIFACTS = ['data', 'store', 'note'];
 /** A word: letters of any script with their combining marks and joiners, digits, `_` and inner hyphens. */
 const PART = '[\\p{L}\\p{N}_][\\p{L}\\p{M}\\p{N}_\\u200c\\u200d]*';
 const WORD = new RegExp(`${PART}(?:-${PART})*`, 'uy');
+/** `id@{ view: collapsed }` draws a sub-process folded. An id, its `@{ }`, and the rest of the line. */
+const VIEW = new RegExp(`^(${PART}(?:-${PART})*)(@\\{[^}]*\\}?)(.*)$`, 'su');
 /** An arrow in a label that has no quotes is the next flow, not text. */
 const ARROW = /--+>|==+>|~~+>|\.\.+>|-\.+->|---/;
 /** Boundary events that BPMN has no non-interrupting form of. */
@@ -79,6 +81,52 @@ const decode = (text) => text
     return named[name] ?? (code > 31 && code <= 0x10ffff ? String.fromCodePoint(code) : whole);
   });
 
+/** Where the quoted text that starts at `i` ends, and what it says. */
+function quoted(text, i) {
+  const closing = QUOTES[text[i]];
+  let end = i + 1;
+  // An apostrophe inside a word does not close a single-quoted label.
+  while (end < text.length) {
+    const next = text[end];
+    if ((next === closing || (closing === '\u201d' && next === '"'))
+      && !((closing === "'" || closing === '\u2019') && /^[\p{L}\p{N}]/u.test(text.slice(end + 1)))) break;
+    end += next === '\\' ? 2 : 1;
+  }
+  const closed = end < text.length;
+  return { closed, raw: text.slice(i + 1, closed ? end : text.length), end: closed ? end + 1 : text.length };
+}
+
+/**
+ * The address of a link when it is safe to follow, else undefined: http, https, mailto or relative,
+ * with nothing in it that hides another one. The same rule as `safeHref` in the application.
+ */
+const HIDING = /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}<>]/u;
+const JOINERS = /[\u200c\u200d]/g;
+const NAMED = { colon: ':', tab: '\t', newline: '\n', sol: '/', bsol: '\\', num: '#', percnt: '%', amp: '&', lt: '<', gt: '>' };
+function unwrapped(text) {
+  let out = text
+    .replace(/&#(?:x([\da-f]{1,6})|(\d{1,7}));?|#(\d{1,7});/gi, (whole, hex, html, mermaid) => {
+      const code = hex ? parseInt(hex, 16) : Number(html ?? mermaid);
+      return code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    })
+    .replace(/[&#]([a-z]{2,8});/gi, (whole, name) => NAMED[name.toLowerCase()] ?? whole);
+  try { out = decodeURIComponent(out); } catch { /* A lone percent sign stands for itself. */ }
+  return out.replace(new RegExp(HIDING, 'gu'), '').replace(/\\[nrt]/g, '').trim();
+}
+export function safeHref(written) {
+  const href = written.trim();
+  let form = href.replace(JOINERS, '');
+  if (!form || HIDING.test(form)) return undefined;
+  for (let layer = 0; layer < 8; layer++) {
+    const scheme = /^([a-z][a-z\d+.-]*):/i.exec(form)?.[1].toLowerCase();
+    if (/^[\\/]{2}/.test(form) || (scheme && !['http', 'https', 'mailto'].includes(scheme))) return undefined;
+    const next = unwrapped(form);
+    if (next === form) return href;
+    form = next;
+  }
+  return undefined;
+}
+
 function lex(text) {
   const out = [];
   const lastArrow = text.lastIndexOf('-->');
@@ -87,19 +135,10 @@ function lex(text) {
     const char = text[i];
     if (/\s/.test(char)) { i++; continue; }
     if (text.startsWith('%%', i)) break;
-    const closing = QUOTES[char];
-    if (closing) {
-      let end = i + 1;
-      // An apostrophe inside a word does not close a single-quoted label.
-      while (end < text.length) {
-        const next = text[end];
-        if ((next === closing || (closing === '\u201d' && next === '"'))
-          && !((closing === "'" || closing === '\u2019') && /^[\p{L}\p{N}]/u.test(text.slice(end + 1)))) break;
-        end += next === '\\' ? 2 : 1;
-      }
-      const closed = end < text.length;
-      out.push({ type: 'label', text: decode(text.slice(i + 1, closed ? end : text.length)), closed });
-      i = closed ? end + 1 : text.length;
+    if (QUOTES[char]) {
+      const { raw, closed, end } = quoted(text, i);
+      out.push({ type: 'label', text: decode(raw), closed });
+      i = end;
       continue;
     }
     const word = match(WORD, text, i);
@@ -142,12 +181,39 @@ function lex(text) {
   return out;
 }
 
+/** What follows `click` in a line, or undefined when it is not a link. */
+function clickStatement(text) {
+  let i = 0;
+  const skip = (to) => { i = to + /^\s*/.exec(text.slice(to))[0].length; };
+  const label = () => {
+    if (!QUOTES[text[i]]) return undefined;
+    const { raw, closed, end } = quoted(text, i);
+    skip(end);
+    return closed ? raw : undefined;
+  };
+  const id = match(WORD, text, 0)?.[0];
+  if (!id) return undefined;
+  skip(id.length);
+  if (/^href(?=[\s"'\u201c\u201d]|$)/.test(text.slice(i))) skip(i + 4);
+  const address = label();
+  if (address === undefined) return undefined;
+  const said = QUOTES[text[i]] ? label() : '';
+  if (said === undefined) return undefined;
+  const tip = decode(said).trim();
+  const target = match(/_(?:self|blank|parent|top)(?=\s|%%|$)/y, text, i)?.[0];
+  if (target) skip(i + target.length);
+  if (i < text.length && !text.startsWith('%%', i)) return undefined;
+  const href = safeHref(address);
+  return { id, ...(href ? { href } : {}), ...(tip ? { tip } : {}), ...(target ? { target } : {}) };
+}
+
 /**
  * Read bpmn-beta text. Never throws: every problem is in `issues`.
  *
  * @param {string} source
  * @returns {{ valid: boolean, issues: Array<{severity: 'error'|'warning', code: string, message: string, line: number, element?: string}>,
- *   nodes: object[], flows: object[], pools: object[], lanes: object[], groups: object[],
+ *   nodes: object[], flows: object[], pools: object[], lanes: object[], groups: object[], views: Array<{id: string, view: 'collapsed'|'expanded', line: number}>,
+ *   links: Array<{id: string, href?: string, tip?: string, target?: string, line: number}>,
  *   title: string|null, accTitle: string|null, accDescr: string|null }}
  */
 export function readBpmnBeta(source) {
@@ -157,6 +223,8 @@ export function readBpmnBeta(source) {
   const pools = [];
   const lanes = [];
   const groups = [];
+  const views = [];
+  const links = [];
   const meta = { title: null, accTitle: null, accDescr: null };
   const declared = new Map();
   const counters = {};
@@ -177,6 +245,11 @@ export function readBpmnBeta(source) {
   // The space keeps a made-up id apart from anything an author can write.
   const generatedId = (keyword) => `${keyword} ${(counters[keyword] = (counters[keyword] ?? 0) + 1)}`;
   const inside = (type) => stack.findLast((block) => block.type === type);
+  /** The sub-process that a lane at this place divides, when it is not a lane of the pool itself. */
+  const divided = (blocks) => {
+    const holder = blocks.findLast((block) => block.type !== 'group');
+    return holder?.type === 'subprocess' ? holder.id : undefined;
+  };
   const claim = (space, id) => {
     const key = `${space}\0${id}`;
     const first = declared.get(key);
@@ -241,10 +314,11 @@ export function readBpmnBeta(source) {
     if (BLOCKS.includes(keyword)) {
       if (subtype) report('UNKNOWN_SUBTYPE', `A ${keyword} has no types.`);
       const pool = inside('pool');
+      const parentId = keyword === 'lane' ? divided(stack) : undefined;
       if (keyword === 'pool' && stack.length) report('NESTED_POOL', 'A pool cannot be inside another block.');
-      if (keyword === 'lane') {
+      if (keyword === 'lane' && parentId === undefined) {
         if (inside('lane')) report('NESTED_LANE', 'Lanes are one level deep.');
-        else if (!pool) report(brace ? 'LANE_OUTSIDE_POOL' : 'OTHER_SPELLING', 'A lane must be inside a pool block: pool p1 "Name" { lane l1 "Role" { ... } }.');
+        else if (!pool) report(brace ? 'LANE_OUTSIDE_POOL' : 'OTHER_SPELLING', 'A lane must be inside a pool block or a sub-process: pool p1 "Name" { lane l1 "Role" { ... } }.');
       }
       const outer = keyword === 'group' && stack.findLast((block) => block.type === 'group' || block.type === 'subprocess');
       const nested = outer && outer.type === 'group';
@@ -253,10 +327,10 @@ export function readBpmnBeta(source) {
         groups.find((group) => group.id === outer.id).nested = true;
       }
       const name = id ?? generatedId(keyword);
-      if (id) claim(keyword === 'lane' ? `lane:${pool?.id}` : keyword === 'pool' ? 'pool' : 'node', id);
+      if (id) claim(keyword === 'lane' ? `lane:${parentId === undefined ? pool?.id : `inside ${parentId}`}` : keyword === 'pool' ? 'pool' : 'node', id);
       const entry = { id: name, label: label ?? id ?? '', line };
       if (keyword === 'pool') pools.push(entry);
-      else if (keyword === 'lane') lanes.push({ ...entry, poolId: pool?.id });
+      else if (keyword === 'lane') lanes.push({ ...entry, poolId: pool?.id, parentId });
       else groups.push({ ...entry, parentId: inside('subprocess')?.id, nested: nested || undefined });
       if (!brace) bare = { indent, keyword };
       else if (!closed) open(keyword, name);
@@ -266,11 +340,12 @@ export function readBpmnBeta(source) {
 
     const name = id ?? generatedId(keyword);
     if (id && !claim('node', id)) return;
+    if (id && KEYWORDS.has(id)) warn('KEYWORD_AS_ID', `"${id}" is a keyword, and here it is read as this element's id. Give the element an id of its own, for example ${id}1.`);
     const kind = EVENTS.includes(keyword) ? 'event' : GATEWAYS[keyword] ? 'gateway' : keyword;
     const lane = inside('lane');
     const node = {
       id: name, kind, subtype: GATEWAYS[keyword], label: label ?? (kind === 'event' || kind === 'gateway' ? '' : id ?? ''),
-      laneId: lane?.id, poolId: inside('pool')?.id, parentId: inside('subprocess')?.id, groupId: inside('group')?.id, line, trace,
+      laneId: lane?.id, laneParentId: lane && divided(stack.slice(0, stack.indexOf(lane))), poolId: inside('pool')?.id, parentId: inside('subprocess')?.id, groupId: inside('group')?.id, line, trace,
     };
     trace = null;
     if (kind === 'event') {
@@ -438,6 +513,27 @@ export function readBpmnBeta(source) {
       continue;
     }
 
+    const folding = VIEW.exec(body);
+    if (folding) {
+      const [, id, data, rest] = folding;
+      const view = /^@\{\s*(["']?)view\1\s*:\s*(["']?)(collapsed|expanded)\2\s*\}$/.exec(data)?.[3];
+      if (!view || !/^\s*(%%.*)?$/.test(rest)) report('INVALID_VIEW', `Write one of these on a line of its own: ${id}@{ view: collapsed } or ${id}@{ view: expanded }.`);
+      else views.push({ id, view, line });
+      continue;
+    }
+
+    // `click id href "address" "what is there" _blank`. `click --> x` is a flow.
+    const click = /^click(?:\s+|$)/.exec(body);
+    if (click && !OPERATORS.some(([pattern]) => match(pattern, body, click[0].length)) && !match(LABELED_FLOW, body, click[0].length)) {
+      const link = clickStatement(body.slice(click[0].length));
+      if (!link) report('INVALID_LINK', 'Write the address and what is there in double quotes, on a line of its own: click t1 href "stories.md#t1" "Why this step".');
+      else {
+        if (!link.href) warn('LINK_REFUSED', 'This address is left out. A link can be a web address (https, http), a mailto address or a relative one.', { line, element: link.id });
+        links.push({ ...link, line });
+      }
+      continue;
+    }
+
     const items = lex(text);
     if (!items.length) continue;
     const first = items[0];
@@ -481,7 +577,7 @@ export function readBpmnBeta(source) {
     const host = byId.get(node.attachedTo);
     if (host && ACTIVITIES.includes(host.kind)) {
       // It stands where its host stands, also when it is written in the host's own block.
-      Object.assign(node, { laneId: host.laneId, poolId: host.poolId, parentId: host.parentId, groupId: host.groupId });
+      Object.assign(node, { laneId: host.laneId, laneParentId: host.laneParentId, poolId: host.poolId, parentId: host.parentId, groupId: host.groupId });
     } else {
       report('BOUNDARY_WITHOUT_HOST', `Boundary event "${node.id}" needs a task, subprocess or call to sit on: boundary:timer ${node.id} on t1.`, { line: node.line, element: node.id });
       node.attachedTo = undefined;
@@ -491,13 +587,26 @@ export function readBpmnBeta(source) {
     if (!group.nested && !nodes.some((node) => node.groupId === group.id)) warn('EMPTY_GROUP', 'This group has no elements, so nothing is drawn for it.', { line: group.line });
   }
   // Expanded means that something is drawn inside, as the application has it.
-  for (const node of nodes) {
-    const parent = byId.get(node.parentId);
+  for (const { parentId } of [...nodes, ...lanes]) {
+    const parent = byId.get(parentId);
     if (parent) parent.expanded = true;
+  }
+  for (const { id, view, line: on } of views) {
+    const node = byId.get(id);
+    if (node?.expanded) continue;
+    if (node && ACTIVITIES.includes(node.kind)) warn('NOTHING_TO_FOLD', `"${id}" has no contents, so there is nothing to ${view === 'collapsed' ? 'fold' : 'open'}. Only a subprocess or call with a { } block has.`, { line: on, element: id });
+    else report('INVALID_VIEW', `"${id}" is not the id of a subprocess or call.`, { line: on, element: id });
+  }
+  const linked = new Map();
+  for (const { id, line: on } of links) {
+    const node = byId.get(id);
+    if (!node || ARTIFACTS.includes(node.kind)) report('INVALID_LINK', `"${id}" is not the id of an event, an activity or a gateway, so it cannot have a link.`, { line: on, element: id });
+    else if (linked.has(id)) warn('REPEATED_LINE', `This replaces the link of ${id} on line ${linked.get(id)}.`, { line: on, element: id });
+    linked.set(id, on);
   }
   checkConnections();
   issues.sort((a, b) => a.line - b.line);
-  return { valid: !issues.some((i) => i.severity === 'error'), issues, nodes, flows, pools, lanes, groups, ...meta };
+  return { valid: !issues.some((i) => i.severity === 'error'), issues, nodes, flows, pools, lanes, groups, views, links, ...meta };
 
   /** The rules the application warns about, under the same codes. */
   function checkConnections() {
