@@ -9,7 +9,7 @@ requested_extraction_depth: "very detailed"
 source_title: "Custom GPT Builder GPT to SKILL.md Migration and Commercial Viability"
 source_date: "unknown"
 source_time_context: "Notion snapshot 2026-06-18; source conversation date unknown"
-source_locator: "https://claude.ai/chat/5487b9bd-e5df-485f-877a-91739f9b722a"
+source_locator: "private conversation (locator withheld)"
 retention_decision: "public-safe"
 source_independence: "pass"
 generated_at: "2026-07-25T03:26:46Z"
@@ -47,7 +47,7 @@ This Claude-sourced work examined whether the OverKill Hill and Glee-fully Custo
 
 ## Source synopsis
 
-The source boundary is a manually supplied Claude conversation excerpt, supplemented by local files in `/Users/okh/Downloads/files (1)/`, a pasted-text attachment, and a Notion page fetched through the connected Notion integration. The Claude chat URL is retained as provenance only. No direct Claude account access, hidden Project instructions, complete export, or full artifact history was available in this extraction.
+The source boundary is a manually supplied Claude conversation excerpt, supplemented by local files in `~/Downloads/files (1)/`, a pasted-text attachment, and a Notion page fetched through the connected Notion integration. The Claude chat locator is withheld from this public copy. No direct Claude account access, hidden Project instructions, complete export, or full artifact history was available in this extraction.
 
 The thread begins with a candid commercial assessment. Claude argues that the Custom GPT Store is not a dependable creator-revenue vehicle and that specialized functionality is increasingly commoditized. The defensible differentiation for Glee-fully is instead character and experience: a consistent, warm, Pacific Northwest, chai-associated, cozy-chaos persona aimed primarily at women aged 25 to 70, with men aged 55 to 70 as a smaller secondary household segment. This is presented as a market hypothesis, not validated market research. Claude compares the opportunity to character-led products such as Headspace or Duolingo and estimates a boutique subscription SPA could range from a small word-of-mouth outcome to a much larger distribution-driven outcome at roughly $7 to $12 per month, while noting that active marketing and a distribution break would be required for the upper scenarios. These revenue and cost figures are assistant estimates and need independent validation before being used in a business plan.
 
@@ -80,10 +80,10 @@ The Notion page provides corroborating project context. It records the `custom-g
 | E002 | T001 | commercial estimate | assistant | text-extracted | pasted prompt/thread context | Source synopsis; Open questions | retain with verification caveat |
 | E003 | T002 | user strategy | user | text-extracted | pasted prompt/thread context | Actionable handoff | retain |
 | E004 | T003 | critique/framework | assistant | text-extracted | pasted prompt/thread context | Decisions; Reusable methods | retain |
-| E005 | T004 | source link | user | metadata-only | `https://claude.ai/chat/5487b9bd-e5df-485f-877a-91739f9b722a` | Provenance | retain as locator only |
+| E005 | T004 | source link | user | metadata-only | private conversation (locator withheld) | Provenance | retain as locator only |
 | E006 | T004 | Notion page link | user | metadata-only then fetched | supplied Notion URL | Provenance; Notion handoff | retain |
-| E007 | T004 | file | user | text-extracted | `/Users/okh/Downloads/files (1)/SKILL.md` | Reusable methods | retain |
-| E008 | T004 | file | user | text-extracted | `/Users/okh/Downloads/files (1)/Custom-GPT-Definitive-Reference-Guide.md` | Reusable methods | retain |
+| E007 | T004 | file | user | text-extracted | `~/Downloads/files (1)/SKILL.md` | Reusable methods | retain |
+| E008 | T004 | file | user | text-extracted | `~/Downloads/files (1)/Custom-GPT-Definitive-Reference-Guide.md` | Reusable methods | retain |
 | E009 | T004 | file | user | text-extracted | `actions-and-apps.md` | Reusable methods | retain |
 | E010 | T004 | file | user | text-extracted | `eval-and-redteam.md` | Reusable methods | retain |
 | E011 | T004 | file | user | text-extracted | `evals.json` | Reusable methods | retain |
