@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "archivedAt": "2026-09-19",
   "sourceCommit": "c63c438b596a69887be8455589535db0a3daeaf7",
-  "purpose": "Preserve obsolete work artifacts and exact janitor predecessor snapshots during skill naming and family organization. No content is deleted or promoted as current.",
+  "purpose": "Preserve obsolete work artifacts and exact janitor predecessor snapshots during skill naming and family organization. No content is promoted as current. One restoration payload was later removed at the owner's request on 2026-12-30.",
   "hashAlgorithm": "SHA-256 of raw original working-tree bytes; original Git blob identity and SHA-256 also retained",
-  "fileCount": 38,
-  "totalBytes": 2948009,
+  "fileCount": 37,
+  "totalBytes": 1493612,
   "files": [
     {
       "originalPath": "cloud_skills.tar",
@@ -18,19 +18,6 @@
       "originalGitBlobSha256": "75edcd4817ae837c2e48f5dd5701092a0b19b8705c6a410e790535ace4c8b05b",
       "originalGitBlobBytes": 1259520,
       "reason": "Historical red-teaming import bundle excluded from current family packages by remaster review",
-      "preservationVerified": true
-    },
-    {
-      "originalPath": "skillz_restore.py",
-      "destination": "docs/archive/skill-organization-2026-09-19/red-teaming-import/skillz_restore.py",
-      "sha256": "e83824363c8ffc15c082c3467c7ce31fa64ab5028584803a422097f35040fb05",
-      "bytes": 1454397,
-      "operation": "move",
-      "originalGitMode": "100644",
-      "originalGitBlob": "1ca51db4ce7116a944446bf53685a43e4de158b9",
-      "originalGitBlobSha256": "e83824363c8ffc15c082c3467c7ce31fa64ab5028584803a422097f35040fb05",
-      "originalGitBlobBytes": 1454397,
-      "reason": "One-time historical restoration payload with obsolete host path; retained inert, never executed",
       "preservationVerified": true
     },
     {

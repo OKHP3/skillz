@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 Remove an archived restoration script
+
+- Delete `skillz_restore.py` from the 2026-09-19 archive at the owner's request and
+  update that archive's manifest and README. The current red-teaming skills are
+  unchanged. Git history still holds the file.
+
 ## 2026-12-29 Dispatch Desk rule gaps
 
 - Routing: the tier now comes before the category default, so a local executor
