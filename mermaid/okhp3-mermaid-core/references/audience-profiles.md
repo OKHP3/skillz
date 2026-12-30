@@ -32,4 +32,13 @@ If the user states it, use it. If not, ask one question: "Who's this diagram for
 
 ## Multi-audience requests
 
-If the same system/process needs multiple audiences, produce separate diagrams (per naming convention's `[view]-[audience]` slots), not one diagram trying to serve all three. Register each separately in `DIAGRAMS.md` with cross-references.
+No single picture serves all three audiences. What to do about it depends on what draws the diagram:
+
+| Diagram | Do this |
+|---|---|
+| A business process, where the BPMN for Mermaid plugin is available (0.3.0 or later) | Write one `bpmn-beta` text and fold it for each audience. An executive sees the stages, an analyst opens one of them. The views stay in step, because they share one text. Use `okhp3-visual-process-modeling` |
+| Anything else, including a process drawn as a flowchart | Make a separate diagram for each audience, named by the `[view]-[audience]` slots. Give each its own row in `DIAGRAMS.md` with cross-references |
+
+Each view still has to meet the limits of its own audience. A folded text has one row in `DIAGRAMS.md`: put `all` in the audience slot of the filename, and list the audiences it serves in the Audience column.
+
+How the levels work, from a company's value chain down to a single system call: [One map, every reader](https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/guide/levels.md).

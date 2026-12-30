@@ -24,6 +24,15 @@
   catalog counts them as `not-run` and no longer as `local-checks`.
 - Inventory unchanged: 430 distribution skills in 24 active families.
 
+## 2026-12-30 Mermaid diagrams for multiple audiences
+
+- Update `okhp3-mermaid-core` and `okhp3-mermaid-bpmn` to 0.4.1 from
+  [Mermaid Theme Builder #179](https://github.com/OKHP3/mermaid-theme-builder/pull/179)
+  (`4b4681a`). Both packages explain how to show different levels of detail
+  from one `bpmn-beta` source and when to draw separate flowcharts.
+- For an importable BPMN 2.0 file, the Mermaid BPMN skill directs readers to
+  `okhp3-visual-process-modeling`.
+
 ## 2026-12-30 Remove an archived restoration script
 
 - Delete `skillz_restore.py` from the 2026-09-19 archive at the owner's request and
