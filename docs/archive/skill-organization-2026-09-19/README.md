@@ -4,7 +4,7 @@ This folder preserves historical work and exact janitor-package predecessors fro
 
 The [preservation manifest](manifest.json) records the 37 files still preserved: 21 moved files and 16 predecessor snapshots, totaling 1,493,612 original bytes. Every archived file was checked against its original SHA-256 and byte count. The manifest also retains each original path, original Git mode and blob, action, reason, and the source commit. The archive's `.gitattributes` prevents line-ending conversion so those exact bytes remain recoverable across computers.
 
-Whitespace checks treat preserved CRLF endings as intentional. This exception applies only within this archive and do not weaken checks on active source.
+Whitespace checks treat preserved CRLF endings as intentional. This exception applies only within this archive and does not weaken checks on active source.
 
 ## Contents
 
