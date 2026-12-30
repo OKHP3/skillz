@@ -11,8 +11,6 @@ metadata:
   author-github: https://github.com/OKHP3
   in_scope: "Create local LinkedIn draft files for owner review."
   out_of_scope: "Posting, LinkedIn API calls, and automatic publication."
-  openclaw:
-    requires: {}
 ---
 
 # LinkedIn Drop

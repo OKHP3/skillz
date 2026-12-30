@@ -11,8 +11,6 @@ metadata:
   author-github: https://github.com/OKHP3
   in_scope: "Inspect supplied Mermaid text and report renderer compatibility concerns."
   out_of_scope: "Unrequested diagram rewrites or publication."
-  openclaw:
-    requires: {}
 ---
 
 # Mermaid Lint

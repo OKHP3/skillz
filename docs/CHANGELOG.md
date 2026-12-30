@@ -5,6 +5,12 @@
 - Delete `cloud_skills.tar` from the 2026-09-19 archive at the owner's request and
   update that archive's manifest and README. Git history still holds the file.
 
+## 2026-12-30 OpenClaw package headers
+
+- Use block lists for the three packages that require executables. Omit empty
+  requirements from the other five packages. The executable names, order and
+  skill instructions remain unchanged. This addresses the OpenClaw part of #374.
+
 ## 2026-12-30 Process skills from BPMN for Mermaid
 
 - Replace ten process-capture packages owned by OKHP3/mermaid-diagram-bpmn

@@ -11,8 +11,6 @@ metadata:
   author-github: https://github.com/OKHP3
   in_scope: "Search, fetch, cross-check, and package public sources into a handoff-ready research packet."
   out_of_scope: "Drafting the final artifact, citing unfetched sources, paid data services, and employer-internal sources."
-  openclaw:
-    requires: {}
 ---
 
 # Research Packet
