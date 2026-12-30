@@ -14,7 +14,7 @@ Examples:
 - **domain**: the subject area (procurement, onboarding, shoal, etc.)
 - **process**: the specific process or system being diagrammed
 - **view**: what slice this is (overview, detail, context, sequence, etc.)
-- **audience**: exec / analyst / tech - must match the declared audience from core Step 1
+- **audience**: exec / analyst / tech - must match the declared audience from core Step 1. Use `all` only for a `bpmn-beta` text that folds for each audience (see `audience-profiles.md`)
 - **version**: increments when the underlying process changes, not when the diagram is re-rendered
 
 ## Diagram registry - `DIAGRAMS.md`
@@ -25,7 +25,7 @@ Every diagram produced gets one row. The registry lives at the root of whatever 
 |---|---|
 | ID | Sequential or domain-prefixed identifier |
 | Filename | Per the naming pattern above |
-| Audience | exec / analyst / tech |
+| Audience | exec / analyst / tech, or the list of them for one text that folds |
 | Family | Which OKHP3 mermaid domain skill produced it (core/bpmn/architecture/data) |
 | Related diagrams | IDs of diagrams in the same family/process (cross-references) |
 | Status | draft / validated / published |

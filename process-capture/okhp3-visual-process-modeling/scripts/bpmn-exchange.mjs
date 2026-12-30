@@ -8,8 +8,8 @@
  * One file, no dependency and no network. It reads and writes only the paths it is given.
  *
  * Generated from app/src/lib/exchange in https://github.com/OKHP3/mermaid-diagram-bpmn. Do not edit this copy.
- * sources: 264c277279b97b2babdd4f5344068d2ab8999417fa95330e0dca45a19d9ffb75
- * code:    3466243427979ec1e884355dfd3f1c35c64726b0d3b7092cb1211a20e09b4fa9
+ * sources: 9435ac8ce0f85b452c3b54dacd132559f510b0f8f15847f847c4caeb2235f597
+ * code:    15410b3f48913a740a61afdb5a2ee49fe03d48dfe5e79224768a9ce090104ea1
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, extname, resolve } from "node:path";
@@ -2970,6 +2970,10 @@ function placeFlowLabels(layout, depth, labels, links, style) {
 		});
 	}
 }
+/** The header statement: either word, a direction, a comment. Group 1 is the word, group 2 the direction. */
+var HEADER = /^(process-map|bpmn-beta)(?:\s+(LR|RL|TB|TD|BT))?\s*(?:%%.*)?$/s;
+/** A line that starts with either word, anywhere in a text. */
+var HEADER_LINE = /^[ \t]*(?:process-map|bpmn-beta)(?![\w-])/m;
 // app/src/lib/bpmn-links.ts
 var LINK_TARGETS = [
 	"_self",
@@ -4176,19 +4180,19 @@ function parseSource(source) {
 		}
 		if (!headerSeen) {
 			headerSeen = true;
-			const header = /^bpmn-beta(?:\s+(LR|RL|TB|TD|BT))?\s*(?:%%.*)?$/s.exec(body);
+			const header = HEADER.exec(body);
 			if (header) {
 				paint("keyword", {
 					start: span.start,
-					end: span.start + 9
+					end: span.start + header[1].length
 				});
-				if (header[1] && header[1] !== "LR") report("DIRECTION_IGNORED", `Only left to right is drawn. ${header[1]} is ignored.`, span, "warning");
+				if (header[2] && header[2] !== "LR") report("DIRECTION_IGNORED", `Only left to right is drawn. ${header[2]} is ignored.`, span, "warning");
 				continue;
 			}
 			headerMissing = true;
-			report("MISSING_HEADER", "The first line must be bpmn-beta.", span);
+			report("MISSING_HEADER", "The first line must be process-map or bpmn-beta.", span);
 			if (/^bpmn\b/i.test(body)) continue;
-		} else if (body === "bpmn-beta") {
+		} else if (body === "process-map" || body === "bpmn-beta") {
 			report("REPEATED_LINE", "The diagram has already started, so this line is ignored. Put a second diagram in a file of its own.", span, "warning");
 			continue;
 		}
@@ -4307,7 +4311,7 @@ function parseSource(source) {
 		start: description.start,
 		end: description.start + 8
 	}, "error", description.line);
-	if (!headerSeen && source.trim()) report("MISSING_HEADER", "The first line must be bpmn-beta.", {
+	if (!headerSeen && source.trim()) report("MISSING_HEADER", "The first line must be process-map or bpmn-beta.", {
 		start: 0,
 		end: 0
 	}, "error", 1);
@@ -4822,6 +4826,7 @@ function parseXml(source) {
 			attrs,
 			children: [],
 			text: "",
+			offset: outer?.element.text.length ?? 0,
 			line: advance(start)
 		};
 		if (outer) outer.element.children.push(element);
@@ -4834,6 +4839,24 @@ function parseXml(source) {
 	}
 	if (stack.length) fail(`<${stack[stack.length - 1].tag}> is never closed.`, text.length);
 	return root ?? fail("This file is empty.");
+}
+/** Elements of formatted text that start on a line of their own. */
+var BLOCK = /^(p|div|br|hr|li|ul|ol|dl|dt|dd|tr|table|h[1-6]|pre|blockquote)$/i;
+/** All words inside an element in reading order, for text that carries markup such as HTML. */
+function allText(element) {
+	if (!element.children.length) return element.text.trim();
+	const read = (el) => {
+		let out = "";
+		let from = 0;
+		for (const child of el.children) {
+			const inner = /^(style|script)$/i.test(child.name) ? "" : read(child);
+			const separator = BLOCK.test(child.name) ? "\n" : /^(td|th)$/i.test(child.name) ? " " : "";
+			out += el.text.slice(from, child.offset) + separator + inner + separator;
+			from = child.offset;
+		}
+		return out + el.text.slice(from);
+	};
+	return read(element).split("\n").map((line) => line.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n");
 }
 /** Text for an attribute or an element. Characters that XML has no place for are left out. */
 function escapeXml(text) {
@@ -5605,6 +5628,7 @@ var DEFAULTS = {
 	method: ["##Compensate"],
 	ordering: ["Parallel"]
 };
+var hasPicture = (el) => el.children.some((child) => /^(img|svg|object)$/i.test(child.name) || hasPicture(child));
 /** Read as part of something else, or saying what other parts already say. */
 var QUIET = /* @__PURE__ */ new Set([
 	"id",
@@ -6075,7 +6099,8 @@ function importBpmn(source, options = {}) {
 			if (!MODEL.test(item.ns)) continue;
 			if (item.name === "textAnnotation") {
 				use(item);
-				const text = use(kid(item, "text"))?.text ?? item.attrs.get("text") ?? "";
+				const written = use(kid(item, "text"));
+				const text = written ? allText(written) : item.attrs.get("text") ?? "";
 				if (drawing && !shapeOf(item)) {
 					lose("note-not-drawn", "left-out", "notes that the original does not draw", item, text.trim());
 					continue;
@@ -6566,16 +6591,16 @@ function importBpmn(source, options = {}) {
 				continue;
 			}
 			const holder = child.attrs.has("id") && child.name !== "documentation" ? child : el;
-			if (child.name === "documentation") {
-				if (!child.text.trim()) continue;
-				documentation.push({
-					id: el.attrs.get("id"),
-					name: nameOf(el) || void 0,
-					text: child.text.trim()
-				});
-			} else if (!child.children.length && !child.attrs.size && !child.text.trim()) continue;
-			const what = Object.hasOwn(LEFT_OUT, child.name) ? LEFT_OUT[child.name] : `"${child.name}" elements`;
-			lose(`left-out-${what}`, "left-out", what, holder, child.children.length ? void 0 : child.text.trim().slice(0, 200) || nameOf(child) || void 0);
+			const description = child.name === "documentation" ? allText(child) : void 0;
+			if (description === "" && !hasPicture(child)) continue;
+			if (description) documentation.push({
+				id: el.attrs.get("id"),
+				name: nameOf(el) || void 0,
+				text: description
+			});
+			else if (!child.children.length && !child.attrs.size && !child.text.trim()) continue;
+			const what = description === "" ? "pictures in descriptions" : Object.hasOwn(LEFT_OUT, child.name) ? LEFT_OUT[child.name] : `"${child.name}" elements`;
+			lose(`left-out-${what}`, "left-out", what, holder, description?.slice(0, 200) || (child.children.length ? void 0 : child.text.trim().slice(0, 200) || nameOf(child) || void 0));
 		}
 		if (!MODEL.test(el.ns)) return;
 		for (const [key, value] of el.attrs) {
@@ -6616,7 +6641,7 @@ function importBpmn(source, options = {}) {
 	};
 }
 // app/src/lib/exchange/markdown.ts
-/** The bpmn-beta diagrams in a Markdown text: fenced with ``` or ~~~, or Azure DevOps' `::: mermaid`. */
+/** The process diagrams in a Markdown text: fenced with ``` or ~~~, or Azure DevOps' `::: mermaid`. */
 function findDiagrams(markdown) {
 	const lines = markdown.replace(/^\ufeff/, "").split(/\r\n?|\n/);
 	const found = [];
@@ -6630,7 +6655,7 @@ function findDiagrams(markdown) {
 		while (end < lines.length && !close.test(lines[end])) end++;
 		const strip = lead.includes(">") ? /^[ \t]*(?:>[ \t]?)+/ : new RegExp(`^[ \\t]{0,${lead.length}}`);
 		const code = lines.slice(start, end).map((line) => line.replace(strip, "")).join("\n");
-		if (/^(mermaid|bpmn|bpmn-beta|mmd)$/i.test(language) && /^[ \t]*bpmn-beta\b/m.test(code)) found.push({
+		if (/^(mermaid|bpmn|bpmn-beta|process-map|mmd)$/i.test(language) && HEADER_LINE.test(code)) found.push({
 			code: `${code}\n`,
 			line: start + 1
 		});

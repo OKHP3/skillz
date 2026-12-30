@@ -29,6 +29,30 @@
   catalog counts them as `not-run` and no longer as `local-checks`.
 - Inventory unchanged: 430 distribution skills in 24 active families.
 
+## 2026-12-30 BPMN text import and process maps
+
+- Sync six scripts from [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn/compare/026660e...41ee466).
+  The file converter keeps text in formatted notes and descriptions, separates
+  adjacent table cells and preserves words split by inline formatting.
+- The narrative, validation and visual modeling packages now accept both
+  `process-map` and `bpmn-beta` headers. Package versions are unchanged.
+
+## 2026-12-30 Mermaid diagrams for multiple audiences
+
+- Update `okhp3-mermaid-core` and `okhp3-mermaid-bpmn` to 0.4.1 from
+  [Mermaid Theme Builder #179](https://github.com/OKHP3/mermaid-theme-builder/pull/179)
+  (`4b4681a`). Both packages explain how to show different levels of detail
+  from one `bpmn-beta` source and when to draw separate flowcharts.
+- For an importable BPMN 2.0 file, the Mermaid BPMN skill directs readers to
+  `okhp3-visual-process-modeling`.
+
+## 2026-12-30 Mermaid chart and sequence colors
+
+- Update `okhp3-mermaid-theme-builder` to 0.7.2 from
+  [Mermaid Theme Builder #178](https://github.com/OKHP3/mermaid-theme-builder/pull/178)
+  (`18952c8`). The theme now chooses legend text for the color behind it on
+  a pie chart and sets a background for uncolored sequence diagram boxes.
+
 ## 2026-12-30 Remove an archived restoration script
 
 - Delete `skillz_restore.py` from the 2026-09-19 archive at the owner's request and
