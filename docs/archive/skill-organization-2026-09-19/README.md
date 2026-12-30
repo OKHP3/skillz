@@ -1,8 +1,8 @@
 # Skill organization archive - 2026-09-19
 
-This folder preserves historical work and exact janitor-package predecessors from the September 19, 2026 naming and family reorganization. These are historical records, not installable packages, current runtime instructions, current settings, or new performance evidence. Nothing in this archive was deleted or executed during the move. On December 30, 2026, the owner had `red-teaming-import/skillz_restore.py` removed.
+This folder preserves historical work and exact janitor-package predecessors from the September 19, 2026 naming and family reorganization. These are historical records, not installable packages, current runtime instructions, current settings, or new performance evidence. Nothing in this archive was deleted or executed during the move. On December 30, 2026, the owner had both files in `red-teaming-import/` (`skillz_restore.py` and `cloud_skills.tar`) removed.
 
-The [preservation manifest](manifest.json) records the 37 files still preserved: 21 moved files and 16 predecessor snapshots, totaling 1,493,612 original bytes. Every archived file was checked against its original SHA-256 and byte count. The manifest also retains each original path, original Git mode and blob, action, reason, and the source commit. The archive's `.gitattributes` prevents line-ending conversion so those exact bytes remain recoverable across computers.
+The [preservation manifest](manifest.json) records the 36 files still preserved: 20 moved files and 16 predecessor snapshots, totaling 234,092 original bytes. Every archived file was checked against its original SHA-256 and byte count. The manifest also retains each original path, original Git mode and blob, action, reason, and the source commit. The archive's `.gitattributes` prevents line-ending conversion so those exact bytes remain recoverable across computers.
 
 Whitespace checks treat preserved CRLF endings as intentional. This exception applies only within this archive and does not weaken checks on active source.
 
@@ -10,14 +10,11 @@ Whitespace checks treat preserved CRLF endings as intentional. This exception ap
 
 | Area | Contents | Why archived |
 | --- | --- | --- |
-| `red-teaming-import/` | `cloud_skills.tar` | Historical import drafts; the remastered red-teaming family is current. |
 | `session-residue/` | Empty write probe and the original machine-specific OpenClaw directory alias | Neither is a skill or a current runtime dependency. |
 | `repo-settings-0.1.0/` | Original settings recap and complete 0.1.0 review/receipt set | The v2 handoff explicitly identifies these as historical predecessor evidence. |
 | `predecessors/universal/` | Original `okhp3-repl-repo-janitor` distribution package | Preserved before canonical janitor naming consolidation. |
 | `predecessors/replit/` | Snapshot of `okhp3-replit-repl-janitor` distribution package | Preserved before the active package was renamed. |
 | `predecessors/.agents/skills/` | Separate snapshots of both project-local janitor predecessors | Support and distribution copies have distinct evidence and safety code; neither was overwritten by the other. |
-
-The tar contains sixteen numbered historical Markdown drafts and was not extracted.
 
 `session-residue/openclaw-workspace-link` retains Git mode `120000` and its exact original 52-byte link-target blob. On Windows it may appear as a plain file when symlink checkout is disabled. On macOS it can resolve to a directory in a different checkout. Inspect its Git blob as text; do not recursively traverse it or copy the target directory. The archived item is the link itself.
 

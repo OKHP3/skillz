@@ -2,24 +2,11 @@
   "schemaVersion": 1,
   "archivedAt": "2026-09-19",
   "sourceCommit": "c63c438b596a69887be8455589535db0a3daeaf7",
-  "purpose": "Preserve obsolete work artifacts and exact janitor predecessor snapshots during skill naming and family organization. No content is promoted as current. One restoration payload was later removed at the owner's request on 2026-12-30.",
+  "purpose": "Preserve obsolete work artifacts and exact janitor predecessor snapshots during skill naming and family organization. No content is promoted as current. Two red-teaming import files were later removed at the owner's request on 2026-12-30.",
   "hashAlgorithm": "SHA-256 of raw original working-tree bytes; original Git blob identity and SHA-256 also retained",
-  "fileCount": 37,
-  "totalBytes": 1493612,
+  "fileCount": 36,
+  "totalBytes": 234092,
   "files": [
-    {
-      "originalPath": "cloud_skills.tar",
-      "destination": "docs/archive/skill-organization-2026-09-19/red-teaming-import/cloud_skills.tar",
-      "sha256": "75edcd4817ae837c2e48f5dd5701092a0b19b8705c6a410e790535ace4c8b05b",
-      "bytes": 1259520,
-      "operation": "move",
-      "originalGitMode": "100644",
-      "originalGitBlob": "87ec1f3d9f1aded7dfcd70b2c5d278501b0c7d91",
-      "originalGitBlobSha256": "75edcd4817ae837c2e48f5dd5701092a0b19b8705c6a410e790535ace4c8b05b",
-      "originalGitBlobBytes": 1259520,
-      "reason": "Historical red-teaming import bundle excluded from current family packages by remaster review",
-      "preservationVerified": true
-    },
     {
       "originalPath": "universal/.write-test",
       "destination": "docs/archive/skill-organization-2026-09-19/session-residue/universal-write-test.txt",
