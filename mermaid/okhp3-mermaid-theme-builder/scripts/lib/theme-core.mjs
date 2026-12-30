@@ -2107,7 +2107,18 @@ function sharedInk(p, fills) {
 	const ink = p.on(Object.values(fills)[0]);
 	return [ink, Object.fromEntries(Object.entries(fills).map(([key, fill]) => [key, p.fit(fill, ink)]))];
 }
-function overlay(p, family, diagram) {
+/** Mermaid ignores a wider donut hole and draws a full pie. */
+var WIDEST_HOLE = .9;
+/**
+* True when `legendPosition: center` writes the legend on the slices. In a donut it starts in the
+* hole, where the page shows.
+*/
+function isLegendOnSlices({ pie }) {
+	if (!isSettingMap(pie) || pie.legendPosition !== "center") return false;
+	const hole = Number(pie.donutHole ?? 0);
+	return !(hole > 0 && hole <= WIDEST_HOLE);
+}
+function overlay(p, family, diagram, config) {
 	const { background, lineColor, nodeBorder, primaryBorder, titleColor, edgeLabelBkg, body } = p;
 	const { pageText, pageTitle: title } = p;
 	const labelInk = p.accent(titleColor, edgeLabelBkg);
@@ -2138,6 +2149,7 @@ function overlay(p, family, diagram) {
 				loopTextColor: title,
 				...note,
 				activationBkgColor: p.anyPage ? p.carry(p.secondary) : p.fit(p.secondary, title),
+				rectBkgColor: p.anyPage ? p.carry(p.tertiary) : p.fit(p.tertiary, title),
 				activationBorderColor: primaryBorder,
 				sequenceNumberColor: p.on(lineColor)
 			};
@@ -2230,7 +2242,7 @@ function overlay(p, family, diagram) {
 			pieOuterStrokeColor: lineColor,
 			pieTitleTextColor: title,
 			pieSectionTextColor: p.chartInk,
-			pieLegendTextColor: title
+			pieLegendTextColor: isLegendOnSlices(config) ? p.chartInk : title
 		};
 		case "gitGraph": {
 			const lane = at(p.chart(8));
@@ -2621,16 +2633,17 @@ function olderC4Colors(palette) {
 * sequence, state or chart diagram looks like part of the theme.
 *
 * Every target but Mermaid 13 also gets the names that older versions read. `diagram` is the code
-* to theme, for a type whose colors depend on what it draws.
+* to theme, for a type whose colors depend on what it draws. `config` holds the author's settings,
+* for a type where they move text onto another surface.
 */
-function familyThemeOverlay(palette, family, target = "legacy", diagram = "") {
+function familyThemeOverlay(palette, family, target = "legacy", diagram = "", config = {}) {
 	const p = paletteRoles(palette, target === "legacy");
 	return {
 		...p.splitsText && {
 			textColor: p.body,
 			nodeTextColor: p.on(p.mainBkg)
 		},
-		...overlay(p, family, diagram),
+		...overlay(p, family, diagram, config),
 		...target !== "mermaid-13" && olderNames(p, family)
 	};
 }
@@ -3620,10 +3633,10 @@ function advancedSettings(advanced) {
 		...deterministicIds && deterministicIDSeed && { deterministicIDSeed }
 	};
 }
-function resolveThemeVariables({ palette, diagramFamily: family, look, fontSize, typography, forPreview, diagram }, configTarget) {
+function resolveThemeVariables({ palette, diagramFamily: family, look, fontSize, typography, forPreview, diagram }, configTarget, authorConfig) {
 	const baseVars = buildThemeVars(palette);
 	const overlay = {
-		...familyThemeOverlay(palette, family, configTarget, diagram),
+		...familyThemeOverlay(palette, family, configTarget, diagram, authorConfig),
 		...look === "neo" && neoColors(palette, family, forPreview || configTarget === "mermaid-13")
 	};
 	const pageColors = configTarget === "legacy" ? pageTextColors(palette, family) : {};
@@ -3677,7 +3690,7 @@ var DAGRE_TYPES = /* @__PURE__ */ new Set([
 /** Everything an export writes into a diagram's settings, next to what the author set. */
 function exportSettings(options, target, authorConfig = {}) {
 	const { palette, diagramFamily: family, look = "classic", typography } = options;
-	const { fontFamily, ...colors } = resolveThemeVariables(options, target);
+	const { fontFamily, ...colors } = resolveThemeVariables(options, target, authorConfig);
 	const { fontSize } = colors;
 	const themeVariables = {
 		...colors,
