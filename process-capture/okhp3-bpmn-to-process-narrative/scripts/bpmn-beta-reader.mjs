@@ -1,6 +1,6 @@
 /**
  * bpmn-beta-reader.mjs
- * Small dependency-free reader for the canonical bpmn-beta spelling (braces,
+ * Small dependency-free reader for the canonical process-map spelling (braces,
  * `keyword:type id "label"`, `~~>`). Every line is read or reported.
  *
  * Skills stay portable, so identical copies of this file live in each skill
@@ -208,7 +208,7 @@ function clickStatement(text) {
 }
 
 /**
- * Read bpmn-beta text. Never throws: every problem is in `issues`.
+ * Read process-map text. Never throws: every problem is in `issues`.
  *
  * @param {string} source
  * @returns {{ valid: boolean, issues: Array<{severity: 'error'|'warning', code: string, message: string, line: number, element?: string}>,
@@ -479,12 +479,13 @@ export function readBpmnBeta(source) {
     }
     if (!headerSeen) {
       headerSeen = true;
-      const header = /^(?:process-map|bpmn-beta)(?:\s+(LR|RL|TB|TD|BT))?\s*(?:%%.*)?$/.exec(body);
+      const header = /^(process-map|bpmn-beta)(?:\s+(LR|RL|TB|TD|BT))?\s*(?:%%.*)?$/.exec(body);
       if (header) {
-        if (header[1] && header[1] !== 'LR') warn('DIRECTION_IGNORED', `Only left to right is drawn. ${header[1]} is ignored.`);
+        if (header[1] === 'bpmn-beta') warn('OLD_KEYWORD', 'Start the diagram with process-map, which draws the same. The word bpmn-beta is proposed for Mermaid\'s own BPMN diagram.');
+        if (header[2] && header[2] !== 'LR') warn('DIRECTION_IGNORED', `Only left to right is drawn. ${header[2]} is ignored.`);
         continue;
       }
-      report('MISSING_HEADER', 'The first line must be process-map or bpmn-beta.');
+      report('MISSING_HEADER', 'The first line must be process-map.');
       if (/^bpmn\b/i.test(body)) continue;
     } else if (body === 'process-map' || body === 'bpmn-beta') { warn('REPEATED_LINE', 'The diagram has already started, so this line is ignored. Put a second diagram in a file of its own.'); continue; }
 
@@ -561,14 +562,14 @@ export function readBpmnBeta(source) {
       }
       declaration(items, indent);
     } else {
-      report('UNKNOWN_STATEMENT', `This line is not a bpmn-beta statement and was not read: ${body}`);
+      report('UNKNOWN_STATEMENT', `This line is not a process-map statement and was not read: ${body}`);
     }
   }
 
   line = 1;
   for (const block of stack) report('UNCLOSED_BLOCK', `This ${block.word} is never closed. Add } on its own line.`, { line: block.line });
   if (description) report('UNCLOSED_BLOCK', 'accDescr { is never closed.');
-  if (!headerSeen) report('MISSING_HEADER', 'The first line must be process-map or bpmn-beta.');
+  if (!headerSeen) report('MISSING_HEADER', 'The first line must be process-map.');
   if (frontTitle) meta.title = frontTitle;
 
   const byId = new Map(nodes.map((node) => [node.id, node]));
@@ -656,6 +657,11 @@ export function readBpmnBeta(source) {
       if (!source) continue;
       if (source.kind === 'event' || (source.kind === 'gateway' && ['and', 'event'].includes(source.subtype))) {
         warn('DEFAULT_FLOW_NOT_ALLOWED', `"${name(source.id)}" cannot have a default flow (==>), because it does not choose a path by condition. Use -->.`, { line: flow.line });
+        continue;
+      }
+      const first = sequence.find((other) => other.kind === 'default' && other.source === flow.source);
+      if (first !== flow) {
+        warn('DEFAULT_FLOW_TWICE', `"${name(source.id)}" already has a default flow (==>), on line ${first.line}. Keep one of them, and write the others as --> with a label.`, { line: flow.line });
       } else if (!sequence.some((other) => other !== flow && other.source === flow.source)) {
         warn('DEFAULT_FLOW_ALONE', `The default flow (==>) is the only way out of "${name(source.id)}", so there is nothing to choose. Use --> or add the other paths.`, { line: flow.line });
       }
@@ -691,6 +697,53 @@ export function readBpmnBeta(source) {
         if (!target || (target.kind === 'event' && target.position === 'intermediate' && !target.throwing) || (target.kind === 'task' && target.subtype === 'receive')) continue;
         warn('EVENT_GATEWAY_TARGET', `Event-based gateway "${node.label || node.id}" waits for an event, and "${target.label || target.id}" is not one. Put an intermediate event or a task:receive between them.`, { line: flow.line });
       }
+    }
+    checkJoins(sequence, name);
+  }
+
+  /** A choice takes one of its paths, so a gateway that waits for two of them never goes on. */
+  function checkJoins(sequence, name) {
+    const into = (id) => sequence.filter((f) => f.target === id);
+    const joins = nodes.filter((n) => n.kind === 'gateway' && n.subtype === 'and' && into(n.id).length > 1);
+    if (!joins.length) return;
+    const starts = nodes.filter((n) => n.attachedTo === undefined && !into(n.id).length).map((n) => n.id);
+    /** Every element the work can reach, with or without one flow. */
+    const reach = (without) => {
+      const seen = new Set(starts);
+      for (const id of seen) {
+        for (const f of sequence) if (f.source === id && f !== without) seen.add(f.target);
+        for (const n of nodes) if (n.attachedTo === id) seen.add(n.id);
+      }
+      return seen;
+    };
+    const all = reach();
+    const choices = nodes
+      .filter((n) => n.kind === 'gateway' && ['xor', 'event'].includes(n.subtype))
+      .map((node) => ({ node, ways: sequence.filter((f) => f.source === node.id).map((way) => ({ way, left: reach(way) })) }))
+      .filter(({ ways }) => ways.length > 1);
+    /** Every element the work can come to from one element, before a join brings parallel work together. */
+    const onward = (from) => {
+      const seen = new Set([from]);
+      for (const id of seen) {
+        if (joins.some((j) => j.id === id)) continue;
+        for (const f of sequence) if (f.source === id) seen.add(f.target);
+        for (const n of nodes) if (n.attachedTo === id) seen.add(n.id);
+      }
+      return seen;
+    };
+    const splits = nodes
+      .filter((n) => all.has(n.id) && (n.kind !== 'gateway' || !['xor', 'event'].includes(n.subtype)))
+      .map(({ id }) => ({ id, ways: [...sequence.filter((f) => f.source === id).map((f) => f.target), ...nodes.filter((n) => n.attachedTo === id && n.nonInterrupting).map((n) => n.id)] }))
+      .filter(({ ways }) => ways.length > 1);
+    /** Parallel work can come to this choice more than once, and take each of its paths. */
+    const repeats = (choice) => splits.some(({ id, ways }) => {
+      const back = ways.filter((way) => onward(way).has(choice)).length;
+      return back > 1 || (back === 1 && onward(choice).has(id));
+    });
+    for (const join of joins) {
+      const paths = into(join.id).filter((f) => all.has(f.source));
+      const choice = choices.find(({ node, ways }) => ways.filter(({ way, left }) => paths.some((path) => path === way || !left.has(path.source))).length > 1 && !repeats(node.id));
+      if (choice) warn('JOIN_NEVER_COMPLETES', `Gateway "${name(join.id)}" waits for every path into it, but "${name(choice.node.id)}" takes only one of them, so it waits forever. Join the paths with xor.`, { line: join.line, element: join.id });
     }
   }
 }
