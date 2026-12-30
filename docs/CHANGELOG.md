@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-30 Process skills from BPMN for Mermaid
+
+- Replace ten process-capture packages owned by OKHP3/mermaid-diagram-bpmn
+  with exact copies of `026660e`:
+
+  | Package | From | To |
+  |---|---|---|
+  | `okhp3-bpmn-to-process-narrative` | 0.2.2 | 0.2.4 |
+  | `okhp3-elicitation-interviews` | 0.3.0 | 0.7.0 |
+  | `okhp3-process-gap-exception-analysis` | 0.3.0 | 0.3.0, new instructions |
+  | `okhp3-process-intake-and-scope` | 0.3.0 | 0.5.0 |
+  | `okhp3-process-narrative-authoring` | 0.3.0 | 0.5.0 |
+  | `okhp3-process-validation-scoring` | 0.3.0 | 0.3.1 |
+  | `okhp3-raci-governance-matrix` | 0.3.0 | 0.3.1 |
+  | `okhp3-sipoc-generation` | 0.3.0 | 0.4.0 |
+  | `okhp3-sop-work-instructions` | 0.3.0 | 0.4.1 |
+  | `okhp3-visual-process-modeling` | 0.4.0 | 0.7.1 |
+
+- `okhp3-visual-process-modeling` can now open BPMN 2.0 files as text and save
+  diagrams as BPMN 2.0 files. Its report names what was changed or left out.
+- Three packages now carry evaluation cases that have not been run, so the
+  catalog counts them as `not-run` and no longer as `local-checks`.
+- Inventory unchanged: 430 distribution skills in 24 active families.
+
 ## 2026-12-30 Remove an archived restoration script
 
 - Delete `skillz_restore.py` from the 2026-09-19 archive at the owner's request and

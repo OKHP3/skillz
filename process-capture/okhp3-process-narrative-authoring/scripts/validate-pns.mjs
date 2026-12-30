@@ -5,6 +5,7 @@
  *
  * Usage: node scripts/validate-pns.mjs <pns.yaml>
  * Export: validatePns(pns: object) => { valid, errors[], warnings[], rules_fired[] }
+ * Export: publicationBlockers(pns: object) => string[]
  */
 
 import { loadDocument } from './parse-yaml-minimal.mjs';
@@ -33,6 +34,67 @@ const BABOK_FIELDS = ['change', 'need', 'solution', 'stakeholders', 'value', 'co
 const SUBORDINATE_CONJUNCTIONS = ['When ', 'If ', 'After ', 'Before ', 'Once ', 'While '];
 
 /**
+ * Open questions that must be answered before the process is published. A record that
+ * has one is still valid, so it can be drawn and compared while the answer is pending.
+ * @param {object} input
+ * @returns {string[]}
+ */
+export function publicationBlockers(input) {
+  const questions = normalizePns(input)?.open_questions;
+  if (!Array.isArray(questions)) return [];
+  const word = (value) => String(value ?? '').trim().toLowerCase();
+  return questions.flatMap((item, index) => {
+    // An unclear mark holds the record back. Only a plain yes releases it.
+    if (['', 'false', 'no'].includes(word(item?.must_resolve_before_publish))) return [];
+    if (['true', 'yes'].includes(word(item.resolved))) return [];
+    const text = word(item.question) ? `: ${String(item.question).trim()}` : '';
+    return [`[V1] Open question "${word(item.id) ? item.id : index}" must be resolved before publication${text}`];
+  });
+}
+
+/** How the teller of a step's story agreed to have it passed on. */
+const STORY_PERMISSIONS = ['quote', 'summary'];
+
+/**
+ * What is wrong with the stories people told about the steps. The section is optional,
+ * but a story in the record has to say which step, which role, when, and how it may be shared.
+ */
+function storyProblems(pns, activityIds, roleIds) {
+  const stories = pns.step_stories;
+  if (stories === undefined || stories === null || stories === '') return [];
+  if (!Array.isArray(stories)) return ['[V2] step_stories must be a list'];
+  const text = (value) => String(value ?? '').trim();
+  const ids = stories.map((item) => text(item?.id));
+  return stories.flatMap((item, index) => {
+    const name = `Story "${ids[index] || index}"`;
+    const problems = [];
+    if (!ids[index]) problems.push(`${name} has no id`);
+    else if (ids.indexOf(ids[index]) !== index) problems.push(`${name} uses an id that another story has`);
+    if (!text(item?.story)) problems.push(`${name} is empty`);
+    if (!activityIds.has(text(item?.activity_id))) problems.push(`${name} refers to unknown activity "${text(item?.activity_id)}"`);
+    if (!roleIds.has(text(item?.told_by_role_id))) problems.push(`${name} told_by_role_id "${text(item?.told_by_role_id)}" is not defined in roles_and_raci.roles`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(text(item?.told_on))) problems.push(`${name} needs told_on, the date it was told, as YYYY-MM-DD`);
+    if (!STORY_PERMISSIONS.includes(text(item?.permission))) {
+      problems.push(`${name} needs permission: ${STORY_PERMISSIONS.join(' or ')}. Without the teller's agreement, keep it out of this record`);
+    }
+    return problems.map((problem) => `[V2] ${problem}`);
+  });
+}
+
+/** What is wrong with the steps that say which larger step they belong to. Saying so is optional. */
+function levelProblems(activities) {
+  const partOf = new Map(activities.map((act) => [act?.id, String(act?.part_of ?? '').trim()]));
+  return activities.flatMap((act) => {
+    const parent = partOf.get(act?.id);
+    if (!act?.id || !parent) return [];
+    if (!partOf.has(parent)) return [`[V2] Activity "${act.id}" part_of refers to unknown activity "${parent}"`];
+    const above = new Set();
+    for (let at = parent; at && !above.has(at); at = partOf.get(at)) above.add(at);
+    return above.has(act.id) ? [`[V2] Activity "${act.id}" is part of itself, by way of part_of`] : [];
+  });
+}
+
+/**
  * Validate a parsed PNS object against V1–V7 rules.
  * @param {object} pns
  * @returns {{ valid: boolean, errors: string[], warnings: string[], rules_fired: string[] }}
@@ -51,11 +113,28 @@ export function validatePns(input) {
   // ─── V1: Schema Completeness ──────────────────────────────────────────────
   rules_fired.push('V1');
 
-  for (const field of REQUIRED_TOP_LEVEL) {
-    const val = pns[field];
-    if (val === undefined || val === null || val === '') {
-      errors.push(`[V1] Missing required field: ${field}`);
+  const missing = REQUIRED_TOP_LEVEL.filter((field) => pns[field] == null || pns[field] === '');
+  // Report all required values together. The section check below handles an absent box.
+  if (Object.hasOwn(pns, 'process_box')) {
+    const box = pns.process_box;
+    const hasText = (value) => typeof value === 'string' && value.trim().length > 0;
+    for (const field of ['trigger', 'criteria', 'resources', 'responsibilities', 'risks']) {
+      if (!hasText(box?.[field])) missing.push(`process_box.${field} (nonblank text)`);
     }
+    for (const field of ['inputs', 'outputs']) {
+      const entries = box?.[field];
+      if (!Array.isArray(entries) || !entries.length) {
+        missing.push(`process_box.${field} (nonempty list)`);
+        continue;
+      }
+      // Comparisons also accept a plain name in place of a named record.
+      for (const [index, entry] of entries.entries()) {
+        if (!hasText(entry?.name ?? entry)) missing.push(`process_box.${field}[${index}] (nonblank name)`);
+      }
+    }
+  }
+  if (missing.length) {
+    errors.push(`[V1] Missing required field${missing.length === 1 ? '' : 's'}: ${missing.join(', ')}`);
   }
 
   if (pns.status && !VALID_STATUSES.includes(String(pns.status))) {
@@ -74,6 +153,8 @@ export function validatePns(input) {
       errors.push(`[V1] Missing required section: ${sectionKey}`);
     }
   }
+
+  warnings.push(...publicationBlockers(pns));
 
   // ─── V2: Traceability ─────────────────────────────────────────────────────
   rules_fired.push('V2');
@@ -109,6 +190,8 @@ export function validatePns(input) {
       errors.push(`[V2] Activity "${act.id || '(no id)'}" actor_role_id "${roleId}" is not defined in roles_and_raci.roles`);
     }
   }
+
+  errors.push(...levelProblems(activities));
 
   const businessRules = Array.isArray(sections.business_rules) ? sections.business_rules : [];
   for (const rule of businessRules) {
@@ -281,6 +364,8 @@ export function validatePns(input) {
   for (const control of listOf(sections.controls_and_compliance)) {
     listOf(control?.activities_covered).forEach((id) => unknownActivity(id, `Control "${control.id}"`));
   }
+  for (const ep of exceptionPaths) listOf(ep.activity_id).forEach((id) => unknownActivity(id, `Exception path "${ep.id}"`));
+  errors.push(...storyProblems(sections, activityIdSet, definedRoleIds));
   for (const ep of exceptionPaths) {
     if (ep.owner_role_id && !definedRoleIds.has(String(ep.owner_role_id).trim())) {
       errors.push(`[V6] Exception path "${ep.id}" owner_role_id "${ep.owner_role_id}" is not defined in roles_and_raci.roles`);

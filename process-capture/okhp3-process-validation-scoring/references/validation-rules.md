@@ -8,9 +8,12 @@
 - All required top-level fields present: `pns_version`, `process_id`, `process_name`, `process_owner`, `department`, `status`, `pir_ref`
 - `status` is one of the 9 valid lifecycle states
 - All 13 section keys present in the YAML body
+- `process_box` has nonblank text for `trigger`, `criteria`, `resources`, `responsibilities` and `risks`
+- `process_box.inputs` and `process_box.outputs` are nonempty lists. Each entry is a nonblank name or a record with a nonblank `name`.
 - `babok_core_concepts` has at least 4 fields populated with ≥20 characters each
+- No entry in `open_questions` has `must_resolve_before_publish: true` without `resolved: true`. The suite reports this as an error. `validate-pns.mjs` alone reports it as a warning, so the record can still be drawn and compared.
 
-**Remediation:** Add missing fields or populate sparse `babok_core_concepts` entries.
+**Remediation:** Add missing fields or populate sparse `babok_core_concepts` entries. Get an answer to each blocking question from its owner, write it into the section it changes, then set `resolved: true`.
 
 ---
 
@@ -20,6 +23,7 @@
 
 **Checks:**
 - Every `activity_sequence.activities[]` entry has a non-empty `description` and `actor_role_id`
+- Every `part_of` names another activity, and no step is part of itself
 - Every `business_rules[]` entry has a non-empty `source`
 
 **Remediation:** Fill in missing descriptions or source citations.
@@ -128,7 +132,9 @@ Composite = (PIR_score × 0.20) + (PNS_score × 0.60) + (BPMN_score × 0.20)
 
 | Band | Score | Publication gate |
 |---|---|---|
-| A | 90–100 | `ready_for_publication: true` |
-| B | 75–89 | `ready_for_publication: true` |
+| A | 90–100 | Eligible only when no blocking rule fails |
+| B | 75–89 | Eligible only when no blocking rule fails |
 | C | 50–74 | `ready_for_publication: false` |
 | D | 0–49 | `ready_for_publication: false` |
+
+Errors in V1, V2, V3, V5, V6, V8 or V9 block publication at every score. Review `blocking_errors` alongside the band. For example, a missing diagram fails V9 even when the PIR and PNS earn enough points for band B.

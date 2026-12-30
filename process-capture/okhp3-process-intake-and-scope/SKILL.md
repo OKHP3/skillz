@@ -1,12 +1,12 @@
 ---
 name: okhp3-process-intake-and-scope
-description: "Conduct structured process intake and scope definition using BABOK v3 elicitation techniques. Use this skill when the user wants to document a business process from scratch; when they describe a workflow, procedure, or set of steps and need it structured; when they ask to scope a process, define process boundaries, or capture business rules; when they say \\\"help me document this process\\\", \\\"let's scope out this workflow\\\", or \\\"what are the inputs and outputs\\\"; when you need a Process Intake Record (PIR) as input for downstream narrative, modeling, or SOP skills. This is the first-pass discovery skill; once a PIR exists, use okhp3-elicitation-interviews to fill remaining gaps rather than restarting intake."
+description: "Document a new business process from a conversation, notes, a photo or a sketch. Establish scope, steps, roles and rules in a Process Intake Record (PIR). For gaps in an existing PIR, use okhp3-elicitation-interviews."
 license: "MIT"
-compatibility: "The intake conversation itself needs no special runtime. scripts/generate-pir.mjs, scripts/validate-pir.mjs, and scripts/score-intake-completeness.mjs need a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If they cannot run, draft and score the PIR by hand against references/pir-schema.md and say so in your output rather than presenting the result as machine-validated."
+compatibility: "An image-capable agent can inspect a photo or sketch. Other hosts need a human transcription. The bundled scripts require Node.js with ES modules. If unavailable, use references/pir-schema.md and the scoring table below. Identify manual checks and disclose which scripts did not run."
 metadata:
   bp_skill_version: 0.3.0
   status: "core"
-  version: "0.3.0"
+  version: "0.5.0"
   origin: "OKHP3/mermaid-diagram-bpmn"
   author-github: "https://github.com/OKHP3"
   in_scope: "First-pass process intake, boundary definition, business-rule capture, and Process Intake Record creation."
@@ -15,11 +15,11 @@ metadata:
   project: "BP-SKILL: Business Process Agent Skill Suite"
   category: "process-analysis"
   standards_refs: "BABOK v3 §4 (Elicitation and Collaboration); BABOK v3 §10.14 (Document Analysis); BABOK v3 §10.25 (Interviews); BPM CBOK v4 §4 (Process Modelling); ISO 9001:2015 §4.4 (Quality Management System and its processes)"
-  consumes: request-brief.md, organization-profile.md, process-taxonomy.md (optional)
+  consumes: request-brief.md, organization-profile.md, process-taxonomy.md (optional), photo or sketch or transcription (optional)
   produces: pir.yaml, scope-statement.md
   depends_on: ""
   tags: "process-intake, scope-definition, elicitation, BABOK, PIR, business-analysis, intake, process-boundary"
-  triggers: "document this process; help me scope this workflow; capture the process steps; process intake; define process boundaries; what are the inputs and outputs; map this business process; process discovery; elicit requirements"
+  triggers: "document this process; help me scope this workflow; capture the process steps; process intake; define process boundaries; what are the inputs and outputs; map this business process; process discovery; elicit requirements; read a whiteboard photo; capture a process sketch"
   homepage: "https://github.com/OKHP3/mermaid-diagram-bpmn/tree/main/skills/okhp3-process-intake-and-scope"
   repository: "https://github.com/OKHP3/mermaid-diagram-bpmn"
 ---
@@ -43,6 +43,7 @@ The PIR is the foundational input consumed by every downstream skill in the BP-S
 
 ## When to use this skill
 
+- The user supplies a photo, sketch or transcription to start process discovery.
 - User wants to document a process they describe in natural language, bullet points, or prose
 - User says "help me scope this," "let's map this process," or "define the boundaries"
 - You need a structured PIR before calling `okhp3-stakeholder-and-role-mapping` or `okhp3-process-narrative-authoring`
@@ -58,6 +59,14 @@ The PIR is the foundational input consumed by every downstream skill in the BP-S
 ---
 
 ## Intake Workflow
+
+For a photo or sketch, first follow [the visual intake procedure](references/visual-intake.md).
+If permission is uncertain, pause image review. Offer a blank text example
+with neutral source and region IDs such as `Sketch A / R2`. Ask only for a
+redacted account the user can share. Keep the safe original reading, any
+correction and the confirming role together in the scope evidence. Put unclear
+labels, arrows and responsibilities in `open_questions`. Carry confirmed facts
+into the stages below and ask only about gaps.
 
 Execute the following stages in order. Conduct a natural conversation: do not present these as a checklist. Load `references/pir-schema.md` for full field reference.
 
@@ -95,7 +104,7 @@ Capture `name`, `source`/`consumer`, and `format` for each.
 
 Ask: *"What is explicitly outside the scope of this process? Where does it hand off?"*
 
-Record out-of-scope items in `scope_statement.exclusions`.
+Write out-of-scope items and handoff boundaries in your project's scope-statement.md. In a Guided intake bundle, record exclusions as text in the `exclusions` field of `scope`. Keep this field outside the PIR.
 
 ### Stage 5: Steps (Happy Path)
 
@@ -119,7 +128,12 @@ Ask: *"Which systems or tools are used?"* and *"Are there any checkpoints, appro
 
 ### Stage 9: Open Questions
 
-Record all unresolved gaps as `open_questions`: do not assume answers.
+Record each unresolved gap in `open_questions`. Keep existing IDs and mark
+uncertain claims as unknown. In Guided intake, use one plain text question
+per entry. With a PIR in hand, use the interview prompt and open questions
+template in `okhp3-elicitation-interviews` to check one case with each role.
+Keep the investigation notes separate. Carry only approved evidence into
+the scope statement and revisit unresolved questions at handoff.
 
 ---
 
@@ -142,7 +156,7 @@ Record all unresolved gaps as `open_questions`: do not assume answers.
 | `controls` (≥1 valid entry) | 5 |
 | **Total** | **100** |
 
-**Handoff threshold:** score ≥ 70 → `ready_for_narrative: true`
+**Handoff threshold.** The scorer sets `ready_for_narrative: true` only when the PIR passes validation and scores at least 70. Resolve validation errors even if the score is high.
 
 ---
 
@@ -179,6 +193,7 @@ If `scripts/generate-pir.mjs`, `scripts/validate-pir.mjs`, or `scripts/score-int
 ## References
 
 Load on demand:
+- [Photo and sketch intake](references/visual-intake.md) includes a worked example with evidence and an unresolved branch.
 - `references/pir-schema.md`: complete field reference for PIR YAML
 
 ## Scripts
@@ -189,13 +204,18 @@ Load on demand:
 
 ## Assets
 
+- [Fictional tool checkout](assets/fixtures/intake-tool-sketch.yaml) illustrates a draft from a transcribed sketch.
 - `assets/fixtures/intake-purchase-approval.yaml`: canonical PIR fixture (purchase approval)
 
 ## Evaluation and release status
 
-The root-level eval category `evals/discovery-quality/` (weight 20, V8 gate) exercises `validatePir()` against three fixtures (good-intake-purchase-approval.yaml: pass; poor-intake-missing-trigger.yaml: fail; poor-intake-missing-scope.yaml: fail) and passes through `node scripts/run-eval-suite.mjs`.
+Maintainers can run `pnpm run eval:run` from the BPMN for Mermaid repository root. The [discovery quality suite](https://github.com/OKHP3/mermaid-diagram-bpmn/tree/main/evals/discovery-quality) exercises `validatePir()` with one valid purchase request and two incomplete records. One lacks a trigger and the other lacks scope. The fixtures and runner belong to the repository. The portable skill includes its own PIR validator.
 
-This package has no evaluation file of its own. Evidence status: `not-run` for task quality and skill uplift.
+The [visual intake cases](evals/evals.json) cover a transcription, an unavailable image, ambiguous evidence, uncertain permission and a corrected reading. These are development exercises. Live agent quality and skill uplift remain untested.
+
+Version 0.5.0 adds instructions and exercises for safe text alternatives and tracing corrections in the existing evidence field.
+
+Version 0.4.0 adds optional photo and sketch intake using PIR 0.1 and the existing scope statement.
 
 Version 0.2.0 (this pass) added the `compatibility` declaration, per-script fallback instructions, and a discovery-time boundary clarifying this is the first-pass intake skill (not the gap-filling one — see `okhp3-elicitation-interviews`). Classified minor per the versioning table, not patch. No live regression run backs this bump; that limitation is disclosed, not implied away.
 
