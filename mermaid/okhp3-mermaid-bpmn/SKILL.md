@@ -74,9 +74,9 @@ User task, service task, script task, send/receive task. All tasks have one shap
 
 ## Subprocesses
 
-Collapsed (single node, expandable) vs. expanded (inline detail) vs. call activity (reference to a separate diagram). When a subprocess becomes its own diagram, register the cross-reference in `DIAGRAMS.md` (per core's `naming-conventions.md`) and note it on both diagrams. Patterns in `references/subprocess-patterns.md`.
+Collapsed (single node, expandable) vs. expanded (inline detail) vs. call activity (reference to a separate diagram). When a subprocess becomes its own diagram, record the cross-reference in the project's DIAGRAMS.md and on both diagrams. The `okhp3-mermaid-core` skill defines the registry format in naming-conventions.md. Patterns in `references/subprocess-patterns.md`.
 
-When executives, managers and the people who do the work all need the same process, do not write three flowcharts. See "Multi-audience requests" in core's `audience-profiles.md`.
+When executives, managers and the people who do the work all need the same process, do not write three flowcharts. In the `okhp3-mermaid-core` skill, see "Multi-audience requests" in audience-profiles.md.
 
 ## Annotations & associations
 
