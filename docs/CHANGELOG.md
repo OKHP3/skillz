@@ -24,6 +24,14 @@
   catalog counts them as `not-run` and no longer as `local-checks`.
 - Inventory unchanged: 430 distribution skills in 24 active families.
 
+## 2026-12-30 BPMN text import and process maps
+
+- Sync six scripts from [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn/compare/026660e...41ee466).
+  The file converter keeps text in formatted notes and descriptions, separates
+  adjacent table cells and preserves words split by inline formatting.
+- The narrative, validation and visual modeling packages now accept both
+  `process-map` and `bpmn-beta` headers. Package versions are unchanged.
+
 ## 2026-12-30 Mermaid diagrams for multiple audiences
 
 - Update `okhp3-mermaid-core` and `okhp3-mermaid-bpmn` to 0.4.1 from
