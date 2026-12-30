@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 BPMN reference ownership
+
+- Clarify which guide files belong to Mermaid Core and which registry belongs
+  to the user's project. The five bundled references remain unchanged.
+  Source is [Theme Builder #183](https://github.com/OKHP3/mermaid-theme-builder/pull/183)
+  at `6d6a599`. The package version remains 0.4.1.
+
 ## 2026-12-30 Remove the archived red-teaming drafts tarball
 
 - Delete `cloud_skills.tar` from the 2026-09-19 archive at the owner's request and
