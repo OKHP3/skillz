@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30 Process maps and missing stakeholder details
+
+- Sync eight process-capture packages from [BPMN for Mermaid at f44731b](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/f44731bd3240f7ab0cb2ec3acd9c9873eac9ed4c).
+  The diagram readers recognize `process-map` and warn about the older
+  `bpmn-beta` spelling. The reverse reader keeps labels such as `001` as text.
+- Leave missing stakeholder details unrecorded and correct the decision
+  table and responsibility matrix examples. The catalog still lists
+  430 distribution skills in 24 active families.
+
 ## 2026-12-30 BPMN reference ownership
 
 - Clarify which guide files belong to Mermaid Core and which registry belongs

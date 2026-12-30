@@ -2,14 +2,14 @@
 /**
  * bpmn-exchange.mjs
  *
- *   node bpmn-exchange.mjs <model.bpmn> [out.mmd|out.md]      BPMN 2.0 XML to bpmn-beta text
- *   node bpmn-exchange.mjs <diagram.mmd|notes.md> [out.bpmn]  bpmn-beta text to BPMN 2.0 XML
+ *   node bpmn-exchange.mjs <model.bpmn> [out.mmd|out.md]      BPMN 2.0 XML to process-map text
+ *   node bpmn-exchange.mjs <diagram.mmd|notes.md> [out.bpmn]  process-map text to BPMN 2.0 XML
  *
  * One file, no dependency and no network. It reads and writes only the paths it is given.
  *
  * Generated from app/src/lib/exchange in https://github.com/OKHP3/mermaid-diagram-bpmn. Do not edit this copy.
- * sources: 9435ac8ce0f85b452c3b54dacd132559f510b0f8f15847f847c4caeb2235f597
- * code:    15410b3f48913a740a61afdb5a2ee49fe03d48dfe5e79224768a9ce090104ea1
+ * sources: dd2f625b770954f30f7c00342ba21668294ef125ac5ea84c1e4d37f692cfbabc
+ * code:    6eaac075a264cf3a2a6871c53af64fdd4257a278cd958f67cfd161499c135bf4
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, extname, resolve } from "node:path";
@@ -30,7 +30,7 @@ function edgeMarkers(node) {
 	];
 }
 /**
-* Typed diagram store for bpmn-beta diagrams.
+* Typed diagram store for process-map diagrams.
 *
 * Shared by the React workbench and the Mermaid 13 adapter. The adapter
 * serializes this data into a plain model for the host pipeline.
@@ -113,12 +113,12 @@ var BpmnDb = class {
 	}
 	/**
 	* Called by Mermaid after rendering to bind interactive event handlers.
-	* No-op for bpmn-beta (read-only SVG; no interactive bindings in v1).
+	* No-op for process-map (read-only SVG; no interactive bindings in v1).
 	*/
 	bindFunctions(_element) {}
 	/**
 	* Returns the diagram config subset.
-	* bpmn-beta has no per-diagram config overrides in v1.
+	* process-map has no per-diagram config overrides in v1.
 	*/
 	getConfig() {}
 	/** Reset all state. Called by the parser before each new parse. */
@@ -2970,6 +2970,9 @@ function placeFlowLabels(layout, depth, labels, links, style) {
 		});
 	}
 }
+// app/src/lib/bpmn-detector.ts
+/** The diagram id that `mermaid.detectType()` returns, and the first word of a diagram. */
+var DETECTOR_KEY = "process-map";
 /** The header statement: either word, a direction, a comment. Group 1 is the word, group 2 the direction. */
 var HEADER = /^(process-map|bpmn-beta)(?:\s+(LR|RL|TB|TD|BT))?\s*(?:%%.*)?$/s;
 /** A line that starts with either word, anywhere in a text. */
@@ -3039,7 +3042,7 @@ function safeHref(written, schemes = LINK_SCHEMES) {
 /**
 * bpmn-parser.ts
 *
-* Reads bpmn-beta text into a `BpmnDb`.
+* Reads process-map text into a `BpmnDb`.
 *
 * The rule that shapes this file: every line is either understood or reported.
 * A process diagram that silently loses a step is worse than one that does not
@@ -4098,7 +4101,7 @@ function parseSource(source) {
 		}
 		const lower = first.text.toLowerCase();
 		const guess = lookup(lower) ? lower : HINTS[lower] ?? closest(first.text, [...Object.keys(KEYWORDS), "click"]);
-		report("UNKNOWN_STATEMENT", first.type === "word" ? `"${first.text}" is not a bpmn-beta keyword.${guess ? ` Did you mean ${guess}?` : ""}` : `This line is not a bpmn-beta statement: ${span.text}`, first.type === "word" ? first : span);
+		report("UNKNOWN_STATEMENT", first.type === "word" ? `"${first.text}" is not a process-map keyword.${guess ? ` Did you mean ${guess}?` : ""}` : `This line is not a process-map statement: ${span.text}`, first.type === "word" ? first : span);
 	}
 	let skipTo;
 	let frontTitle = "";
@@ -4186,11 +4189,15 @@ function parseSource(source) {
 					start: span.start,
 					end: span.start + header[1].length
 				});
+				if (header[1] === "bpmn-beta") report("OLD_KEYWORD", "Start the diagram with process-map, which draws the same. The word bpmn-beta is proposed for Mermaid's own BPMN diagram.", {
+					start: span.start,
+					end: span.start + 9
+				}, "warning");
 				if (header[2] && header[2] !== "LR") report("DIRECTION_IGNORED", `Only left to right is drawn. ${header[2]} is ignored.`, span, "warning");
 				continue;
 			}
 			headerMissing = true;
-			report("MISSING_HEADER", "The first line must be process-map or bpmn-beta.", span);
+			report("MISSING_HEADER", "The first line must be process-map.", span);
 			if (/^bpmn\b/i.test(body)) continue;
 		} else if (body === "process-map" || body === "bpmn-beta") {
 			report("REPEATED_LINE", "The diagram has already started, so this line is ignored. Put a second diagram in a file of its own.", span, "warning");
@@ -4311,7 +4318,7 @@ function parseSource(source) {
 		start: description.start,
 		end: description.start + 8
 	}, "error", description.line);
-	if (!headerSeen && source.trim()) report("MISSING_HEADER", "The first line must be process-map or bpmn-beta.", {
+	if (!headerSeen && source.trim()) report("MISSING_HEADER", "The first line must be process-map.", {
 		start: 0,
 		end: 0
 	}, "error", 1);
@@ -4596,11 +4603,77 @@ var ruleDefaultFlow = (db) => {
 			code: "DEFAULT_FLOW_NOT_ALLOWED",
 			message: `"${name}" cannot have a default flow, because it does not choose a path by condition. Use -->.`
 		}];
+		const first = flows.find((other) => other.kind === "default" && other.source === flow.source);
+		if (first !== flow) return [{
+			...at,
+			code: "DEFAULT_FLOW_TWICE",
+			message: `"${name}" already has a default flow, to "${byId.get(first.target)?.label || first.target}". Keep ==> on one of them, and write the others as --> with a label.`
+		}];
 		if (flows.some((other) => other !== flow && other.source === flow.source)) return [];
 		return [{
 			...at,
 			code: "DEFAULT_FLOW_ALONE",
 			message: `The default flow is the only way out of "${name}", so there is nothing to choose. Use --> or add the other paths.`
+		}];
+	});
+};
+/**
+* A choice takes one of its paths, so a gateway that waits for two of them never goes on.
+*
+* A path into the join depends on a way out of the choice when it can't be reached without that way
+* out. Two paths that depend on two ways out of one choice never arrive together. Paths that can also
+* be reached another way are left alone, and so is a choice that parallel work can come to more than once.
+*/
+var ruleJoinAfterChoice = (db) => {
+	const nodes = db.getNodes();
+	const flows = db.getFlows().filter((f) => SEQUENCE_KINDS.has(f.kind));
+	const into = (id) => flows.filter((f) => f.target === id);
+	const joins = nodes.filter((n) => n.kind === "gateway" && n.subtype === "and" && into(n.id).length > 1);
+	if (!joins.length) return [];
+	const next = new Map(nodes.map((n) => [n.id, []]));
+	for (const flow of flows) next.get(flow.source)?.push({
+		flow,
+		to: flow.target
+	});
+	for (const n of nodes) if (n.attachedTo !== void 0) next.get(n.attachedTo)?.push({ to: n.id });
+	const starts = nodes.filter((n) => n.attachedTo === void 0 && !into(n.id).length).map((n) => n.id);
+	/** Every element the work can reach, with or without one flow. */
+	const reach = (without) => {
+		const seen = new Set(starts);
+		for (const id of seen) for (const { flow, to } of next.get(id) ?? []) if (!flow || flow !== without) seen.add(to);
+		return seen;
+	};
+	const all = reach();
+	const choices = nodes.filter((n) => n.kind === "gateway" && (n.subtype === "xor" || n.subtype === "event")).map((node) => ({
+		node,
+		ways: flows.filter((f) => f.source === node.id).map((way) => ({
+			way,
+			left: reach(way)
+		}))
+	}));
+	/** Every element the work can come to from one element, before a join brings parallel work together. */
+	const onward = (id) => {
+		const seen = /* @__PURE__ */ new Set([id]);
+		for (const at of seen) if (!joins.some((j) => j.id === at)) for (const { to } of next.get(at) ?? []) seen.add(to);
+		return seen;
+	};
+	const splits = nodes.filter((n) => all.has(n.id) && !choices.some(({ node }) => node === n)).map(({ id }) => ({
+		id,
+		ways: next.get(id).filter(({ flow, to }) => flow || nodes.some((n) => n.id === to && n.nonInterrupting))
+	})).filter(({ ways }) => ways.length > 1);
+	const repeats = (choice) => splits.some(({ id, ways }) => {
+		const back = ways.filter(({ to }) => onward(to).has(choice)).length;
+		return back > 1 || back === 1 && onward(choice).has(id);
+	});
+	return joins.flatMap((join) => {
+		const paths = into(join.id).filter((f) => all.has(f.source));
+		const choice = choices.find(({ node, ways }) => ways.filter(({ way, left }) => paths.some((path) => path === way || !left.has(path.source))).length > 1 && !repeats(node.id));
+		if (!choice) return [];
+		return [{
+			code: "JOIN_NEVER_COMPLETES",
+			message: `Gateway "${join.label || join.id}" waits for every path into it, but "${choice.node.label || choice.node.id}" takes only one of them, so it waits forever. Join the paths with xor.`,
+			nodeId: join.id,
+			line: join.sourceLine
 		}];
 	});
 };
@@ -4611,7 +4684,8 @@ var RULES = [
 	ruleUnbalancedGateway,
 	ruleConnections,
 	ruleWaiting,
-	ruleDefaultFlow
+	ruleDefaultFlow,
+	ruleJoinAfterChoice
 ];
 /**
 * Run all semantic validation rules against `db` and return combined errors.
@@ -4872,7 +4946,7 @@ function escapeXml(text) {
 /**
 * export.ts
 *
-* Writes bpmn-beta text as a BPMN 2.0 XML file, with the drawing that other tools need to show it.
+* Writes process-map text as a BPMN 2.0 XML file, with the drawing that other tools need to show it.
 *
 * The plugin's own parser reads the text and its own layout places it, so a file opens in another
 * tool with the picture that Mermaid draws. What the text cannot say is not made up: where the
@@ -5538,7 +5612,7 @@ function analyze(source, bodyStart) {
 /**
 * import.ts
 *
-* Reads a BPMN 2.0 XML file and writes the same process as bpmn-beta text.
+* Reads a BPMN 2.0 XML file and writes the same process as process-map text.
 *
 * One rule shapes this file: nothing is dropped in silence. Every element of the BPMN namespace is
 * either carried into the text or counted in the report, also those this code has never heard of.
@@ -6479,7 +6553,7 @@ function importBpmn(source, options = {}) {
 		lines.forEach(({ el, words }) => nameFlow(el, words));
 		return lines.map(({ text }) => text);
 	}
-	const lines = ["bpmn-beta"];
+	const lines = [DETECTOR_KEY];
 	const put = (depth, text) => lines.push(text ? "  ".repeat(depth) + text : "");
 	function writeNode(node, depth) {
 		tally(node.word);
@@ -6667,15 +6741,15 @@ function findDiagrams(markdown) {
 /**
 * bpmn-exchange.mjs
 *
-*   node bpmn-exchange.mjs <model.bpmn> [out.mmd|out.md]     BPMN 2.0 XML to bpmn-beta text
-*   node bpmn-exchange.mjs <diagram.mmd|notes.md> [out.bpmn] bpmn-beta text to BPMN 2.0 XML
+*   node bpmn-exchange.mjs <model.bpmn> [out.mmd|out.md]     BPMN 2.0 XML to process-map text
+*   node bpmn-exchange.mjs <diagram.mmd|notes.md> [out.bpmn] process-map text to BPMN 2.0 XML
 *
 * One file, no dependency, no network. It reads and writes only the paths it is given.
 */
 var HELP = `Usage: node bpmn-exchange.mjs <input> [output] [options]
 
-  model.bpmn            read a BPMN 2.0 XML file and write bpmn-beta text (.mmd, or .md with a fenced block)
-  diagram.mmd, notes.md read bpmn-beta text and write a BPMN 2.0 XML file
+  model.bpmn            read a BPMN 2.0 XML file and write process-map text (.mmd, or .md with a fenced block)
+  diagram.mmd, notes.md read process-map text and write a BPMN 2.0 XML file
 
   --report <file.json>  write what was carried over, changed and left out
   --ids auto|short|keep ids in the text: keep the readable ones (auto), number all, or keep all
@@ -6775,12 +6849,12 @@ function main(argv) {
 	if (/\.(md|markdown)$/i.test(input) || findDiagrams(text).length) {
 		const found = findDiagrams(text);
 		if (!found.length) {
-			console.error("This file has no mermaid block that starts with bpmn-beta.");
+			console.error("This file has no mermaid block that starts with process-map.");
 			return 1;
 		}
 		const wanted = options.diagram === void 0 ? void 0 : Number(options.diagram);
 		if (wanted === void 0 && found.length > 1) {
-			console.error(`This file has ${found.length} bpmn-beta diagrams, on lines ${found.map(({ line }) => line).join(", ")}. Say which with --diagram 1 to ${found.length}.`);
+			console.error(`This file has ${found.length} process-map diagrams, on lines ${found.map(({ line }) => line).join(", ")}. Say which with --diagram 1 to ${found.length}.`);
 			return 2;
 		}
 		const chosen = found[(wanted ?? 1) - 1];
