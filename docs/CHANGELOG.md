@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 Remove the archived red-teaming drafts tarball
+
+- Delete `cloud_skills.tar` from the 2026-09-19 archive at the owner's request and
+  update that archive's manifest and README. Git history still holds the file.
+
 ## 2026-12-30 Process skills from BPMN for Mermaid
 
 - Replace ten process-capture packages owned by OKHP3/mermaid-diagram-bpmn
