@@ -41,7 +41,7 @@
   {
     "id": "notion",
     "name": "Notion",
-    "supportsInitDirective": "partial",
+    "supportsInitDirective": "full",
     "supportsThemeVariables": "partial",
     "supportsClassDef": "full",
     "supportsCSSInjection": "none",
@@ -49,7 +49,7 @@
     "lookSupport": ["classic"],
     "riskLevel": "medium",
     "recommendedMode": "formatA",
-    "notes": "Notion embeds Mermaid diagrams in pages. The %%{init}%% directive is parsed but only a subset of themeVariables are applied — colors may differ from other renderers. Mermaid version is pinned to an older stable release — neo and handDrawn looks are unavailable. Some diagram families (beta/experimental) may not render."
+    "notes": "Notion embeds Mermaid diagrams in pages. On 2026-12-31 the Mermaid code that Notion serves was version 12.1.0. Notion puts its own light or dark theme in front of a diagram's code. A theme in an init directive comes after that and keeps its colors. A theme in YAML front matter loses some of them. Neo and Hand-Drawn are not blocked there. No themed diagram has been drawn in Notion for this project yet."
   },
   {
     "id": "obsidian",
@@ -61,7 +61,7 @@
     "supportsCustomFonts": "partial",
     "lookSupport": ["classic"],
     "riskLevel": "medium",
-    "recommendedMode": "formatB",
+    "recommendedMode": "formatA",
     "notes": "Since version 1.15, Obsidian draws Mermaid code with Pele, its own renderer, which follows Mermaid 12.1 syntax. Pele takes colors from CSS variables. From a diagram's theme it reads only the series colors: pie slices, Git branches, the color scale, Venn sets and XY chart series. Node, line and text colors follow the Obsidian theme."
   },
   {
@@ -93,14 +93,14 @@
   {
     "id": "m365-loop",
     "name": "Microsoft 365 / Loop / Copilot",
-    "supportsInitDirective": "partial",
+    "supportsInitDirective": "full",
     "supportsThemeVariables": "partial",
     "supportsClassDef": "partial",
     "supportsCSSInjection": "none",
     "supportsCustomFonts": "none",
     "lookSupport": ["classic"],
-    "riskLevel": "high",
+    "riskLevel": "medium",
     "recommendedMode": "formatA",
-    "notes": "Microsoft Loop and M365 Copilot embed Mermaid diagrams in pages. Prefer the %%{init}%% directive over YAML frontmatter — Loop may not process frontmatter reliably in all versions. Avoid beta and experimental diagram families. Use look: classic — Neo and Hand-Drawn are not reliably available. Custom fonts are ignored; the platform applies Segoe UI / Calibri / Arial. Mermaid version is pinned internally and may lag behind the current release."
+    "notes": "Microsoft Loop and M365 Copilot embed Mermaid diagrams in pages. On 2026-12-31 the Mermaid code that Loop serves was version 11.16.1. Loop refuses a diagram with a line of more than 200 characters, so the theme is written on several lines. Copilot was not checked. Prefer the init directive, which every version reads. Custom fonts are ignored; the platform applies Segoe UI / Calibri / Arial. No themed diagram has been drawn in Loop for this project yet."
   }
 ]

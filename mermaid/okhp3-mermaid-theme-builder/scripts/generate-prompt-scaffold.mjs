@@ -1,17 +1,17 @@
 /**
  * generate-prompt-scaffold.mjs
  * Write a prompt scaffold that asks a model for consistently themed Mermaid.
- * Usage: node scripts/generate-prompt-scaffold.mjs <theme id> [renderer] [A|B|C]
+ * Usage: node scripts/generate-prompt-scaffold.mjs <theme id or .theme.json> [renderer] [A|B|C]
  */
 
-import { isMain } from "./lib/cli.mjs";
+import { isMain, runScript, UsageError } from "./lib/cli.mjs";
 import {
   generatePromptScaffoldWithFormat,
   generateThemedCode,
   rendererToScaffoldSection,
-  RENDERER_PROFILES,
+  sanitizeMdText,
 } from "./lib/theme-core.mjs";
-import { exportOptions, toTheme } from "./lib/theme.mjs";
+import { exportOptions, hostProfile, loadTheme, toTheme } from "./lib/theme.mjs";
 
 /**
  * @param {Object|string} palette - Palette ID, palette with themeVariables, or app theme
@@ -24,28 +24,29 @@ import { exportOptions, toTheme } from "./lib/theme.mjs";
  */
 export function generatePromptScaffold(palette, options = {}) {
   const { targetModel, targetRenderer, format = "C", family = "flowchart" } = options;
+  if (!["A", "B", "C"].includes(format)) {
+    throw new UsageError('Unknown format "' + format + '". Use A, B or C');
+  }
   const theme = toTheme(palette, "generatePromptScaffold");
-  const id = targetModel ?? targetRenderer;
-  const renderer = RENDERER_PROFILES.find((entry) => entry.id === id);
+  const renderer = hostProfile(theme, targetModel ?? targetRenderer);
   const settings = exportOptions(theme, family, { renderer: renderer?.id });
 
   if (format === "C") {
     return generatePromptScaffoldWithFormat(settings.palette, settings, "formatA");
   }
 
-  const directive = generateThemedCode("flowchart TD", {
-    ...settings,
-    outputFormat: "init-directive",
-  })
-    .split("\n")
-    .find((line) => line.startsWith("%%{init"));
+  // Some hosts get the directive on several lines.
+  const [directive] = /^%%\{init[\s\S]*?\}%%/m.exec(
+    generateThemedCode("flowchart TD", { ...settings, outputFormat: "init-directive" })
+  );
   const heading = format === "A" ? "Mermaid Styling Rules" : "Mermaid Theme";
   const target = renderer ? `\n**Target renderer:** ${renderer.displayName}` : "";
   const notes =
     format === "B" && renderer ? `\n${rendererToScaffoldSection(renderer.id, theme.look)}\n` : "";
-  return `## ${heading} - ${theme.name}
+  const name = sanitizeMdText(theme.name);
+  return `## ${heading} - ${name}
 
-**Palette:** ${theme.name}${target}
+**Palette:** ${name}${target}
 
 \`\`\`
 ${directive}
@@ -53,11 +54,15 @@ ${directive}
 ${notes}`;
 }
 
-if (isMain(import.meta.url)) {
+function main() {
   const [palette, renderer, format] = process.argv.slice(2);
   if (!palette) {
-    console.error("Usage: node generate-prompt-scaffold.mjs <theme id> [renderer] [A|B|C]");
-    process.exit(2);
+    throw new UsageError(
+      "Usage: node generate-prompt-scaffold.mjs <theme id or .theme.json> [renderer] [A|B|C]"
+    );
   }
-  console.log(generatePromptScaffold(palette, { targetRenderer: renderer, format }));
+  const options = { targetRenderer: renderer, format: format?.toUpperCase() || undefined };
+  console.log(generatePromptScaffold(loadTheme(palette), options));
 }
+
+if (isMain(import.meta.url)) runScript(main);

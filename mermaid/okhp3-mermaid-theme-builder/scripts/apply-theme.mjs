@@ -4,10 +4,10 @@
  * Usage: node scripts/apply-theme.mjs <theme id or .theme.json> <diagram file> [renderer]
  */
 
-import { readFileSync } from "node:fs";
-import { isMain } from "./lib/cli.mjs";
-import { detectDiagram, parseThemeImport } from "./lib/theme-core.mjs";
-import { builtinTheme, readThemeSettings, themedCode, toTheme } from "./lib/theme.mjs";
+import { isMain, readText, runScript, UsageError } from "./lib/cli.mjs";
+import { findDiagrams, splitLines } from "./lib/markdown.mjs";
+import { describeLongLine, detectDiagram, findLongLine } from "./lib/theme-core.mjs";
+import { hostProfile, loadTheme, readThemeSettings, themedCode, toTheme } from "./lib/theme.mjs";
 
 const REQUIRED_VARS = [
   "primaryColor",
@@ -38,31 +38,40 @@ export function applyTheme(code, palette, options = {}) {
   const theme = toTheme(palette, "applyTheme");
   for (const name of REQUIRED_VARS) {
     if (!theme.colors.some((color) => color.key === name && color.value)) {
-      throw new Error(`applyTheme: palette is missing required variable "${name}"`);
+      throw new UsageError('applyTheme: palette is missing required variable "' + name + '"');
     }
   }
   if (readThemeSettings(code).unreadable) {
-    throw new Error(
+    throw new UsageError(
       "applyTheme: the diagram has front matter or an init directive that cannot be read. Fix it first, or its settings would be lost."
     );
   }
   return themedCode(code, theme, detectDiagram(code).family, options);
 }
 
-if (isMain(import.meta.url)) {
+function main() {
   const [themeArg, file, renderer] = process.argv.slice(2);
   if (!themeArg || !file) {
-    console.error("Usage: node apply-theme.mjs <theme id or .theme.json> <diagram> [renderer]");
-    process.exit(2);
+    throw new UsageError(
+      "Usage: node apply-theme.mjs <theme id or .theme.json> <diagram> [renderer]"
+    );
   }
-  let theme = builtinTheme(themeArg);
-  if (!theme) {
-    const parsed = parseThemeImport(readFileSync(themeArg, "utf8"));
-    if (!parsed.ok || parsed.themes.length !== 1) {
-      console.error(parsed.ok ? "The file must hold one theme." : parsed.error);
-      process.exit(2);
-    }
-    theme = parsed.themes[0];
+  const theme = loadTheme(themeArg);
+  const host = hostProfile(theme, renderer);
+  const code = readText(file);
+  if (!code.trim()) throw new UsageError("The file is empty: " + file);
+  if (/^\s*(?:`{3}|~{3})/.test(code) || findDiagrams(splitLines(code)).length > 0) {
+    throw new UsageError(
+      "The file is Markdown, not one diagram. Take a diagram out with normalize-mermaid.mjs, or theme them all with check-drift.mjs --fix."
+    );
   }
-  console.log(applyTheme(readFileSync(file, "utf8"), theme, { renderer }));
+  const themed = applyTheme(code, theme, { renderer });
+  if (detectDiagram(code).family === "unknown") {
+    console.error("Warning: no known diagram type found. Check that the file holds Mermaid code.");
+  }
+  const longLine = findLongLine(host, themed);
+  if (longLine) console.error("Warning: " + describeLongLine(host, longLine));
+  console.log(themed);
 }
+
+if (isMain(import.meta.url)) runScript(main);
