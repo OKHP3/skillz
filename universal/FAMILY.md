@@ -1,9 +1,9 @@
 ---
 family: universal
 display_name: Universal
-skill_count: 30
+skill_count: 31
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T07:17:53Z
+generated_at: 2026-12-31T13:22:03Z
 ---
 
 # universal
@@ -12,17 +12,18 @@ generated_at: 2026-12-31T07:17:53Z
 Cross-project skills for repository maintenance, evidence-led review, integrations, and reusable agent workflows.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (30)
+## Skills (31)
 
 <!-- FAMILY_INVENTORY_START -->
-*30 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 07:17 UTC***
+*31 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:22 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
+| [diagram-review-claims](diagram-review-claims/SKILL.md) | Check whether a process diagram, flowchart or workflow tells the truth before people rely on it. ... | 0.1.0 |
 | [localai-compare-answers](localai-compare-answers/SKILL.md) | Score two or more AI model answers to the same prompt on a fixed rubric and recommend which model... | 0.1.0 |
 | [okhp3-brand-style-registry](okhp3-brand-style-registry/SKILL.md) | OverKill Hill P³ visual style registry and application workflow. Use when a user wants to extract... | 1.3.0 |
 | [okhp3-cloudflare-worker-api-proxy](okhp3-cloudflare-worker-api-proxy/SKILL.md) | Create a Cloudflare Worker that proxies API calls from a static frontend to a keyed API, keeping ... | 1.1.0 |
-| [okhp3-database-cartographer](okhp3-database-cartographer/SKILL.md) | OverKill Hill P³ database cartographer. Reverse-engineers and documents the live structure of Pos... | 1.1.0 |
+| [okhp3-database-cartographer](okhp3-database-cartographer/SKILL.md) | OverKill Hill P³ database cartographer. Reverse-engineers and documents the live structure of Pos... | 1.2.0 |
 | [okhp3-equilibrium-review](okhp3-equilibrium-review/SKILL.md) | Review a document, report, spreadsheet, hypothesis, decision memo, or Agent Skill with independen... | 1.0.1 |
 | [okhp3-github-mirror-janitor](okhp3-github-mirror-janitor/SKILL.md) | Audit and safely maintain local GitHub clones, compare files and branches with origin/main, revie... | 0.1.2 |
 | [okhp3-github-notification-maintainer](okhp3-github-notification-maintainer/SKILL.md) | Triage and maintain GitHub notifications by finding the underlying issue, pull request, review, c... | 1.2.0 |

@@ -50,7 +50,7 @@ It earns its own repository when at least one of these is true today, not someda
 | Reason | True when | Doesn't count |
 |---|---|---|
 | **Access** | It has to be private while its home is public, or the reverse, or someone else needs access to it alone. | It might need privacy later. The person already works across the whole home repository. |
-| **Address** | People open it, install it, or cite it at its own address, such as a site, a package, or a Marketplace listing. | A name, a logo, or a reserved domain. A planned launch or sale. A page or skill people reach through its home repository's address. An assistant's chat link on its AI platform, because people never open the repository there. |
+| **Address** | People open it, install it, or cite it at its own address, such as a site, a package, or a Marketplace listing. Or it's built, the owner is ready to publish it now, and the home repository can't give it that address. | A name, a logo, or a reserved domain. A launch or sale that's still a plan. A page or skill people reach through its home repository's address. An assistant's chat link on its AI platform, because people never open the repository there. |
 | **System** | Another tool needs a whole repository, such as a storytelling tool that keeps one repository per storyworld. | The tool accepts a folder path. A separate repository would only look tidier. |
 
 ## Pick the verdict
@@ -64,6 +64,7 @@ It earns its own repository when at least one of these is true today, not someda
 | A repository | At least one reason is true | `OWN REPOSITORY` (it stays) |
 | A repository | No reason is true **and** its commits have been mostly upkeep for 90 days | `MOVE BACK` |
 | A repository | No reason is true, but real work continues or it is under 90 days old | `LEAVE ALONE` (say when to check again) |
+| A fork or an archived repository | Anything | `LEAVE ALONE` |
 
 - **Something people can use** means someone besides the author can open, run, read,
   or edit it now. An outline with one reader in mind doesn't qualify. A draft that a
@@ -73,6 +74,8 @@ It earns its own repository when at least one of these is true today, not someda
   days counts as upkeep.
 - **Private content never waits in a public folder.** Skip the "something people can
   use" half and treat it as a new idea with a private home.
+- **Forks and archived repositories are always `LEAVE ALONE`.** Moving a fork's files
+  cuts its link to the original project, and an archive already has its place.
 - For several repositories, give each its own verdict, then name one destination.
 
 ## Steps
@@ -93,8 +96,9 @@ It earns its own repository when at least one of these is true today, not someda
 
 4. **Settle unknowns.** Ask at most one question, and only when its answer flips the
    verdict. With no answer, keep things where they are, or use `FOLDER` for a new
-   idea, and name the fact that would change it. If it may be private, keep it
-   out of public folders while you wait.
+   idea, and name the fact that would change it. Privacy comes first: never add
+   possibly private content to a public folder. If it's already in one, tell the
+   owner right away and ask what to do with it, instead of leaving it there quietly.
 5. **Return the verdict** in the format below, then stop. For an approved move, read
    [moves and GitHub facts](references/moves-and-facts.md).
 
