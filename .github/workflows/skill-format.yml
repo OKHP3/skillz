@@ -7,6 +7,8 @@ on:
       - 'docs/skill-format-exemptions.json'
       - 'scripts/check_skill_format.py'
       - 'scripts/test_check_skill_format.py'
+      - 'scripts/check_skill_text.py'
+      - 'scripts/test_check_skill_text.py'
       - '.github/skill-format/**'
       - '.github/workflows/skill-format.yml'
       - '.github/python-version'
@@ -17,6 +19,8 @@ on:
       - 'docs/skill-format-exemptions.json'
       - 'scripts/check_skill_format.py'
       - 'scripts/test_check_skill_format.py'
+      - 'scripts/check_skill_text.py'
+      - 'scripts/test_check_skill_text.py'
       - '.github/skill-format/**'
       - '.github/workflows/skill-format.yml'
       - '.github/python-version'
@@ -44,3 +48,19 @@ jobs:
         run: python -m unittest scripts.test_check_skill_format -v
       - name: Check every skill header
         run: python scripts/check_skill_format.py
+
+  text:
+    name: Find skill text that disappears when rendered
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version-file: .github/python-version
+      - name: Unit tests
+        run: python -m unittest scripts.test_check_skill_text -v
+      - name: Check every skill's text
+        run: python scripts/check_skill_text.py

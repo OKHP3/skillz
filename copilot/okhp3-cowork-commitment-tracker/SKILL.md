@@ -87,7 +87,7 @@ and that no reminder, task, or delegation has been created or sent.
 
 | Commitment | State | Recipient or stakeholder | Due date | Source | Next check |
 | --- | --- | --- | --- | --- | --- |
-| <explicit promise> | active | <role/name where permitted> | <date/unknown> | <label> | <action> |
+| `<explicit promise>` | active | `<role/name where permitted>` | `<date/unknown>` | `<label>` | `<action>` |
 
 Then return `Ambiguities`, `Possible duplicates`, and `Draft follow-ups — NOT
 SENT` when requested.

@@ -84,7 +84,7 @@ offer to record it.
 
    Once the slot is free, set Current executor, clear Proposed executor, add this
    executor and date to Executor history, set Started on if it's empty, Progress /
-   blocker to "assigned to <name>, <date>" and Status Now. Log the move and read
+   blocker to "assigned to `<name>`, `<date>`" and Status Now. Log the move and read
    the row back to verify it.
 
 When the owner parks or swaps a row out of Now, log it with `paused` as the
