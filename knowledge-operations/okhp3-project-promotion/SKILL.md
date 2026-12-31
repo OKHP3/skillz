@@ -4,7 +4,7 @@ description: Prepare an exploratory effort that cleared the graduation gate for 
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.2.0
+  version: 0.2.1
   maturity: draftable
   category: knowledge-operations
   origin: okhp3/skillz
@@ -41,7 +41,8 @@ Prepare:
 - evidence and source trail;
 - decisions and rationale;
 - assumptions, risks, and unresolved owner choices;
-- recommended formal destination and tradeoffs;
+- recommended formal destination and tradeoffs (before naming a new repository, use
+  `repo-route-idea` when it is available);
 - first three actions, with the first one immediately executable;
 - inventory of reusable artifacts and relative paths;
 - scrub and validation results.

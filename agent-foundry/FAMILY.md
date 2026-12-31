@@ -3,7 +3,7 @@ family: agent-foundry
 display_name: Agent Foundry
 skill_count: 5
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T12:53:06Z
+generated_at: 2026-12-31T13:36:01Z
 ---
 
 # agent-foundry
@@ -29,7 +29,7 @@ The agent-foundry family covers the creation, readiness assessment, and portabil
 ## Skills (5)
 
 <!-- FAMILY_INVENTORY_START -->
-*5 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 12:53 UTC***
+*5 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:36 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
