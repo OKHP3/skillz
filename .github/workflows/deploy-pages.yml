@@ -14,6 +14,12 @@ on:
       - 'artifacts/forge/**'
       - '**/SKILL.md'
       - '**/FAMILY.md'
+      # Evidence counts and release readiness are read from these folders.
+      - '**/evals/**'
+      - '**/benchmarks/**'
+      - '**/tests/**'
+      - '**/references/**'
+      - '**/scripts/**'
       - 'skillz.manifest.json'
       - 'docs/skill-migrations.json'
       - 'scripts/skill-migrations.mjs'

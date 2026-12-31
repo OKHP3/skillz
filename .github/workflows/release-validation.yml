@@ -255,6 +255,12 @@ jobs:
       - name: Run Forge review-surface browser check
         run: pnpm --filter @workspace/forge run test:review-browser
 
+      - name: Run Forge route-anchor browser check
+        run: pnpm --filter @workspace/forge run test:route-anchors
+
+      - name: Run published review-surface fixture check
+        run: pnpm --filter @workspace/forge run test:review-published-fixtures
+
   review-desk-surface:
     name: Check Review Desk surface
     runs-on: ubuntu-latest
