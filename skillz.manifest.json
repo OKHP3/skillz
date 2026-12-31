@@ -30,12 +30,12 @@
     "usable": 5
   },
   "evidenceStatusCounts": {
-    "historical": 12,
-    "not-run": 245,
+    "historical": 13,
+    "not-run": 246,
     "none": 109,
     "local-checks": 34,
     "analytical": 14,
-    "live": 17
+    "live": 16
   },
   "evidencePolicy": "Evidence status is separate from maturity. Historical or design-only records do not validate a newer package version; validated maturity requires fresh version-matched evaluation and a protected holdout.",
   "families": [
@@ -628,6 +628,6 @@
     ]
   },
   "distributionFamilyCount": 24,
-  "countsGeneratedAt": "2026-12-31T12:53:42.764Z",
+  "countsGeneratedAt": "2026-12-31T13:22:03.388Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-31 One text for the Mermaid skills that changed twice
+
+- `okhp3-mermaid-repair` 0.7.0 joins three changes listed below: the repeated node ID,
+  the steps drawn in the wrong subgraph with the `linkStyle` numbers, and the fixes
+  that came out of testing. The recorded test results are for 0.6.0, before the
+  subgraph and `linkStyle` checks, so the catalog now counts them as historical.
+- `okhp3-mermaid-update` 0.5.0 also holds the small corrections of 0.4.1.
+- `okhp3-mermaid-governance` 1.3.0 also holds the corrections of 1.2.1. Its tests ran
+  before the last of these, a step for looks other than Classic.
+
 ## 2026-12-31 Mermaid skills tested with and without the skill
 
 - Add 30 test requests and their live results to the nine Mermaid skills shared
@@ -85,8 +95,6 @@
   alert page, and the approval to create an alert names Indeed's terms. In one
   session the saved alerts did not keep the pay filter. Two development cases
   were added. Hashes are in `docs/career-canon-indeed-sync-2026-12-31.json`.
-- Catalog tables still show 0.1.1 until the next full-index catalog run, which
-  would also rewrite unrelated family files.
 
 ## 2026-12-31 Save and restore prompts
 
