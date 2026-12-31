@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 Hermes backup ownership
+
+- Update `okhp3-hermes-agent-upkeep` to 0.1.1. Link the vendor's backup and
+  update instructions and have the owner handle snapshots that contain
+  sign-in material. Record backup confirmation before the approved update.
+
 ## 2026-12-31 Folder first, repository when it's earned
 
 - Add `repo-route-idea` 0.1.0 to `universal`. It decides whether an idea belongs in
