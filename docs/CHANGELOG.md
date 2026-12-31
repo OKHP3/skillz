@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-30 Skill headers and the Agent Skills format
+
+- Check every `SKILL.md` header on each pull request with
+  [`skills-ref`](https://pypi.org/project/skills-ref/), the reference validator of the
+  [Agent Skills specification](https://agentskills.io/specification).
+- Fix the seven project skills under `.agents/skills/` that it rejected. The
+  repository address moves into `metadata` and now names the right account.
+- Leave eight imported community skills as their authors wrote them.
+  `docs/skill-format-exemptions.json` lists the extra fields each one may have. This
+  covers the rest of #374.
+
 ## 2026-12-30 Process maps and missing stakeholder details
 
 - Sync eight process-capture packages from [BPMN for Mermaid at f44731b](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/f44731bd3240f7ab0cb2ec3acd9c9873eac9ed4c).

@@ -29,6 +29,10 @@ updates:
   versioning-strategy: increase
   exclude-paths:
   - docs/archive/**
+- package-ecosystem: pip
+  directory: /.github/skill-format
+  schedule:
+    interval: daily
 - package-ecosystem: github-actions
   directory: /
   schedule:

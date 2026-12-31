@@ -2,8 +2,6 @@
 name: okhp3-handoff-packaging
 description: Assemble all validated BP-SKILL process artifacts into a publication-ready bundle with a manifest, approvals record, and completeness check. Use this skill when the user is ready to publish or hand off a complete process documentation set; when they ask to package the process docs, create a handoff bundle, publish the process artifacts, or generate a release package. Requires a passing validation report (Band A or B) before bundling. Produces a MANIFEST.yaml, APPROVALS.yaml, and a ZIP-ready directory structure.
 license: MIT
-homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/publication-and-handoff-packaging
-repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
   bp_skill_version: 0.3.0
   status: core
@@ -17,7 +15,10 @@ metadata:
     - "BPM CBOK v4 §9 (Process Documentation)"
   produces: "MANIFEST.yaml, APPROVALS.yaml, handoff-manifest.yaml"
   consumes: "pns.yaml, bpmn-beta.mmd, sop.md"
-  depends_on: ["process-narrative-authoring", "visual-process-modeling", "sop-and-work-instruction-generation"]
+  depends_on:
+    - "process-narrative-authoring"
+    - "visual-process-modeling"
+    - "sop-and-work-instruction-generation"
   tags: publication, handoff, bundle, manifest, approvals, release, ISO9001, documented-information
   triggers:
     - package the process docs
@@ -29,6 +30,7 @@ metadata:
     - ready to publish
   origin: okhp3/skillz
   homepage: https://overkillhill.com
+  repository: https://github.com/OKHP3/mermaid-diagram-bpmn
   author-github: https://github.com/OKHP3
   in_scope: "The named stage of the governed business-process documentation lifecycle and its stated input-output handoff."
   out_of_scope: "Inventing process facts, bypassing required upstream artifacts, or publishing without authorization."
