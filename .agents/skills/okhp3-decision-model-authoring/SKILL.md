@@ -2,8 +2,6 @@
 name: okhp3-decision-model-authoring
 description: Author and validate decision models from PNS decision points using DMN-aligned rule tables. Use this skill when the PNS contains three or more gateway decision points that warrant a structured decision table; when the user asks to document business rules as decision logic, build a DMN table, or make decision criteria explicit. This is a recommended extension skill triggered automatically when visual-process-modeling identifies three or more gateways. Produces a decision-model YAML and a human-readable DMN rule table.
 license: MIT
-homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/decision-model-authoring
-repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
   bp_skill_version: 0.3.0
   status: recommended-extension
@@ -17,7 +15,8 @@ metadata:
     - "BPM CBOK v4 §5.4 (Decision Modelling)"
   produces: "decision-model.yaml, dmn-table.md"
   consumes: pns.yaml
-  depends_on: ["process-narrative-authoring"]
+  depends_on:
+    - "process-narrative-authoring"
   tags: decision-model, DMN, business-rules, decision-table, gateways, rule-table, process-logic
   triggers:
     - decision table
@@ -30,6 +29,7 @@ metadata:
     - make the decision criteria explicit
   origin: okhp3/skillz
   homepage: https://overkillhill.com
+  repository: https://github.com/OKHP3/mermaid-diagram-bpmn
   author-github: https://github.com/OKHP3
   in_scope: "The named stage of the governed business-process documentation lifecycle and its stated input-output handoff."
   out_of_scope: "Inventing process facts, bypassing required upstream artifacts, or publishing without authorization."

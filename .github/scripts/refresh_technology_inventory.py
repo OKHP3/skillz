@@ -112,8 +112,8 @@ def discover(root, files=None):
         elif re.search(r'requirements[-\w]*\.txt$', path):
             inputs.add(path)
             for line in full.read_text(encoding='utf-8').splitlines():
-                line = line.split('#', 1)[0].strip()
-                if line:
+                line = line.split('#', 1)[0].strip().removesuffix('\\').strip()
+                if line and not line.startswith('--hash='):  # hashes pin the file, not the version
                     req = Requirement(line)  # unsupported directives fail instead of silently disappearing
                     add('pypi', req.name, path, str(req.specifier) or 'unbounded')
         elif path.endswith('.py'):

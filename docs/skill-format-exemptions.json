@@ -1,0 +1,36 @@
+{
+  "description": "Imported skills whose headers carry fields outside the Agent Skills specification. The fields belong to the host the skill was written for, and editing the header would make the copy drift from its source. scripts/check_skill_format.py checks everything else in these headers, and fails when a listed field is no longer there.",
+  "exemptions": {
+    "community/acquire-codebase-knowledge": [
+      "argument-hint"
+    ],
+    "community/codebase-discovery": [
+      "argument-hint",
+      "disable-model-invocation",
+      "user-invocable"
+    ],
+    "community/find-skills": [
+      "enabled"
+    ],
+    "community/lsp-architecture": [
+      "argument-hint",
+      "user-invocable"
+    ],
+    "community/lsp-dead-code": [
+      "argument-hint",
+      "user-invocable"
+    ],
+    "community/lsp-docs": [
+      "argument-hint",
+      "user-invocable"
+    ],
+    "community/lsp-refactor": [
+      "argument-hint",
+      "user-invocable"
+    ],
+    "community/lsp-test-correlation": [
+      "argument-hint",
+      "user-invocable"
+    ]
+  }
+}

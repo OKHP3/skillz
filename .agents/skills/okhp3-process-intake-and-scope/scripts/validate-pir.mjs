@@ -227,16 +227,13 @@ if (process.argv[1] && process.argv[1].endsWith('validate-pir.mjs')) {
     console.log('Usage: node scripts/validate-pir.mjs <pir.yaml>');
     process.exit(0);
   }
-  const { readFileSync } = await import('node:fs');
-  const { resolve, dirname: pathDirname } = await import('node:path');
-  const { fileURLToPath: ftu } = await import('node:url');
-  const __cliDir = pathDirname(ftu(import.meta.url));
-  const { parseYaml } = await import(resolve(__cliDir, 'parse-yaml-minimal.mjs'));
+  const fs = await import('node:fs');
+  const yaml = await import('./parse-yaml-minimal.mjs');
   try {
-    const raw = readFileSync(resolve(file), 'utf8');
+    const raw = fs.readFileSync(file, 'utf8');
     let pir;
     try {
-      pir = parseYaml(raw);
+      pir = yaml.parseYaml(raw);
     } catch {
       pir = JSON.parse(raw);
     }

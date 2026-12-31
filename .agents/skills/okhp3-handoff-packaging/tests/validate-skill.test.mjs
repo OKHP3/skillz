@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { basename, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 
@@ -30,7 +30,7 @@ function parseFrontmatter(content) {
 
 test('SKILL.md exists', () => assert.ok(exists('SKILL.md')));
 test('name matches directory', () => {
-  assert.equal(parseFrontmatter(read('SKILL.md')).name, 'publication-and-handoff-packaging');
+  assert.equal(parseFrontmatter(read('SKILL.md')).name, basename(SKILL_ROOT));
 });
 test('bp_skill_version present', () => assert.ok(parseFrontmatter(read('SKILL.md')).bp_skill_version));
 test('standards_refs non-empty', () => assert.ok(read('SKILL.md').includes('ISO 9001')));
@@ -44,7 +44,7 @@ const FILES = [
   'scripts/build-publication-bundle.mjs',
   'assets/fixtures/handoff-manifest-example.yaml',
 ];
-for (const f of FILES) test(`exists: ${f}`, () => assert.ok(exists(f)));
+for (const f of FILES) test('exists: ' + f, () => assert.ok(exists(f)));
 
 test('buildPublicationBundle exports named function', async () => {
   const mod = await import(join(SKILL_ROOT, 'scripts/build-publication-bundle.mjs'));
@@ -61,10 +61,10 @@ test('buildPublicationBundle returns error for missing dir', async () => {
 test('buildPublicationBundle returns { valid, errors, warnings, manifest, approvals } shape', async () => {
   const { buildPublicationBundle } = await import(join(SKILL_ROOT, 'scripts/build-publication-bundle.mjs'));
   // Create a minimal temp dir with required files
-  const tmp = join(tmpdir(), `bp-skill-test-${Date.now()}`);
+  const tmp = join(tmpdir(), 'bp-skill-test-' + Date.now());
   mkdirSync(tmp, { recursive: true });
   const required = ['pir.yaml', 'pns.yaml', 'bpmn-beta.mmd', 'sop.md'];
-  for (const f of required) writeFileSync(join(tmp, f), `# ${f}\n`);
+  for (const f of required) writeFileSync(join(tmp, f), '# ' + f + '\n');
   writeFileSync(join(tmp, 'validation-report.yaml'), 'ready_for_publication: true\n');
   const result = buildPublicationBundle(tmp, { processId: 'test', qualityBand: 'B', compositeScore: 80 });
   assert.equal(typeof result.valid, 'boolean');
