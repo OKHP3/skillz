@@ -236,6 +236,9 @@ jobs:
       - name: Run publish-health debounce check
         run: node .agents/skills/publish-health-check/debounce-test.mjs
 
+      - name: Run publish-health issue step check
+        run: node scripts/publish-health-workflow.test.mjs
+
   forge-review-surface:
     name: Check Forge review surface
     runs-on: ubuntu-latest
