@@ -3,7 +3,7 @@ family: dispatch-desk
 display_name: Dispatch Desk
 skill_count: 5
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T13:45:46Z
+generated_at: 2026-12-31T15:16:51Z
 ---
 
 # dispatch-desk
@@ -98,7 +98,7 @@ hub: capture a task, route it, claim it, hand it off and review what's left unfi
 ## Skills (5)
 
 <!-- FAMILY_INVENTORY_START -->
-*5 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:45 UTC***
+*5 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:16 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
