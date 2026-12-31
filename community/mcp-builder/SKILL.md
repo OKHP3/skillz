@@ -53,7 +53,7 @@ Key pages to review:
 - **Language**: TypeScript (high-quality SDK support and good compatibility in many execution environments e.g. MCPB. Plus AI models are good at generating TypeScript code, benefiting from its broad usage, static typing and good linting tools)
 - **Transport**: Streamable HTTP for remote servers, using stateless JSON (simpler to scale and maintain, as opposed to stateful sessions and streaming responses). stdio for local servers.
 
-**Load framework documentation:** Use the source URLs as reference material. Check the SDK version against the project lock before adapting an example. Run tests with synthetic data and the configured development server.
+**Load framework documentation:** Use the source URLs as reference material. Check the SDK version against the project lock before adapting an example. Run tests with synthetic data in an isolated development project. Any new dependency, server startup or external API call needs the authorization appropriate to the current task.
 
 - **MCP Best Practices**: [View Best Practices](./reference/mcp_best_practices.md) - Core guidelines
 
@@ -223,7 +223,7 @@ Load these resources as needed during development:
 - [TypeScript Implementation Guide](./reference/node_mcp_server.md) - Complete TypeScript guide with:
   - Project structure
   - Zod schema patterns
-  - Tool registration with `server.registerTool`
+  - Tool registration and input schemas through the SDK
   - Complete working examples
   - Quality checklist
 

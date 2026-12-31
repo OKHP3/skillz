@@ -512,9 +512,8 @@ const UserSchema = z.object({
 
 type User = z.infer<typeof UserSchema>;
 
-async function getUser(id: string): Promise<User> {
-  const data: unknown = await apiCall(`/users/${encodeURIComponent(id)}`);
-  return UserSchema.parse(data);  // Runtime validation
+function parseUserResponse(body: unknown): User {
+  return UserSchema.parse(body);
 }
 ```
 

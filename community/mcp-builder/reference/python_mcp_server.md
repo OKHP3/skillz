@@ -566,10 +566,16 @@ class UserData(TypedDict):
     name: str
     email: str
 
+example_user: UserData = {
+    "id": "sample-user",
+    "name": "Example User",
+    "email": "sample-user@example.com",
+}
+
 @mcp.tool()
-async def get_user_typed(user_id: str) -> UserData:
-    '''Returns structured data - FastMCP handles serialization.'''
-    return {"id": user_id, "name": "John Doe", "email": "john@example.com"}
+def get_example_user() -> UserData:
+    '''Return a synthetic user to demonstrate structured output.'''
+    return example_user.copy()
 
 # Pydantic models for complex validation
 class DetailedUser(BaseModel):
