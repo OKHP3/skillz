@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 Recurring-task template passes the BPMN validator
+
+- Copy `okhp3-recurring-task-capture` 1.1.1 from BPMN for Mermaid at `27bf89f`. Its
+  example skeleton now carries `bp_skill_version`, and its conventions say when a new
+  skill needs that field. Without it, a skill built from the example failed that
+  repository's validator.
+
 ## 2026-12-31 Folder first, repository when it's earned
 
 - Add `repo-route-idea` 0.1.0 to `universal`. It decides whether an idea belongs in
