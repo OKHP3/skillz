@@ -11,7 +11,7 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 **How to check:**
 1. Extract the `%%{init}%%` block (or YAML frontmatter) from the diagram.
 2. Compare it with what `okhp3-mermaid-theme-builder` writes for the declared palette. From that skill's folder, run `node scripts/check-drift.mjs --theme <palette ID> --renderer <renderer ID> <diagram>`, which reports each difference and changes nothing. Use the first declared renderer that is not mermaid.live, or `mermaid-live` if there is no other. Do not compare with `palettes.json` alone: for every other host the theme builder changes some text and title colors so they stay readable. If the script cannot run, compare the diagram with a copy themed for that renderer (Format E).
-3. Count every difference the script reports. Leave out the `look` setting, and `theme: neo` with it, when the profile itself declares that look.
+3. Count every difference the script reports. A palette ID stands for the Classic look. If the profile declares another look, set it in the Theme Builder app, export the theme as `.theme.json` and pass that file to `--theme` instead of the palette ID. Other settings change with the look, so do not subtract differences by hand.
 4. Check that `"theme": "base"` is present. For a profile that declares the Neo look on mermaid.live, `"theme": "neo"` is right instead. The items below call this the right base theme.
 
 **Pass:** The right base theme is present and there are no differences.
