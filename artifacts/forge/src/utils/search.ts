@@ -76,6 +76,25 @@ export function searchSkills(skills: Skill[], filters: FilterState): SearchResul
       });
     }
 
+    // Fuse also scores near-spellings, and a short name in a long description
+    // can rank below them ("Signavio" found "migration" first). A skill that
+    // holds every word as typed goes ahead of all fuzzy matches, also when Fuse
+    // missed it because the words stand apart.
+    const words = query.toLowerCase().split(/\s+/);
+    for (const skill of skills) {
+      const text = [
+        skill.name, skill.displayName, skill.description,
+        ...skill.triggers, ...skill.inputs, ...skill.outputs, ...skill.tools,
+      ].join('\n').toLowerCase();
+      if (!words.every(word => text.includes(word))) continue;
+      const fuzzy = byName.get(skill.name);
+      byName.set(skill.name, {
+        skill,
+        score: 1 + (fuzzy?.score ?? 0),
+        matchReason: fuzzy?.matchReason ?? buildMatchReason(skill, query),
+      });
+    }
+
     // Layer in full-body matches (once the search index has loaded) for
     // skills the metadata-only pass above missed entirely. Weighted lower
     // than any metadata match so a stray word deep in prose never outranks
