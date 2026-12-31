@@ -69,6 +69,13 @@ packages:
         self.assertEqual(row['locked'],[])
         self.assertIn('unknown',i.compare(row,'2.2.0'))
 
+    def test_requirements_with_hashes_are_read(self):
+        self.write('tool/requirements.txt','mcp==2.0.0 \\\n    --hash=sha256:00 \\\n    --hash=sha256:11\nclick==8.5.1 --bad\n')
+        with self.assertRaises(ValueError):
+            self.discover()
+        self.write('tool/requirements.txt','mcp==2.0.0 \\\n    --hash=sha256:00 \\\n    --hash=sha256:11\n')
+        self.assertEqual([r['requirement'] for r in self.discover()['rows']['pypi:mcp']['declarations']],['==2.0.0'])
+
     def test_source_imports_find_unpinned_python_libraries(self):
         self.write('tool/run.py','import pandas\nfrom mssql_python import connect\n')
         rows=self.discover()['rows']

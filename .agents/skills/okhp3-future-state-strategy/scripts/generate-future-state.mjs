@@ -72,13 +72,13 @@ export function generateFutureState(gapAnalysis) {
 
 // ─── CLI entrypoint ──────────────────────────────────────────────────────────
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
-  const { readFileSync } = await import('node:fs');
+  const fs = await import('node:fs');
   const filePath = process.argv[2];
   if (!filePath) {
     console.error('Usage: node generate-future-state.mjs <gap-analysis.yaml>');
     process.exit(1);
   }
-  const raw = readFileSync(filePath, 'utf8');
+  const raw = fs.readFileSync(filePath, 'utf8');
   const gapAnalysis = { process_id: raw.match(/process_id:\s*(\S+)/)?.[1] || '', gaps: [] };
   const result = generateFutureState(gapAnalysis);
   if (!result.valid) {

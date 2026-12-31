@@ -2,8 +2,6 @@
 name: okhp3-as-is-process-capture
 description: Capture and normalise a current-state process description into a structured as-is process YAML with stable step identifiers. Use this skill when the user has a process that is already running and needs to document its current state before gap analysis or redesign; when they provide step lists, SOPs, or process notes that need to be structured; when they say "document what we do today", "capture the current process", or "baseline the process before we change it". Produces a structured as-is process artifact with normalised step IDs.
 license: MIT
-homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/as-is-process-capture
-repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
   bp_skill_version: 0.3.0
   status: core
@@ -17,7 +15,8 @@ metadata:
     - "ISO 9001:2015 §4.4 (Quality Management System and its processes)"
   produces: as-is-process.yaml
   consumes: pir.yaml
-  depends_on: ["process-intake-and-scope"]
+  depends_on:
+    - "process-intake-and-scope"
   tags: as-is-capture, current-state, baseline, process-documentation, step-normalisation, BPM-CBOK
   triggers:
     - document the current process
@@ -29,6 +28,7 @@ metadata:
     - process baseline
   origin: okhp3/skillz
   homepage: https://overkillhill.com
+  repository: https://github.com/OKHP3/mermaid-diagram-bpmn
   author-github: https://github.com/OKHP3
   in_scope: "The named stage of the governed business-process documentation lifecycle and its stated input-output handoff."
   out_of_scope: "Inventing process facts, bypassing required upstream artifacts, or publishing without authorization."

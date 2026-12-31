@@ -2121,7 +2121,27 @@ function isLegendOnSlices({ pie }) {
 	const hole = Number(pie.donutHole ?? 0);
 	return !(hole > 0 && hole <= WIDEST_HOLE);
 }
-function overlay(p, family, diagram, config) {
+/** The first version that reads `legendPosition`. Older ones write the legend beside the pie. */
+var FIRST_CENTERED_LEGEND = "11.16.0";
+/** Inks for a pie, and its slices where one ink has to serve both them and the page. */
+function pieInks(p, config, target, version) {
+	const beside = {
+		ink: p.chartInk,
+		legend: p.pageTitle,
+		slices: p.chart(12, { ink: p.chartInk })
+	};
+	if (!isLegendOnSlices(config)) return beside;
+	if (target === "any-version") return {
+		ink: p.body,
+		legend: p.body,
+		slices: p.tints(12)
+	};
+	return target === "mermaid-13" || !!version && version.localeCompare(FIRST_CENTERED_LEGEND, "en", { numeric: true }) >= 0 ? {
+		...beside,
+		legend: p.chartInk
+	} : beside;
+}
+function overlay(p, family, diagram, pie) {
 	const { background, lineColor, nodeBorder, primaryBorder, titleColor, edgeLabelBkg, body } = p;
 	const { pageText, pageTitle: title } = p;
 	const labelInk = p.accent(titleColor, edgeLabelBkg);
@@ -2238,15 +2258,18 @@ function overlay(p, family, diagram, config) {
 				faceColor: p.fit(p.tertiary, "#666666")
 			};
 		}
-		case "pie": return {
-			...slots("pie", 12, at(p.chart(12, { ink: p.chartInk }), 1), 1),
-			pieOpacity: "1",
-			pieStrokeColor: p.anyPage ? "transparent" : background,
-			pieOuterStrokeColor: lineColor,
-			pieTitleTextColor: title,
-			pieSectionTextColor: p.chartInk,
-			pieLegendTextColor: isLegendOnSlices(config) ? p.chartInk : title
-		};
+		case "pie": {
+			const { ink, legend, slices } = pie();
+			return {
+				...slots("pie", 12, at(slices, 1), 1),
+				pieOpacity: "1",
+				pieStrokeColor: p.anyPage ? "transparent" : background,
+				pieOuterStrokeColor: lineColor,
+				pieTitleTextColor: title,
+				pieSectionTextColor: ink,
+				pieLegendTextColor: legend
+			};
+		}
 		case "gitGraph": {
 			const lane = at(p.chart(8));
 			return {
@@ -2637,16 +2660,17 @@ function olderC4Colors(palette) {
 *
 * Every target but Mermaid 13 also gets the names that older versions read. `diagram` is the code
 * to theme, for a type whose colors depend on what it draws. `config` holds the author's settings,
-* for a type where they move text onto another surface.
+* for a type where they move text onto another surface. `version` is the Mermaid version of a named
+* host, where it is known.
 */
-function familyThemeOverlay(palette, family, target = "legacy", diagram = "", config = {}) {
+function familyThemeOverlay(palette, family, target = "legacy", diagram = "", config = {}, version) {
 	const p = paletteRoles(palette, target === "legacy");
 	return {
 		...p.splitsText && {
 			textColor: p.body,
 			nodeTextColor: p.on(p.mainBkg)
 		},
-		...overlay(p, family, diagram, config),
+		...overlay(p, family, diagram, () => pieInks(p, config, target, version)),
 		...target !== "mermaid-13" && olderNames(p, family)
 	};
 }
@@ -3551,6 +3575,294 @@ ${TIER_ORDER.map((key) => {
 - Node label: \`.node text\` (Mermaid 13) or \`.node .label\` (legacy)
 - Edge label: \`.edgeLabel text\` (Mermaid 13) or \`.edgeLabel\` (legacy)`;
 }
+// src/data/renderer-parity.ts
+var RENDERER_PROFILES = [
+	{
+		id: "mermaid-live",
+		displayName: "Mermaid Live Editor",
+		shortName: "mermaid.live",
+		url: "https://mermaid.live",
+		sourceUrl: "https://mermaid.js.org/config/theming.html",
+		notes: "The Builder generates Mermaid 13 configuration for this editor. Verify the deployed editor version and plugin support before sharing a diagram.",
+		looksSupported: {
+			classic: "full",
+			neo: "full",
+			handDrawn: "full"
+		},
+		initDirectiveSupport: "full",
+		themeVariableSupport: "full",
+		classDefSupport: "full",
+		cssInjectionSupport: "full",
+		customFontSupport: "full",
+		mermaidVersionApprox: "latest",
+		caveats: []
+	},
+	{
+		id: "github",
+		displayName: "GitHub",
+		shortName: "GitHub",
+		url: "https://github.com",
+		sourceUrl: "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams",
+		notes: "Renders Mermaid in issues, pull requests, Markdown files and wikis. Checked on 2026-12-23 by drawing themed examples with GitHub's own renderer, which reported Mermaid 12.4.1. Init directives, frontmatter, theme variables and all three looks applied. Themes applied at every length tried, up to 50,984 characters. Custom web fonts are blocked by CSP.",
+		looksSupported: {
+			classic: "full",
+			neo: "full",
+			handDrawn: "full"
+		},
+		initDirectiveSupport: "full",
+		themeVariableSupport: "full",
+		classDefSupport: "full",
+		cssInjectionSupport: "none",
+		customFontSupport: "none",
+		mermaidVersionApprox: "12.4.1 (seen 2026-12-23)",
+		mermaidVersion: "12.4.1",
+		caveats: [
+			"CSS injection not supported: external stylesheets cannot reach the diagram",
+			"Custom web fonts blocked by CSP, so a system font applies",
+			"The page is light or dark, whichever the reader chose",
+			"ZenUML and JSON diagrams do not draw"
+		]
+	},
+	{
+		id: "gitlab",
+		displayName: "GitLab",
+		shortName: "GitLab",
+		url: "https://gitlab.com",
+		sourceUrl: "https://docs.gitlab.com/user/markdown/#mermaid",
+		notes: "Mermaid is rendered in Markdown files, wikis and descriptions. GitLab's documentation names Mermaid 12 for GitLab.com. Self-managed instances may use an older version. Looks were not tested there. Custom web fonts are blocked by CSP.",
+		looksSupported: {
+			classic: "full",
+			neo: "unknown",
+			handDrawn: "unknown"
+		},
+		initDirectiveSupport: "full",
+		themeVariableSupport: "full",
+		classDefSupport: "full",
+		cssInjectionSupport: "none",
+		customFontSupport: "none",
+		mermaidVersionApprox: "12 on GitLab.com (documented)",
+		mermaidVersion: "12.0.0",
+		caveats: [
+			"CSS injection not supported",
+			"Custom web fonts blocked by CSP, so a system font applies",
+			"Self-managed instances may use an older Mermaid version"
+		]
+	},
+	{
+		id: "notion",
+		displayName: "Notion",
+		shortName: "Notion",
+		url: "https://notion.so",
+		sourceUrl: "https://www.notion.so/help/embed-and-connect-other-apps",
+		notes: "Notion embeds Mermaid diagrams in pages. The %%{init}%% directive is parsed but only a subset of themeVariables are applied — colors may differ from other renderers. Mermaid version is pinned to an older stable release — neo and handDrawn looks are unavailable. Some diagram families (beta/experimental) may not render.",
+		looksSupported: {
+			classic: "full",
+			neo: "none",
+			handDrawn: "none"
+		},
+		initDirectiveSupport: "partial",
+		themeVariableSupport: "partial",
+		classDefSupport: "full",
+		cssInjectionSupport: "none",
+		customFontSupport: "none",
+		mermaidVersionApprox: "10.x (pinned, rarely updated)",
+		caveats: [
+			"%%{init}%% directive parsed but only a subset of themeVariables are applied",
+			"Pinned to an older Mermaid version — neo and handDrawn unavailable",
+			"CSS injection not supported",
+			"Custom fonts not supported",
+			"Beta and experimental diagram families may fail to render",
+			"No dark-mode theming passthrough"
+		]
+	},
+	{
+		id: "obsidian",
+		displayName: "Obsidian",
+		shortName: "Obsidian",
+		url: "https://obsidian.md",
+		sourceUrl: "https://obsidian.md/changelog/2026-11-02-desktop-v1.15.0/",
+		notes: "Since version 1.15, Obsidian draws Mermaid code with Pele, its own renderer, which follows Mermaid 12.1 syntax. Pele takes colors from CSS variables. From a diagram's theme it reads only the series colors: pie slices, Git branches, the color scale, Venn sets and XY chart series. Node, line and text colors follow the Obsidian theme.",
+		looksSupported: {
+			classic: "full",
+			neo: "unknown",
+			handDrawn: "unknown"
+		},
+		initDirectiveSupport: "partial",
+		themeVariableSupport: "partial",
+		classDefSupport: "full",
+		cssInjectionSupport: "partial",
+		customFontSupport: "partial",
+		mermaidVersionApprox: "Pele, follows Mermaid 12.1 (Obsidian 1.15 and later)",
+		mermaidVersion: "12.1.0",
+		caveats: [
+			"Only series colors come from the diagram. Node, line and text colors follow the Obsidian theme",
+			"To change the other colors, use a CSS snippet with Pele's variables",
+			"Obsidian versions before 1.15 use Mermaid itself and apply the whole theme"
+		]
+	},
+	{
+		id: "confluence",
+		displayName: "Confluence + Plugin",
+		shortName: "Confluence",
+		url: "https://marketplace.atlassian.com/search?category=Diagramming&hosting=cloud",
+		sourceUrl: "https://marketplace.atlassian.com/search?category=Diagramming&hosting=cloud",
+		notes: "Mermaid in Confluence requires a third-party macro plugin (e.g., Mermaid Diagrams, Markdown Macro). Plugin quality and Mermaid version vary. Most plugins support basic themeVariables; CSS injection is generally not available. neo and handDrawn looks are typically unavailable.",
+		looksSupported: {
+			classic: "partial",
+			neo: "none",
+			handDrawn: "none"
+		},
+		initDirectiveSupport: "partial",
+		themeVariableSupport: "partial",
+		classDefSupport: "partial",
+		cssInjectionSupport: "none",
+		customFontSupport: "none",
+		mermaidVersionApprox: "varies by plugin (often 10.x)",
+		caveats: [
+			"Third-party plugin required — not native Confluence functionality",
+			"Plugin version determines Mermaid version and feature support",
+			"%%{init}%% support and themeVariable coverage varies by plugin",
+			"classDef rendering quality varies by plugin",
+			"CSS injection not available",
+			"Custom fonts not supported",
+			"neo and handDrawn looks not supported",
+			"Cloud vs. Data Center plugin behavior may differ"
+		]
+	},
+	{
+		id: "cli",
+		displayName: "Mermaid CLI (mmdc)",
+		shortName: "CLI/mmdc",
+		url: "https://github.com/mermaid-js/mermaid-cli",
+		sourceUrl: "https://github.com/mermaid-js/mermaid-cli",
+		notes: "Command-line renderer using Puppeteer and Mermaid. Produces SVG, PNG and PDF. Version 12.2.0, the latest, installs Mermaid 12, so types that need Mermaid 13 do not draw yet. CSS injection is possible via the --cssFile flag. Suited to CI pipelines and batch rendering.",
+		looksSupported: {
+			classic: "full",
+			neo: "full",
+			handDrawn: "full"
+		},
+		initDirectiveSupport: "full",
+		themeVariableSupport: "full",
+		classDefSupport: "full",
+		cssInjectionSupport: "full",
+		customFontSupport: "full",
+		mermaidVersionApprox: "12.x with CLI 12.2.0 (seen 2026-12-23)",
+		mermaidVersion: "12.4.1",
+		caveats: [
+			"Must install matching Mermaid npm version to access new looks/features",
+			"CSS injection via --cssFile flag — not inline",
+			"Requires Node.js + Chromium (Puppeteer) in CI environment"
+		]
+	},
+	{
+		id: "m365-loop",
+		displayName: "Microsoft 365 / Loop / Copilot",
+		shortName: "M365/Loop",
+		url: "https://loop.microsoft.com",
+		sourceUrl: "https://support.microsoft.com/en-us/office/use-mermaid-diagrams-in-microsoft-loop-76f4d4ea-3bfc-40c4-a49c-e6dfb5aee006",
+		notes: "Microsoft Loop and M365 Copilot embed Mermaid diagrams in pages. Prefer the %%{init}%% directive over YAML frontmatter — Loop may not process frontmatter reliably in all versions. Avoid beta and experimental diagram families. Use look: classic — Neo and Hand-Drawn are not reliably available. Custom fonts are ignored; the platform applies Segoe UI / Calibri / Arial. Mermaid version is pinned internally and may lag behind the current release.",
+		looksSupported: {
+			classic: "full",
+			neo: "none",
+			handDrawn: "none"
+		},
+		initDirectiveSupport: "partial",
+		themeVariableSupport: "partial",
+		classDefSupport: "partial",
+		cssInjectionSupport: "none",
+		customFontSupport: "none",
+		mermaidVersionApprox: "varies (pinned internally, may lag current release)",
+		caveats: [
+			"Prefer %%{init}%% directive format — YAML frontmatter may not be processed reliably",
+			"Use look: classic — neo and handDrawn are not reliably available",
+			"Custom fonts ignored — platform applies Segoe UI / Calibri / Arial stack",
+			"CSS injection not supported",
+			"Avoid beta and experimental diagram families",
+			"Mermaid version may lag behind current release"
+		]
+	}
+];
+function getRendererById(id) {
+	return RENDERER_PROFILES.find((r) => r.id === id);
+}
+function supportLabel(s) {
+	switch (s) {
+		case "full": return "Full";
+		case "partial": return "Partial";
+		case "none": return "None";
+		case "unknown": return "Unknown";
+	}
+}
+/**
+* Builds a one-line HTML comment that identifies the target renderer and lists
+* any styling capabilities that are blocked or limited on that renderer.
+* Returns an empty string for unknown / generic (empty) renderer IDs.
+*/
+function buildRendererHeaderComment(rendererId) {
+	if (!rendererId) return "";
+	const renderer = getRendererById(rendererId);
+	if (!renderer) return "";
+	const blocked = [];
+	if (renderer.initDirectiveSupport === "none") blocked.push("%%{init}%% not supported");
+	if (renderer.themeVariableSupport === "partial") blocked.push("themeVariable support is partial");
+	if (renderer.cssInjectionSupport === "none") blocked.push("CSS injection not supported");
+	else if (renderer.cssInjectionSupport === "partial") blocked.push("CSS injection is partial");
+	if (renderer.customFontSupport === "none") blocked.push("custom fonts not supported");
+	const suffix = blocked.length > 0 ? ` — ${blocked.join(", ")}` : "";
+	return `<!-- Target renderer: ${renderer.shortName}${suffix} -->`;
+}
+function rendererToScaffoldSection(rendererId, look) {
+	const renderer = getRendererById(rendererId);
+	if (!renderer) return "";
+	const lookKey = look ?? "classic";
+	const lookSupport = renderer.looksSupported[lookKey] ?? "unknown";
+	const lookLabel = lookKey === "handDrawn" ? "Hand-Drawn" : lookKey === "neo" ? "Neo" : "Classic";
+	const LOOK_KEYS = [
+		"classic",
+		"neo",
+		"handDrawn"
+	];
+	const LOOK_NAMES = {
+		classic: "Classic",
+		neo: "Neo",
+		handDrawn: "Hand-Drawn"
+	};
+	const rows = LOOK_KEYS.map((k) => `| ${LOOK_NAMES[k]} | ${supportLabel(renderer.looksSupported[k])} |`);
+	const lines = [
+		`## Target Renderer: ${renderer.displayName}`,
+		"",
+		`**Version:** ${renderer.mermaidVersionApprox}  `,
+		`**themeVariables:** ${supportLabel(renderer.themeVariableSupport)} · **CSS injection:** ${supportLabel(renderer.cssInjectionSupport)}`,
+		"",
+		"### Look compatibility",
+		"",
+		"| Look | Support |",
+		"|------|---------|",
+		...rows
+	];
+	if (lookSupport === "none") lines.push("", `> ⚠ **Warning:** The selected **${lookLabel}** look is NOT supported by ${renderer.displayName}. Revert to Classic look to ensure correct rendering in this environment.`);
+	else if (lookSupport === "partial") lines.push("", `> ⚠ **Caution:** The selected **${lookLabel}** look has only partial support in ${renderer.displayName}. Validate in the target environment before publishing.`);
+	if (renderer.caveats.length > 0) {
+		lines.push("", "### Renderer constraints", "");
+		for (const caveat of renderer.caveats) lines.push(`- ${caveat}`);
+	}
+	if (renderer.notes) lines.push("", `*${renderer.notes}*`);
+	return lines.join("\n");
+}
+/**
+* Returns the recommended output format for a given renderer ID, based on
+* Phase 1 discovery findings (docs/renderer-frontmatter-compatibility.md).
+*
+* - "frontmatter": Mermaid v10.5+ YAML format — preferred where confirmed
+* - "init-directive": universal %%{init}%% format — safe fallback for all others
+*/
+function getRendererDefaultOutputFormat(rendererId) {
+	return (/* @__PURE__ */ new Set([
+		"mermaid-live",
+		"github",
+		"obsidian"
+	])).has(rendererId) ? "frontmatter" : "init-directive";
+}
 // src/lib/theme-engine.ts
 /** Sanitize a string for insertion into Markdown body/heading/bold contexts.
 *  - Strips CR/LF so attacker input cannot break heading or paragraph structure.
@@ -3636,10 +3948,13 @@ function advancedSettings(advanced) {
 		...deterministicIds && deterministicIDSeed && { deterministicIDSeed }
 	};
 }
-function resolveThemeVariables({ palette, diagramFamily: family, look, fontSize, typography, forPreview, diagram }, configTarget, authorConfig) {
+function resolveThemeVariables(options, configTarget, authorConfig) {
+	const { palette, diagramFamily: family, look, fontSize, typography, forPreview } = options;
+	const { diagram, rendererTarget } = options;
+	const version = rendererTarget && getRendererById(rendererTarget)?.mermaidVersion;
 	const baseVars = buildThemeVars(palette);
 	const overlay = {
-		...familyThemeOverlay(palette, family, configTarget, diagram, authorConfig),
+		...familyThemeOverlay(palette, family, configTarget, diagram, authorConfig, version),
 		...look === "neo" && neoColors(palette, family, forPreview || configTarget === "mermaid-13")
 	};
 	const pageColors = configTarget === "legacy" ? pageTextColors(palette, family) : {};
@@ -4418,294 +4733,6 @@ Food,Dining out,7`,
 		classUse: "class colors primary"
 	}
 };
-// src/data/renderer-parity.ts
-var RENDERER_PROFILES = [
-	{
-		id: "mermaid-live",
-		displayName: "Mermaid Live Editor",
-		shortName: "mermaid.live",
-		url: "https://mermaid.live",
-		sourceUrl: "https://mermaid.js.org/config/theming.html",
-		notes: "The Builder generates Mermaid 13 configuration for this editor. Verify the deployed editor version and plugin support before sharing a diagram.",
-		looksSupported: {
-			classic: "full",
-			neo: "full",
-			handDrawn: "full"
-		},
-		initDirectiveSupport: "full",
-		themeVariableSupport: "full",
-		classDefSupport: "full",
-		cssInjectionSupport: "full",
-		customFontSupport: "full",
-		mermaidVersionApprox: "latest",
-		caveats: []
-	},
-	{
-		id: "github",
-		displayName: "GitHub",
-		shortName: "GitHub",
-		url: "https://github.com",
-		sourceUrl: "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams",
-		notes: "Renders Mermaid in issues, pull requests, Markdown files and wikis. Checked on 2026-12-23 by drawing themed examples with GitHub's own renderer, which reported Mermaid 12.4.1. Init directives, frontmatter, theme variables and all three looks applied. Themes applied at every length tried, up to 50,984 characters. Custom web fonts are blocked by CSP.",
-		looksSupported: {
-			classic: "full",
-			neo: "full",
-			handDrawn: "full"
-		},
-		initDirectiveSupport: "full",
-		themeVariableSupport: "full",
-		classDefSupport: "full",
-		cssInjectionSupport: "none",
-		customFontSupport: "none",
-		mermaidVersionApprox: "12.4.1 (seen 2026-12-23)",
-		mermaidVersion: "12.4.1",
-		caveats: [
-			"CSS injection not supported: external stylesheets cannot reach the diagram",
-			"Custom web fonts blocked by CSP, so a system font applies",
-			"The page is light or dark, whichever the reader chose",
-			"ZenUML and JSON diagrams do not draw"
-		]
-	},
-	{
-		id: "gitlab",
-		displayName: "GitLab",
-		shortName: "GitLab",
-		url: "https://gitlab.com",
-		sourceUrl: "https://docs.gitlab.com/user/markdown/#mermaid",
-		notes: "Mermaid is rendered in Markdown files, wikis and descriptions. GitLab's documentation names Mermaid 12 for GitLab.com. Self-managed instances may use an older version. Looks were not tested there. Custom web fonts are blocked by CSP.",
-		looksSupported: {
-			classic: "full",
-			neo: "unknown",
-			handDrawn: "unknown"
-		},
-		initDirectiveSupport: "full",
-		themeVariableSupport: "full",
-		classDefSupport: "full",
-		cssInjectionSupport: "none",
-		customFontSupport: "none",
-		mermaidVersionApprox: "12 on GitLab.com (documented)",
-		mermaidVersion: "12.0.0",
-		caveats: [
-			"CSS injection not supported",
-			"Custom web fonts blocked by CSP, so a system font applies",
-			"Self-managed instances may use an older Mermaid version"
-		]
-	},
-	{
-		id: "notion",
-		displayName: "Notion",
-		shortName: "Notion",
-		url: "https://notion.so",
-		sourceUrl: "https://www.notion.so/help/embed-and-connect-other-apps",
-		notes: "Notion embeds Mermaid diagrams in pages. The %%{init}%% directive is parsed but only a subset of themeVariables are applied — colors may differ from other renderers. Mermaid version is pinned to an older stable release — neo and handDrawn looks are unavailable. Some diagram families (beta/experimental) may not render.",
-		looksSupported: {
-			classic: "full",
-			neo: "none",
-			handDrawn: "none"
-		},
-		initDirectiveSupport: "partial",
-		themeVariableSupport: "partial",
-		classDefSupport: "full",
-		cssInjectionSupport: "none",
-		customFontSupport: "none",
-		mermaidVersionApprox: "10.x (pinned, rarely updated)",
-		caveats: [
-			"%%{init}%% directive parsed but only a subset of themeVariables are applied",
-			"Pinned to an older Mermaid version — neo and handDrawn unavailable",
-			"CSS injection not supported",
-			"Custom fonts not supported",
-			"Beta and experimental diagram families may fail to render",
-			"No dark-mode theming passthrough"
-		]
-	},
-	{
-		id: "obsidian",
-		displayName: "Obsidian",
-		shortName: "Obsidian",
-		url: "https://obsidian.md",
-		sourceUrl: "https://obsidian.md/changelog/2026-11-02-desktop-v1.15.0/",
-		notes: "Since version 1.15, Obsidian draws Mermaid code with Pele, its own renderer, which follows Mermaid 12.1 syntax. Pele takes colors from CSS variables. From a diagram's theme it reads only the series colors: pie slices, Git branches, the color scale, Venn sets and XY chart series. Node, line and text colors follow the Obsidian theme.",
-		looksSupported: {
-			classic: "full",
-			neo: "unknown",
-			handDrawn: "unknown"
-		},
-		initDirectiveSupport: "partial",
-		themeVariableSupport: "partial",
-		classDefSupport: "full",
-		cssInjectionSupport: "partial",
-		customFontSupport: "partial",
-		mermaidVersionApprox: "Pele, follows Mermaid 12.1 (Obsidian 1.15 and later)",
-		mermaidVersion: "12.1.0",
-		caveats: [
-			"Only series colors come from the diagram. Node, line and text colors follow the Obsidian theme",
-			"To change the other colors, use a CSS snippet with Pele's variables",
-			"Obsidian versions before 1.15 use Mermaid itself and apply the whole theme"
-		]
-	},
-	{
-		id: "confluence",
-		displayName: "Confluence + Plugin",
-		shortName: "Confluence",
-		url: "https://marketplace.atlassian.com/search?category=Diagramming&hosting=cloud",
-		sourceUrl: "https://marketplace.atlassian.com/search?category=Diagramming&hosting=cloud",
-		notes: "Mermaid in Confluence requires a third-party macro plugin (e.g., Mermaid Diagrams, Markdown Macro). Plugin quality and Mermaid version vary. Most plugins support basic themeVariables; CSS injection is generally not available. neo and handDrawn looks are typically unavailable.",
-		looksSupported: {
-			classic: "partial",
-			neo: "none",
-			handDrawn: "none"
-		},
-		initDirectiveSupport: "partial",
-		themeVariableSupport: "partial",
-		classDefSupport: "partial",
-		cssInjectionSupport: "none",
-		customFontSupport: "none",
-		mermaidVersionApprox: "varies by plugin (often 10.x)",
-		caveats: [
-			"Third-party plugin required — not native Confluence functionality",
-			"Plugin version determines Mermaid version and feature support",
-			"%%{init}%% support and themeVariable coverage varies by plugin",
-			"classDef rendering quality varies by plugin",
-			"CSS injection not available",
-			"Custom fonts not supported",
-			"neo and handDrawn looks not supported",
-			"Cloud vs. Data Center plugin behavior may differ"
-		]
-	},
-	{
-		id: "cli",
-		displayName: "Mermaid CLI (mmdc)",
-		shortName: "CLI/mmdc",
-		url: "https://github.com/mermaid-js/mermaid-cli",
-		sourceUrl: "https://github.com/mermaid-js/mermaid-cli",
-		notes: "Command-line renderer using Puppeteer and Mermaid. Produces SVG, PNG and PDF. Version 12.2.0, the latest, installs Mermaid 12, so types that need Mermaid 13 do not draw yet. CSS injection is possible via the --cssFile flag. Suited to CI pipelines and batch rendering.",
-		looksSupported: {
-			classic: "full",
-			neo: "full",
-			handDrawn: "full"
-		},
-		initDirectiveSupport: "full",
-		themeVariableSupport: "full",
-		classDefSupport: "full",
-		cssInjectionSupport: "full",
-		customFontSupport: "full",
-		mermaidVersionApprox: "12.x with CLI 12.2.0 (seen 2026-12-23)",
-		mermaidVersion: "12.4.1",
-		caveats: [
-			"Must install matching Mermaid npm version to access new looks/features",
-			"CSS injection via --cssFile flag — not inline",
-			"Requires Node.js + Chromium (Puppeteer) in CI environment"
-		]
-	},
-	{
-		id: "m365-loop",
-		displayName: "Microsoft 365 / Loop / Copilot",
-		shortName: "M365/Loop",
-		url: "https://loop.microsoft.com",
-		sourceUrl: "https://support.microsoft.com/en-us/office/use-mermaid-diagrams-in-microsoft-loop-76f4d4ea-3bfc-40c4-a49c-e6dfb5aee006",
-		notes: "Microsoft Loop and M365 Copilot embed Mermaid diagrams in pages. Prefer the %%{init}%% directive over YAML frontmatter — Loop may not process frontmatter reliably in all versions. Avoid beta and experimental diagram families. Use look: classic — Neo and Hand-Drawn are not reliably available. Custom fonts are ignored; the platform applies Segoe UI / Calibri / Arial. Mermaid version is pinned internally and may lag behind the current release.",
-		looksSupported: {
-			classic: "full",
-			neo: "none",
-			handDrawn: "none"
-		},
-		initDirectiveSupport: "partial",
-		themeVariableSupport: "partial",
-		classDefSupport: "partial",
-		cssInjectionSupport: "none",
-		customFontSupport: "none",
-		mermaidVersionApprox: "varies (pinned internally, may lag current release)",
-		caveats: [
-			"Prefer %%{init}%% directive format — YAML frontmatter may not be processed reliably",
-			"Use look: classic — neo and handDrawn are not reliably available",
-			"Custom fonts ignored — platform applies Segoe UI / Calibri / Arial stack",
-			"CSS injection not supported",
-			"Avoid beta and experimental diagram families",
-			"Mermaid version may lag behind current release"
-		]
-	}
-];
-function getRendererById(id) {
-	return RENDERER_PROFILES.find((r) => r.id === id);
-}
-function supportLabel(s) {
-	switch (s) {
-		case "full": return "Full";
-		case "partial": return "Partial";
-		case "none": return "None";
-		case "unknown": return "Unknown";
-	}
-}
-/**
-* Builds a one-line HTML comment that identifies the target renderer and lists
-* any styling capabilities that are blocked or limited on that renderer.
-* Returns an empty string for unknown / generic (empty) renderer IDs.
-*/
-function buildRendererHeaderComment(rendererId) {
-	if (!rendererId) return "";
-	const renderer = getRendererById(rendererId);
-	if (!renderer) return "";
-	const blocked = [];
-	if (renderer.initDirectiveSupport === "none") blocked.push("%%{init}%% not supported");
-	if (renderer.themeVariableSupport === "partial") blocked.push("themeVariable support is partial");
-	if (renderer.cssInjectionSupport === "none") blocked.push("CSS injection not supported");
-	else if (renderer.cssInjectionSupport === "partial") blocked.push("CSS injection is partial");
-	if (renderer.customFontSupport === "none") blocked.push("custom fonts not supported");
-	const suffix = blocked.length > 0 ? ` — ${blocked.join(", ")}` : "";
-	return `<!-- Target renderer: ${renderer.shortName}${suffix} -->`;
-}
-function rendererToScaffoldSection(rendererId, look) {
-	const renderer = getRendererById(rendererId);
-	if (!renderer) return "";
-	const lookKey = look ?? "classic";
-	const lookSupport = renderer.looksSupported[lookKey] ?? "unknown";
-	const lookLabel = lookKey === "handDrawn" ? "Hand-Drawn" : lookKey === "neo" ? "Neo" : "Classic";
-	const LOOK_KEYS = [
-		"classic",
-		"neo",
-		"handDrawn"
-	];
-	const LOOK_NAMES = {
-		classic: "Classic",
-		neo: "Neo",
-		handDrawn: "Hand-Drawn"
-	};
-	const rows = LOOK_KEYS.map((k) => `| ${LOOK_NAMES[k]} | ${supportLabel(renderer.looksSupported[k])} |`);
-	const lines = [
-		`## Target Renderer: ${renderer.displayName}`,
-		"",
-		`**Version:** ${renderer.mermaidVersionApprox}  `,
-		`**themeVariables:** ${supportLabel(renderer.themeVariableSupport)} · **CSS injection:** ${supportLabel(renderer.cssInjectionSupport)}`,
-		"",
-		"### Look compatibility",
-		"",
-		"| Look | Support |",
-		"|------|---------|",
-		...rows
-	];
-	if (lookSupport === "none") lines.push("", `> ⚠ **Warning:** The selected **${lookLabel}** look is NOT supported by ${renderer.displayName}. Revert to Classic look to ensure correct rendering in this environment.`);
-	else if (lookSupport === "partial") lines.push("", `> ⚠ **Caution:** The selected **${lookLabel}** look has only partial support in ${renderer.displayName}. Validate in the target environment before publishing.`);
-	if (renderer.caveats.length > 0) {
-		lines.push("", "### Renderer constraints", "");
-		for (const caveat of renderer.caveats) lines.push(`- ${caveat}`);
-	}
-	if (renderer.notes) lines.push("", `*${renderer.notes}*`);
-	return lines.join("\n");
-}
-/**
-* Returns the recommended output format for a given renderer ID, based on
-* Phase 1 discovery findings (docs/renderer-frontmatter-compatibility.md).
-*
-* - "frontmatter": Mermaid v10.5+ YAML format — preferred where confirmed
-* - "init-directive": universal %%{init}%% format — safe fallback for all others
-*/
-function getRendererDefaultOutputFormat(rendererId) {
-	return (/* @__PURE__ */ new Set([
-		"mermaid-live",
-		"github",
-		"obsidian"
-	])).has(rendererId) ? "frontmatter" : "init-directive";
-}
 // src/lib/prompt-scaffold.ts
 /**
 * The prompt scaffold: instructions that make an AI assistant write diagrams in a theme.

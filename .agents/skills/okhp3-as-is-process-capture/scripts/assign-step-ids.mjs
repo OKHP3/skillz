@@ -92,13 +92,13 @@ export function assignStepIds(steps) {
 
 // ─── CLI entrypoint ──────────────────────────────────────────────────────────
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
-  const { readFileSync } = await import('node:fs');
+  const fs = await import('node:fs');
   const filePath = process.argv[2];
   if (!filePath) {
     console.error('Usage: node assign-step-ids.mjs <steps.json>');
     process.exit(1);
   }
-  const steps = JSON.parse(readFileSync(filePath, 'utf8'));
+  const steps = JSON.parse(fs.readFileSync(filePath, 'utf8'));
   const result = assignStepIds(steps);
   if (!result.valid) {
     for (const e of result.errors) console.error('ERROR:', e);

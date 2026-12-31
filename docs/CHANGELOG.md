@@ -1,5 +1,40 @@
 # Changelog
 
+## 2026-12-30 Mermaid skills use process-map
+
+- Sync `okhp3-mermaid-bpmn` and `okhp3-mermaid-core`, both now 0.4.2, from
+  [Theme Builder #185](https://github.com/OKHP3/mermaid-theme-builder/pull/185)
+  (`8cb524c`). The guides start a BPMN for Mermaid diagram with `process-map`.
+  The older `bpmn-beta` spelling is still recognized.
+
+## 2026-12-30 Readable centered pie legends in older Mermaid
+
+- Update `okhp3-mermaid-theme-builder` to 0.7.3 from
+  [Mermaid Theme Builder #180](https://github.com/OKHP3/mermaid-theme-builder/pull/180)
+  (`fdb37a2`). Version 0.7.2 could make a centered pie legend hard to read in
+  Mermaid before 11.16, which draws that legend beside the pie. The theme now
+  picks colors that suit the Mermaid version it writes for.
+- The same copy recognizes `process-map`, the current first word of a BPMN for
+  Mermaid diagram, as well as the older `bpmn-beta`.
+
+## 2026-12-30 Process skill scripts the security scan can read
+
+- Sync eighteen process-capture packages from [BPMN for Mermaid at ac29c9d](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/ac29c9dcf6b2f67ac20e1abf408b1fe4774312e2).
+  Their scripts and tests are written so that both scanners behind the
+  package security check read every file to the end. Only scripts and tests
+  change. The instructions, package versions and results stay the same.
+
+## 2026-12-30 Skill headers and the Agent Skills format
+
+- Check every `SKILL.md` header on each pull request with
+  [`skills-ref`](https://pypi.org/project/skills-ref/), the reference validator of the
+  [Agent Skills specification](https://agentskills.io/specification).
+- Fix the seven project skills under `.agents/skills/` that it rejected. The
+  repository address moves into `metadata` and now names the right account.
+- Leave eight imported community skills as their authors wrote them.
+  `docs/skill-format-exemptions.json` lists the extra fields each one may have. This
+  covers the rest of #374.
+
 ## 2026-12-30 Process maps and missing stakeholder details
 
 - Sync eight process-capture packages from [BPMN for Mermaid at f44731b](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/f44731bd3240f7ab0cb2ec3acd9c9873eac9ed4c).
@@ -8,14 +43,6 @@
 - Leave missing stakeholder details unrecorded and correct the decision
   table and responsibility matrix examples. The catalog still lists
   430 distribution skills in 24 active families.
-
-## 2026-12-30 Mermaid skills use process-map
-
-- Sync `okhp3-mermaid-bpmn` and `okhp3-mermaid-core`, both now 0.4.2, and the
-  theme core of `okhp3-mermaid-theme-builder` from
-  [Theme Builder at 8cb524c](https://github.com/OKHP3/mermaid-theme-builder/commit/8cb524c6eae6cce20578decee4632ee494516ace).
-  The guides start a BPMN for Mermaid diagram with `process-map`. The older
-  `bpmn-beta` spelling is still recognized.
 
 ## 2026-12-30 BPMN reference ownership
 

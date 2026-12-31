@@ -500,6 +500,10 @@ python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full
 python3 scripts/lint_skill_names.py
 python3 -m unittest scripts.test_lint_skill_names
 
+# Check every skill header against the Agent Skills specification
+python3 -m pip install --require-hashes -r .github/skill-format/requirements.txt
+python3 scripts/check_skill_format.py
+
 # Build isolated Forge data and reject stale source manifest inventory
 node .agents/skills/catalog-integrity/run.mjs
 
