@@ -26,6 +26,7 @@ Each fix has a test that fails on the earlier version.
   13 and Yom Kippur is September 21. The Ramadan sample date is corrected.
 - `okhp3-project-compass` 1.3.1: names such as SHA-256 and ISO-8601 no longer count as
   ticket keys.
+
 ## 2026-12-31 The Forge shows only what is recorded
 
 - Skill pages no longer offer a supervised run that ran nothing. Checkpoints, their
