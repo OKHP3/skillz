@@ -82,7 +82,10 @@ FIREWALL = [
     ("confidentiality-marker",
      re.compile(r"\b(confidential|internal use only|proprietary and "
                 r"confidential|do not distribute|restricted distribution)\b", re.I)),
-    ("ticket-key", re.compile(r"\b[A-Z]{2,6}-\d{2,6}\b")),
+    # Names of public standards share the shape of a ticket key; skip them.
+    ("ticket-key", re.compile(
+     r"\b(?!(?:SHA|ISO|UTF|RFC|AES|RSA|BCP|CVE|PEP|ECMA|IEEE|WCAG)-)"
+     r"[A-Z]{2,6}-\d{2,6}\b")),
     ("corp-host", re.compile(r"\b[\w.-]+\.(corp|internal|intranet|local|lan)\b", re.I)),
     ("sso-vpn", re.compile(r"\b(okta|pingfed|adfs|sso\.|vpn\.|citrix|servicenow)\b", re.I)),
     ("secretish", re.compile(r"\b(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|"

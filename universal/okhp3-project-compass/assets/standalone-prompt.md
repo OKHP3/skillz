@@ -142,6 +142,7 @@ Collect observations only. Interpretation comes later.
   mission, vision, goal, objective, intent, scope, non-goal, success, problem,
   or "this project."
 - **Firewall hits:** confidentiality markers, `[A-Z]{2,6}-\d{2,6}` ticket keys,
+  except names of public standards such as SHA-256 or ISO-8601,
   `*.corp` / `*.internal` / `*.intranet` hostnames, credential shapes.
 
 In Mode A, also read the GitHub layer through `gh`, and treat every failure as

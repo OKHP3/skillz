@@ -16,7 +16,7 @@ compatibility: >
   completes. No network access is required in Mode B.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.3.0"
+  version: "1.3.1"
   category: knowledge-operations
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -343,7 +343,7 @@ Use a unique run ID for each report. Compare recorded managed-block bytes before
 ## Scope firewall
 
 Review every proposed artifact before saving. Built-in pattern checks help identify confidentiality markers,
-ticket-key patterns, internal or corporate hostnames, SSO and VPN references,
+ticket-key patterns (public standards such as SHA-256 are skipped), internal or corporate hostnames, SSO and VPN references,
 credential shapes. Private terms belong in `.compass/deny-terms.local.txt`,
 which is gitignored and never published, because a hard-coded denylist would
 itself leak the affiliation. On a hit, report the path and line, keep the

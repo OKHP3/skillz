@@ -47,7 +47,10 @@ CHARTER_SECTIONS = ["purpose", "vision", "mission", "goals", "non-goals",
 FIREWALL = [
     ("confidentiality-marker",
      re.compile(r"\b(confidential|internal use only|do not distribute)\b", re.I)),
-    ("ticket-key", re.compile(r"\b[A-Z]{2,6}-\d{2,6}\b")),
+    # Names of public standards share the shape of a ticket key; skip them.
+    ("ticket-key", re.compile(
+     r"\b(?!(?:SHA|ISO|UTF|RFC|AES|RSA|BCP|CVE|PEP|ECMA|IEEE|WCAG)-)"
+     r"[A-Z]{2,6}-\d{2,6}\b")),
     ("corp-host", re.compile(r"\.(corp|internal|intranet)\b", re.I)),
     ("access-marker", re.compile(r"\b(?:sso|vpn|adfs|citrix|okta|pingfed)\b", re.I)),
     ("url-userinfo", re.compile(r"\b[a-z][a-z0-9+.-]*://[^/\s]+@", re.I)),
