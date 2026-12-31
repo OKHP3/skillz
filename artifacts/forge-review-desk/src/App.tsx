@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   Activity,
@@ -12,7 +12,6 @@ import {
   ClipboardCheck,
   Clock3,
   Code2,
-  Copy,
   FileCheck2,
   Filter,
   GitFork,
@@ -20,7 +19,6 @@ import {
   Layers3,
   LockKeyhole,
   Menu,
-  Play,
   Plus,
   Search,
   Terminal,
@@ -53,9 +51,7 @@ const colors = {
   blue: '#9bbfc0',
 };
 
-type RunState = 'idle' | 'running' | 'complete';
 type PersistedReviewState = {
-  supervisedCheckComplete: boolean;
   finalReviewRequested: boolean;
 };
 type CatalogState =
@@ -96,16 +92,13 @@ function reviewStateKey(skill: Pick<Skill, 'family' | 'name'>): string {
 }
 
 function parseReviewState(raw: string | null): PersistedReviewState {
-  const fallback = { supervisedCheckComplete: false, finalReviewRequested: false };
+  const fallback = { finalReviewRequested: false };
   if (!raw) return fallback;
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return fallback;
     const value = parsed as Partial<PersistedReviewState>;
-    return {
-      supervisedCheckComplete: value.supervisedCheckComplete === true,
-      finalReviewRequested: value.finalReviewRequested === true,
-    };
+    return { finalReviewRequested: value.finalReviewRequested === true };
   } catch {
     return fallback;
   }
@@ -115,7 +108,7 @@ function readReviewState(skill: Pick<Skill, 'family' | 'name'>): PersistedReview
   try {
     return parseReviewState(window.localStorage.getItem(reviewStateKey(skill)));
   } catch {
-    return { supervisedCheckComplete: false, finalReviewRequested: false };
+    return { finalReviewRequested: false };
   }
 }
 
@@ -125,6 +118,20 @@ function writeReviewState(skill: Pick<Skill, 'family' | 'name'>, state: Persiste
   } catch {
     // Persistence is a convenience layer; private browsing or blocked
     // storage must not prevent the reviewer from completing this session.
+  }
+}
+
+/** Drops the simulated run result that earlier versions stored with a mark. */
+function removeStoredSimulatedRun(skill: Pick<Skill, 'family' | 'name'>): void {
+  try {
+    const key = reviewStateKey(skill);
+    const raw = window.localStorage.getItem(key);
+    if (!raw?.includes('supervisedCheckComplete')) return;
+    const state = parseReviewState(raw);
+    if (state.finalReviewRequested) writeReviewState(skill, state);
+    else window.localStorage.removeItem(key);
+  } catch {
+    // Blocked storage holds nothing to clean.
   }
 }
 
@@ -286,22 +293,16 @@ function ReviewDesk({ skill, catalog, migration }: { skill: Skill; catalog: Cata
   const [, navigate] = useLocation();
   const [activeSection, setActiveSection] = useState('Review desk');
   const [selectedEvidence, setSelectedEvidence] = useState('runtime');
-  const [copied, setCopied] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const initialReviewState = readReviewState(skill);
-  const [runState, setRunState] = useState<RunState>(initialReviewState.supervisedCheckComplete ? 'complete' : 'idle');
   const [showAudit, setShowAudit] = useState(false);
-  const [finalReview, setFinalReview] = useState(initialReviewState.finalReviewRequested);
-  const hydratingSkill = useRef(false);
+  const [finalReview, setFinalReview] = useState(() => readReviewState(skill).finalReviewRequested);
 
-  // Hydrate the reviewer's durable decision for each skill. The storage key
-  // includes family and name so decisions never leak between contracts.
+  // Hydrate the reviewer's own mark for each skill. The storage key includes
+  // family and name so marks never leak between contracts.
   useEffect(() => {
-    const nextKey = reviewStateKey(skill);
-    hydratingSkill.current = true;
+    removeStoredSimulatedRun(skill);
     const persisted = readReviewState(skill);
     setSelectedEvidence('runtime');
-    setRunState(persisted.supervisedCheckComplete ? 'complete' : 'idle');
     setShowAudit(false);
     setFinalReview(persisted.finalReviewRequested);
     setActiveSection('Review desk');
@@ -320,48 +321,23 @@ function ReviewDesk({ skill, catalog, migration }: { skill: Skill; catalog: Cata
     return () => window.removeEventListener('storage', handleStorage);
   }, [skill.family, skill.name]);
 
-  useEffect(() => {
-    if (hydratingSkill.current) {
-      hydratingSkill.current = false;
-      return;
-    }
-    if (runState === 'complete' || finalReview) {
-      writeReviewState(skill, {
-        supervisedCheckComplete: runState === 'complete',
-        finalReviewRequested: finalReview,
-      });
-    }
-  }, [finalReview, runState, skill.family, skill.name]);
-
-  useEffect(() => {
-    if (runState !== 'running') return;
-    const timer = window.setTimeout(() => setRunState('complete'), 1300);
-    return () => window.clearTimeout(timer);
-  }, [runState]);
-
-  const liveEvidence = runState === 'complete';
-  const baseEvidence = useMemo(() => buildEvidenceItems(skill, catalog), [skill, catalog]);
-  const evidence = useMemo(
-    () => baseEvidence.map((item) => (item.id === 'runtime' && liveEvidence ? { ...item, score: '3 / 3', status: 'verified' as const } : item)),
-    [baseEvidence, liveEvidence],
-  );
+  const evidence = useMemo(() => buildEvidenceItems(skill, catalog), [skill, catalog]);
   const related = useMemo(() => buildRelatedSkills(skill, catalog.skills), [skill, catalog.skills]);
   const routeItems = [
     { label: 'Decision', meta: 'current', icon: LockKeyhole, evidence: 'ownership' },
-    { label: 'Contract', meta: `${baseEvidence[0].score} sections`, icon: BookOpen, evidence: 'contract' },
-    { label: 'Evidence', meta: baseEvidence[2].status === 'verified' ? 'verified' : '1 missing', icon: Activity, evidence: 'runtime' },
-    { label: 'Provenance', meta: baseEvidence[1].status === 'verified' ? 'verified' : 'incomplete', icon: Layers3, evidence: 'provenance' },
+    { label: 'Contract', meta: `${evidence[0].score} sections`, icon: BookOpen, evidence: 'contract' },
+    { label: 'Evidence', meta: evidence[2].status === 'verified' ? 'verified' : '1 missing', icon: Activity, evidence: 'runtime' },
+    { label: 'Provenance', meta: evidence[1].status === 'verified' ? 'verified' : 'incomplete', icon: Layers3, evidence: 'provenance' },
   ];
 
   const selected = evidence.find((item) => item.id === selectedEvidence) ?? evidence[2];
   const openItems = evidence.filter((item) => item.status === 'missing').length;
-  const displayName = skill.displayName || skill.name;
+  const markedForReview = finalReview && openItems === 0;
 
-  function copyCommand() {
-    const command = `forge inspect ${skill.name} --evidence live`;
-    setCopied(true);
-    if (navigator.clipboard) void navigator.clipboard.writeText(command).catch(() => undefined);
-    window.setTimeout(() => setCopied(false), 1600);
+  function markForReview() {
+    setFinalReview(true);
+    writeReviewState(skill, { finalReviewRequested: true });
+    setActiveSection('Review desk');
   }
 
   return (
@@ -400,9 +376,6 @@ function ReviewDesk({ skill, catalog, migration }: { skill: Skill; catalog: Cata
           <div className="flex items-center gap-2 border px-3 py-1.5" style={{ borderColor: colors.border, color: colors.muted }}>
             <Hash size={12} /><span className="font-mono text-[10px]">{catalog.skillCount} skills / {catalog.familyCount} families</span>
           </div>
-          <button type="button" data-testid="button-open-cli" onClick={() => navigate(catalogHref(window.location.search))} className="inline-flex h-8 items-center gap-2 border border-[#4d5b5b] bg-transparent px-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[#cbd7d1] transition-colors hover:bg-[#2b3435]">
-            <Terminal size={13} /> CLI
-          </button>
           <div className="flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-bold" style={{ borderColor: '#63766d', color: colors.lime }}>MR</div>
         </div>
       </nav>
@@ -434,9 +407,6 @@ function ReviewDesk({ skill, catalog, migration }: { skill: Skill; catalog: Cata
               )}
             </div>
             <div className="flex w-full shrink-0 flex-wrap items-center gap-2 pt-1 sm:w-auto sm:pt-8">
-              <button type="button" data-testid="button-copy-review-command" onClick={copyCommand} className="inline-flex h-9 items-center gap-2 border border-[#586965] bg-transparent px-3 font-mono text-[10px] uppercase tracking-[0.08em] text-[#ced9d2] transition-colors hover:bg-[#303a3a]">
-                {copied ? <Check size={14} style={{ color: colors.green }} /> : <Copy size={14} />} {copied ? 'Copied' : 'Copy review command'}
-              </button>
               <button type="button" data-testid="button-open-source" onClick={() => window.open(skill.githubUrl, '_blank', 'noopener,noreferrer')} className="inline-flex h-9 items-center gap-2 border border-[#586965] bg-transparent px-3 font-mono text-[10px] uppercase tracking-[0.08em] text-[#ced9d2] transition-colors hover:bg-[#303a3a]">
                 <GitFork size={14} /> Source <ArrowUpRight size={11} />
               </button>
@@ -453,7 +423,7 @@ function ReviewDesk({ skill, catalog, migration }: { skill: Skill; catalog: Cata
           <aside className="forge-reveal forge-reveal-delay-2 border" style={{ borderColor: colors.border, background: colors.panel }}>
             <div className="border-b px-4 py-3" style={{ borderColor: colors.border }}>
               <div className="font-mono text-[9px] uppercase tracking-[0.15em]" style={{ color: colors.muted }}>Review route</div>
-              <div className="mt-1 text-[12px]" style={{ color: colors.ink }}>4 checkpoints</div>
+              <div className="mt-1 text-[12px]" style={{ color: colors.ink }}>{routeItems.length} checkpoints</div>
             </div>
             <div className="p-3">
               {routeItems.map((item) => {
@@ -468,15 +438,15 @@ function ReviewDesk({ skill, catalog, migration }: { skill: Skill; catalog: Cata
                 );
               })}
             </div>
-            <div className="m-3 border p-3" style={{ borderColor: baseEvidence[3].status === 'verified' ? '#4b5b50' : '#74503e', background: baseEvidence[3].status === 'verified' ? '#29342e' : '#2d2927' }}>
-              <div className="mb-2 flex items-center gap-2"><CheckCircle2 size={13} style={{ color: baseEvidence[3].status === 'verified' ? colors.green : colors.rust }} /><span className="font-mono text-[9px] uppercase tracking-[0.12em]" style={{ color: baseEvidence[3].status === 'verified' ? colors.green : colors.rust }}>{baseEvidence[3].status === 'verified' ? 'Owner attached' : 'No owner sign-off'}</span></div>
+            <div className="m-3 border p-3" style={{ borderColor: evidence[3].status === 'verified' ? '#4b5b50' : '#74503e', background: evidence[3].status === 'verified' ? '#29342e' : '#2d2927' }}>
+              <div className="mb-2 flex items-center gap-2"><CheckCircle2 size={13} style={{ color: evidence[3].status === 'verified' ? colors.green : colors.rust }} /><span className="font-mono text-[9px] uppercase tracking-[0.12em]" style={{ color: evidence[3].status === 'verified' ? colors.green : colors.rust }}>{evidence[3].status === 'verified' ? 'Owner attached' : 'No owner sign-off'}</span></div>
               <p className="text-[10px] leading-4" style={{ color: '#b4c5b8' }}>{skill.author ? `${skill.author} · reviewed ${formatDate(skill.maturityReviewedAt)}.` : `No author recorded. Reviewed ${formatDate(skill.maturityReviewedAt)}.`}</p>
             </div>
           </aside>
 
           <section className="forge-reveal forge-reveal-delay-2 min-w-0 border" style={{ borderColor: colors.border, background: colors.panel }}>
             <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3" style={{ borderColor: colors.border }}>
-              <div className="flex items-center gap-2"><ClipboardCheck size={14} style={{ color: colors.lime }} /><span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: '#d7e0d8' }}>Evidence dossier</span><Pill tone="lime">4 checks</Pill></div>
+              <div className="flex items-center gap-2"><ClipboardCheck size={14} style={{ color: colors.lime }} /><span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: '#d7e0d8' }}>Evidence dossier</span><Pill tone="lime">{evidence.length} checks</Pill></div>
               <span data-testid="text-last-reviewed" className="font-mono text-[9px] uppercase tracking-[0.1em]" style={{ color: colors.muted }}>last reviewed · {formatDate(skill.maturityReviewedAt)}</span>
             </div>
             <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_275px]">
@@ -490,8 +460,7 @@ function ReviewDesk({ skill, catalog, migration }: { skill: Skill; catalog: Cata
                     <div className="space-y-3 font-mono text-[9px]" style={{ color: colors.muted }}>
                       <div className="flex gap-3"><span style={{ color: colors.green }}>source</span><span>{skill.path}</span></div>
                       <div className="flex gap-3"><span style={{ color: colors.green }}>commit</span><span>{skill.commitSha ?? 'unrecorded'}</span></div>
-                      <div className="flex gap-3"><span style={{ color: liveEvidence ? colors.green : colors.rust }}>evidence</span><span>{liveEvidence ? 'supervised fixture attached' : `status: ${skill.evidence.status}`}</span></div>
-                      {liveEvidence && <div className="flex gap-3"><span style={{ color: colors.green }}>fixture</span><span>supervised run recorded for this session</span></div>}
+                      <div className="flex gap-3"><span style={{ color: skill.evidence.status === 'live' ? colors.green : colors.rust }}>evidence</span><span>status: {skill.evidence.status}</span></div>
                     </div>
                   </div>
                 )}
@@ -502,27 +471,25 @@ function ReviewDesk({ skill, catalog, migration }: { skill: Skill; catalog: Cata
                 <p className="mt-3 text-[12px] leading-5" style={{ color: '#b8c4bd' }}>{selected.detail}</p>
                 <div className="mt-5 border p-3" style={{ borderColor: selected.status === 'missing' ? '#724b3c' : '#4a5d4f', background: selected.status === 'missing' ? '#332724' : '#28332e' }}>
                   <div className="mb-2 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em]" style={{ color: selected.status === 'missing' ? '#dc946b' : colors.green }}><Terminal size={12} /> Next action</div>
-                  <p className="text-[11px] leading-4" style={{ color: '#c9d4ca' }}>{selected.status === 'missing' ? (selected.id === 'runtime' ? 'Run the supervised fixture to attach live output and unlock the release gate.' : 'Address the missing fields before this checkpoint can pass.') : 'No action needed. Keep this evidence attached to the next release.'}</p>
-                  {selected.id === 'runtime' && liveEvidence && <div data-testid="status-supervised-check" className="mt-3 flex items-center gap-2 border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em]" style={{ borderColor: '#4b604f', background: '#28332e', color: colors.green }}><CheckCircle2 size={12} /> Supervised fixture complete</div>}
-                  {selected.status === 'missing' && selected.id === 'runtime' && <button type="button" data-testid="button-run-supervised-check" onClick={() => setRunState('running')} disabled={runState === 'running'} className="mt-3 inline-flex h-8 w-full items-center justify-center gap-2 rounded-[2px] border border-[#d4986d] px-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#202322] transition-colors hover:bg-[#e0a27d] disabled:cursor-wait disabled:opacity-70" style={{ background: colors.rust }}><Play size={12} /> {runState === 'running' ? 'Running fixture...' : runState === 'complete' ? 'Fixture complete' : 'Run supervised check'}</button>}
+                  <p className="text-[11px] leading-4" style={{ color: '#c9d4ca' }}>{selected.status === 'missing' ? (selected.id === 'runtime' ? 'Record a supervised run of the current version in the skill package. This page only reads the published catalog.' : 'Address the missing fields before this checkpoint can pass.') : 'No action needed. Keep this evidence attached to the next release.'}</p>
                 </div>
                 <div className="mt-5 flex items-center gap-2 border-t pt-4 font-mono text-[9px] uppercase tracking-[0.11em]" style={{ borderColor: colors.border, color: colors.muted }}><Clock3 size={12} /> Last evidence · {formatDate(skill.evidence.lastEvidenceDate)}</div>
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3" style={{ borderColor: colors.border, background: '#1c2324' }}>
               <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em]" style={{ color: colors.muted }}><Code2 size={12} /> source contract · commit: {skill.commitSha ?? 'unrecorded'}</span>
-              <span data-testid="status-schema-valid" className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em]" style={{ color: colors.green }}><Check size={12} /> schema valid</span>
             </div>
           </section>
 
           <aside className="forge-reveal forge-reveal-delay-3 min-w-0">
-            <div className="border" style={{ borderColor: finalReview ? '#4b604f' : '#76503d', background: finalReview ? '#28332e' : '#2d2927' }}>
-              <div className="border-b px-4 py-3" style={{ borderColor: finalReview ? '#4b604f' : '#76503d' }}><div className="flex items-center gap-2"><LockKeyhole size={14} style={{ color: finalReview ? colors.green : colors.rust }} /><span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: finalReview ? '#c6d8c7' : '#e0c4b1' }}>Release gate</span></div></div>
+            <div className="border" style={{ borderColor: markedForReview ? '#4b604f' : '#76503d', background: markedForReview ? '#28332e' : '#2d2927' }}>
+              <div className="border-b px-4 py-3" style={{ borderColor: markedForReview ? '#4b604f' : '#76503d' }}><div className="flex items-center gap-2"><LockKeyhole size={14} style={{ color: markedForReview ? colors.green : colors.rust }} /><span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: markedForReview ? '#c6d8c7' : '#e0c4b1' }}>Release gate</span></div></div>
               <div className="p-4">
-                <div className="flex items-end justify-between"><span data-testid="status-release-gate" className="text-[24px]" style={{ fontFamily: "'Alfa Slab One', serif", color: finalReview ? '#d9ead8' : '#f0e7df' }}>{finalReview ? 'In review' : openItems ? 'Blocked' : 'Open'}</span><span className="font-mono text-[10px]" style={{ color: finalReview ? colors.green : '#de9670' }}>{finalReview ? 'review requested' : `${openItems} / 4 open`}</span></div>
-                <div className="mt-4 h-1.5 w-full" style={{ background: finalReview ? '#3b5144' : '#503931' }}><div className="h-full transition-all duration-500" style={{ width: finalReview ? '100%' : `${((4 - openItems) / 4) * 100}%`, background: finalReview ? colors.green : colors.rust }} /></div>
-                <p className="mt-4 text-[11px] leading-5" style={{ color: finalReview ? '#b8cdbb' : '#c9b8ab' }}>{finalReview ? 'Live evidence is attached. The release decision is now waiting for a reviewer sign-off.' : openItems === 0 ? 'All evidence is present. The contract can now be sent for final review.' : `${openItems} of 4 checkpoints are still open.`}</p>
-                <button type="button" data-testid="button-request-final-review" disabled={openItems > 0 || finalReview} onClick={() => { setFinalReview(true); setActiveSection('Review desk'); }} className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-[2px] border border-[#d4986d] font-mono text-[9px] uppercase tracking-[0.1em] text-[#202322] transition-colors hover:bg-[#dfa17d] disabled:cursor-not-allowed disabled:opacity-50" style={{ background: finalReview ? colors.green : colors.rust }}><LockKeyhole size={12} /> {finalReview ? 'Final review requested' : openItems === 0 ? 'Request final review' : 'Unlock after live evidence'}</button>
+                <div className="flex items-end justify-between"><span data-testid="status-release-gate" className="text-[24px]" style={{ fontFamily: "'Alfa Slab One', serif", color: markedForReview ? '#d9ead8' : '#f0e7df' }}>{openItems ? 'Blocked' : 'Open'}</span><span className="font-mono text-[10px]" style={{ color: markedForReview ? colors.green : '#de9670' }}>{openItems} / {evidence.length} open</span></div>
+                <div className="mt-4 h-1.5 w-full" style={{ background: markedForReview ? '#3b5144' : '#503931' }}><div className="h-full transition-all duration-500" style={{ width: `${((evidence.length - openItems) / evidence.length) * 100}%`, background: markedForReview ? colors.green : colors.rust }} /></div>
+                <p className="mt-4 text-[11px] leading-5" style={{ color: markedForReview ? '#b8cdbb' : '#c9b8ab' }}>{openItems === 0 ? 'Every checkpoint is verified in the published catalog. A mark here is a note to yourself; nothing is sent.' : `${openItems} of ${evidence.length} checkpoints are still open.`}</p>
+                {markedForReview && <p role="status" data-testid="status-local-review-mark" className="mt-3 flex items-center gap-2 font-mono text-[10px]" style={{ color: colors.green }}><Check size={12} /> Marked by you in this browser</p>}
+                <button type="button" data-testid="button-request-final-review" disabled={openItems > 0 || markedForReview} onClick={markForReview} className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-[2px] border border-[#d4986d] font-mono text-[9px] uppercase tracking-[0.1em] text-[#202322] transition-colors hover:bg-[#dfa17d] disabled:cursor-not-allowed disabled:opacity-50" style={{ background: markedForReview ? colors.green : colors.rust }}><LockKeyhole size={12} /> {markedForReview ? 'Marked for final review' : openItems === 0 ? 'Mark for final review' : 'Checkpoints still open'}</button>
               </div>
             </div>
             <div className="mt-4 border" style={{ borderColor: colors.border, background: colors.panel }}>
