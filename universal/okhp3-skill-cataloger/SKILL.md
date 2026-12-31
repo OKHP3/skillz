@@ -95,9 +95,10 @@ catalog is current.
 
 `--check-current` runs the same validation, then compares each generated file
 with what a normal run would write. It ignores dates, the tool version and a
-repository name you did not pass. It writes nothing, lists every out-of-date file and exits with
-an error if it finds one. Use it in CI. Pass the same `--mode`, `--output`,
-`--no-family-md` and `--no-absorb-readme` options as the run that wrote the files.
+repository name you did not pass. It writes nothing, lists every out-of-date
+file and exits with an error if it finds one. Use it in CI. Pass the same
+`--mode`, `--output`, `--no-family-md` and `--no-absorb-readme` options as the
+run that wrote the files.
 
 Resolve fatal errors before generation. A fatal error is an unindexed nested
 `SKILL.md`, directory/frontmatter name mismatch, duplicate skill name, or
@@ -128,10 +129,11 @@ python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py \
 A run that finds nothing to change leaves every file alone, dates included.
 
 `--dry-run` validates and previews the generated block without writing any file.
-It reports full-mode FAMILY.md creates/updates and any first-run family README
-that would be absorbed and deleted. A normal `--full` may delete a family
-README.md on first FAMILY.md creation; pass `--no-absorb-readme` to preserve
-it. Use `--no-family-md` to skip family files entirely.
+It reports full-mode FAMILY.md creates/updates and any family README that would
+be absorbed and deleted. A normal `--full` may delete a family README.md when it
+creates FAMILY.md, or when that file has no introduction yet. Pass
+`--no-absorb-readme` to preserve it. Use `--no-family-md` to skip family files
+entirely.
 
 ### 4. Refresh a web search index when present
 

@@ -180,6 +180,27 @@ class GeneratedOutputTests(unittest.TestCase):
                 self.assertEqual(file.read_text(encoding="utf-8"), text)
                 self.assertFalse((self.root / "one/FAMILY.md").exists())
 
+    def test_a_single_marker_is_an_error_and_keeps_the_text(self):
+        self.skill("one/alpha")
+        for block in (MARKERS, FAMILY_MARKERS):
+            for marker in block.splitlines():
+                with self.subTest(marker=marker):
+                    text = f"intro\n{marker}\nMY TEXT\n"
+                    readme = self.write("README.md", text)
+                    result = self.run_tool("--full", code=1)
+                    self.assertIn("Only one marker", result.stderr)
+                    self.assertEqual(readme.read_text(encoding="utf-8"), text)
+
+    def test_dry_run_names_every_readme_it_would_delete(self):
+        self.skill("one/alpha")
+        self.run_tool("--full")
+        self.write("one/README.md", "# one\n\nA later introduction.\n")
+        self.assertIn("absorb and delete", self.run_tool("--full", "--dry-run").stdout)
+        self.run_tool("--full")
+        self.assertFalse((self.root / "one/README.md").exists())
+        self.assertIn("A later introduction.",
+                      (self.root / "one/FAMILY.md").read_text(encoding="utf-8"))
+
     def test_symlinked_package_keeps_its_visible_path(self):
         self.skill("elsewhere/alpha")
         self.write("skills/README.md", MARKERS)

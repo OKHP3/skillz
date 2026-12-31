@@ -190,10 +190,13 @@ def without_dates(text: str) -> str:
 
 
 def marked_section(text: str, start: str, end: str, source: Path) -> tuple[int, int] | None:
-    """Return the span from start to end marker, or None if one is missing."""
+    """Return the span from start to end marker, or None without markers."""
     s, e = text.find(start), text.find(end)
-    if s == -1 or e == -1:
+    if s == -1 and e == -1:
         return None
+    if s == -1 or e == -1:
+        raise ValueError(f"Only one marker found in {source}: "
+                         f"{start if s == -1 else end} is missing.")
     if e < s:
         raise ValueError(f"Markers are in the wrong order in {source}: "
                          f"{end} comes before {start}.")
@@ -630,7 +633,7 @@ def write_family_md(
     if dry_run:
         verb = "update" if existed else "create"
         print(f"  [DRY RUN] Would {verb}: {family_md}")
-        if not existed and readme_path.exists() and absorb_readme:
+        if absorb_this_run and readme_path.exists():
             print(f"  [DRY RUN] Would absorb and delete: {readme_path}")
         return True
 

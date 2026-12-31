@@ -7,8 +7,8 @@
   to paths that did not exist.
 - `--check-current` finds README tables, `FAMILY.md` files and catalog metadata
   that no longer match the skills. `--check` still validates only.
-- A line break or a `|` in a summary no longer splits a table row. The Social
-  Posting row in the root README was broken this way.
+- A line break or a `|` in a summary no longer splits a table row. The Language
+  Mediation and Social Posting rows in the root README were broken this way.
 - A run that finds nothing to change leaves every file alone, dates included.
 - `--full` stops in a repository whose only packages sit in a root `skills/`
   folder. Before, it replaced the README table with an empty one.
