@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+"""Safety regression fixtures shared with the canonical janitor package.
+
+This shipped suite mirrors deletion-safety and hosted-evidence behavior. The
+canonical suite additionally checks repository-local copy parity; release
+metadata and package-specific evaluation records are outside this boundary.
+"""
+
 import importlib.util
 import json
 import subprocess
@@ -22,7 +29,7 @@ class AuditRepoTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self._init_repo(root)
-            remote = self._add_remote(root, Path(directory))
+            self._add_remote(root, Path(directory))
             self._git(root, "switch", "-q", "-c", "feature/cleanup")
             (root / "reviewed.txt").write_text("reviewed\n", encoding="utf-8")
             self._git(root, "add", "reviewed.txt")
@@ -47,6 +54,120 @@ class AuditRepoTests(unittest.TestCase):
             )
             self.assertEqual(check["deletion_commands"], [])
 
+    def test_pre_delete_never_offers_main_base_or_checked_out_branches(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            self._add_remote(root, Path(directory))
+            for branch in ["develop", "feature/other-worktree"]:
+                self._git(root, "branch", branch)
+                self._git(root, "push", "-q", "origin", branch)
+            self._git(
+                root, "worktree", "add", "-q",
+                str(root / "linked"), "feature/other-worktree",
+            )
+            head = self._git(root, "rev-parse", "HEAD").strip()
+
+            # On main, off main, as the audit base, and in a linked worktree.
+            for checkout, branch in [
+                ("main", "main"),
+                ("develop", "main"),
+                ("develop", "develop"),
+                ("main", "develop"),
+                ("main", "feature/other-worktree"),
+            ]:
+                with self.subTest(checkout=checkout, branch=branch):
+                    self._git(root, "switch", "-q", checkout)
+                    check = audit_repo.prepare_branch_deletion(
+                        root, branch, head, base="origin/develop",
+                    )
+                    self.assertEqual(check["bucket"], "keep")
+                    self.assertEqual(check["deletion_commands"], [])
+
+            branches, _ = audit_repo.audit_branches(
+                root,
+                "origin/develop",
+                hosted_prs={"develop": {
+                    "state": "closed", "merged": True, "head_sha": head,
+                    "merge_commit_reachable": True,
+                }},
+            )
+            develop = next(item for item in branches if item["branch"] == "develop")
+            self.assertEqual(develop["bucket"], "keep")
+
+    def test_pre_delete_holds_squash_merged_branch_for_owner(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            self._add_remote(root, Path(directory))
+            self._git(root, "switch", "-q", "-c", "feature/squashed")
+            (root / "reviewed.txt").write_text("reviewed\n", encoding="utf-8")
+            self._git(root, "add", "reviewed.txt")
+            self._git(root, "commit", "-qm", "reviewed work")
+            self._git(root, "push", "-qu", "origin", "feature/squashed")
+            reviewed_head = self._git(root, "rev-parse", "HEAD").strip()
+            self._git(root, "switch", "-q", "main")
+            self._git(root, "merge", "-q", "--squash", "feature/squashed")
+            self._git(root, "commit", "-qm", "squash merge")
+
+            check = audit_repo.prepare_branch_deletion(
+                root, "feature/squashed", reviewed_head,
+            )
+            self.assertEqual(check["bucket"], "review")
+            self.assertIn("squash merge", check["reason"])
+            self.assertIn("owner must decide", check["reason"])
+            self.assertEqual(check["deletion_commands"], [])
+
+    def test_fetch_never_prunes_even_when_git_is_configured_to(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            remote = self._add_remote(root, Path(directory))
+            self._git(root, "push", "-q", "origin", "main:stale")
+            self._git(root, "fetch", "-q", "origin")
+            self._git(remote, "update-ref", "-d", "refs/heads/stale")
+            self._git(root, "tag", "local-only")
+            self._git(root, "config", "fetch.prune", "true")
+            self._git(root, "config", "fetch.pruneTags", "true")
+
+            subprocess.run(
+                [sys.executable, str(SCRIPT), "--root", str(root), "--fetch"],
+                check=True, capture_output=True, text=True,
+            )
+            self._git(root, "show-ref", "--verify", "refs/remotes/origin/stale")
+            self._git(root, "show-ref", "--verify", "refs/tags/local-only")
+
+    def test_pre_delete_matching_tip_keeps_remote_first_sequence(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            remote = self._add_remote(root, Path(directory))
+            self._git(root, "remote", "add", "upstream", str(remote))
+            self._git(root, "switch", "-q", "-c", "feature/cleanup")
+            (root / "reviewed.txt").write_text("reviewed\n", encoding="utf-8")
+            self._git(root, "add", "reviewed.txt")
+            self._git(root, "commit", "-qm", "reviewed work")
+            self._git(root, "push", "-qu", "origin", "feature/cleanup")
+            reviewed_head = self._git(root, "rev-parse", "HEAD").strip()
+            self._git(root, "switch", "-q", "main")
+            self._git(root, "merge", "-q", "--ff-only", "feature/cleanup")
+
+            check = audit_repo.prepare_branch_deletion(
+                root,
+                "feature/cleanup",
+                reviewed_head,
+                remote="upstream",
+            )
+            self.assertEqual(check["bucket"], "delete")
+            self.assertEqual(check["reviewed_head"], reviewed_head)
+            self.assertEqual(check["current_head"], reviewed_head)
+            self.assertEqual(check["reviewed_remote_head"], reviewed_head)
+            self.assertEqual(check["current_remote_head"], reviewed_head)
+            self.assertEqual(check["deletion_commands"], [
+                ["git", "push", "upstream", "--delete", "feature/cleanup"],
+                ["git", "branch", "-d", "feature/cleanup"],
+            ])
+
     def test_pre_delete_remote_tip_change_holds_after_independent_remote_advance(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -62,13 +183,8 @@ class AuditRepoTests(unittest.TestCase):
             writer = Path(directory) / "remote-writer"
             subprocess.run(
                 [
-                    "git",
-                    "clone",
-                    "-q",
-                    "--branch",
-                    "feature/cleanup",
-                    str(remote),
-                    str(writer),
+                    "git", "clone", "-q", "--branch", "feature/cleanup",
+                    str(remote), str(writer),
                 ],
                 check=True,
                 capture_output=True,
@@ -96,80 +212,88 @@ class AuditRepoTests(unittest.TestCase):
             self.assertEqual(check["reason"], "remote branch tip changed since review")
             self.assertEqual(check["deletion_commands"], [])
 
-    def test_pre_delete_matching_tip_keeps_remote_first_sequence(self) -> None:
+    def test_missing_remote_branch_fails_pre_delete_visibly(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self._init_repo(root)
-            remote = self._add_remote(root, Path(directory))
-            self._git(root, "remote", "add", "upstream", str(remote))
-            self._git(root, "switch", "-q", "-c", "feature/cleanup")
-            (root / "reviewed.txt").write_text("reviewed\n", encoding="utf-8")
-            self._git(root, "add", "reviewed.txt")
-            self._git(root, "commit", "-qm", "reviewed work")
-            self._git(root, "push", "-qu", "origin", "feature/cleanup")
+            self._add_remote(root, Path(directory))
+            self._git(root, "switch", "-q", "-c", "feature/not-published")
             reviewed_head = self._git(root, "rev-parse", "HEAD").strip()
 
-            check = audit_repo.prepare_branch_deletion(
-                root,
-                "feature/cleanup",
-                reviewed_head,
-                remote="upstream",
-            )
-            self.assertEqual(check["bucket"], "delete")
-            self.assertEqual(check["reviewed_head"], reviewed_head)
-            self.assertEqual(check["current_head"], reviewed_head)
-            self.assertEqual(check["reviewed_remote_head"], reviewed_head)
-            self.assertEqual(check["current_remote_head"], reviewed_head)
-            self.assertEqual(check["deletion_commands"], [
-                ["git", "push", "upstream", "--delete", "feature/cleanup"],
-                ["git", "branch", "-d", "feature/cleanup"],
-            ])
+            with self.assertRaises(audit_repo.AuditError) as error:
+                audit_repo.prepare_branch_deletion(
+                    root,
+                    "feature/not-published",
+                    reviewed_head,
+                )
+
+            self.assertIn("git ls-remote", str(error.exception))
+
+    def test_cli_rejects_missing_deletion_approval_details(self) -> None:
+        invalid_invocations = [
+            (["--reviewed-head", "reviewed-sha"], "--check-delete requires --branch and --reviewed-head"),
+            (["--branch", "feature/cleanup"], "--check-delete requires --branch and --reviewed-head"),
+        ]
+        for arguments, expected_error in invalid_invocations:
+            with self.subTest(arguments=arguments), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                self._init_repo(root)
+
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPT),
+                        "--root",
+                        str(root),
+                        "--check-delete",
+                        *arguments,
+                    ],
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                )
+
+                self.assertNotEqual(result.returncode, 0)
+                error_report = json.loads(result.stdout)
+                self.assertEqual(error_report["error"], expected_error)
+                self.assertNotIn("deletion_commands", error_report)
+                self.assertNotIn('"bucket": "delete"', result.stdout)
 
     def test_unsafe_cleanup_evidence_is_held_for_review(self) -> None:
         unsafe_fixtures = [
+            ("unknown", {}, {"lookup_status": "unknown"}),
+            ("failed", {}, {"lookup_status": "failed", "error": "unavailable"}),
+            ("unavailable", {}, None),
             (
-                "unknown-hosted-lookup",
-                {},
-                {"lookup_status": "unknown"},
-            ),
-            (
-                "failed-hosted-lookup",
-                {},
-                {"lookup_status": "failed", "error": "host unavailable"},
-            ),
-            (
-                "unavailable-hosted-lookup",
-                {},
-                None,
-            ),
-            (
-                "exact-head-mismatch",
+                "head-mismatch",
                 {"expected_head": "reviewed-head"},
                 {
-                    "state": "closed",
-                    "merged": True,
-                    "head_sha": "reviewed-head",
+                    "state": "closed", "merged": True,
+                    "head_sha": "reviewed-head", "merge_commit_reachable": True,
+                },
+            ),
+            (
+                "missing-hosted-head",
+                {},
+                {
+                    "state": "closed", "merged": True,
                     "merge_commit_reachable": True,
                 },
             ),
             (
-                "closed-but-unmerged-pr",
+                "closed-unmerged",
                 {},
                 {
-                    "state": "closed",
-                    "merged": False,
-                    "head_sha": "branch-head",
-                    "merge_commit_reachable": False,
+                    "state": "closed", "merged": False,
+                    "head_sha": "branch-head", "merge_commit_reachable": False,
                 },
             ),
             (
-                "unreachable-merge-commit",
+                "unreachable-merge",
                 {},
                 {
-                    "state": "closed",
-                    "merged": True,
-                    "head_sha": "branch-head",
-                    "merge_commit_reachable": False,
+                    "state": "closed", "merged": True,
+                    "head_sha": "branch-head", "merge_commit_reachable": False,
                 },
             ),
         ]
@@ -187,13 +311,10 @@ class AuditRepoTests(unittest.TestCase):
                 )
                 self.assertEqual(decision["bucket"], "review")
                 self.assertNotEqual(decision["bucket"], "delete")
-                if "lookup" in name:
-                    self.assertIn("hosted evidence is missing", decision["reason"])
 
-    def test_merged_hosted_pull_request_is_deletable(self) -> None:
-        decision = audit_repo.classify_branch_for_cleanup(
+        merged = audit_repo.classify_branch_for_cleanup(
             {
-                "branch": "feature/merged-work",
+                "branch": "feature/merged",
                 "is_current": False,
                 "merged_into_base": False,
                 "head_sha": "branch-head",
@@ -205,76 +326,86 @@ class AuditRepoTests(unittest.TestCase):
                 "merge_commit_reachable": True,
             },
         )
-        self.assertEqual(decision, {
-            "bucket": "delete",
-            "reason": "merged pull request and reachable merge commit",
-        })
+        self.assertEqual(merged["bucket"], "delete")
 
-    def test_audit_report_surfaces_missing_hosted_evidence_as_review(self) -> None:
+    def test_hosted_lookup_reports_fail_closed_and_invalid_reports_fail_visibly(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self._init_repo(root)
             for branch in [
-                "feature/unknown",
-                "feature/failed",
-                "feature/unavailable",
+                "feature/unknown", "feature/failed", "feature/missing",
+                "feature/invalid",
             ]:
                 self._git(root, "branch", branch)
 
-            branches, _ = audit_repo.audit_branches(
-                root,
-                "main",
-                hosted_prs={
+            lookup_file = root / "lookups.json"
+            lookup_file.write_text(
+                json.dumps({
                     "feature/unknown": {"lookup_status": "unknown"},
                     "feature/failed": {
                         "lookup_status": "failed",
-                        "error": "host unavailable",
+                        "error": "connector failed with synthetic-token-do-not-log",
                     },
-                    "feature/unavailable": None,
-                },
+                    "feature/other": {"lookup_status": "not_found"},
+                    "feature/invalid": {
+                        "lookup_status": "synthetic-token-do-not-log",
+                        "state": "closed",
+                        "merged": True,
+                        "head_sha": self._git(root, "rev-parse", "feature/invalid"),
+                        "merge_commit_reachable": True,
+                    },
+                }),
+                encoding="utf-8",
             )
-            by_name = {str(item["branch"]): item for item in branches}
+            result = subprocess.run(
+                [
+                    sys.executable, str(SCRIPT), "--root", str(root),
+                    "--base", "main", "--hosted-lookups", str(lookup_file),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            report = json.loads(result.stdout)
+            by_name = {item["branch"]: item for item in report["branches"]}
+            for name in [
+                "feature/unknown", "feature/failed", "feature/missing",
+                "feature/invalid",
+            ]:
+                self.assertEqual(by_name[name]["bucket"], "review")
+                self.assertIn("hosted evidence is missing", by_name[name]["reason"])
+            self.assertEqual(by_name["feature/failed"]["hosted_lookup"], {
+                "status": "failed",
+            })
+            self.assertNotIn("synthetic-token-do-not-log", result.stdout)
+            self.assertEqual(by_name["feature/missing"]["hosted_lookup"], {
+                "status": "unavailable",
+            })
+            self.assertEqual(by_name["feature/invalid"]["hosted_lookup"], {
+                "status": "unknown",
+            })
+            self.assertNotIn("delete", {by_name[name]["bucket"] for name in by_name})
 
-            self.assertEqual(by_name["feature/unknown"]["bucket"], "review")
-            self.assertEqual(
-                by_name["feature/unknown"]["hosted_lookup"],
-                {"status": "unknown"},
-            )
-            self.assertIn(
-                "hosted evidence is missing",
-                str(by_name["feature/unknown"]["reason"]),
-            )
-
-            self.assertEqual(by_name["feature/failed"]["bucket"], "review")
-            self.assertEqual(
-                by_name["feature/failed"]["hosted_lookup"],
-                {"status": "failed", "error": "host unavailable"},
-            )
-            self.assertIn(
-                "hosted evidence is missing",
-                str(by_name["feature/failed"]["reason"]),
-            )
-
-            self.assertEqual(by_name["feature/unavailable"]["bucket"], "review")
-            self.assertEqual(
-                by_name["feature/unavailable"]["hosted_lookup"],
-                {"status": "unavailable"},
-            )
-            self.assertIn(
-                "hosted evidence is missing",
-                str(by_name["feature/unavailable"]["reason"]),
-            )
-            self.assertNotIn(
-                "delete",
-                {
-                    str(by_name[name]["bucket"])
-                    for name in [
-                        "feature/unknown",
-                        "feature/failed",
-                        "feature/unavailable",
-                    ]
-                },
-            )
+            for contents, expected in [
+                ('{"feature/candidate":', "could not read hosted lookup report"),
+                (json.dumps(["feature/candidate"]), "must be a JSON object"),
+            ]:
+                with self.subTest(contents=contents):
+                    lookup_file.write_text(contents, encoding="utf-8")
+                    invalid = subprocess.run(
+                        [
+                            sys.executable, str(SCRIPT), "--root", str(root),
+                            "--base", "main", "--hosted-lookups", str(lookup_file),
+                        ],
+                        check=False,
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertNotEqual(invalid.returncode, 0)
+                    error_report = json.loads(invalid.stdout)
+                    self.assertIn(expected, error_report["error"])
+                    self.assertNotIn("branches", error_report)
+                    self.assertNotIn('"bucket": "delete"', invalid.stdout)
 
     def test_hosted_lookup_file_is_read_only_report_input(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -293,145 +424,19 @@ class AuditRepoTests(unittest.TestCase):
                 {"feature/unknown": {"lookup_status": "unknown"}},
             )
             before = self._git(root, "status", "--short")
-            branches, _ = audit_repo.audit_branches(
-                root,
-                "main",
-                hosted_prs=loaded,
-            )
+            branches, _ = audit_repo.audit_branches(root, "main", hosted_prs=loaded)
             after = self._git(root, "status", "--short")
-
             unknown = next(
                 item for item in branches if item["branch"] == "feature/unknown"
             )
             self.assertEqual(unknown["bucket"], "review")
+            self.assertEqual(
+                unknown["head_sha"],
+                self._git(root, "rev-parse", "feature/unknown").strip(),
+            )
             self.assertEqual(before, after)
 
-    def test_cli_report_keeps_failed_hosted_lookup_in_review(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            self._init_repo(root)
-            self._git(root, "branch", "feature/failed")
-            lookup_file = root / "lookups.json"
-            lookup_file.write_text(
-                json.dumps({
-                    "feature/failed": {
-                        "lookup_status": "failed",
-                        "error": "host unavailable",
-                    },
-                }),
-                encoding="utf-8",
-            )
-
-            result = subprocess.run(
-                [
-                    sys.executable,
-                    str(SCRIPT),
-                    "--root",
-                    str(root),
-                    "--base",
-                    "main",
-                    "--hosted-lookups",
-                    str(lookup_file),
-                ],
-                check=True,
-                capture_output=True,
-                text=True,
-            )
-            report = json.loads(result.stdout)
-            failed = next(
-                item for item in report["branches"]
-                if item["branch"] == "feature/failed"
-            )
-
-            self.assertEqual(failed["bucket"], "review")
-            self.assertEqual(
-                failed["hosted_lookup"],
-                {"status": "failed", "error": "host unavailable"},
-            )
-            self.assertIn("hosted evidence is missing", failed["reason"])
-            self.assertNotEqual(failed["bucket"], "delete")
-
-    def test_cli_report_keeps_missing_hosted_result_in_review(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            self._init_repo(root)
-            self._git(root, "branch", "feature/missing")
-            lookup_file = root / "lookups.json"
-            lookup_file.write_text(
-                json.dumps({
-                    "feature/other": {
-                        "lookup_status": "not_found",
-                    },
-                }),
-                encoding="utf-8",
-            )
-
-            result = subprocess.run(
-                [
-                    sys.executable,
-                    str(SCRIPT),
-                    "--root",
-                    str(root),
-                    "--base",
-                    "main",
-                    "--hosted-lookups",
-                    str(lookup_file),
-                ],
-                check=True,
-                capture_output=True,
-                text=True,
-            )
-            report = json.loads(result.stdout)
-            missing = next(
-                item for item in report["branches"]
-                if item["branch"] == "feature/missing"
-            )
-
-            self.assertEqual(missing["bucket"], "review")
-            self.assertEqual(missing["hosted_lookup"], {"status": "unavailable"})
-            self.assertIn("hosted evidence is missing", missing["reason"])
-            self.assertNotEqual(missing["bucket"], "delete")
-
-    def test_cli_rejects_invalid_hosted_lookup_reports_without_branch_decisions(self) -> None:
-        invalid_reports = [
-            ("malformed-json", '{"feature/candidate":'),
-            ("non-object-payload", json.dumps(["feature/candidate"])),
-        ]
-        for name, contents in invalid_reports:
-            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
-                self._init_repo(root)
-                self._git(root, "branch", "feature/candidate")
-                lookup_file = root / "lookups.json"
-                lookup_file.write_text(contents, encoding="utf-8")
-
-                result = subprocess.run(
-                    [
-                        sys.executable,
-                        str(SCRIPT),
-                        "--root",
-                        str(root),
-                        "--base",
-                        "main",
-                        "--hosted-lookups",
-                        str(lookup_file),
-                    ],
-                    check=False,
-                    capture_output=True,
-                    text=True,
-                )
-
-                self.assertNotEqual(result.returncode, 0)
-                error_report = json.loads(result.stdout)
-                self.assertIn("error", error_report)
-                self.assertNotIn("branches", error_report)
-                self.assertNotIn('"bucket": "delete"', result.stdout)
-                if name == "malformed-json":
-                    self.assertIn("could not read hosted lookup report", error_report["error"])
-                else:
-                    self.assertIn("must be a JSON object", error_report["error"])
-
-    def test_active_branches_stashes_and_archive_refs_are_protected(self) -> None:
+    def test_stashes_archive_refs_and_discovery_refs_are_preserved(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self._init_repo(root)
@@ -449,28 +454,26 @@ class AuditRepoTests(unittest.TestCase):
             self.assertEqual(
                 audit_repo.classify_branch_for_cleanup(
                     {
-                        "branch": "active-work",
-                        "is_current": False,
-                        "merged_into_base": True,
-                        "head_sha": "branch-head",
+                        "branch": "active-work", "is_current": False,
+                        "merged_into_base": True, "head_sha": "branch-head",
                     },
-                    hosted_pr={"state": "open", "merged": False, "head_sha": "branch-head"},
+                    hosted_pr={
+                        "state": "open", "merged": False, "head_sha": "branch-head",
+                    },
                 )["bucket"],
                 "keep",
             )
+            stash_sha = self._git(root, "rev-parse", "refs/stash").strip()
+            archive_sha = self._git(root, "rev-parse", "refs/archive/recovery").strip()
             self.assertEqual(
                 self._git(root, "show-ref", "--verify", "refs/stash").split()[0],
-                self._git(root, "rev-parse", "refs/stash").strip(),
+                stash_sha,
             )
             self.assertEqual(
                 self._git(root, "show-ref", "--verify", "refs/archive/recovery").split()[0],
-                self._git(root, "rev-parse", "refs/archive/recovery").strip(),
+                archive_sha,
             )
 
-    def test_discovery_does_not_prune_refs(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            self._init_repo(root)
             with patch.object(audit_repo, "run", wraps=audit_repo.run) as run:
                 audit_repo.audit_branches(root, "main")
             commands = [" ".join(call.args[0]) for call in run.call_args_list]

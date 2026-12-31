@@ -14,7 +14,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.0.1"
+  version: "1.0.2"
   category: developer-tooling
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -92,7 +92,7 @@ git remote -v
 git rev-parse --verify origin/main
 ```
 
-If remote-tracking refs may be stale, run `git fetch --all` separately and
+If remote-tracking refs may be stale, run `git fetch --all --no-prune` separately and
 inspect its result. Do **not** add `--prune`: pruning before classification
 destroys evidence about stale remote branches.
 
@@ -109,7 +109,7 @@ python3 .agents/skills/okhp3-replit-repl-janitor/scripts/audit-repo.py \
 ```
 
 The script is read-only by default. `--fetch` is available only as an explicit
-opt-in and still never prunes.
+opt-in and still never prunes, even when Git is configured with `fetch.prune`.
 
 ### 2. Resolve pull-request state
 
@@ -199,21 +199,30 @@ python3 .agents/skills/okhp3-replit-repl-janitor/scripts/audit-repo.py \
 ```
 
 The JSON result records both `reviewed_head` and the freshly read
-`current_head`. If the bucket is `review`, stop, record the hold, and run no
-deletion command. Only a `delete` result may be executed, and its
+`current_head`, plus the same pair for the remote tip (`reviewed_remote_head`,
+which defaults to the reviewed head, and `current_remote_head`). If the bucket is
+`keep` or `review`, stop, record the hold, and run no deletion command. The check
+always keeps main, the `--base` branch, and any checked-out branch. Only a
+`delete` result may be executed, and its
 `deletion_commands` must be run in the emitted order. The sequence is
 remote-first (`git push origin --delete <branch>`) and local second
 (`git branch -d <branch>`). The check is read-only and never executes either
 command.
+
+A squash merge leaves the branch commits out of the base, so the check returns
+`review` for that branch: `git branch -d` would refuse it after the remote branch
+is already gone. Report it to the owner with its merged pull request. Never use
+`git branch -D` to get past the hold.
 
 For an approved merge:
 
 1. Confirm PR approval and required checks.
 2. Confirm the PR head SHA matches the reviewed branch head.
 3. Squash-merge through the pull request.
-4. Fetch and verify the merged result is reachable from the base.
-5. Delete the exact remote branch first.
-6. Delete its local tracking branch second.
+4. Fetch, verify the merged result is reachable from the base, and update the
+   local base checkout.
+5. Run the pre-delete check. A squash-merged branch comes back as `review`;
+   report it and leave both copies for the owner.
 
 For approved files, use `git rm` and `git mv` so the change is explicit. Plain
 `rm` is acceptable only for an untracked or gitignored working file.

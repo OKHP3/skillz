@@ -4,8 +4,13 @@
 Reports local branch facts, naming violations, and nested detritus folders as
 JSON. The script never deletes, renames, prunes, merges, or force-pushes.
 Network fetch is opt-in with --fetch and still never prunes. Its pre-delete
-check only emits deletion commands after the reviewed local and remote branch
-tips match their freshly read tips.
+check only emits deletion commands for an unprotected branch whose reviewed
+local and remote tips match their freshly read tips, and whose commits are
+already in the current checkout. Anything else is held for the owner.
+
+The canonical .agents/skills copy and this shipped replit mirror intentionally
+share the complete deletion-safety and hosted-evidence implementation. Package
+metadata and evaluation records may diverge outside this runtime boundary.
 """
 
 from __future__ import annotations
@@ -73,11 +78,43 @@ def ensure_base(root: Path, base: str) -> None:
     run(["git", "rev-parse", "--verify", f"{base}^{{commit}}"], root)
 
 
+def base_branch_name(root: Path, base: str) -> str:
+    """Return the branch a base ref names, without its remote prefix."""
+    name = base.removeprefix("refs/heads/").removeprefix("refs/remotes/")
+    for remote in run(["git", "remote"], root).splitlines():
+        if name.startswith(f"{remote}/"):
+            return name[len(remote) + 1:]
+    return name
+
+
+def protection_reason(root: Path, branch: str, base: str) -> str | None:
+    """Explain why a branch may never be deleted, or return None."""
+    if branch == "main":
+        return "protected main branch"
+    if branch == base_branch_name(root, base):
+        return "branch is the base branch"
+    if run(
+        ["git", "for-each-ref", "--format=%(worktreepath)", f"refs/heads/{branch}"],
+        root,
+    ):
+        return "branch is checked out"
+    return None
+
+
+def is_ancestor(root: Path, commit: str, target: str) -> bool:
+    args = ["git", "merge-base", "--is-ancestor", commit, target]
+    result = subprocess.run(args, cwd=root, capture_output=True, text=True)
+    if result.returncode not in (0, 1):
+        raise AuditError(f"`{' '.join(args)}` failed: {result.stderr.strip()}")
+    return result.returncode == 0
+
+
 def prepare_branch_deletion(
     root: Path,
     branch: str,
     reviewed_head: str,
     *,
+    base: str = "origin/main",
     remote: str = "origin",
     reviewed_remote_head: str | None = None,
 ) -> dict[str, object]:
@@ -87,8 +124,11 @@ def prepare_branch_deletion(
     directly from the configured remote rather than from a possibly stale
     remote-tracking ref.  A changed local or remote tip produces a review hold
     with no deletion commands; a missing branch or other Git failure raises
-    visibly.  When both tips match, the returned commands preserve the
-    required remote-first order.
+    visibly.  The main, base, and checked-out branches are always kept.  When
+    both tips match, the returned commands preserve the required remote-first
+    order.  A branch whose commits are not in the current checkout, such as one
+    merged by squash, is held for the owner: `git branch -d` would refuse it
+    after the remote branch is already gone.
     """
     if not branch:
         raise AuditError("branch is required for the pre-delete check")
@@ -135,6 +175,24 @@ def prepare_branch_deletion(
             "deletion_commands": [],
         })
         return result
+    protected = protection_reason(root, branch, base)
+    if protected:
+        result.update({
+            "bucket": "keep",
+            "reason": protected,
+            "deletion_commands": [],
+        })
+        return result
+    if not is_ancestor(root, current_head, "HEAD"):
+        result.update({
+            "bucket": "review",
+            "reason": (
+                "branch commits are not in the current checkout, for example "
+                "after a squash merge; the owner must decide"
+            ),
+            "deletion_commands": [],
+        })
+        return result
 
     result.update({
         "bucket": "delete",
@@ -148,6 +206,14 @@ def prepare_branch_deletion(
 
 
 _HOSTED_PR_NOT_CHECKED = object()
+
+
+def hosted_lookup_status(hosted_pr: Mapping[str, object]) -> str:
+    """Normalize caller-supplied lookup state without echoing arbitrary text."""
+    raw = hosted_pr.get("lookup_status", hosted_pr.get("lookup", "available"))
+    if isinstance(raw, str) and raw in {"available", "not_found", "unknown", "failed"}:
+        return raw
+    return "unknown"
 
 
 def classify_branch_for_cleanup(
@@ -168,8 +234,8 @@ def classify_branch_for_cleanup(
     for callers that have not requested a hosted lookup.
     """
     name = str(branch.get("branch", ""))
-    if branch.get("is_current") or name == "main":
-        return {"bucket": "keep", "reason": "current or protected main branch"}
+    if branch.get("is_current") or branch.get("is_base") or name == "main":
+        return {"bucket": "keep", "reason": "current, base, or protected main branch"}
 
     head_sha = str(branch.get("head_sha", ""))
     if not head_sha:
@@ -184,8 +250,8 @@ def classify_branch_for_cleanup(
         }
 
     if hosted_pr is not _HOSTED_PR_NOT_CHECKED:
-        lookup_status = hosted_pr.get("lookup_status", hosted_pr.get("lookup"))
-        if lookup_status in {"unknown", "failed"}:
+        lookup_status = hosted_lookup_status(hosted_pr)
+        if lookup_status != "available":
             return {
                 "bucket": "review",
                 "reason": (
@@ -195,8 +261,13 @@ def classify_branch_for_cleanup(
             }
 
         hosted_head = hosted_pr.get("head_sha")
-        if hosted_head and hosted_head != head_sha:
-            return {"bucket": "review", "reason": "hosted PR head does not match branch tip"}
+        if hosted_head != head_sha:
+            reason = (
+                "hosted PR head does not match branch tip"
+                if hosted_head
+                else "hosted PR head is unavailable"
+            )
+            return {"bucket": "review", "reason": reason}
 
         state = hosted_pr.get("state")
         merged = hosted_pr.get("merged") is True
@@ -222,15 +293,11 @@ def classify_branch_for_cleanup(
 def hosted_lookup_summary(
     hosted_pr: dict[str, object] | None,
 ) -> dict[str, object]:
-    """Return the report-safe outcome of a hosted pull-request lookup."""
+    """Return a bounded status, never a caller-supplied diagnostic string."""
     if hosted_pr is None:
         return {"status": "unavailable"}
 
-    status = hosted_pr.get("lookup_status", hosted_pr.get("lookup", "available"))
-    summary: dict[str, object] = {"status": status}
-    if "error" in hosted_pr:
-        summary["error"] = hosted_pr["error"]
-    return summary
+    return {"status": hosted_lookup_status(hosted_pr)}
 
 
 def audit_branches(
@@ -258,6 +325,7 @@ def audit_branches(
             root,
         ).splitlines()
     )
+    base_name = base_branch_name(root, base)
     ledger: list[dict[str, object]] = []
     for branch in branches:
         if not branch:
@@ -271,6 +339,7 @@ def audit_branches(
         item: dict[str, object] = {
             "branch": branch,
             "is_current": bool(current) and branch == current,
+            "is_base": branch == base_name,
             "merged_into_base": branch in merged,
             "head_sha": head_sha,
             "last_commit_date": date,
@@ -412,7 +481,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--fetch",
         action="store_true",
-        help="run `git fetch --all` before auditing; never prunes",
+        help="fetch all remotes before auditing; never prunes, whatever Git is configured to do",
     )
     parser.add_argument(
         "--hosted-lookups",
@@ -431,7 +500,7 @@ def main() -> int:
     try:
         ensure_repository(root)
         if args.fetch:
-            run(["git", "fetch", "--all"], root)
+            run(["git", "fetch", "--all", "--no-prune", "--no-prune-tags"], root)
         if args.check_delete:
             if not args.branch or not args.reviewed_head:
                 raise AuditError("--check-delete requires --branch and --reviewed-head")
@@ -440,6 +509,7 @@ def main() -> int:
                     root,
                     args.branch,
                     args.reviewed_head,
+                    base=args.base,
                     remote=args.remote,
                     reviewed_remote_head=args.reviewed_remote_head,
                 ),
