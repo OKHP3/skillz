@@ -138,39 +138,71 @@ async function expectRecordedCheckpoints(page, skill) {
     `${skill.name} contract checkpoint must follow its maturity, got "${contract}".`);
 }
 
-// Every element that holds its own text in the contract, on the background
-// that is painted behind it.
-async function expectReadableText(page, skill, required = []) {
-  const found = await page.locator('.full-contract').evaluate(panel => {
-    const channels = color => color.match(/[\d.]+/g).map(Number);
+// Every element that holds its own text, on the colors painted behind it.
+// Decoration hidden from assistive technology is left out.
+async function expectReadableText(page, label, { required = [] } = {}) {
+  const found = await page.locator('body').evaluate(root => {
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    const rgba = color => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+      return [r, g, b, a / 255];
+    };
+    const over = (top, under) => top.slice(0, 3).map((value, index) => value * top[3] + under[index] * (1 - top[3]));
     const luminance = color => {
-      const [r, g, b] = channels(color).slice(0, 3).map(value => {
+      const [r, g, b] = color.map(value => {
         const channel = value / 255;
         return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
       });
       return 0.2126 * r + 0.7152 * g + 0.0722 * b;
     };
     const background = element => {
-      const color = getComputedStyle(element).backgroundColor;
-      return (channels(color)[3] ?? 1) > 0 || !element.parentElement ? color : background(element.parentElement);
+      if (!element) return [255, 255, 255];
+      const color = rgba(getComputedStyle(element).backgroundColor);
+      return color[3] === 1 ? color.slice(0, 3) : over(color, background(element.parentElement));
     };
-    return [...panel.querySelectorAll('*')]
-      .filter(element => [...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.data.trim()))
+    return [...root.querySelectorAll('*')]
+      .filter(element => [...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.data.trim())
+        && !element.closest('[aria-hidden="true"]') && element.checkVisibility())
       .map(element => {
-        const text = luminance(getComputedStyle(element).color);
-        const behind = luminance(background(element));
-        return {
-          name: element.className ? `${element.localName}.${element.className}` : element.localName,
-          ratio: (Math.max(text, behind) + 0.05) / (Math.min(text, behind) + 0.05),
-        };
+        const behind = background(element);
+        const color = rgba(getComputedStyle(element).color);
+        for (let node = element; node; node = node.parentElement) color[3] *= Number(getComputedStyle(node).opacity);
+        const [light, dark] = [luminance(over(color, behind)), luminance(behind)].sort((x, y) => y - x);
+        const classes = [...element.classList].map(name => `.${name}`).join('');
+        const within = classes ? '' : `${element.parentElement.className.toString().split(' ')[0]} > `;
+        return { name: element.localName + classes, within, ratio: (light + 0.05) / (dark + 0.05) };
       });
   });
   for (const name of required) {
-    assert(found.some(entry => entry.name === name), `${skill.name} contract must include ${name} for the contrast check.`);
+    assert(found.some(entry => entry.name === name), `${label} must include ${name} for the contrast check.`);
   }
-  const unreadable = new Map(found.filter(entry => entry.ratio < 4.5).map(entry => [entry.name, entry.ratio.toFixed(2)]));
+  const unreadable = new Map(found.filter(entry => entry.ratio < 4.5).map(entry => [entry.within + entry.name, entry.ratio.toFixed(2)]));
   assert(unreadable.size === 0,
-    `${skill.name} contract text is unreadable on its panel (${[...unreadable].map(([name, ratio]) => `${name} ${ratio}`).join(', ')}).`);
+    `${label} has unreadable text (${[...unreadable].map(([name, ratio]) => `${name} ${ratio}`).join(', ')}).`);
+}
+
+// The whole skill page, in both themes, on skills that between them show
+// every kind of label, link, and status.
+async function expectReadablePages(browser, fixtures) {
+  for (const theme of ['dark', 'light']) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+    await page.addInitScript(value => localStorage.setItem('skillz-forge-theme', value), theme);
+    for (const { skill, required } of fixtures) {
+      await page.goto(route(skill));
+      await page.locator('.detail-header h1').filter({ hasText: skill.displayName || skill.name }).waitFor();
+      await page.getByRole('tab', { name: 'Raw markdown' }).click();
+      await page.locator('.full-contract-body').waitFor();
+      assert(await page.locator('html').getAttribute('data-theme') === theme, `The ${theme} theme must be active for the contrast check.`);
+      await expectReadableText(page, `${skill.name} (${theme})`, { required });
+      await page.getByRole('tab', { name: 'Validation' }).click();
+      await page.locator('.skill-validation-list').waitFor();
+      await expectReadableText(page, `${skill.name} Validation tab (${theme})`);
+    }
+    await page.close();
+  }
 }
 
 async function expectReadableContract(browser, skills) {
@@ -182,21 +214,9 @@ async function expectReadableContract(browser, skills) {
   await table.waitFor();
   assert(await table.locator('th[scope="col"]').count() > 1, 'Contract tables need column headers.');
   assert(await table.locator('tbody tr').count() > 0, 'Contract tables need rows.');
-  await expectReadableText(page, skill);
   assert(!/\|\s*-{3}/.test((await page.locator('.full-contract-body > p').allInnerTexts()).join('\n')), 'Contract shows a raw table delimiter row.');
   await expectKeyboardFocus(page, page.locator('.full-contract-table').last(), 'Contract table');
   await expectNoHorizontalOverflow(page, 'narrow contract with tables');
-  for (const [name, required] of [
-    ['okhp3-tradition-observance-calendar', ['blockquote.full-contract-quote', 'span.full-contract-link-domain']],
-    ['breakdown-test', ['h5']],
-  ]) {
-    const fixture = skills.find(candidate => candidate.name === name);
-    assert(fixture, `Catalog must include the contrast fixture ${name}.`);
-    await page.goto(route(fixture));
-    await page.locator('.detail-header h1').filter({ hasText: fixture.displayName || fixture.name }).waitFor();
-    await page.locator('.full-contract-body').waitFor();
-    await expectReadableText(page, fixture, required);
-  }
   await page.close();
 }
 
@@ -479,7 +499,8 @@ async function main() {
     const stale = skills.find(s => s.evidence.status === 'historical' && s.version && s.evidence.evaluatedSkillVersion !== s.version);
     const blocked = skills.find(s => s.evidence.status === 'none' && s.evidence.blockers.length > 0 && s.companions.length > 0)
       || skills.find(s => s.evidence.status === 'none' && s.evidence.blockers.length > 0);
-    const unlocked = skills.find(s => s.evidence.status === 'live' && s.evidence.blockers.length === 0);
+    // Named, because a benchmark can hold runs without claiming a live outcome.
+    const unlocked = skills.find(s => s.name === 'okhp3-replit-canvas-board' && s.evidence.status === 'live' && s.evidence.blockers.length === 0);
     const predecessorNames = new Set(skills.flatMap(s => s.companions));
     const unresolvedFixture = skills.find(s => s.companions.length > 0 && !predecessorNames.has(s.name));
     const unresolvedName = 'okhp3-browser-regression-unresolved-companion';
@@ -726,6 +747,19 @@ async function main() {
     const notRun = skills.find(s => s.evidence.status === 'not-run');
     assert(notRun, 'Catalog must contain a skill whose evaluation has not run.');
     await expectNotRunStaysOpen(browser, notRun);
+    const named = name => {
+      const found = skills.find(candidate => candidate.name === name);
+      assert(found, `Catalog must include the contrast fixture ${name}.`);
+      return found;
+    };
+    await expectReadablePages(browser, [
+      { skill: named('okhp3-tradition-observance-calendar'), required: ['blockquote.full-contract-quote', 'span.full-contract-link-domain'] },
+      { skill: named('breakdown-test'), required: ['h5'] },
+      { skill: named('okhp3-mermaid-governance'), required: ['td'] },
+      { skill: unlocked },
+      { skill: notRun, required: ['span.meta-pending'] },
+      ...approvedCompanions.map(({ skill }) => ({ skill, required: ['a.detail-companion-context-source'] })),
+    ]);
     await expectReadableContract(browser, skills);
     await expectFamilyNarrative(browser, catalog.families);
     await expectHonestLimits(browser, skills);

@@ -302,6 +302,13 @@ function countDirFiles(dirPath) {
   } catch { return 0; }
 }
 
+// A benchmark that says what it is outranks any inference from the presence
+// of runs or an executor. Returns null when it declares nothing or live.
+function declaredNonLiveStatus(benchmarkMeta) {
+  const declared = String(benchmarkMeta.evaluation_status ?? benchmarkMeta.status ?? '').toLowerCase();
+  return declared.match(/^(historical|analytical|not-run|designed|design-ready|development-design)\b/)?.[1] ?? null;
+}
+
 // Evidence contract v2 (2026-07-31 spec, section 6.1). Coarser 4-value
 // status plus counts/blockers/review metadata, computed from the same
 // evals.json/benchmark.json/tests//scripts/ signals as the v1 `deriveEvidence`
@@ -328,12 +335,14 @@ function deriveEvidenceV2(filePath, currentVersion) {
     benchmark?.notes, evalMeta.note,
   ].flat().filter(Boolean).join(' ').toLowerCase();
 
+  const declared = declaredNonLiveStatus(benchmarkMeta);
   let status;
-  // Rule 3: an evidence record evaluating a different version is historical.
-  if (versionMismatch && runs.length > 0) {
+  // Rule 3: an evidence record evaluating a different version, or one that
+  // declares itself historical, is historical.
+  if (runs.length > 0 && (versionMismatch || declared === 'historical')) {
     status = 'historical';
   // Rule: a declared live record needs a graded run against the current version.
-  } else if (runs.length > 0 && (statusText.includes('live') || benchmarkMeta.executor_model || benchmarkMeta.runner)) {
+  } else if (runs.length > 0 && !declared && (statusText.includes('live') || benchmarkMeta.executor_model || benchmarkMeta.runner)) {
     status = 'live';
   // Rule 4: an eval design with no graded run is not-run.
   } else if (statusText.includes('not-run') || statusText.includes('not yet executed') || (evals && runs.length === 0 && !benchmark)) {
@@ -364,6 +373,7 @@ function deriveEvidenceV2(filePath, currentVersion) {
   if (blockers.length === 0) {
     if (status === 'not-run') blockers.push('No executed evaluation exists for the current package version.');
     else if (status === 'none') blockers.push('No evaluation design or executable check exists for this package.');
+    else if (status === 'historical' && !versionMismatch) blockers.push('The recorded benchmark is historical; no live run of the current package is recorded.');
     else if (status === 'historical') blockers.push(`Evidence evaluates version ${evaluatedSkillVersion}, not the current ${currentVersion ?? 'unversioned'} package.`);
     else if (status === 'analytical') blockers.push('Only design or structural review exists; no graded live run has been executed.');
   }
@@ -505,7 +515,11 @@ function deriveEvidence(filePath, currentVersion) {
   if (versionMismatch && runs.length > 0) {
     return { evidenceStatus: 'historical', evidenceNote: `Benchmark evidence is for ${evaluatedVersion}, not ${currentVersion}.` };
   }
-  if (runs.length > 0 && (statusText.includes('live') || benchmarkMeta.executor_model || benchmarkMeta.runner)) {
+  const declared = declaredNonLiveStatus(benchmarkMeta);
+  if (runs.length > 0 && declared === 'historical') {
+    return { evidenceStatus: 'historical', evidenceNote: 'The benchmark record is historical; no live run of the current package is recorded.' };
+  }
+  if (runs.length > 0 && !declared && (statusText.includes('live') || benchmarkMeta.executor_model || benchmarkMeta.runner)) {
     return { evidenceStatus: 'live', evidenceNote: 'Version-matched executor evidence is recorded in the package benchmark.' };
   }
   // Evidence status schema split (2026-08-06): this rule previously only
@@ -1594,6 +1608,8 @@ if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpath
 // re-running the full repo walk.
 export {
   applyEvidencePolicy,
+  deriveEvidence,
+  deriveEvidenceV2,
   getUnresolvedCompanionReferences,
   getStaleApprovedCompanionReferences,
   getApprovedCompanionRegistryReport,
