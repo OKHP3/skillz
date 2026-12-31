@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-31 A skill cataloger that writes working links
+
+- Update `okhp3-skill-cataloger` to 1.8.0. With `--output`, links now start from
+  the file that holds the table. Before, a table written to a root README linked
+  to paths that did not exist.
+- `--check-current` finds README tables, `FAMILY.md` files and catalog metadata
+  that no longer match the skills. `--check` still validates only.
+- A line break or a `|` in a summary no longer splits a table row. The Language
+  Mediation and Social Posting rows in the root README were broken this way.
+- A run that finds nothing to change leaves every file alone, dates included.
+- `--full` stops in a repository whose only packages sit in a root `skills/`
+  folder. Before, it replaced the README table with an empty one.
+- The script runs on Python 3.9 again, as its guide says. CI now runs its tests.
+
 ## 2026-12-31 Skill text that disappeared when rendered
 
 - Put code marks around 31 placeholders in eleven distribution skills and one support

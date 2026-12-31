@@ -137,8 +137,7 @@ pnpm --filter @workspace/forge run dev
 | [`dispatch-desk/`](dispatch-desk/FAMILY.md) | 5 | Five skills that let several AI assistants, local agents and people share one personal ... |
 | [`glee-fully/`](glee-fully/FAMILY.md) | 7 | Conversion target for the Glee-fully custom GPT catalog (~42 GPTs from the `Glee-fullyT... |
 | [`knowledge-operations/`](knowledge-operations/FAMILY.md) | 14 | Portable lifecycle skills for capturing, classifying, researching, reconciling, validat... |
-| [`language-mediation/`](language-mediation/FAMILY.md) | 5 | Language Mediation governs controlled transformations across human languages,
-regional ... |
+| [`language-mediation/`](language-mediation/FAMILY.md) | 5 | Language Mediation governs controlled transformations across human languages, regional ... |
 | [`lib/`](lib/) | — placeholder | A family of 0 skills. No skills cataloged yet. |
 | [`lifetrkr/`](lifetrkr/FAMILY.md) | 2 | A family of 2 skills. Calculate moon phase, astrological season, and Mercury retrograde... |
 | [`mermaid/`](mermaid/FAMILY.md) | 10 | Ten skills. One foundation, four domain skills, one publish layer, one update skill, on... |
@@ -151,8 +150,7 @@ regional ... |
 | [`refolddec/`](refolddec/FAMILY.md) | 1 | Agent Skills for ReFolDec operations — recursive folding, unfolding, and refolding acro... |
 | [`replit/`](replit/FAMILY.md) | 9 | Agent Skills for building, presenting, deploying, and maintaining projects on the Repli... |
 | [`scripts/`](scripts/) | — placeholder | A family of 0 skills. No skills cataloged yet. |
-| [`social-posting/`](social-posting/FAMILY.md) | 42 | Platform-specific drafts for LinkedIn, Facebook, X/Twitter, Discord, YouTube,
-Ko-fi, In... |
+| [`social-posting/`](social-posting/FAMILY.md) | 42 | Platform-specific drafts for LinkedIn, Facebook, X/Twitter, Discord, YouTube, Ko-fi, In... |
 | [`software-reclamation/`](software-reclamation/FAMILY.md) | 15 | Family crest: The Reclamation Crest, Remastered |
 | [`universal/`](universal/FAMILY.md) | 30 | Cross-project skills for repository maintenance, evidence-led review, integrations, and... |
 <!-- FAMILIES_TABLE_END -->
@@ -705,7 +703,7 @@ Ko-fi, In... |
 | [okhp3-repository-janitor](universal/okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.3.0 |
 | [okhp3-repository-organizer](universal/okhp3-repository-organizer/SKILL.md) | OverKill Hill P³ repository organizer for content-first Git repositories. Use when a local Git re... | 1.2.1 |
 | [okhp3-repository-settings](universal/okhp3-repository-settings/SKILL.md) | Audit and configure GitHub repository settings for one owner working with AI agents. Use for bran... | 2.0.0 |
-| [okhp3-skill-cataloger](universal/okhp3-skill-cataloger/SKILL.md) | OverKill Hill P³ skill cataloger. Inventory and validate repository-local Agent Skills, then safe... | 1.7.2 |
+| [okhp3-skill-cataloger](universal/okhp3-skill-cataloger/SKILL.md) | OverKill Hill P³ skill cataloger. Inventory and validate repository-local Agent Skills, then safe... | 1.8.0 |
 | [okhp3-skill-discovery](universal/okhp3-skill-discovery/SKILL.md) | Find, verify, compare, and route to project-local, installed, runtime, or plugin-provided agent s... | 0.2.2 |
 | [okhp3-skill-foundry](universal/okhp3-skill-foundry/SKILL.md) | Create, audit, test, and improve portable Agent Skills with evidence-backed instructions, progres... | 3.1.2 |
 | [okhp3-skill-promotion](universal/okhp3-skill-promotion/SKILL.md) | Promote and synchronize a project-local Agent Skill into a portable, reviewable distribution pack... | 0.1.0 |
