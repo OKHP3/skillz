@@ -1,10 +1,14 @@
 """Runtime contract checks for the MCP SDK v2 Streamable HTTP client."""
 
+import json
 import sys
 import unittest
 from contextlib import asynccontextmanager
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock, patch
+
+from mcp.types import Annotations, CallToolResult, TextContent
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import connections  # noqa: E402 - import itself checks the installed SDK API
@@ -14,6 +18,53 @@ import evaluation  # noqa: E402 - exercise the evaluator's runtime imports too
 class PackageImportTests(unittest.TestCase):
     def test_evaluator_uses_connection_factory(self):
         self.assertIs(evaluation.create_connection, connections.create_connection)
+
+
+class EvaluatorToolResultTests(unittest.IsolatedAsyncioTestCase):
+    async def forward_tool_result(self, **mock_behavior):
+        connection = connections.MCPConnectionStdio(command="unused")
+        connection.session = SimpleNamespace(call_tool=AsyncMock(**mock_behavior))
+        tool_use = SimpleNamespace(type="tool_use", name="read_example", input={}, id="example-call")
+        create = Mock(side_effect=[
+            SimpleNamespace(stop_reason="tool_use", content=[tool_use]),
+            SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(text="example")]),
+        ])
+        client = SimpleNamespace(messages=SimpleNamespace(create=create))
+
+        await evaluation.agent_loop(client, "test-model", "Read the example.", [], connection)
+
+        connection.session.call_tool.assert_awaited_once_with("read_example", arguments={})
+        messages = create.call_args_list[1].kwargs["messages"]
+        return messages[2]["content"][0]
+
+    async def test_serializes_successful_sdk_content(self):
+        response = await self.forward_tool_result(return_value=CallToolResult(
+            content=[
+                TextContent(type="text", text="synthetic résumé", meta={"trace": "internal"}),
+                TextContent(type="text", text="user-only example", annotations=Annotations(audience=["user"])),
+            ],
+        ))
+
+        self.assertFalse(response["is_error"])
+        self.assertEqual(response["tool_use_id"], "example-call")
+        self.assertEqual(json.loads(response["content"]), [
+            {"type": "text", "text": "synthetic résumé"},
+        ])
+
+    async def test_does_not_forward_server_diagnostics(self):
+        response = await self.forward_tool_result(return_value=CallToolResult(
+            is_error=True,
+            content=[TextContent(type="text", text="private diagnostic")],
+        ))
+
+        self.assertTrue(response["is_error"])
+        self.assertEqual(response["content"], "The MCP tool reported an error.")
+
+    async def test_does_not_forward_exception_details(self):
+        response = await self.forward_tool_result(side_effect=RuntimeError("private diagnostic"))
+
+        self.assertTrue(response["is_error"])
+        self.assertEqual(response["content"], "The MCP tool could not complete the request.")
 
 
 class FakeHTTPClient:

@@ -9,7 +9,6 @@ import json
 import re
 import sys
 import time
-import traceback
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
@@ -114,10 +113,26 @@ async def agent_loop(
         tool_start_ts = time.time()
         try:
             tool_result = await connection.call_tool(tool_name, tool_input)
-            tool_response = json.dumps(tool_result) if isinstance(tool_result, (dict, list)) else str(tool_result)
-        except Exception as e:
-            tool_response = f"Error executing tool {tool_name}: {str(e)}\n"
-            tool_response += traceback.format_exc()
+            is_error = tool_result.is_error
+            if is_error:
+                tool_response = "The MCP tool reported an error."
+            else:
+                content = [
+                    block.model_dump(
+                        mode="json",
+                        by_alias=True,
+                        exclude_none=True,
+                        exclude={"meta": True, "resource": {"meta"}},
+                    )
+                    for block in tool_result.content
+                    if block.annotations is None
+                    or block.annotations.audience is None
+                    or "assistant" in block.annotations.audience
+                ]
+                tool_response = json.dumps(content, ensure_ascii=False)
+        except Exception:
+            is_error = True
+            tool_response = "The MCP tool could not complete the request."
         tool_duration = time.time() - tool_start_ts
 
         if tool_name not in tool_metrics:
@@ -131,6 +146,7 @@ async def agent_loop(
                 "type": "tool_result",
                 "tool_use_id": tool_use.id,
                 "content": tool_response,
+                "is_error": is_error,
             }]
         })
 
