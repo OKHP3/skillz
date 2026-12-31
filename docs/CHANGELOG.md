@@ -99,6 +99,16 @@
   update that archive's manifest and README. The current red-teaming skills are
   unchanged. Git history still holds the file.
 
+## 2026-12-30 Current process skills in the support folder
+
+- Replace three retired support copies under `.agents/skills/` with the skills that
+  succeeded them: `okhp3-future-state-change-strategy`,
+  `okhp3-publication-handoff-packaging` and `okhp3-process-gap-exception-analysis`.
+  Refresh the four process skills they work with. All seven match
+  [BPMN for Mermaid at ac29c9d](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/ac29c9dcf6b2f67ac20e1abf408b1fe4774312e2).
+  `okhp3-process-capture` stays, because the catalog names it as Project Compass's
+  project-local companion.
+
 ## 2026-12-29 Dispatch Desk rule gaps
 
 - Routing: the tier now comes before the category default, so a local executor
