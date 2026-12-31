@@ -70,6 +70,32 @@ The handoff worked. These are the gaps it showed.
   `control`, and `annotation` becomes `note`. `system` is new. A project that
   already declared other names keeps them.
 
+## 2026-12-30 The article's test as a skill
+
+- Add [`diagram-review-claims`](../universal/diagram-review-claims/) 0.1.0. It checks one
+  process diagram with three tests drawn from
+  [The First Diagram Is Usually a Liar](https://overkillhill.com/writings/first-diagram-is-a-liar/):
+  follow every "no", name who decides, find the exception. Draftable, development
+  cases not run. The catalog now lists 431 distribution skills in 24 active families.
+
+## 2026-12-30 Database diagrams that read the right way round
+
+- [`mermaid-diagrams`](../community/mermaid-diagrams/): the ER guide had the two
+  relationship lines swapped. A solid line (`--`) is identifying and a dashed line
+  (`..`) is not. The guide also listed two symbols that Mermaid rejects (`NN` and
+  `}{`) and one example with keys that don't parse. All its examples now parse.
+- [`okhp3-database-cartographer`](../universal/okhp3-database-cartographer/) 1.2.0: a
+  nullable foreign key now makes the parent optional (`|o--o{`). It used to change the
+  child side and draw every parent as required. The child side starts at zero, because
+  no foreign key makes a parent have a child. The guide says how to read keys with
+  several columns, a relationship can mark itself as identifying, and types such as
+  `NUMERIC(10, 2)` no longer break the diagram, nor do table names such as `class`.
+  The inventory loop runs on SQL Server, where SQLAlchemy can't list unique
+  constraints by themselves. The converter has its first tests.
+- One node in the flowchart guide is renamed from `Env` to `EnvType`, because the
+  package scanner seems to read it as the shell command `env` and stop there. The
+  binary search example now parses.
+
 ## 2026-12-30 Mermaid skills use process-map
 
 - Sync `okhp3-mermaid-bpmn` and `okhp3-mermaid-core`, both now 0.4.2, from
@@ -185,6 +211,16 @@ The handoff worked. These are the gaps it showed.
 - Delete `skillz_restore.py` from the 2026-09-19 archive at the owner's request and
   update that archive's manifest and README. The current red-teaming skills are
   unchanged. Git history still holds the file.
+
+## 2026-12-30 Current process skills in the support folder
+
+- Replace three retired support copies under `.agents/skills/` with the skills that
+  succeeded them: `okhp3-future-state-change-strategy`,
+  `okhp3-publication-handoff-packaging` and `okhp3-process-gap-exception-analysis`.
+  Refresh the four process skills they work with. All seven match
+  [BPMN for Mermaid at ac29c9d](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/ac29c9dcf6b2f67ac20e1abf408b1fe4774312e2).
+  `okhp3-process-capture` stays, because the catalog names it as Project Compass's
+  project-local companion.
 
 ## 2026-12-29 Dispatch Desk rule gaps
 
