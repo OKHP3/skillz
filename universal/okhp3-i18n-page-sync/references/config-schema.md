@@ -37,7 +37,8 @@ ever writes this file.
 - `in_scope_routes`: optional. When present, only these exact route strings
   (matching the search index's `url` values, e.g. `"/about/"`) are ever
   checked. Every other page on the site is invisible to this script and can
-  never fail a check or show up as drift. Omit this field only when the
+  never fail a check or show up as drift. A listed route that matches no page
+  and has no ledger record stops the run with exit code 2. Omit this field only when the
   intent is genuinely full-site coverage; for a pilot or a partial rollout,
   list the routes explicitly and add to the list only when a route is
   deliberately brought into scope. This is what keeps the GitHub Action
@@ -57,7 +58,7 @@ ever writes this file.
 
 ## The ledger (`i18n/sync-state.json`)
 
-Generated and maintained only by this script's `--adopt` mode. Structure:
+Generated and maintained only by this script's `--mode adopt`. Structure:
 
 ```json
 {
@@ -88,7 +89,7 @@ python3 scripts/i18n-page-sync.py --root . --mode adopt
 ```
 
 once. This records every existing target-locale page's current state as the
-confirmed baseline without touching any content. From then on, `--check` in
+confirmed baseline without touching any content. From then on, `--mode check` in
 CI only fails on genuine drift: a new in-scope English page with no
 translation yet, or an in-scope English page whose source changed after its
 translation was last confirmed.
@@ -103,7 +104,7 @@ python3 scripts/i18n-page-sync.py --root . --mode adopt --routes "/about/"
 ```
 
 to confirm the ledger against the new content. This script never performs
-that adoption automatically as a side effect of `--check`, so a CI run can
+that adoption automatically as a side effect of `--mode check`, so a CI run can
 never silently mark drift as resolved.
 
 When a route is already `stale`, first complete and review the target update,

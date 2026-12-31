@@ -32,8 +32,10 @@ whose state is `indexable`. Every page in that cluster must carry:
 - `hreflang="x-default"` pointing to the declared default route when the
   project policy requires a fallback.
 
-`draft-noindex` targets must declare `noindex` and are deliberately excluded
-from the public alternate cluster. This is an owner-set release policy, not a
+`draft-noindex` targets must declare `noindex` (or `none`) in a `robots` meta tag
+and are deliberately excluded from the public alternate cluster. An `indexable`
+page fails when any `robots` or `googlebot` meta tag blocks indexing. The
+validator does not see `X-Robots-Tag` response headers. This is an owner-set release policy, not a
 claim that a search engine mandates it. Mark a target `indexable` only after the
 translation record has the required review evidence and the owner approves its
 release state.

@@ -297,6 +297,7 @@ export default function Compare() {
               <h2>Selected skills</h2>
               <span>{skills.length} of {COMPARE_MAX_ITEMS}</span>
             </div>
+            {skills.length >= COMPARE_MAX_ITEMS && <p>Compare holds {COMPARE_MAX_ITEMS} skills. Remove one to add another.</p>}
             <ul>
               {skills.map(skill => (
                 <li key={skill.name}>

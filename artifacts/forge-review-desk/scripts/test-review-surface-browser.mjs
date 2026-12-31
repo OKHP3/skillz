@@ -88,6 +88,35 @@ async function mockCrossTabFinalReviewFixture(route) {
   await route.fulfill({ response, body: JSON.stringify(catalog) });
 }
 
+async function isMarkedLocally(page) {
+  const mark = page.getByTestId('status-local-review-mark');
+  return (await text(page, 'status-release-gate')) === 'Open'
+    && await mark.count() === 1
+    && (await mark.innerText()).trim() === 'Marked by you in this browser';
+}
+
+async function isOpenAndUnmarked(page) {
+  return (await text(page, 'status-release-gate')) === 'Open'
+    && await page.getByTestId('status-local-review-mark').count() === 0;
+}
+
+// The desk has no runner, no command line tool, and no schema check, and it
+// sends nothing. It must not suggest otherwise.
+async function expectNoInventedControls(page) {
+  for (const id of ['button-run-supervised-check', 'status-supervised-check', 'button-copy-review-command', 'button-open-cli', 'status-schema-valid']) {
+    assert(await page.getByTestId(id).count() === 0, `Review desk still shows ${id}.`);
+  }
+  const copy = await page.locator('main').innerText();
+  assert(!/forge inspect|schema valid|review requested|waiting for a reviewer|supervised run/i.test(copy), 'Review desk claims something it does not do.');
+}
+
+async function expectOldRunIgnored(page, key) {
+  await page.getByTestId('text-skill-name').waitFor();
+  assert((await page.getByTestId('button-evidence-runtime').innerText()).toLowerCase().includes('missing'), 'A stored simulated run still counts as evidence.');
+  assert((await text(page, 'status-release-gate')) === 'Blocked', 'A stored simulated run changed the release gate.');
+  assert(await page.evaluate(name => localStorage.getItem(name), key) === null, 'A stored simulated run was not cleared.');
+}
+
 async function main() {
   const server = spawn('pnpm', ['exec', 'vite', '--config', 'vite.config.ts', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
     cwd: reviewDeskDir,
@@ -346,7 +375,9 @@ async function main() {
     assert((await text(page, 'text-skill-name')) === 'okhp3-skill-cataloger', 'Skill name did not render.');
     assert((await text(page, 'status-release-gate')) === 'Blocked', 'Release gate should start blocked.');
     assert(await page.getByTestId('button-request-final-review').isDisabled(), 'Final review must be disabled before evidence is attached.');
-    assert(await page.getByTestId('button-run-supervised-check').isEnabled(), 'Supervised check control must be available while blocked.');
+    await expectNoInventedControls(page);
+    assert((await page.getByText(/^\d+ \/ \d+ open$/).innerText()) === `${await page.locator('[data-testid^="button-evidence-"]').filter({ hasText: 'missing' }).count()} / ${await page.locator('[data-testid^="button-evidence-"]').count()} open`,
+      'Release gate count must come from the evidence rows.');
 
     // Evidence selection updates the detail panel.
     await page.getByTestId('button-evidence-contract').click();
@@ -354,29 +385,25 @@ async function main() {
     await page.getByTestId('button-evidence-runtime').click();
     assert((await text(page, 'text-selected-checkpoint')) === 'Runtime evidence', 'Runtime evidence checkpoint did not re-select.');
 
-    // Running the supervised fixture attaches live evidence for this session
-    // and unlocks the gate once every checkpoint reads verified.
-    await page.getByTestId('button-run-supervised-check').click();
-    await page.getByTestId('button-run-supervised-check').filter({ hasText: 'Running fixture' }).waitFor({ timeout: 2000 });
-    await page.getByTestId('button-run-supervised-check').waitFor({ state: 'detached', timeout: 5000 });
-
-    // okhp3-skill-cataloger has no maturity review on record, so the
-    // ownership checkpoint stays open even after runtime evidence attaches --
-    // the gate should reflect that real, still-missing checkpoint rather than
-    // opening on partial evidence.
-    assert((await text(page, 'status-release-gate')) === 'Blocked', 'Release gate should stay blocked while the ownership checkpoint is still missing.');
+    // The page reads the published catalog and cannot attach evidence, so the
+    // runtime checkpoint and the gate stay as recorded.
+    assert((await page.getByTestId('button-evidence-runtime').innerText()).toLowerCase().includes('missing'), 'Runtime evidence must stay missing without a recorded run.');
+    assert((await text(page, 'status-release-gate')) === 'Blocked', 'Release gate should stay blocked while checkpoints are missing.');
     assert(await page.getByTestId('button-request-final-review').isDisabled(), 'Final review must stay disabled while a checkpoint is missing.');
 
-    // The supervised decision is durable: leaving the dossier and reloading
-    // the same skill restores the completed fixture state.
+    // Earlier versions stored a simulated run. Leaving the dossier, opening it
+    // again, and reloading must ignore that result and clear it from storage.
+    const catalogerKey = 'skillz-forge-review:universal/okhp3-skill-cataloger';
+    const oldRun = JSON.stringify({ supervisedCheckComplete: true, finalReviewRequested: false });
+    await page.evaluate(([key, value]) => localStorage.setItem(key, value), [catalogerKey, oldRun]);
     await page.getByTestId('button-breadcrumb-catalog').click();
     await page.getByTestId('input-catalog-search').waitFor();
     await page.getByTestId('input-catalog-search').fill('okhp3-skill-cataloger');
     await page.getByTestId('link-catalog-skill-okhp3-skill-cataloger').click();
-    await page.getByTestId('text-skill-name').waitFor();
-    await page.getByTestId('status-supervised-check').waitFor();
+    await expectOldRunIgnored(page, catalogerKey);
+    await page.evaluate(([key, value]) => localStorage.setItem(key, value), [catalogerKey, oldRun]);
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.getByTestId('status-supervised-check').waitFor();
+    await expectOldRunIgnored(page, catalogerKey);
 
     // The final-review fixture supplies the two real catalog fields that the
     // source cataloger entry lacks (live evidence and a maturity review date).
@@ -385,18 +412,27 @@ async function main() {
     finalReviewFixtureEnabled = true;
     await page.goto(`${baseUrl}/agent-foundry/okhp3-custom-gpt-builder`, { waitUntil: 'domcontentloaded' });
     await page.getByTestId('text-skill-name').waitFor();
-    assert((await text(page, 'status-release-gate')) === 'Open', 'Final-review fixture should start with an open release gate.');
+    assert(await isOpenAndUnmarked(page), 'Final-review fixture should start with an open release gate.');
     assert(await page.getByTestId('button-request-final-review').isEnabled(), 'Final review should be available when every checkpoint is verified.');
     await page.getByTestId('button-request-final-review').click();
-    assert((await text(page, 'status-release-gate')) === 'In review', 'Requesting final review did not update the release gate.');
+    assert(await isMarkedLocally(page), 'Marking for final review did not show a local note.');
+    await expectNoInventedControls(page);
     assert(await page.getByTestId('button-request-final-review').isDisabled(), 'Final review button should be disabled after the request is recorded.');
 
     // A reload models a reviewer handoff: the request must be restored from
     // browser storage rather than requiring the original reviewer session.
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.getByTestId('status-release-gate').waitFor();
-    assert((await text(page, 'status-release-gate')) === 'In review', 'Final-review request did not survive reloading the dossier.');
+    assert(await isMarkedLocally(page), 'Final-review request did not survive reloading the dossier.');
     assert(await page.getByTestId('button-request-final-review').isDisabled(), 'Final review button became enabled after reloading the dossier.');
+
+    // A mark stored by an earlier version survives without its simulated run.
+    const builderKey = 'skillz-forge-review:agent-foundry/okhp3-custom-gpt-builder';
+    await page.evaluate(key => localStorage.setItem(key, JSON.stringify({ supervisedCheckComplete: true, finalReviewRequested: true })), builderKey);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.getByTestId('status-local-review-mark').waitFor();
+    assert(await page.evaluate(key => localStorage.getItem(key), builderKey) === JSON.stringify({ finalReviewRequested: true }),
+      'An older stored mark must keep the mark and drop the simulated run.');
 
     // Browser storage is only a convenience layer. A fresh private or
     // restricted session may reject every localStorage read and write, but the
@@ -429,10 +465,10 @@ async function main() {
       }),
       'Blocked-storage fixture did not reject localStorage access.',
     );
-    assert((await text(blockedStoragePage, 'status-release-gate')) === 'Open', 'Blocked-storage session did not render a usable open release gate.');
+    assert(await isOpenAndUnmarked(blockedStoragePage), 'Blocked-storage session did not render a usable open release gate.');
     assert(await blockedStoragePage.getByTestId('button-request-final-review').isEnabled(), 'Blocked-storage session could not start final review.');
     await blockedStoragePage.getByTestId('button-request-final-review').click();
-    assert((await text(blockedStoragePage, 'status-release-gate')) === 'In review', 'Blocked-storage session did not retain the final-review request in memory.');
+    assert(await isMarkedLocally(blockedStoragePage), 'Blocked-storage session did not retain the final-review request in memory.');
     assert(await blockedStoragePage.getByTestId('button-request-final-review').isDisabled(), 'Blocked-storage final-review button did not reflect the in-session request.');
     assert(blockedStoragePageErrors.length === 0, `Blocked localStorage caused a page error: ${blockedStoragePageErrors.join('; ')}`);
 
@@ -440,7 +476,7 @@ async function main() {
     // reload starts a new in-memory session while the dossier remains usable.
     await blockedStoragePage.reload({ waitUntil: 'domcontentloaded' });
     await blockedStoragePage.getByTestId('status-release-gate').waitFor();
-    assert((await text(blockedStoragePage, 'status-release-gate')) === 'Open', 'Blocked-storage reload incorrectly claimed the final-review request persisted.');
+    assert(await isOpenAndUnmarked(blockedStoragePage), 'Blocked-storage reload incorrectly claimed the final-review request persisted.');
     assert(await blockedStoragePage.getByTestId('button-request-final-review').isEnabled(), 'Blocked-storage dossier was not usable after reload.');
     assert(blockedStoragePageErrors.length === 0, `Blocked localStorage caused a page error after reload: ${blockedStoragePageErrors.join('; ')}`);
     await blockedStorageContext.close();
@@ -462,8 +498,8 @@ async function main() {
     await isolatedObserverPage.goto(`${baseUrl}/agent-foundry/okhp3-custom-gpt-builder`, { waitUntil: 'domcontentloaded' });
     await isolatedWriterPage.getByTestId('status-release-gate').waitFor();
     await isolatedObserverPage.getByTestId('status-release-gate').waitFor();
-    assert((await text(isolatedWriterPage, 'status-release-gate')) === 'Open', 'Isolated writer context should start with an open release gate.');
-    assert((await text(isolatedObserverPage, 'status-release-gate')) === 'Open', 'Isolated observer context should start with an open release gate.');
+    assert(await isOpenAndUnmarked(isolatedWriterPage), 'Isolated writer context should start with an open release gate.');
+    assert(await isOpenAndUnmarked(isolatedObserverPage), 'Isolated observer context should start with an open release gate.');
     assert(
       await isolatedWriterPage.evaluate(() => Object.keys(window.localStorage).length === 0),
       'Isolated writer context unexpectedly depended on pre-existing browser storage.',
@@ -474,10 +510,10 @@ async function main() {
     );
 
     await isolatedWriterPage.getByTestId('button-request-final-review').click();
-    assert((await text(isolatedWriterPage, 'status-release-gate')) === 'In review', 'Isolated writer context did not record the final-review request.');
+    assert(await isMarkedLocally(isolatedWriterPage), 'Isolated writer context did not record the final-review request.');
     await isolatedObserverPage.waitForTimeout(100);
     assert(
-      (await text(isolatedObserverPage, 'status-release-gate')) === 'Open',
+      await isOpenAndUnmarked(isolatedObserverPage),
       'Final-review request crossed browser contexts without an explicit reload or rehydration.',
     );
     assert(
@@ -487,7 +523,7 @@ async function main() {
     await isolatedObserverPage.reload({ waitUntil: 'domcontentloaded' });
     await isolatedObserverPage.getByTestId('status-release-gate').waitFor();
     assert(
-      (await text(isolatedObserverPage, 'status-release-gate')) === 'Open',
+      await isOpenAndUnmarked(isolatedObserverPage),
       'Isolated observer context inherited the final-review request after reloading.',
     );
     await isolatedWriterContext.close();
@@ -503,7 +539,7 @@ async function main() {
     await writerTab.route('**/data/catalog.json', async (route) => mockCrossTabFinalReviewFixture(route));
     await writerTab.goto(`${baseUrl}/agent-foundry/okhp3-custom-gpt-builder`, { waitUntil: 'domcontentloaded' });
     await writerTab.getByTestId('status-release-gate').waitFor();
-    assert((await text(writerTab, 'status-release-gate')) === 'Open', 'Cross-tab fixture should start with an open release gate.');
+    assert(await isOpenAndUnmarked(writerTab), 'Cross-tab fixture should start with an open release gate.');
     assert(
       await writerTab.evaluate(() => Object.keys(window.localStorage).length === 0),
       'Cross-tab fixture unexpectedly depended on pre-existing browser storage.',
@@ -513,18 +549,18 @@ async function main() {
     await sameSkillTab.route('**/data/catalog.json', async (route) => mockCrossTabFinalReviewFixture(route));
     await sameSkillTab.goto(`${baseUrl}/agent-foundry/okhp3-custom-gpt-builder`, { waitUntil: 'domcontentloaded' });
     await sameSkillTab.getByTestId('status-release-gate').waitFor();
-    assert((await text(sameSkillTab, 'status-release-gate')) === 'Open', 'Same-skill tab did not start with its own review state.');
+    assert(await isOpenAndUnmarked(sameSkillTab), 'Same-skill tab did not start with its own review state.');
 
     const differentSkillTab = await crossTabContext.newPage({ viewport: { width: 1440, height: 1000 } });
     await differentSkillTab.route('**/data/catalog.json', async (route) => mockCrossTabFinalReviewFixture(route));
     await differentSkillTab.goto(`${baseUrl}/universal/okhp3-skill-cataloger`, { waitUntil: 'domcontentloaded' });
     await differentSkillTab.getByTestId('status-release-gate').waitFor();
-    assert((await text(differentSkillTab, 'status-release-gate')) === 'Open', 'Different-skill tab did not start with its own review state.');
+    assert(await isOpenAndUnmarked(differentSkillTab), 'Different-skill tab did not start with its own review state.');
 
     await writerTab.getByTestId('button-request-final-review').click();
-    await sameSkillTab.waitForFunction(() => document.querySelector('[data-testid="status-release-gate"]')?.textContent?.includes('In review'));
-    assert((await text(sameSkillTab, 'status-release-gate')) === 'In review', 'Final-review request did not update the same-skill tab.');
-    assert((await text(differentSkillTab, 'status-release-gate')) === 'Open', 'Final-review request leaked into a different-skill tab.');
+    await sameSkillTab.getByTestId('status-local-review-mark').waitFor();
+    assert(await isMarkedLocally(sameSkillTab), 'Final-review request did not update the same-skill tab.');
+    assert(await isOpenAndUnmarked(differentSkillTab), 'Final-review request leaked into a different-skill tab.');
 
     // A reviewer can move the matching tab to the next dossier while the
     // original writer and another reviewer tab remain open. A request for the
@@ -532,13 +568,13 @@ async function main() {
     await sameSkillTab.goto(`${baseUrl}/universal/okhp3-skill-cataloger`, { waitUntil: 'domcontentloaded' });
     await sameSkillTab.getByTestId('text-skill-name').waitFor();
     assert((await text(sameSkillTab, 'text-skill-name')) === 'okhp3-skill-cataloger', 'Reviewer tab did not navigate to the second dossier.');
-    assert((await text(sameSkillTab, 'status-release-gate')) === 'Open', 'Second dossier did not hydrate its own review state after navigation.');
+    assert(await isOpenAndUnmarked(sameSkillTab), 'Second dossier did not hydrate its own review state after navigation.');
 
     await sameSkillTab.getByTestId('button-request-final-review').click();
-    await differentSkillTab.waitForFunction(() => document.querySelector('[data-testid="status-release-gate"]')?.textContent?.includes('In review'));
-    assert((await text(differentSkillTab, 'status-release-gate')) === 'In review', 'Final-review request did not update the tab showing the newly matching dossier.');
-    assert((await text(sameSkillTab, 'status-release-gate')) === 'In review', 'Navigated reviewer tab did not update its own final-review state.');
-    assert((await text(writerTab, 'status-release-gate')) === 'In review', 'Final-review request for the second dossier leaked into the original dossier tab.');
+    await differentSkillTab.getByTestId('status-local-review-mark').waitFor();
+    assert(await isMarkedLocally(differentSkillTab), 'Final-review request did not update the tab showing the newly matching dossier.');
+    assert(await isMarkedLocally(sameSkillTab), 'Navigated reviewer tab did not update its own final-review state.');
+    assert(await isMarkedLocally(writerTab), 'Final-review request for the second dossier leaked into the original dossier tab.');
     await crossTabContext.close();
 
     // Review state is keyed by family and skill name. The real cataloger
@@ -548,8 +584,8 @@ async function main() {
     assert((await text(page, 'status-release-gate')) === 'Blocked', 'A different skill incorrectly inherited the final-review state.');
     const differentSkillButton = page.getByTestId('button-request-final-review');
     await differentSkillButton.waitFor();
-    await differentSkillButton.filter({ hasText: 'Unlock after live evidence' }).waitFor({ timeout: 5000 });
-    assert((await differentSkillButton.innerText()).trim().toLowerCase() === 'unlock after live evidence', 'A different skill incorrectly inherited the final-review button state.');
+    await differentSkillButton.filter({ hasText: 'Checkpoints still open' }).waitFor({ timeout: 5000 });
+    assert((await differentSkillButton.innerText()).trim().toLowerCase() === 'checkpoints still open', 'A different skill incorrectly inherited the final-review button state.');
 
     // Nearby contracts and the breadcrumb both let a reviewer jump to a
     // different skill without hand-editing the URL.
@@ -568,7 +604,7 @@ async function main() {
     assert(await navToggle.getAttribute('aria-expanded') === 'true', 'Mobile navigation toggle did not expand.');
     await expectKeyboardFocus(page, page.getByTestId('button-nav-catalog'), 'Catalog navigation control');
 
-    console.log('✓ review desk covers shareable filters, related-contract queue preservation, browser history recovery, catalog navigation, real evidence state, evidence selection, supervised-check fixture, final-review persistence, blocked-storage session fallback, cross-tab dossier switching, error recovery, and mobile navigation');
+    console.log('✓ review desk covers shareable filters, related-contract queue preservation, browser history recovery, catalog navigation, real evidence state, evidence selection, recorded evidence only, old stored runs, local review marks, blocked-storage session fallback, cross-tab dossier switching, error recovery, and mobile navigation');
   } finally {
     await browser?.close();
     server.kill('SIGTERM');

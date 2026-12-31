@@ -15,6 +15,15 @@ export function addToCompareSelection(names: string[], name: string): string[] {
   return normalizeCompareSelection([...names, name]);
 }
 
+/** Explains why a skill cannot join a full comparison, or null when it can. */
+export function compareLimitFeedback(names: string[], name: string): string | null {
+  const selected = normalizeCompareSelection(names);
+  const candidate = canonicalSkillName(name.trim());
+  return selected.length >= COMPARE_MAX_ITEMS && !selected.includes(candidate)
+    ? `Compare holds ${COMPARE_MAX_ITEMS} skills. Remove one to add ${candidate}.`
+    : null;
+}
+
 export function loadCompareSelection(): string[] {
   try {
     const value = sessionStorage.getItem(COMPARE_STORAGE_KEY);

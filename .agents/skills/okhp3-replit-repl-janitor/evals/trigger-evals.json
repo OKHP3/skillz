@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-replit-repl-janitor",
-  "skill_version": "1.0.1",
+  "skill_version": "1.0.2",
   "description_evaluated": "OverKill Hill P³ one-Repl repository cleanup workflow for safely auditing and tidying a single Replit workspace's Git checkout.",
   "queries": [
     {"query": "Clean up merged and abandoned branches in this Repl", "should_trigger": true, "triggered": true},

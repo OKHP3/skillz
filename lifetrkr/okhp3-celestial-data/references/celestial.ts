@@ -1,6 +1,11 @@
 import type { MoonPhase, MoonPhaseName, AstroSeason, ZodiacSign } from '../types'
 
 // ─── Moon Phase (Julian day math — no external API) ──────────────────────────
+// Convention: the calendar day (year, month, day) is read at 12:00 UT. The mean
+// synodic month is up to about 14 hours from the true phase in 2026-2032, so a
+// New or Full Moon date can be one day off.
+
+// Julian date of 12:00 UT on the calendar day.
 
 function toJulianDate(date: Date): number {
   const y = date.getFullYear()
@@ -10,19 +15,21 @@ function toJulianDate(date: Date): number {
     367 * y
     - Math.floor(7 * (y + Math.floor((m + 9) / 12)) / 4)
     + Math.floor(275 * m / 9)
-    + d + 1721013.5
+    + d + 1721014
   )
 }
 
-const MOON_PHASES: { name: MoonPhaseName; emoji: string; min: number; max: number }[] = [
-  { name: 'New Moon',        emoji: '🌑', min: 0,      max: 0.0625 },
-  { name: 'Waxing Crescent', emoji: '🌒', min: 0.0625, max: 0.25   },
-  { name: 'First Quarter',   emoji: '🌓', min: 0.25,   max: 0.375  },
-  { name: 'Waxing Gibbous',  emoji: '🌔', min: 0.375,  max: 0.5    },
-  { name: 'Full Moon',       emoji: '🌕', min: 0.5,    max: 0.625  },
-  { name: 'Waning Gibbous',  emoji: '🌖', min: 0.625,  max: 0.75   },
-  { name: 'Last Quarter',    emoji: '🌗', min: 0.75,   max: 0.875  },
-  { name: 'Waning Crescent', emoji: '🌘', min: 0.875,  max: 1.0    },
+// Each phase is an eighth of the cycle, centered on its own moment: Full Moon is
+// centered on 0.5, not started at it.
+const MOON_PHASES: { name: MoonPhaseName; emoji: string }[] = [
+  { name: 'New Moon',        emoji: '🌑' },
+  { name: 'Waxing Crescent', emoji: '🌒' },
+  { name: 'First Quarter',   emoji: '🌓' },
+  { name: 'Waxing Gibbous',  emoji: '🌔' },
+  { name: 'Full Moon',       emoji: '🌕' },
+  { name: 'Waning Gibbous',  emoji: '🌖' },
+  { name: 'Last Quarter',    emoji: '🌗' },
+  { name: 'Waning Crescent', emoji: '🌘' },
 ]
 
 const KNOWN_NEW_MOON = 2451550.1  // Jan 6, 2000
@@ -32,9 +39,10 @@ export function getMoonPhase(date: Date = new Date()): MoonPhase {
   const jd = toJulianDate(date)
   const raw = ((jd - KNOWN_NEW_MOON) % SYNODIC_MONTH) / SYNODIC_MONTH
   const phase = ((raw % 1) + 1) % 1
-  const current = MOON_PHASES.find(p => phase >= p.min && phase < p.max) ?? MOON_PHASES[0]
-  const illumination = phase <= 0.5 ? phase * 2 : (1 - phase) * 2
-  const daysUntilNext = Math.ceil((current.max - phase) * SYNODIC_MONTH)
+  const eighth = Math.floor(phase * 8 + 0.5)
+  const current = MOON_PHASES[eighth % 8]
+  const illumination = (1 - Math.cos(2 * Math.PI * phase)) / 2
+  const daysUntilNext = Math.ceil(((eighth + 0.5) / 8 - phase) * SYNODIC_MONTH)
   return {
     name: current.name,
     emoji: current.emoji,
@@ -43,22 +51,25 @@ export function getMoonPhase(date: Date = new Date()): MoonPhase {
   }
 }
 
+// The new (even) or full (odd) moon number passed by a Julian date.
+function halfMonthNumber(jd: number): number {
+  return Math.floor((2 * (jd - KNOWN_NEW_MOON)) / SYNODIC_MONTH)
+}
+
 export function getNextLunarEvents(
   count: number = 3,
 ): { type: 'New Moon' | 'Full Moon'; date: Date; emoji: string }[] {
   const events: { type: 'New Moon' | 'Full Moon'; date: Date; emoji: string }[] = []
   const now = new Date()
-  let d = new Date(now)
+  const d = new Date(now)
   while (events.length < count * 2) {
-    d = new Date(d.getTime() + 86400000)
-    const phase = getMoonPhase(d)
-    if (phase.daysUntilNext <= 1) {
-      if (phase.name === 'New Moon')
-        events.push({ type: 'New Moon',  date: new Date(d), emoji: '🌑' })
-      if (phase.name === 'Full Moon')
-        events.push({ type: 'Full Moon', date: new Date(d), emoji: '🌕' })
-    }
-    if (events.length >= count * 2) break
+    d.setDate(d.getDate() + 1)
+    const noon = toJulianDate(d)
+    const passed = halfMonthNumber(noon + 0.5)
+    if (passed === halfMonthNumber(noon - 0.5)) continue
+    events.push(passed % 2 === 0
+      ? { type: 'New Moon',  date: new Date(d), emoji: '🌑' }
+      : { type: 'Full Moon', date: new Date(d), emoji: '🌕' })
   }
   return events.slice(0, count * 2)
 }
@@ -90,45 +101,39 @@ export function getAstroSeason(date: Date = new Date()): AstroSeason {
 }
 
 // ─── Mercury Retrograde (hardcoded 2026-2032) ─────────────────────────────────
-// Sources:
-//   2026-2028 -- published ephemeris (original data set).
-//   2029-2031 -- verified against NASA JPL Horizons (geocentric apparent RA,
-//                daily step 2029-01-01 to 2031-12-31, station dates identified
-//                from sign changes in daily RA motion; queried 2026-08-04).
-//                Entries within 1 day of prior projected values were kept;
-//                5 date fields differing by 2 days were corrected:
-//                2029-01 end, 2029-05 start, 2030-12 end, 2031-11 start+end.
-//   2032      -- NASA JPL Horizons (geocentric apparent RA, daily step
-//                2032-01-01 to 2032-12-31, station dates from sign changes
-//                in daily RA motion; queried 2026-08-04).
-//                3 retrograde periods: Mar, Jul, Nov.
-// Update this array annually. Note: 2029-12-22 entry straddles the year boundary
-//   (JPL SD 2030-01-12, kept as 2030-01-11 within 1-day tolerance) --
-//   ISO string comparison handles this correctly.
+// Convention: start and end are the UTC dates of the stations in geocentric
+//   apparent ecliptic longitude, the measure that defines "retrograde" in
+//   published calendars. Stations in right ascension fall up to 2 days away, so
+//   do not mix them in.
+// Source: computed for 2026-01-01 to 2032-12-31 with PyEphem 4 (VSOP87) from the
+//   sign change of the daily motion in longitude; recomputed 2026-12-31.
+// Update this array annually, with the same rows in scripts/check-date.cjs, then
+//   run scripts/validate-mercury-dates.cjs. The 2029-12-22 entry crosses the year
+//   boundary; ISO string comparison handles it.
 
 export const MERCURY_RETROGRADE = [
-  { start: '2026-03-15', end: '2026-04-07' },
-  { start: '2026-07-17', end: '2026-08-11' },
-  { start: '2026-11-11', end: '2026-12-01' },
-  { start: '2027-03-03', end: '2027-03-25' },
-  { start: '2027-07-03', end: '2027-07-28' },
-  { start: '2027-10-27', end: '2027-11-16' },
-  { start: '2028-02-15', end: '2028-03-09' },
-  { start: '2028-06-16', end: '2028-07-11' },
-  { start: '2028-10-09', end: '2028-10-30' },
-  { start: '2029-01-07', end: '2029-01-29' }, // 2029 has 4 periods; end corrected +2d vs prior
-  { start: '2029-05-03', end: '2029-05-25' }, // start corrected +2d vs prior
+  { start: '2026-02-26', end: '2026-03-20' },
+  { start: '2026-06-29', end: '2026-07-23' },
+  { start: '2026-10-24', end: '2026-11-13' },
+  { start: '2027-02-09', end: '2027-03-03' },
+  { start: '2027-06-10', end: '2027-07-04' },
+  { start: '2027-10-07', end: '2027-10-28' },
+  { start: '2028-01-24', end: '2028-02-14' },
+  { start: '2028-05-21', end: '2028-06-14' },
+  { start: '2028-09-19', end: '2028-10-11' },
+  { start: '2029-01-07', end: '2029-01-27' },
+  { start: '2029-05-01', end: '2029-05-25' },
   { start: '2029-09-02', end: '2029-09-25' },
-  { start: '2029-12-22', end: '2030-01-11' }, // straddles year; JPL SD 2030-01-12 (1d tol.)
+  { start: '2029-12-22', end: '2030-01-11' },
   { start: '2030-04-13', end: '2030-05-06' },
   { start: '2030-08-16', end: '2030-09-08' },
-  { start: '2030-12-06', end: '2030-12-27' }, // end corrected +2d vs prior
+  { start: '2030-12-06', end: '2030-12-25' },
   { start: '2031-03-26', end: '2031-04-18' },
   { start: '2031-07-29', end: '2031-08-22' },
-  { start: '2031-11-21', end: '2031-12-11' }, // start+end corrected +2d vs prior
-  { start: '2032-03-08', end: '2032-03-30' }, // JPL Horizons station dates: SR 2032-03-08, SD 2032-03-30
-  { start: '2032-07-10', end: '2032-08-04' }, // JPL Horizons station dates: SR 2032-07-10, SD 2032-08-04
-  { start: '2032-11-04', end: '2032-11-23' }, // JPL Horizons station dates: SR 2032-11-04, SD 2032-11-23
+  { start: '2031-11-19', end: '2031-12-09' },
+  { start: '2032-03-07', end: '2032-03-30' },
+  { start: '2032-07-10', end: '2032-08-03' },
+  { start: '2032-11-02', end: '2032-11-22' },
 ]
 
 export function getMercuryStatus(
