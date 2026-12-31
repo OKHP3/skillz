@@ -167,6 +167,9 @@ jobs:
       - name: Exercise offline GitHub inventory and incident gates
         run: python3 -m unittest discover -s universal/okhp3-github-notification-maintainer/tests -v
 
+      - name: Exercise skill cataloger links, freshness and family files
+        run: python3 -B -m unittest discover -s universal/okhp3-skill-cataloger/tests -v
+
       - name: Exercise database diagram cardinality
         run: python3 -B -m unittest scripts.test_schema_to_mermaid -v
 
