@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-31 Save and restore prompts
+
+- Add `prompt-capture-spec` 1.0.0 to `agent-foundry`. It saves a prompt or
+  prompt chain as an exact copy with a spec and a SHA-256 hash, rebuilds it,
+  compares versions for drift, and writes a stricter version on request. It
+  rebuilds the retired TellEPrompt-R GPT and takes in the drift checks from
+  ToneStrik-R, both archived in
+  [OverKill Hill FoundRy](https://github.com/OKHP3/OverKill-Hill-FoundRy/tree/main/capabilities/telleprompt-ry).
+- Add `prompt` to the noun registry in the naming standard. No existing noun
+  covers prompt text: `gpt` names a configured agent and `spec` names a
+  software specification.
+- Inventory: 431 distribution skills in 24 active families. The new skill is
+  draftable, with no recorded benchmark.
+
 ## 2026-12-31 Theme builder scripts the security scan can read
 
 - Update `okhp3-mermaid-theme-builder` to 0.7.4 from
