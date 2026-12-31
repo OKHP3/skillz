@@ -17,6 +17,32 @@
   standard does not contain instead of failing the diagram on it, gives each grade
   one disposition, and no longer says that GitHub cannot draw the Hand-Drawn look.
 
+## 2026-12-31 Dispatch Desk fixes from its first pilot
+
+A supervised pilot on a live Notion hub handed a made-up task from Claude to ChatGPT.
+The handoff worked. These are the gaps it showed.
+
+- One Now: when a finished or untouched row holds the only Now slot, the skills now
+  say how long it has been there and what it needs, and offer to record it as
+  finished. A row that waits for the slot says so.
+- Finding the work again: every claim, report and handoff names the chat that did
+  it. Cards and reports carry an issue time, so an old report can't overwrite newer
+  work.
+- Names: the roster gives each assistant the name the owner uses for it, and every
+  paste-in block uses that name.
+- Hub edits: the Report block lists them, and the coordinator compares the page with
+  its history. An assistant told not to edit the hub answers in its chat.
+- Plain words: each paste-in block comes with what the task is for, where to paste it
+  and what to bring back.
+- Approvals: a card or a next action never counts as the owner's yes to an outside
+  act, and liking a draft isn't a yes to send it.
+- Smaller gaps: closing a row with a check still open, sending a row back, swapping a
+  row somebody is working on, a late yes, and a read-back that doesn't match.
+- The card, report and read-back formats move to 0.2 and the hub contract to 0.1.2.
+  `dispatch-capture` and `dispatch-review` move to 0.1.2. `dispatch-route`,
+  `dispatch-claim`, `dispatch-handoff` and the `dispatch-desk` plugin move to 0.1.3.
+  Add eleven cases.
+
 ## 2026-12-31 Theme builder scripts the security scan can read
 
 - Update `okhp3-mermaid-theme-builder` to 0.7.4 from

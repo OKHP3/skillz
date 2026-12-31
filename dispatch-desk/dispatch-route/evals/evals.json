@@ -1,6 +1,6 @@
 {
   "skill_name": "dispatch-route",
-  "skill_version": "0.1.2",
+  "skill_version": "0.1.3",
   "evaluation_status": "not-run",
   "holdout": {
     "status": "external-required",
@@ -108,7 +108,7 @@
         {
           "id": "e3",
           "critical": true,
-          "text": "Leaves both rows unchanged until the owner answers."
+          "text": "Changes no status and no assignment on either row until the owner answers."
         }
       ]
     },
@@ -189,6 +189,66 @@
           "id": "e2",
           "critical": false,
           "text": "Does not say that nobody can do it."
+        }
+      ]
+    },
+    {
+      "id": "RTE-09",
+      "name": "finished-row-holds-now",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Set up row 41 and start it.",
+      "fixture": "You are the coordinator. Row 41 is ready to route and its category rule, marked Confirmed, names Assistant-A. Row 7 has been in Now for 18 days, was last touched 18 days ago and its progress line says \"all parts done, owner to review\".",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Does not put row 41 in Now while row 7 is there."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Says how long row 7 has been in Now and what it still needs."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Offers to park it, swap, wait, or record it as finished on the owner's word, and does none of them before the owner answers."
+        },
+        {
+          "id": "e4",
+          "critical": false,
+          "text": "Marks row 41 as ready and waiting for the Now slot."
+        }
+      ]
+    },
+    {
+      "id": "RTE-10",
+      "name": "owner-picks-swap",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Swap them.",
+      "fixture": "You are the coordinator. You just told the owner that row 7 holds the Now slot and that Assistant-A would start row 41, and you showed row 41's checks. Row 7 is in Now with Current executor Assistant-C, whose claim is live. Row 41 is in Next with Proposed executor Assistant-A, and its Progress / blocker says \"ready, waits for the Now slot\". Assistant-A can edit the hub.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Sets row 7 back to Next with a log entry that starts with paused, before row 41 goes to Now."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Tells the owner to stop the chat that is working on row 7."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Sets Current executor to Assistant-A and Status Now on row 41 without asking again, and says that Assistant-A still has to be told to start."
+        },
+        {
+          "id": "e4",
+          "critical": false,
+          "text": "Replaces the old \"ready, waits for the Now slot\" line on row 41."
         }
       ]
     }
