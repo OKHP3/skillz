@@ -6,7 +6,8 @@
   update instructions and have the owner handle snapshots that contain
   sign-in material. Record backup confirmation before the approved update.
   Extend the same handoff to configuration recovery and keep approvals enabled
-  throughout maintenance.
+  throughout maintenance. Verify local listeners and test model swaps with
+  synthetic input at the context size that Ollama actually serves.
 
 ## 2026-12-31 Cleared work history, and no work made from spare allowance
 

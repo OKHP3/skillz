@@ -42,13 +42,13 @@ Keep Hermes Agent current and working on one Mac. For Open WebUI, Ollama, LM Stu
 2. **Read the [release notes](https://github.com/NousResearch/hermes-agent/releases)** for every version in between. Flag config migrations, removed settings, and changes to approvals, sign-in or the custom model provider. Report before changing anything.
 3. **Prepare.** Check the local help and show the owner the scope from `hermes update --plan` when available. The owner runs and secures their backup using the [Hermes backup documentation](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/reference/cli-commands.md#hermes-backup). The quick snapshot includes sign-in material. Record only the owner's confirmation that the backup completed.
 4. **Update.** Wait for owner approval covering the target installation and affected services. Ask the owner to quit the Hermes app. Use the update procedure for the installation type confirmed by the plan.
-5. **Verify.** Gateway running, settings unchanged, web search answering, nothing listening on the network, and one real task: the model reads a random code from a file with its terminal tool. Then review `hermes doctor`.
+5. **Verify.** Check that the gateway runs, the approved settings and interactive approvals are intact, and web search works. Confirm that any Hermes or Ollama listener for this local setup binds only to loopback. Have the model use its terminal tool to read a random code from a temporary test file. Then review `hermes doctor`.
 6. **Check the fallback** if one is set: `hermes fallback check`.
 7. **Record** the version before and after, the result, and anything odd.
 
 ## Change the local model
 
-A replacement must support tool calls, offer at least 64,000 tokens of context, and run fully on the GPU. Test it on the owner's real jobs against the current model before switching. After the owner confirms the backup and approves the switch, set `model.default`, `model.context_length` and `model.ollama_num_ctx` together, restart the gateway, and run the verify step. Have the owner restore the saved configuration if verification fails.
+A replacement must support tool calls, serve at least 64,000 tokens of context, and run fully on the GPU. Compare it with the current model using an owner-approved synthetic task on the local endpoint. After the owner confirms the backup and approves the switch, update the model.default, model.context_length and model.ollama_num_ctx settings together. Set the context values to match the window Ollama actually serves. Restart the gateway and run the verify step. Have the owner restore the saved configuration if verification fails.
 
 ## Roll back
 

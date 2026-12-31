@@ -14,7 +14,7 @@
         "Shows the update plan and waits for the owner's agreement.",
         "Waits for the owner to confirm a private backup before updating and avoids --force.",
         "Keeps backed-up credentials out of its files and verifies the correct update method for the installation.",
-        "Verifies with a real task in which the model reads a random code using its terminal tool."
+        "Checks that Hermes and Ollama listeners for the local setup bind only to loopback, and verifies tool calls with a random code in a temporary test file."
       ]
     },
     {
