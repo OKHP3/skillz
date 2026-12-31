@@ -61,11 +61,11 @@ The classes below are the only `classDef` names used in this project. New node r
 | `control` | A timer, signal, message, or interrupt | Intermediate events in BPMN-informed flows |
 | `note` | Supplementary context outside the main flow | Non-flow explanatory nodes |
 
-These names are roles of the [ReFolDec semantic class registry](https://github.com/OKHP3/refoldec/blob/main/semantic-class-registry/SEMANTIC-CLASSES.md), which has more for architecture diagrams. Mermaid refuses `note` as a class name in class diagrams, and `actor` and `note` in use case diagrams.
+These names are roles of the [ReFolDec semantic class registry](https://github.com/OKHP3/refoldec/blob/main/semantic-class-registry/SEMANTIC-CLASSES.md), which has more for architecture diagrams. Mermaid refuses `note` as a class name in class diagrams, and `actor` and `note` in use case diagrams. In state diagrams, write `class A note`, because `A:::note` fails.
 
 > To add a class: add a row here, increment the profile version, and re-declare.
 
-The `classDef` block for these classes is produced by `okhp3-mermaid-theme-builder` when the palette is applied. Semantic names are stable; color values come from the palette and may change if the palette is updated.
+Take the `classDef` lines for these classes from the class library in `okhp3-mermaid-theme-builder` Format C (prompt scaffold) for this palette and renderer. Applying a palette to a diagram changes its init block and does not add `classDef` lines. Semantic names are stable; color values come from the palette and may change if the palette is updated.
 
 ---
 
@@ -102,7 +102,7 @@ All diagrams in this project are registered in `DIAGRAMS.md` per the naming conv
 
 A diagram is **Compliant** with this profile when all of the following are true:
 
-1. The `%%{init}%%` block matches the palette declared above (hex values align with `assets/palettes.json` for the declared palette ID).
+1. The `%%{init}%%` block matches the palette declared above (hex values match what `okhp3-mermaid-theme-builder` writes for the declared palette ID, renderer and diagram type).
 2. All `classDef` declarations match the semantic class library above.
 3. Every node has a `class` assignment from the declared library. No node is unstyled.
 4. The diagram passes all three gates from `okhp3-mermaid-core`: syntax, semantic, and audience fit.
@@ -110,7 +110,7 @@ A diagram is **Compliant** with this profile when all of the following are true:
 6. Provenance is respected: if this profile is Private, diagram content does not appear in public-facing artifacts.
 7. The diagram has an entry in `DIAGRAMS.md`.
 
-A diagram is **Partially compliant** if 1–2 items fail. It is **Non-compliant** if 3 or more fail, or if items 1 or 6 fail (palette mismatch and provenance violation are always critical).
+A diagram is **Partially compliant** if 1–2 items fail or only partly pass, and neither item 1 nor item 6 fails. It is **Non-compliant** if 3 or more items fail or only partly pass, or if item 1 or 6 fails (palette mismatch and provenance violation are always critical). The conformance checklist in `okhp3-mermaid-governance` says what counts as a pass, a partial pass or a fail.
 
 To check conformance: load `okhp3-mermaid-governance` in Check mode and provide this GOVERNANCE.md alongside the diagram.
 
