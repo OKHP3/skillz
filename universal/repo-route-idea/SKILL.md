@@ -50,7 +50,7 @@ It earns its own repository when at least one of these is true today, not someda
 | Reason | True when | Doesn't count |
 |---|---|---|
 | **Access** | It has to be private while its home is public, or the reverse, or someone else needs access to it alone. | It might need privacy later. The person already works across the whole home repository. |
-| **Address** | People open it, install it, or cite it at its own address, such as a site, a package, or a Marketplace listing. Or it's built, the owner is ready to publish it now, and the home repository can't give it that address. | A name, a logo, or a reserved domain. A launch or sale that's still a plan. A page or skill people reach through its home repository's address. An assistant's chat link on its AI platform, because people never open the repository there. |
+| **Address** | People open it, install it, or cite it at its own address, such as a site, a package, or a Marketplace listing. Or it's built, the owner is ready to publish it now, and the home repository can't give it that address. | A name, a logo, or a reserved domain. A launch or sale that's still a plan. A page or a skill that people reach through its home repository's address. An assistant's chat link on its AI platform, because people never open the repository there. |
 | **System** | Another tool needs a whole repository, such as a storytelling tool that keeps one repository per storyworld. | The tool accepts a folder path. A separate repository would only look tidier. |
 
 ## Pick the verdict

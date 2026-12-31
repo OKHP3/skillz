@@ -14,6 +14,10 @@ This is the operationalized version of "write it down the third time you do some
 
 This skill is also the reason this repo's AGENTS.md index needs to stay current — part of producing a new skeleton is adding its trigger row to the index.
 
+## BPMN files from other tools
+
+To start from a `.bpmn` file that Camunda, Signavio, Bizagi or a similar tool saved, load [okhp3-visual-process-modeling](okhp3-visual-process-modeling/SKILL.md). It opens the file as diagram text and reports what it changed or left out. It also saves a diagram as a `.bpmn` file for those tools. To turn the opened diagram into a written process, continue with [okhp3-bpmn-to-process-narrative](okhp3-bpmn-to-process-narrative/SKILL.md).
+
 ## Lineage
 
 The process-capture pattern has earlier ancestry in PathScrib-R and Flowpilot Scribbler — informal process-capture agents that executed fold operations (recurring task → structured artifact) before the SKILL.md format existed. They are provenance, not active components.
@@ -45,7 +49,7 @@ The family includes `okhp3-recurring-task-capture` as its meta-layer.
 | [okhp3-process-validation-scoring](okhp3-process-validation-scoring/SKILL.md) | Orchestrate the full V1–V9 validation suite across all BP-SKILL process artifacts and produce a 0... | 0.3.1 |
 | [okhp3-publication-handoff-packaging](okhp3-publication-handoff-packaging/SKILL.md) | Assemble all validated BP-SKILL process artifacts into a publication-ready bundle with a manifest... | 0.3.0 |
 | [okhp3-raci-governance-matrix](okhp3-raci-governance-matrix/SKILL.md) | Generate and validate a RACI matrix and governance responsibility document from a validated PNS. ... | 0.4.0 |
-| [okhp3-recurring-task-capture](okhp3-recurring-task-capture/SKILL.md) | Capture a recurring task as either a backlog entry or a new skill skeleton. Use when the user say... | 1.1.0 |
+| [okhp3-recurring-task-capture](okhp3-recurring-task-capture/SKILL.md) | Capture a recurring task as either a backlog entry or a new skill skeleton. Use when the user say... | 1.1.1 |
 | [okhp3-sipoc-generation](okhp3-sipoc-generation/SKILL.md) | Generate a SIPOC table from a validated PNS. Use this skill when the user needs a high-level proc... | 0.4.0 |
 | [okhp3-sop-work-instructions](okhp3-sop-work-instructions/SKILL.md) | Generate Standard Operating Procedures (SOPs) and work instructions from a validated PNS. Use thi... | 0.4.1 |
 | [okhp3-stakeholder-and-role-mapping](okhp3-stakeholder-and-role-mapping/SKILL.md) | Derive and validate a structured stakeholder register from a completed Process Intake Record. Use... | 0.5.0 |

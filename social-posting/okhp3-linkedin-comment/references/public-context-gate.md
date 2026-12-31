@@ -12,7 +12,9 @@ Run this gate after the voice pass and before returning a comment draft.
   authoritative result confirms them. Humor may acknowledge the uncertainty;
   it must not disguise a claim of victory.
 - Remove employer, client, household, customer, private, and identifying detail
-  that is not approved public context. Generalize the underlying insight when it
+  that is not approved public context. Work history the user has said may be
+  public is approved context; internal material and uncleared figures are not.
+  Generalize the underlying insight when it
   survives without the detail.
 - Keep one primary link. Preserve user-supplied secondary links only when each
   has a distinct role and remains relevant to the parent conversation.

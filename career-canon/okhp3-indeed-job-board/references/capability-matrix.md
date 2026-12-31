@@ -12,7 +12,9 @@ tool access and site behavior change.
 | Same connector, search | Returns about ten results per call. Accepts no radius, date-posted, pay or boolean parameters, so it cannot reproduce a saved search exactly | Observed, December 2026 |
 | Same connector, location "remote" | Mixed on-site jobs in other cities into results | Observed, December 2026 |
 | Agent-operated cloud browser | May be refused by Indeed; when refused, do not retry around it | Unverified per session |
+| Same cloud browser, sign-in | Held at an image check that did not let it through after answers were submitted | Observed, December 2026 |
 | Candidate's own signed-in browser | The only full write path: profile, preferences, résumé file, alerts, Indeed Apply, My Jobs | Observed |
+| Several browsers on the candidate's computers | May not share a sign-in; check each one shows the account before planning a write | Observed, December 2026 |
 | Supplied capture (export, screenshot, pasted text) | Snapshot for offline audit; record its date | Method rule |
 
 ## Planning rules

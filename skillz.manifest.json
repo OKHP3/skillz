@@ -20,22 +20,22 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 432,
+  "distributionSkillCount": 433,
   "activeFamilyCount": 24,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 56,
   "maturityCounts": {
-    "draftable": 347,
+    "draftable": 348,
     "skeleton": 80,
     "usable": 5
   },
   "evidenceStatusCounts": {
-    "historical": 10,
-    "not-run": 246,
-    "none": 116,
-    "local-checks": 36,
+    "historical": 13,
+    "not-run": 247,
+    "none": 109,
+    "local-checks": 34,
     "analytical": 14,
-    "live": 10
+    "live": 16
   },
   "evidencePolicy": "Evidence status is separate from maturity. Historical or design-only records do not validate a newer package version; validated maturity requires fresh version-matched evaluation and a protected holdout.",
   "families": [
@@ -56,7 +56,8 @@
         "okhp3-custom-gpt-builder",
         "okhp3-custom-gpt-readiness",
         "okhp3-gpt-behavior-baseline",
-        "okhp3-gpt-skill-conversion-plan"
+        "okhp3-gpt-skill-conversion-plan",
+        "prompt-capture-spec"
       ]
     },
     {
@@ -628,6 +629,6 @@
     ]
   },
   "distributionFamilyCount": 24,
-  "countsGeneratedAt": "2026-12-31T13:23:28.360Z",
+  "countsGeneratedAt": "2026-12-31T15:41:03.960Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

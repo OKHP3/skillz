@@ -6,6 +6,106 @@
   update instructions and have the owner handle snapshots that contain
   sign-in material. Record backup confirmation before the approved update.
 
+## 2026-12-31 Cleared work history, and no work made from spare allowance
+
+- Update `okhp3-linkedin-post` to 2.7.0 and `okhp3-linkedin-comment` to 1.4.0.
+  Work history the author has said may be public now passes the public-context
+  gate. It covers the employer, role and dates only. A figure needs its own
+  clearance, and internal material is still removed.
+- Update `okhp3-token-aware-routing` to 0.2.0. It picks a tool by capability,
+  access and privacy, then by cost. Unused allowance breaks a tie and never
+  creates work.
+- No evaluations were run for these three changes.
+
+## 2026-12-31 Invented first-person facts and faults that parse
+
+- Update `okhp3-linkedin-voice` to 2.4.0. A new hard rule removes numbers,
+  durations, quotes and events that an AI draft put in the author's mouth. When
+  nobody knows who wrote the draft, it keeps the claim and asks the author. An
+  earlier AI draft does not count as a source. The change log lists every such
+  claim. Four development cases cover the rule and have not been run.
+- Update `okhp3-linkedin-post` to 2.6.0 and `okhp3-linkedin-comment` to 1.3.0.
+  They give the voice pass the author's notes and report the claims it cut or
+  could not confirm.
+- Update `okhp3-mermaid-repair` to 0.7.0 from its home in Mermaid Theme Builder.
+  It keeps everything from 0.6.0 and also checks the picture for a step drawn in
+  the wrong subgraph and for a `linkStyle` number that points at the wrong arrow.
+  Both parse without an error. A worked example was rendered in Mermaid 13.0.0
+  and 11.16.0.
+- Update `okhp3-mermaid-update` to 0.5.1 from the same home. It keeps arrow
+  styles on their own arrows and steps in their own subgraphs during an edit.
+- The benchmark records of both Mermaid skills are now marked historical. No
+  benchmark ran on the new texts.
+
+## 2026-12-31 Indeed alerts: test search operators live, read back what was kept
+
+- Update `okhp3-indeed-job-board` to 0.2.0 as an exact mirror of its FoundRy
+  source ([AskJamie FoundRy #298](https://github.com/OKHP3/askjamie-foundry/pull/298),
+  merged as `7eec429`). Each search family keeps a fallback of plain keywords, one title
+  per search, and is tested in the session that will save it, because Indeed's
+  documented operators returned nothing or inverted an exclusion when observed.
+- The candidate decides the pay step, every saved alert is read back on the
+  alert page, and the approval to create an alert names Indeed's terms. In one
+  session the saved alerts did not keep the pay filter. Two development cases
+  were added. Hashes are in `docs/career-canon-indeed-sync-2026-12-31.json`.
+- Catalog tables still show 0.1.1 until the next full-index catalog run, which
+  would also rewrite unrelated family files.
+
+## 2026-12-31 Mermaid skills tested with and without the skill
+
+- Add 30 test requests and their live results to the nine Mermaid skills shared
+  with Theme Builder, in `evals/` and `benchmarks/`. With the skill, all 131
+  expectations passed, and 99 without it. The skills were corrected against these
+  same cases, and the first run passed 127. General diagram quality was equal, 27 of
+  27 each: the gain is in conventions, palette values and host facts. One run per
+  setup, on one model, so this is not proof of production readiness.
+- Fix the faults that the first round found, from Mermaid Theme Builder:
+  `okhp3-mermaid-core` 0.5.0, `okhp3-mermaid-bpmn` 0.5.0,
+  `okhp3-mermaid-architecture` 0.4.1, `okhp3-mermaid-publish` 0.4.1 and
+  `okhp3-mermaid-repair` 0.6.0. `okhp3-mermaid-data` and `okhp3-mermaid-update`
+  0.4.1 only point to their results.
+- Update `okhp3-mermaid-governance` to 1.3.0. It names a rule that the team's
+  standard does not contain instead of failing the diagram on it, gives each grade
+  one disposition, and no longer says that GitHub cannot draw the Hand-Drawn look.
+
+## 2026-12-31 Save and restore prompts
+
+- Add `prompt-capture-spec` 1.0.0 to `agent-foundry`. It saves a prompt or
+  prompt chain as an exact copy with a spec and a SHA-256 hash, rebuilds it,
+  compares versions for drift, and writes a stricter version on request. It
+  rebuilds the retired TellEPrompt-R GPT and takes in the drift checks from
+  ToneStrik-R, both archived in
+  [OverKill Hill FoundRy](https://github.com/OKHP3/OverKill-Hill-FoundRy/tree/main/capabilities/telleprompt-ry).
+- Add `prompt` to the noun registry in the naming standard. No existing noun
+  covers prompt text: `gpt` names a configured agent and `spec` names a
+  software specification.
+- Inventory: 433 distribution skills in 24 active families. The new skill is
+  draftable, with no recorded benchmark.
+
+## 2026-12-31 Recurring-task template passes the BPMN validator
+
+- Copy `okhp3-recurring-task-capture` 1.1.1 from BPMN for Mermaid at `27bf89f`. Its
+  example skeleton now carries `bp_skill_version`, and its conventions say when a new
+  skill needs that field. Without it, a skill built from the example failed that
+  repository's validator.
+
+## 2026-12-31 Skill text that disappeared when rendered
+
+- Put code marks around 31 placeholders in eleven distribution skills and one support
+  copy. GitHub took names such as `<date>` or `<explicit promise>` for HTML tags and
+  dropped them, so five Copilot Cowork output templates showed empty cells. Three with a
+  slash, such as `<date/unknown>`, did show on GitHub and are marked to match.
+- `okhp3-notion-row-write`: the checkbox row of the property table lost everything after
+  the bar in `true|false`. It now lists the two payloads separately.
+- `okhp3-cloudflare-worker-api-proxy`: the Scope section split the opening sentence in
+  two. It now follows the sentence.
+- `okhp3-google-gis-client-auth`: keep the Authorization header example on one line, so it
+  copies as one string.
+- Add `scripts/check_skill_text.py`, which finds bare placeholders and cut table cells, and
+  run it on pull requests. Imported community skills stay as their authors wrote them.
+- No instruction changes meaning, so package versions stay the same. The review records
+  of `dispatch-handoff` and `dispatch-route` carry the new file hashes.
+
 ## 2026-12-31 Folder first, repository when it's earned
 
 - Add `repo-route-idea` 0.1.0 to `universal`. It decides whether an idea belongs in
@@ -16,6 +116,15 @@
   and `okhp3-project-promotion` 0.2.1, where a new repository gets suggested.
 - Inventory: 432 distribution skills in 24 active families. The new skill is
   draftable, with no recorded benchmark.
+
+## 2026-12-31 Repair skill finds a repeated node ID
+
+- Update `okhp3-mermaid-repair` to 0.5.0 from
+  [Mermaid Theme Builder #195](https://github.com/OKHP3/mermaid-theme-builder/pull/195).
+  It finds a flowchart node ID that has two labels. Mermaid draws that without an
+  error and loses the first label.
+- Its advice on semicolons now depends on the diagram type. They break or show up in
+  most types. In flowcharts and between sequence statements they are harmless and stay.
 
 ## 2026-12-31 Dispatch Desk fixes from its first pilot
 
@@ -53,6 +162,31 @@ The handoff worked. These are the gaps it showed.
 - The same copy uses the class names from the ReFolDec registry, such as `step`
   and `decision`, from
   [Theme Builder #182](https://github.com/OKHP3/mermaid-theme-builder/pull/182).
+
+## 2026-12-31 Governance checks that match the theme builder
+
+- `okhp3-mermaid-governance` 1.2.1 corrects its conformance checks. Colors are
+  compared with what `okhp3-mermaid-theme-builder` writes for the declared
+  renderer, because it changes some text colors for every host except
+  mermaid.live. The grading table now treats palette and provenance as the
+  critical items, as the text below it already did.
+- The template says where `classDef` lines come from: the prompt scaffold, not
+  re-theming a diagram. The class name note covers state diagrams, and the
+  link to the family guide works.
+
+## 2026-12-31 A skill cataloger that writes working links
+
+- Update `okhp3-skill-cataloger` to 1.8.0. With `--output`, links now start from
+  the file that holds the table. Before, a table written to a root README linked
+  to paths that did not exist.
+- `--check-current` finds README tables, `FAMILY.md` files and catalog metadata
+  that no longer match the skills. `--check` still validates only.
+- A line break or a `|` in a summary no longer splits a table row. The Language
+  Mediation and Social Posting rows in the root README were broken this way.
+- A run that finds nothing to change leaves every file alone, dates included.
+- `--full` stops in a repository whose only packages sit in a root `skills/`
+  folder. Before, it replaced the README table with an empty one.
+- The script runs on Python 3.9 again, as its guide says. CI now runs its tests.
 
 ## 2026-12-30 Process skills that follow their own rules
 
@@ -181,6 +315,9 @@ The handoff worked. These are the gaps it showed.
 
 - `okhp3-visual-process-modeling` can now open BPMN 2.0 files as text and save
   diagrams as BPMN 2.0 files. Its report names what was changed or left out.
+  Since 2026-12-31 the routing index, the family page and the Forge process
+  stack say so too, and Forge search lists skills that hold the typed words
+  before near-spellings, so a search for Signavio or Bizagi finds this one.
 - Three packages now carry evaluation cases that have not been run, so the
   catalog counts them as `not-run` and no longer as `local-checks`.
 - Inventory unchanged: 430 distribution skills in 24 active families.

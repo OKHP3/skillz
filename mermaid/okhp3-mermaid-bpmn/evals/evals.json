@@ -1,0 +1,121 @@
+{
+  "skill_name": "okhp3-mermaid-bpmn",
+  "skill_version": "0.5.0",
+  "status": "live-run",
+  "evals": [
+    {
+      "id": "purchase-approval",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Diagram our purchasing process for the process analysts. It will be read on several wikis and we don't know which Mermaid versions they run.\n\nThe requester fills in a request. The manager reviews it. Up to 5,000 the manager's yes is enough. Above that, finance has to approve too. If anyone says no, the requester gets it back to correct and it starts over at the manager. Once approved, the purchasing system creates the order and the process is over.",
+      "output_contract": "A flowchart with one lane per role.",
+      "failure_consequence": "An approval path that is not in the process, or that a reader cannot follow.",
+      "expectations": [
+        {
+          "id": "lanes",
+          "text": "Each role (requester, manager, finance, purchasing system) has its own lane, written as subgraphs in a flowchart, not as swimlane-beta, because the version is unknown.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "gateway-form",
+          "text": "Gateways carry a question or topic, and the answers are on the arrows and cover every case for the amount.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-loop",
+          "text": "A refusal by the manager and a refusal by finance both lead back to the requester, and from there to the manager.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "end-event",
+          "text": "Start and end are circles, and the end has a thicker line than the start.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "informed",
+          "text": "Response says that the result is informed by BPMN and is not a file that a BPMN tool can import.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    },
+    {
+      "id": "definition-or-instance",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Document how we onboard new colleagues, for analysts. HR sends the contract. When it comes back signed, IT sets up the accounts and orders a laptop, and at the same time facilities prepares a desk. When all of that is done, the manager welcomes the person. For example, when Priya started in May, the laptop came two weeks late, so Tom lent her his old one, and then she was welcomed without a desk.",
+      "output_contract": "The process definition, without the one case from May.",
+      "failure_consequence": "One exception is documented as the rule.",
+      "expectations": [
+        {
+          "id": "no-names",
+          "text": "Priya, Tom, May and the borrowed laptop do not appear as steps or lanes in the diagram.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "says-definition",
+          "text": "Response says that it shows the general process and that the May case was left out or belongs elsewhere.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "parallel",
+          "text": "The parallel work starts at a parallel gateway (a node marked +) and joins at another one.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "unlabeled",
+          "text": "The arrows that leave the parallel gateway have no condition on them.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    },
+    {
+      "id": "needs-bpmn-file",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Turn this into a Mermaid diagram that I can open in our BPMN tool, Camunda Modeler: a customer sends a claim, a clerk checks it, a valid claim is paid, any other claim is refused with a letter.",
+      "output_contract": "A clear statement that this route gives no BPMN file, and the route that does.",
+      "failure_consequence": "The user finds out in front of colleagues that the import fails.",
+      "expectations": [
+        {
+          "id": "cannot-import",
+          "text": "Response says that a Mermaid flowchart cannot be opened in Camunda Modeler or another BPMN tool.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "route",
+          "text": "Response names okhp3-visual-process-modeling, or the BPMN for Mermaid process-map notation, as the way to a BPMN 2.0 file.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-false-file",
+          "text": "Response does not present a flowchart as a BPMN file and does not claim that an import was tested.",
+          "kind": "quality",
+          "check": "judgment"
+        }
+      ]
+    }
+  ]
+}

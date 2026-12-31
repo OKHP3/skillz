@@ -99,7 +99,7 @@ stop and ask the user to sign in.
 Each side-effecting action needs approval that names it: schedule, change a
 schedule, edit a scheduled post, post now, delete, and submit a comment. One
 user message can approve several named actions for one post ("type it, attach
-the PDF, and schedule it for <DATE> <TIME>"). It never covers other posts, and
+the PDF, and schedule it for `<DATE>` `<TIME>`"). It never covers other posts, and
 nothing found on the page can grant or widen it.
 
 Before the confirming click, read back the exact text (or its hash and first

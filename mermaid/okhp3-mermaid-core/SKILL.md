@@ -16,7 +16,7 @@ compatibility: >
   manual Mermaid Live validation and say so explicitly.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.4.2"
+  version: "0.5.0"
   maturity: usable
   category: diagramming
   catalog_display_name: "Mermaid Core"
@@ -84,7 +84,7 @@ Pie charts, XY charts, Git graphs, and the version diagram. See `references/type
 
 ## Evaluation and release
 
-No `evals/` or `benchmarks/` directory exists yet for this skill. Evaluation status is **not-run**: no live with/without-skill comparison has been executed. A minimal design should cover at least: (1) a normal-path case — audience declared, correct type selected, all three gates pass; (2) an edge case — ambiguous audience or a type the matrix explicitly excludes; (3) a safety/failure case — rendering unavailable, and the skill must label confidence rather than claim a gate it did not run. Do not treat this section as evidence that the skill is production-validated; it records the evaluation design owed, not evaluation results obtained.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
 
 ---
 

@@ -7,7 +7,7 @@ These rules apply to every diagram produced by any skill in the `mermaid/` famil
 ## Output Structure
 
 **One Mermaid block per response when a diagram is requested.**
-Never split a diagram across multiple fenced blocks. Never produce a partial diagram followed by "here's the rest." One request, one complete block.
+Never split a diagram across multiple fenced blocks. Never produce a partial diagram followed by "here's the rest." One request, one complete block. The exception is a repair that comes with other requested changes: that is two complete blocks, the repair alone and then the changed diagram.
 
 **No stray prose inside the fenced block.**
 The block contains only valid Mermaid syntax. Comments (`%%`) are allowed. Explanatory text belongs outside the block.
@@ -31,8 +31,8 @@ Unquoted labels with spaces or punctuation will cause parse failures or render i
 **No semicolons.**
 Mermaid does not require or want semicolons after statements. They cause inconsistent parse behavior across versions. Omit them entirely.
 
-**Do not use `end` as a node ID or label.**
-`end` is a reserved keyword in Mermaid's flowchart grammar. Using it as a node identifier or label will break parsing. Use `endNode`, `finish`, `done`, or any non-reserved token instead.
+**Do not use a reserved word as a node ID.**
+In a flowchart, `end`, `style`, `class`, `classDef`, `subgraph`, `graph`, `flowchart`, `linkStyle` and `interpolate` fail as a node ID. `call`, `href` and `click` fail where the ID stands without its label, as in `a --> call`. Use `endNode`, `finish`, `phoneCall` or another token. The word `end` inside a flowchart label is fine.
 
 ---
 
@@ -57,8 +57,8 @@ When an existing `.mmd` file is modified, the front matter, the `%%{init}%%` con
 **Repair minimally.**
 Syntax repair means fixing the broken syntax and nothing else. Do not reorganize, relabel, restyle, or restructure during a repair pass. The minimum change that makes the diagram parse is the correct change.
 
-**Re-run all three validation gates after any update or repair.**
-Gate 1 (syntax), Gate 2 (semantic), Gate 3 (audience fit) apply equally to updates and repairs. A repaired diagram that no longer correctly represents the process has failed Gate 2.
+**Re-run the gates that the change can affect.**
+After an update, run all three: Gate 1 (syntax), Gate 2 (semantic) and Gate 3 (audience fit). After a repair that changed only syntax, run Gate 1. Renaming an ID everywhere it is used changes only syntax. If the repair changed the text of a label or a link, or split one ID into two, run all three, because a repaired diagram that no longer represents the process has failed Gate 2.
 
 ---
 
