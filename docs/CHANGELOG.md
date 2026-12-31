@@ -17,6 +17,17 @@
   standard does not contain instead of failing the diagram on it, gives each grade
   one disposition, and no longer says that GitHub cannot draw the Hand-Drawn look.
 
+## 2026-12-31 Folder first, repository when it's earned
+
+- Add `repo-route-idea` 0.1.0 to `universal`. It decides whether an idea belongs in
+  a folder of an existing repository or in its own. A repository needs a reason
+  that is true today: access, address, or system. It also says when to move work
+  out of a folder or back into one, and lists the steps for each move.
+- Point to it from `okhp3-repository-creator` 1.2.1, `okhp3-graduation-gate` 0.2.1,
+  and `okhp3-project-promotion` 0.2.1, where a new repository gets suggested.
+- Inventory: 432 distribution skills in 24 active families. The new skill is
+  draftable, with no recorded benchmark.
+
 ## 2026-12-31 Dispatch Desk fixes from its first pilot
 
 A supervised pilot on a live Notion hub handed a made-up task from Claude to ChatGPT.
