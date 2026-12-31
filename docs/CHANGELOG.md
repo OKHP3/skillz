@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 Class names from the ReFolDec registry
+
+- Update the class library in `okhp3-mermaid-governance`, now 1.2.0, to eight
+  role names from the [ReFolDec registry](https://github.com/OKHP3/refoldec/blob/main/semantic-class-registry/SEMANTIC-CLASSES.md).
+  `process` becomes `step`, `dataStore` becomes `data`, `event` becomes `startend` or
+  `control`, and `annotation` becomes `note`. `system` is new. A project that
+  already declared other names keeps them.
+
 ## 2026-12-30 Mermaid skills use process-map
 
 - Sync `okhp3-mermaid-bpmn` and `okhp3-mermaid-core`, both now 0.4.2, from
