@@ -22,6 +22,12 @@ uniqueness automatically rather than requiring it hand-specified. This
 brings that same intelligence into the converter without adopting the
 external tool or any new dependency -- see references/competitive-landscape.md.
 
+v1.2.0: a nullable foreign key now makes the parent side optional. Before,
+nullability changed the child side and every parent was drawn as required.
+A relationship can also say whether it is "identifying", which picks the solid
+or the dashed line. Types and names that Mermaid can't read, such as
+NUMERIC(10, 2), are written in a form it can, with the original in the note.
+
 Usage:
     from schema_to_mermaid import to_mermaid_erdiagram
     mermaid_text = to_mermaid_erdiagram(schema_inventory)
@@ -32,33 +38,68 @@ Or as a CLI, reading a JSON inventory from stdin or a file:
 """
 
 import json
+import re
 import sys
+import unicodedata
 
 
-def infer_cardinality(fk_nullable: bool, fk_unique: bool) -> str:
+def infer_cardinality(fk_nullable: bool, fk_unique: bool, identifying: "bool | None" = None) -> str:
     """
     Derive a Mermaid erDiagram cardinality operator from FK column metadata,
     instead of requiring the caller to hand-specify it.
 
-    fk_nullable: whether the foreign-key column allows NULL (an optional
-        relationship on the child side) vs. NOT NULL (required).
-    fk_unique: whether the foreign-key column carries a unique constraint
-        (a one-to-one relationship) vs. an ordinary index (one-to-many).
+    fk_nullable: whether any column of the foreign key allows NULL (the
+        child may have no parent) vs. none does (every child has exactly one).
+    fk_unique: whether a parent can have at most one child. True only when a
+        whole primary key, unique constraint or unique index of the child
+        table lies inside the foreign key's columns. One column of
+        UNIQUE (a, b) is not unique by itself.
+    identifying: whether the foreign key is part of the child's own primary
+        key. True draws a solid line and False a dashed one. Leave it out and
+        the line is solid, as in most diagrams, and claims nothing.
 
-    Both values come straight off what SQLAlchemy's inspect() already
-    returns per column (the "nullable" field from get_columns(), and
-    whether the column appears in get_unique_constraints()) -- no extra
-    query is needed beyond what the interrogation step already collects.
+    All three come from what SQLAlchemy's inspect() already returns:
+    get_columns(), get_pk_constraint(), get_unique_constraints() and
+    get_indexes() -- no extra query is needed beyond the interrogation step.
 
-    Returns the "from" side of a parent--child edge, read as:
-    "parent CARDINALITY child" -- e.g. ORGANIZATIONS ||--o{ ITEMS.
+    Returns the operator between a parent and its child, read as
+    "parent OPERATOR child" -- e.g. ORGANIZATIONS ||--o{ ITEMS.
+
+    The child side always starts at zero. No foreign key makes a parent have
+    a child, so "at least one" is a business rule: pass "cardinality" for it.
     """
-    parent_side = "||"  # a referenced parent row is always exactly one
-    if fk_unique:
-        child_side = "||" if not fk_nullable else "|o"
-    else:
-        child_side = "|{" if not fk_nullable else "o{"
-    return f"{parent_side}--{child_side}"
+    parent_side = "|o" if fk_nullable else "||"
+    child_side = "o|" if fk_unique else "o{"
+    line = ".." if identifying is False else "--"
+    return f"{parent_side}{line}{child_side}"
+
+
+# Words that Mermaid's ER grammar claims for itself. Unquoted, they stop a table of that name from parsing.
+_RESERVED = re.compile(
+    r"(?:acctitle|accdescr|class|classdef|end|erdiagram|many|one|style|subgraph|to|u|[pfu]k)(?!\w)", re.ASCII | re.IGNORECASE
+)
+_KEYS = ("PK", "FK", "UK")
+
+
+def _word(value: str) -> str:
+    """Mermaid reads a type or an attribute name as one word, so NUMERIC(10, 2) needs its comma and space replaced."""
+    # Mermaid takes no letters or digits between U+0080 and U+00BF, such as a superscript 2. Their plain forms work.
+    word = re.sub(r"[\x80-\xbf]", lambda match: unicodedata.normalize("NFKC", match[0]), value)
+    word = re.sub(r"[^\w()\[\]\-]+", "_", word)
+    if word != value:
+        word = word.strip("_")
+    # A word starts with a letter or an underscore, and PK, FK and UK are keys, not words.
+    if not re.match(r"[^\W\d]", word) or re.match(r"[pfu]k(?!\w)", word, re.ASCII | re.IGNORECASE):
+        word = f"_{word}"
+    return word
+
+
+def _entity(name: str) -> str:
+    """Quote a table name that Mermaid can't read as a plain word, such as Order Details or class."""
+    if re.fullmatch(r"[A-Za-z_][\w\-]*", name, flags=re.ASCII) and not _RESERVED.match(name):
+        return name
+    # Mermaid takes no percent sign, backslash or line break inside the quotes.
+    return '"' + re.sub(r"[%\\\x00-\x1f]+", "_", name.replace('"', "'")) + '"'
 
 
 def to_mermaid_erdiagram(inventory: dict) -> str:
@@ -78,9 +119,13 @@ def to_mermaid_erdiagram(inventory: dict) -> str:
              # EITHER a literal Mermaid cardinality operator:
              "cardinality": str,
              # OR raw FK metadata for infer_cardinality() to resolve:
-             "fk_nullable": bool, "fk_unique": bool}
+             "fk_nullable": bool, "fk_unique": bool, "identifying": bool (optional)}
           ]
         }
+
+    "from" is the parent, the table the foreign key points to, and "to" is the
+    child that holds the key. SQLAlchemy reports it the other way round, from
+    the child, so swap them when the inventory is built.
 
     A relationship missing "cardinality" but carrying "fk_nullable"/
     "fk_unique" gets its cardinality inferred automatically. Explicit
@@ -95,18 +140,23 @@ def to_mermaid_erdiagram(inventory: dict) -> str:
     lines = ["erDiagram", ""]
 
     for entity in inventory.get("entities", []):
-        name = entity["name"]
+        name = _entity(entity["name"])
         lines.append(f"    {name} {{")
         for col in entity.get("columns", []):
-            col_type = col.get("type", "string")
-            col_name = col["name"]
+            raw_type, raw_name = str(col.get("type", "string")), str(col["name"])
+            col_type, col_name = _word(raw_type), _word(raw_name)
             # Mermaid's erDiagram grammar only accepts a single ATTRIBUTE_WORD
             # per key slot; a space-joined "FK UK" fails to parse (confirmed
             # via live render during v1.1.0 testing). Comma-joining ("FK, UK")
             # is the syntax Mermaid actually accepts for a column carrying
             # more than one constraint keyword.
-            constraints = ", ".join(col.get("constraints", []))
-            note = col.get("note", "")
+            # Anything but a key, such as NOT NULL, goes into the note: Mermaid
+            # would reject it or read it as one more column.
+            given = col.get("constraints") or []
+            constraints = ", ".join(item.upper() for item in given if item.upper() in _KEYS)
+            others = [item for item in given if item.upper() not in _KEYS]
+            changed = [raw for raw, word in ((raw_type, col_type), (raw_name, col_name)) if raw and raw != word]
+            note = "; ".join([*changed, *others, *filter(None, [col.get("note")])])
 
             piece = f"        {col_type} {col_name}"
             if constraints:
@@ -124,10 +174,11 @@ def to_mermaid_erdiagram(inventory: dict) -> str:
         cardinality = rel.get("cardinality")
         if cardinality is None:
             cardinality = infer_cardinality(
-                fk_nullable=rel["fk_nullable"], fk_unique=rel["fk_unique"]
+                fk_nullable=rel["fk_nullable"], fk_unique=rel["fk_unique"],
+                identifying=rel.get("identifying"),
             )
-        safe_label = rel.get("label", "").replace('"', "'")
-        lines.append(f'    {rel["from"]} {cardinality} {rel["to"]} : "{safe_label}"')
+        safe_label = (rel.get("label") or "").replace('"', "'")
+        lines.append(f'    {_entity(rel["from"])} {cardinality} {_entity(rel["to"])} : "{safe_label}"')
 
     return "\n".join(lines).rstrip() + "\n"
 
