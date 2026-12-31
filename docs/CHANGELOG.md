@@ -42,6 +42,15 @@
 - Inventory: 432 distribution skills in 24 active families. The new skill is
   draftable, with no recorded benchmark.
 
+## 2026-12-31 Repair skill finds a repeated node ID
+
+- Update `okhp3-mermaid-repair` to 0.5.0 from
+  [Mermaid Theme Builder #195](https://github.com/OKHP3/mermaid-theme-builder/pull/195).
+  It finds a flowchart node ID that has two labels. Mermaid draws that without an
+  error and loses the first label.
+- Its advice on semicolons now depends on the diagram type. They break or show up in
+  most types. In flowcharts and between sequence statements they are harmless and stay.
+
 ## 2026-12-31 Dispatch Desk fixes from its first pilot
 
 A supervised pilot on a live Notion hub handed a made-up task from Claude to ChatGPT.
