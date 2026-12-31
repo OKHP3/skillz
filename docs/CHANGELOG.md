@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-31 Skill text that disappeared when rendered
+
+- Put code marks around 31 placeholders in eleven distribution skills and one support
+  copy. GitHub took names such as `<date>` or `<explicit promise>` for HTML tags and
+  dropped them, so five Copilot Cowork output templates showed empty cells. Three with a
+  slash, such as `<date/unknown>`, did show on GitHub and are marked to match.
+- `okhp3-notion-row-write`: the checkbox row of the property table lost everything after
+  the bar in `true|false`. It now lists the two payloads separately.
+- `okhp3-cloudflare-worker-api-proxy`: the Scope section split the opening sentence in
+  two. It now follows the sentence.
+- `okhp3-google-gis-client-auth`: keep the Authorization header example on one line, so it
+  copies as one string.
+- Add `scripts/check_skill_text.py`, which finds bare placeholders and cut table cells, and
+  run it on pull requests. Imported community skills stay as their authors wrote them.
+- No instruction changes meaning, so package versions stay the same. The review records
+  of `dispatch-handoff` and `dispatch-route` carry the new file hashes.
+
 ## 2026-12-31 Indeed alerts: test search operators live, read back what was kept
 
 - Update `okhp3-indeed-job-board` to 0.2.0 as an exact mirror of its FoundRy

@@ -61,7 +61,7 @@ post.
 1. Decide its job with the user: carry the primary link, add one piece of
    context the post left out, or voice a **counterpoint**. Default to one job.
 2. **Counterpoint variant.** The author voices the opposing view openly, for
-   example "Devil's advocate, from the <ROLE> side of the desk." Name a role,
+   example "Devil's advocate, from the `<ROLE>` side of the desk." Name a role,
    never a real person, and never invent a quote or imply someone else wrote
    it. Steelman the view in its own paragraph, concede what it gets right,
    answer it, then close with one question that invites both sides. It must
