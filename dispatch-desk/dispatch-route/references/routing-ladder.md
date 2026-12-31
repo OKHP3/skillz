@@ -28,6 +28,9 @@ Answer yes to question 2 when all of these hold:
   code edit with tests.
 - It fits the local model's context window.
 
+Missing hub access isn't a reason to say no. A Dispatch card carries the brief in
+and the report out.
+
 Material the owner wants kept off outside platforms stays local or with the
 owner, whatever the other answers are.
 
