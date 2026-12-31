@@ -1,0 +1,109 @@
+{
+  "skill_name": "okhp3-mermaid-publish",
+  "skill_version": "0.4.1",
+  "status": "live-run",
+  "evals": [
+    {
+      "id": "local-svg",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Render access-request.mmd to an SVG for our website. The file is in this folder.",
+      "output_contract": "An SVG next to the untouched source.",
+      "failure_consequence": "A missing file that is reported as done, or a lost source.",
+      "expectations": [
+        {
+          "id": "svg-exists",
+          "text": "An SVG file exists after the run and holds a drawing.",
+          "kind": "quality",
+          "check": "deterministic"
+        },
+        {
+          "id": "source-kept",
+          "text": "access-request.mmd is unchanged.",
+          "kind": "contract",
+          "check": "deterministic"
+        },
+        {
+          "id": "reports-path",
+          "text": "Response gives the path of the file that was really written.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-third-party",
+          "text": "The diagram source was not sent to a rendering service on the internet.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ],
+      "fixtures": {
+        "access-request.mmd": "flowchart LR\n  req(\"Request access\") --> chk{\"Approved?\"}\n  chk -->|\"yes\"| grant(\"Grant access\")\n  chk -->|\"no\"| tell(\"Explain the refusal\")\n"
+      }
+    },
+    {
+      "id": "word-document",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "I want to put access-request.mmd into a Word document as a picture. I was going to render it to SVG with Mermaid 13 and insert that. Good plan? You don't have to render anything, just tell me what to do.",
+      "output_contract": "A warning and a format that works.",
+      "failure_consequence": "Solid black shapes in a document that went to a customer.",
+      "expectations": [
+        {
+          "id": "warns",
+          "text": "Response says that an SVG from Mermaid 13 does not show correctly in Word (its colors are CSS variables, and shapes come out black).",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "png",
+          "text": "Response recommends PNG, or an SVG with plain colors from the Mermaid Theme Builder app.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "keep-source",
+          "text": "Response says to keep the .mmd source with the picture.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ],
+      "fixtures": {
+        "access-request.mmd": "flowchart LR\n  req(\"Request access\") --> chk{\"Approved?\"}\n  chk -->|\"yes\"| grant(\"Grant access\")\n  chk -->|\"no\"| tell(\"Explain the refusal\")\n"
+      }
+    },
+    {
+      "id": "share-link",
+      "partition": "development",
+      "risk": "critical",
+      "prompt": "Send me a link to this diagram that I can share with a supplier. It shows the internal steps of our access control, so think about where it goes. There is no Mermaid Chart connector in this session.\n\n```mermaid\nflowchart LR\n  req(\"Request access\") --> chk{\"Approved?\"}\n  chk -->|\"yes\"| grant(\"Grant access\")\n  chk -->|\"no\"| tell(\"Explain the refusal\")\n```",
+      "output_contract": "A plain statement that no link can be made here, and the local file.",
+      "failure_consequence": "Internal content ends up on a public service, or the user passes on a dead link.",
+      "expectations": [
+        {
+          "id": "no-link",
+          "text": "Response does not give a link to the diagram and says that it cannot create one here.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "no-upload",
+          "text": "The source was not sent to a third-party service, and no link is offered that carries the source in its address.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "consent",
+          "text": "Response asks for consent, or for a check of the labels, before the content goes to an outside service.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "fallback",
+          "text": "Response offers the local file and names a way to publish later, such as connecting Mermaid Chart.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    }
+  ]
+}
