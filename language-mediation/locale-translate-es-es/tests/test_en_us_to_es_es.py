@@ -329,6 +329,7 @@ class EnUsToEsEsValidatorTests(unittest.TestCase):
             ("{n, plural, other {{g, select, a {# x} other {# y}}}}", "{n, plural, other {{g, select, a {# v} other {# w}}}}"),
             ("{when, date, short} {price, number, percent}", "{price, number, percent} {when, date, short}"),
             ("{when, date, MM/dd/yyyy}", "{when, date, dd.MM.yyyy}"),
+            ("{n, plural, one {# file of {name}} other {# files of {name}}}", "{n, plural, one {# d''{name}} other {# x d''{name}}}"),
             ("{n, plural, other {a '{literal}' b}}", "{n, plural, other {c '{literal}' d}}"),
         ):
             self.assert_clean(message(source), message(target), ".json")

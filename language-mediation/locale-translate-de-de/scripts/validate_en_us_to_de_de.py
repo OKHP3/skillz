@@ -351,8 +351,9 @@ def icu_choices(text: str, nested: bool = False) -> List[Dict[str, Any]]:
     stack: List[Tuple[int, Any]] = []
     depth = 1 if nested else 0
     position = 0
-    for brace in re.finditer(r"'(?=[{}])|[{}]", text):
-        if brace.start() < position:
+    for brace in re.finditer(r"''|'(?=[{}])|[{}]", text):
+        # Two apostrophes are one apostrophe in the text, and quote nothing.
+        if brace.start() < position or brace.group(0) == "''":
             continue
         if brace.group(0) == "'":
             # Inside a message, '{...}' is literal text.
