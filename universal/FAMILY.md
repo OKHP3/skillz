@@ -3,7 +3,7 @@ family: universal
 display_name: Universal
 skill_count: 30
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T07:02:50Z
+generated_at: 2026-12-31T07:28:32Z
 ---
 
 # universal
@@ -15,7 +15,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 ## Skills (30)
 
 <!-- FAMILY_INVENTORY_START -->
-*30 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 07:02 UTC***
+*30 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 07:28 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -23,7 +23,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [localai-compare-answers](localai-compare-answers/SKILL.md) | Score two or more AI model answers to the same prompt on a fixed rubric and recommend which model... | 0.1.0 |
 | [okhp3-brand-style-registry](okhp3-brand-style-registry/SKILL.md) | OverKill Hill P³ visual style registry and application workflow. Use when a user wants to extract... | 1.3.0 |
 | [okhp3-cloudflare-worker-api-proxy](okhp3-cloudflare-worker-api-proxy/SKILL.md) | Create a Cloudflare Worker that proxies API calls from a static frontend to a keyed API, keeping ... | 1.1.0 |
-| [okhp3-database-cartographer](okhp3-database-cartographer/SKILL.md) | OverKill Hill P³ database cartographer. Reverse-engineers and documents the live structure of Pos... | 1.1.1 |
+| [okhp3-database-cartographer](okhp3-database-cartographer/SKILL.md) | OverKill Hill P³ database cartographer. Reverse-engineers and documents the live structure of Pos... | 1.2.0 |
 | [okhp3-equilibrium-review](okhp3-equilibrium-review/SKILL.md) | Review a document, report, spreadsheet, hypothesis, decision memo, or Agent Skill with independen... | 1.0.1 |
 | [okhp3-github-mirror-janitor](okhp3-github-mirror-janitor/SKILL.md) | Audit and safely maintain local GitHub clones, compare files and branches with origin/main, revie... | 0.1.2 |
 | [okhp3-github-notification-maintainer](okhp3-github-notification-maintainer/SKILL.md) | Triage and maintain GitHub notifications by finding the underlying issue, pull request, review, c... | 1.2.0 |

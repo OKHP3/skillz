@@ -3,7 +3,7 @@ family: community
 display_name: Community
 skill_count: 97
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T07:02:50Z
+generated_at: 2026-12-31T07:28:32Z
 ---
 
 # community
@@ -15,7 +15,7 @@ A family of 97 community-originated skills spanning codebase discovery, architec
 ## Skills (97)
 
 <!-- FAMILY_INVENTORY_START -->
-*97 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 07:02 UTC***
+*97 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 07:28 UTC***
 
 | Skill | Description | Version |
 |---|---|---|

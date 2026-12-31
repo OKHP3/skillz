@@ -18,7 +18,7 @@ license: MIT
 compatibility: Requires Python 3.9+, SQLAlchemy 2.x, and network or file access to the target database. MS Access requires pyodbc + the Access ODBC driver (Windows) or COM/DAO.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.1.1"
+  version: "1.2.0"
   category: universal
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -71,7 +71,7 @@ Normalize whatever comes back into one shape:
 }
 ```
 
-This shape is what `scripts/schema_to_mermaid.py` expects as input. It is also close to what `sqlalchemy.inspect()` already returns -- the normalization step is thin. Relationships can skip `cardinality` and supply `fk_nullable`/`fk_unique` instead -- the diagram step infers the operator automatically (v1.1.0, see Step 3).
+This shape is what `scripts/schema_to_mermaid.py` expects as input. It is also close to what `sqlalchemy.inspect()` already returns -- the normalization step is thin. Relationships can skip `cardinality` and supply `fk_nullable`/`fk_unique` instead -- the diagram step infers the operator automatically (v1.1.0, see Step 3). `from` is the parent, the table the key points to, and `to` is the child that holds it. `inspect()` lists keys from the child, so swap them.
 
 ### Step 2 -- Diff against the locked spec
 
@@ -85,7 +85,7 @@ Full discipline and worked examples: `references/severity-classification.md`. Th
 
 ### Step 3 -- Diagram
 
-Run the schema-inventory JSON through `scripts/schema_to_mermaid.py`. It emits Mermaid `erDiagram` text with no external dependency -- no Graphviz, no ER-diagram-specific library. If a relationship's cardinality wasn't hand-specified, `infer_cardinality()` derives it from the FK's nullability and uniqueness -- no extra query needed, since that metadata already comes back from `inspector.get_columns()`/`get_unique_constraints()` in Step 1. A nullable FK draws an optional parent (`|o`), a unique FK draws at most one child (`o|`), and a parent is never shown as needing a child, because no foreign key proves that. Validate the output (Mermaid Chart tooling, or hand it to `okhp3-mermaid-*`/`mermaid-diagrams` for polish and rendering). Full syntax-mapping notes: `references/mermaid-handoff.md`; how this compares to the wider marketplace (mermerd, SchemaCrawler, and others) and what was learned from it: `references/competitive-landscape.md`.
+Run the schema-inventory JSON through `scripts/schema_to_mermaid.py`. It emits Mermaid `erDiagram` text with no external dependency -- no Graphviz, no ER-diagram-specific library. If a relationship's cardinality wasn't hand-specified, `infer_cardinality()` derives it from the FK's nullability and uniqueness -- no extra query needed, since Step 1 already collected the columns, keys, unique constraints and indexes. A nullable FK draws an optional parent (`|o`), a unique FK draws at most one child (`o|`), and a parent is never shown as needing a child, because no foreign key proves that. An FK is unique only when a whole primary key, unique constraint or unique index lies inside its columns: one column of `UNIQUE (a, b)` doesn't count, and a primary key that is also the FK does. Add `identifying` when the reader needs to know whether the child borrows its identity from the parent: `true` draws a solid line, `false` a dashed one. Validate the output (Mermaid Chart tooling, or hand it to `okhp3-mermaid-*`/`mermaid-diagrams` for polish and rendering). Full syntax-mapping notes: `references/mermaid-handoff.md`; how this compares to the wider marketplace (mermerd, SchemaCrawler, and others) and what was learned from it: `references/competitive-landscape.md`.
 
 ## Security and safety
 

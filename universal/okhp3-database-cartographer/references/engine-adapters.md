@@ -28,7 +28,14 @@ for table_name in inspector.get_table_names():
     unique_constraints = inspector.get_unique_constraints(table_name)
 ```
 
-This same `get_columns()`/`get_unique_constraints()` call pair is what feeds `infer_cardinality()` in `scripts/schema_to_mermaid.py` (v1.1.0) -- each column's `nullable` flag plus whether it appears in a unique constraint is enough to derive Mermaid relationship cardinality without an extra query. See `references/mermaid-handoff.md` and `references/competitive-landscape.md`.
+These calls also feed `infer_cardinality()` in `scripts/schema_to_mermaid.py` (v1.1.0), so relationship cardinality needs no extra query. For each foreign key, with its `constrained_columns` as one set:
+
+- `fk_nullable`: true when any of those columns is nullable.
+- `fk_unique`: true when a whole key lies inside the set, whether that key is the primary key (`pk["constrained_columns"]`), a unique constraint (`column_names`) or an index with `unique` set (`column_names`). A column that only appears in a wider key, such as one half of `UNIQUE (a, b)`, allows many children. Skip a unique index that has a filter, because it doesn't cover every row.
+- `identifying` (optional): true when every column of the set is in the primary key.
+- `from` is `referred_table`, the parent. `to` is the table you asked about, the child.
+
+See `references/mermaid-handoff.md` and `references/competitive-landscape.md`.
 
 Use `sqlacodegen` (actively maintained) instead of hand-walking the inspector when the deliverable should include generated ORM model code (`declarative`, `dataclasses`, `sqlmodels`, or plain `tables` output styles) rather than just an inventory.
 

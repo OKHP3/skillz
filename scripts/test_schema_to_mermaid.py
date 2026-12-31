@@ -21,6 +21,10 @@ class InferCardinality(unittest.TestCase):
         self.assertEqual(infer_cardinality(fk_nullable=False, fk_unique=True), "||--o|")
         self.assertEqual(infer_cardinality(fk_nullable=True, fk_unique=True), "|o--o|")
 
+    def test_identifying_picks_the_line(self):
+        self.assertEqual(infer_cardinality(False, False, identifying=True), "||--o{")
+        self.assertEqual(infer_cardinality(False, False, identifying=False), "||..o{")
+
 
 class Diagram(unittest.TestCase):
     def test_inferred_and_given_cardinality(self):
@@ -33,6 +37,22 @@ class Diagram(unittest.TestCase):
         })
         self.assertIn('ITEM |o--o{ ITEM : "contains"', text)
         self.assertIn('ORDER ||--|{ LINE : "holds"', text)
+
+    def test_types_and_names_that_mermaid_cannot_read(self):
+        text = to_mermaid_erdiagram({
+            "entities": [{"name": "Order Details", "columns": [
+                {"name": "Unit Price", "type": "NUMERIC(10, 2)", "constraints": [], "note": "before tax"},
+                {"name": "2nd_line", "type": "DOUBLE PRECISION"},
+                {"name": "id", "type": "int", "constraints": ["PK"]},
+            ]}],
+            "relationships": [{"from": "ORDERS", "to": "Order Details", "label": "holds",
+                               "fk_nullable": False, "fk_unique": False, "identifying": False}],
+        })
+        self.assertIn('    "Order Details" {', text)
+        self.assertIn('NUMERIC(10_2) Unit_Price "NUMERIC(10, 2); Unit Price; before tax"', text)
+        self.assertIn('DOUBLE_PRECISION _2nd_line "DOUBLE PRECISION; 2nd_line"', text)
+        self.assertIn("        int id PK\n", text)
+        self.assertIn('ORDERS ||..o{ "Order Details" : "holds"', text)
 
 
 if __name__ == "__main__":

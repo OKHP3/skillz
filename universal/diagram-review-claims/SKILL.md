@@ -111,7 +111,7 @@ flowchart LR
 
 ## Where this comes from
 
-The three tests come from [The First Diagram Is Usually a Liar](https://overkillhill.com/writings/first-diagram-is-a-liar/), where a revision that looked better had lost the "no" route its first version had. To capture a whole process rather than check one picture of it, use the process-capture skills in this library.
+The three tests are drawn from [The First Diagram Is Usually a Liar](https://overkillhill.com/writings/first-diagram-is-a-liar/), where a revision that looked better had lost the "no" route its first version had. To capture a whole process rather than check one picture of it, use the process-capture skills in this library.
 
 ## About
 

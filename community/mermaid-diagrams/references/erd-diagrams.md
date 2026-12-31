@@ -56,6 +56,8 @@ Mermaid has no key for "not null". Put it in the comment: `string name "NOT NULL
 - `--` - Solid line, identifying relationship: the child can't be identified without its parent
 - `..` - Dashed line, non-identifying relationship: the child has an identity of its own
 
+Many diagrams, the ones below included, draw every line solid and mean nothing by it. When the difference matters to your reader, use both lines throughout the diagram and say so.
+
 ### Common Relationships
 
 ```mermaid
@@ -411,7 +413,7 @@ erDiagram
 ### Self-Referencing (Hierarchical)
 ```mermaid
 erDiagram
-    CATEGORY ||--o{ CATEGORY : "parent of"
+    CATEGORY |o--o{ CATEGORY : "parent of"
     
     CATEGORY {
         uuid id PK
