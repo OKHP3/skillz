@@ -494,8 +494,8 @@ async function main() {
         'Permanent HTTP failure must stop before browser assertions.');
       assert(result.summary.includes('**Artifact status:** Artifact or catalog unreachable'),
         `Permanent HTTP failure should be identified as unreachable in the Actions summary:\n${result.summary}`);
-      assert(result.summary.includes('**Catalog attempts:** 1'),
-        `Actions summary should report the failed catalog attempt:\n${result.summary}`);
+      assert(result.summary.includes(`**Catalog attempts:** ${state.catalogRequests}`),
+        `Actions summary should report every failed catalog attempt:\n${result.summary}`);
       assert(result.summary.includes('**Final observed source commit:** \`<none>\`'),
         `Unreachable summary should show that no source commit was observed:\n${result.summary}`);
     },

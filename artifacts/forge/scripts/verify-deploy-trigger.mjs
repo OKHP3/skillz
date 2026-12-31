@@ -81,6 +81,17 @@ if (!paths || paths.length === 0) {
     ok('push.paths includes a family-agnostic glob (**/FAMILY.md or **/SKILL.md)');
   }
 
+  // The catalog counts these package files as evidence, so a change to one
+  // must publish even when no SKILL.md changed with it.
+  const missingEvidenceGlobs = ['evals', 'benchmarks', 'tests', 'references', 'scripts']
+    .map(folder => `**/${folder}/**`)
+    .filter(glob => !paths.includes(glob));
+  if (missingEvidenceGlobs.length > 0) {
+    fail(`push.paths misses catalog evidence folder(s): ${missingEvidenceGlobs.join(', ')}`);
+  } else {
+    ok('push.paths covers every folder the catalog reads evidence from');
+  }
+
   // Simulate: a brand-new, never-seen family folder must match at least one
   // configured glob pattern. This is the actual regression this guards.
   const hypotheticalNewFamilyPath = 'a-brand-new-family-nobody-has-added-yet/FAMILY.md';

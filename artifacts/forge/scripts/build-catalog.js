@@ -687,11 +687,28 @@ function extractSection(body, headings) {
 }
 
 function extractListItems(text) {
-  return text
-    .split('\n')
-    .filter(l => l.match(/^[-*+]\s+/))
-    .map(l => l.replace(/^[-*+]\s+/, '').trim())
-    .filter(Boolean);
+  const items = [];
+  let inItem = false;
+  for (const line of text.split('\n')) {
+    const marker = line.match(/^[-*+]\s+(.*)$/);
+    if (marker) {
+      items.push(marker[1].trim());
+      inItem = true;
+    } else if (inItem && /^\s+\S/.test(line) && !/^\s+([-*+]|\d+\.|```|~~~)/.test(line)) {
+      // An indented line without its own marker wraps the item above it.
+      items[items.length - 1] += ` ${line.trim()}`;
+    } else {
+      inItem = false;
+    }
+  }
+  return items.map(item => item.trim()).filter(Boolean);
+}
+
+/** A `## Purpose` section wins; the narrative is hand-written FAMILY.md prose
+ *  too, so either one is authored. */
+function familyPurpose(section, narrative) {
+  const value = section || narrative || null;
+  return { value, source: value ? 'authored' : 'generated' };
 }
 
 function extractTriggers(body) {
@@ -705,7 +722,7 @@ function extractTriggers(body) {
 function extractAvoid(body) {
   const section = extractSection(body, [
     'When Not to Use', 'When not to use', 'Do Not Use',
-    'Anti-patterns', 'Not for', 'Boundaries',
+    'Anti-patterns', 'Not for',
   ]);
   return extractListItems(section);
 }
@@ -1228,11 +1245,9 @@ function readFamilyNarrative(familySlug) {
     const afterH1 = text.split(/^#\s+.+$/m)[1];
     if (!afterH1) return null;
     // Cut at the generated summary marker AND at the first `##` subheading
-    // (e.g. "## Current skills") — that subsection is a hand-maintained
+    // (e.g. "## Current skills"): that subsection is a hand-maintained
     // bullet list of skill names/descriptions that duplicates the actual
-    // skill list FamilyDetail renders separately, and its `` `code` ``/list
-    // markdown would otherwise leak into the page as literal characters
-    // since this field is rendered as plain paragraphs, not parsed markdown.
+    // skill list FamilyDetail renders separately.
     const narrative = afterH1
       .split('<!-- FAMILY_SUMMARY_START -->')[0]
       .split(/^##\s+/m)[0]
@@ -1292,9 +1307,7 @@ const RELEASE_READINESS_RANK = {
 function buildFamilyOrientation(familySlug, familySkills) {
   const authored = readFamilyOrientationSections(familySlug);
 
-  const purpose = authored['purpose']
-    ? { value: authored['purpose'], source: 'authored' }
-    : { value: readFamilyNarrative(familySlug), source: 'generated' };
+  const purpose = familyPurpose(authored['purpose'], readFamilyNarrative(familySlug));
 
   const commonOutcomes = authored['common outcomes']
     ? { value: authored['common outcomes'].split(/\n+/).map(l => l.replace(/^[-*]\s*/, '').trim()).filter(Boolean), source: 'authored' }
@@ -1594,4 +1607,7 @@ export {
   deriveMaturity,
   deriveMaturitySource,
   pruneSkillDetailFiles,
+  extractAvoid,
+  extractListItems,
+  familyPurpose,
 };

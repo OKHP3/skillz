@@ -178,7 +178,7 @@ export default function ComposerDrawer() {
                     <div className="composer-item-head">
                       <div className="composer-item-identity">
                         {skill ? (
-                          <Link to={`/skills/${skill.family}/${skill.name}`} className="composer-item-name">
+                          <Link to={`/skills/${skill.family}/${skill.name}`} className="composer-item-name" onClick={() => setOpen(false)}>
                             {skill.displayName || skill.name}
                           </Link>
                         ) : (

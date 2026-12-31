@@ -143,7 +143,7 @@ jobs:
           AUTH_HEADER="Authorization: Bearer $GH_TOKEN"
           ACCEPT_HEADER="Accept: application/vnd.github+json"
 
-          existing=$(curl -sS -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
+          existing=$(curl -fsS -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
             "$API/issues?state=open&labels=publish-health&per_page=1")
           issue_number=$(echo "$existing" | node -e "
             let data = '';
@@ -165,14 +165,14 @@ jobs:
               }));
             ")
             if [ -n "$issue_number" ]; then
-              curl -sS -X PATCH -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
+              curl -fsS -X PATCH -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
                 "$API/issues/$issue_number" -d "$body" > /dev/null
-              curl -sS -X POST -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
+              curl -fsS -X POST -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
                 "$API/issues/$issue_number/comments" \
                 -d "$(node -e "console.log(JSON.stringify({ body: 'Still unhealthy: $RUN_URL' }))")" > /dev/null
               echo "Updated existing tracking issue #$issue_number"
             else
-              curl -sS -X POST -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
+              curl -fsS -X POST -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
                 "$API/issues" -d "$body" > /dev/null
                 echo "started=true" >> "$GITHUB_OUTPUT"
               echo "Opened a new tracking issue"
@@ -181,10 +181,10 @@ jobs:
             echo "started=false" >> "$GITHUB_OUTPUT"
             echo "recovered=false" >> "$GITHUB_OUTPUT"
             if [ -n "$issue_number" ]; then
-              curl -sS -X PATCH -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
+              curl -fsS -X PATCH -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
                 "$API/issues/$issue_number" \
                 -d "$(node -e "console.log(JSON.stringify({ state: 'closed' }))")" > /dev/null
-              curl -sS -X POST -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
+              curl -fsS -X POST -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
                 "$API/issues/$issue_number/comments" \
                 -d "$(node -e "console.log(JSON.stringify({ body: 'Healthy again: $RUN_URL' }))")" > /dev/null
                 echo "recovered=true" >> "$GITHUB_OUTPUT"
@@ -230,14 +230,16 @@ jobs:
             delivery_event="unhealthy"
           fi
 
-          # Keep delivery failures in a separate, durable issue. PUT makes the
-          # label creation idempotent, so this works in repositories that do
-          # not already have the label from a previous failure.
-          curl -fsS -X PUT \
+          # Keep delivery failures in a separate, durable issue. Creating the
+          # label answers 201 the first time and 422 once it already exists.
+          label_status=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
             -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
-            "$API/labels/$label" \
-            -d '{"name":"publish-health-webhook","color":"d73a4a","description":"Webhook delivery failures for publish-health alerts"}' \
-            > /dev/null
+            "$API/labels" \
+            -d '{"name":"publish-health-webhook","color":"d73a4a","description":"Webhook delivery failures for publish-health alerts"}')
+          if [ "$label_status" != "201" ] && [ "$label_status" != "422" ]; then
+            echo "::error::Could not create the $label label (HTTP $label_status)."
+            exit 1
+          fi
 
           existing=$(curl -fsSL -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
             "$API/issues?state=open&labels=$label&per_page=1")
