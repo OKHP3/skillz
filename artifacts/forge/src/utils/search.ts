@@ -80,10 +80,11 @@ export function searchSkills(skills: Skill[], filters: FilterState): SearchResul
     // can rank below them ("Signavio" found "migration" first). A skill that
     // holds every word as typed goes ahead of all fuzzy matches, also when Fuse
     // missed it because the words stand apart.
+    // One typed character is in nearly every skill, so it says nothing yet.
     const words = query.toLowerCase().split(/\s+/);
-    for (const skill of skills) {
+    for (const skill of query.length > 1 ? skills : []) {
       const text = [
-        skill.name, skill.displayName, skill.description,
+        skill.name, skill.displayName, skill.description, skill.family,
         ...skill.triggers, ...skill.inputs, ...skill.outputs, ...skill.tools,
       ].join('\n').toLowerCase();
       if (!words.every(word => text.includes(word))) continue;

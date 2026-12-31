@@ -200,6 +200,21 @@ describe('searchSkills', () => {
     expect(search('bizagi pools camunda open')).toEqual(['visual-process-modeling']);
   });
 
+  it('keeps the skills of a family ahead of a skill that only mentions its name', () => {
+    const family = [
+      makeSkill({ name: 'list-review', family: 'copilot', description: filler }),
+      makeSkill({ name: 'frontend-ui', description: `${filler}A guide for Copilot. ${filler}` }),
+    ];
+    buildSearchIndex(family);
+    const found = searchSkills(family, { query: 'copilot', sort: 'relevance' } as FilterState);
+    expect(found.map(r => r.skill.name)).toEqual(['list-review', 'frontend-ui']);
+  });
+
+  it('does not list every skill after one typed character', () => {
+    expect(search('z')).toEqual([]);
+    expect(search('.').length).toBeLessThan(skills.length);
+  });
+
   it('still finds a misspelled word', () => {
     expect(search('migratoin')).toContain('migration-cutover');
   });
