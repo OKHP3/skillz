@@ -5,15 +5,15 @@
 **Artifact:** pns.yaml
 
 **Checks:**
-- All required top-level fields present: `pns_version`, `process_id`, `process_name`, `process_owner`, `department`, `status`, `pir_ref`
-- `status` is one of the 9 valid lifecycle states
+- All required top-level fields present: `pns_version`, `process_id`, `process_name`, `process_owner`, `department`, `version`, `status`
+- `status` is one of the 10 valid lifecycle states
 - All 13 section keys present in the YAML body
 - `process_box` has nonblank text for `trigger`, `criteria`, `resources`, `responsibilities` and `risks`
 - `process_box.inputs` and `process_box.outputs` are nonempty lists. Each entry is a nonblank name or a record with a nonblank `name`.
-- `babok_core_concepts` has at least 4 fields populated with ≥20 characters each
+- `babok_core_concepts` has at least 4 fields populated with ≥20 characters each. A placeholder such as "Not recorded" counts as blank
 - No entry in `open_questions` has `must_resolve_before_publish: true` without `resolved: true`. The suite reports this as an error. `validate-pns.mjs` alone reports it as a warning, so the record can still be drawn and compared.
 
-**Remediation:** Add missing fields or populate sparse `babok_core_concepts` entries. Get an answer to each blocking question from its owner, write it into the section it changes, then set `resolved: true`.
+**Remediation:** Add missing fields or populate sparse `babok_core_concepts` entries. Get an answer to each blocking question from its owner, write it into the section it changes, then set `resolved: true` and record it in `answer` with the role that gave it.
 
 ---
 
@@ -73,7 +73,8 @@
 **Artifact:** pns.yaml
 
 **Checks:**
-- Every `decision_points[]` entry has at least 2 entries in `outcomes[]`
+- Every `decision_points[]` entry has at least 2 entries in `outcomes[]`, and each says where it goes
+- A process with `decision_points[]` has at least one `exception_paths[]` entry
 - Every `exception_paths[]` entry has a non-empty `handling`
 
 **Remediation:** Add missing outcomes to decision points; provide handling procedures for all exception paths.
@@ -86,7 +87,7 @@
 
 **Checks:**
 - `controls_and_compliance` is non-empty
-- All activities appear in at least one `activities_covered[]` array across the controls
+- All activities appear in at least one `activities_covered[]` array across the controls. A `waiver` that gives a reason switches this check off. A blank or `none` does not
 
 **Remediation:** Add at least one control; ensure all activities are covered by a control.
 
@@ -112,9 +113,23 @@
 **Checks:**
 - A diagram is given with `--bpmn` (error if not)
 - Every line reads without errors, and the diagram has elements and flows (`validate-bpmn-beta.mjs` in `okhp3-visual-process-modeling` reports the same line errors)
-- Connection warnings, and a diagram with no pool or lane, are warnings
+- An answer that leads where the PNS sends another answer of the same decision is an error, if the gateway has the decision's name or none
+- Connection warnings, a diagram with no pool or lane, and an answer that leads to some other step than in the PNS are warnings
 
-**Remediation:** Run `okhp3-visual-process-modeling` to generate the diagram.
+**How answers are compared:** `compare-answers.mjs` takes the gateway with a `%% pns:<decision id>` line above it, or
+else the nearest one between the step of the decision's `activity_id` and the next steps that has the decision's name.
+A single choice on that stretch is used too, with or without a name. If the gateway asks the question in other words,
+a swap is only a warning, because "Approved?" and "Refused?" turn yes and no around. From each answer the
+script passes gateways, events, messages and the ends of a stage until it reaches the next step. An answer with no
+label in the diagram is matched when it is the only one left.
+
+A decision, or one of its answers, is left out with the reason when:
+- its gateway, its answers or the step they lead to can't be told apart or found in the diagram
+- the way leads to a step that the PNS doesn't have
+- two answers come together before the next step, as they do when a stage has two ends and the next gateway asks again
+
+**Remediation:** Run `okhp3-visual-process-modeling` to generate the diagram. For a swapped answer, ask the process
+owner which side is right before you correct one.
 
 ---
 

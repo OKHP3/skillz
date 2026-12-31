@@ -4,9 +4,9 @@ description: "Author and validate decision models from PNS decision points using
 license: "MIT"
 compatibility: "Extracting decision points and drafting the table needs no special runtime. scripts/validate-decision-model.mjs needs a JavaScript runtime that executes ES modules (Node.js); no minimum version is pinned in this repository. If it cannot run, check hit policies and PNS traceability by hand against references/dmn-modeling-rules.md and say so in your output rather than presenting the result as machine-validated."
 metadata:
-  bp_skill_version: 0.3.0
+  bp_skill_version: 0.4.0
   status: "recommended-extension"
-  version: "0.3.1"
+  version: "0.3.3"
   origin: "OKHP3/mermaid-diagram-bpmn"
   author-github: "https://github.com/OKHP3"
   in_scope: "DMN-aligned decision tables and explicit business rules for process decision points."
@@ -14,7 +14,7 @@ metadata:
   author: "OverKill Hill P³"
   project: "BP-SKILL: Business Process Agent Skill Suite"
   category: "process-documentation"
-  standards_refs: "OMG DMN 1.4 (Decision Model and Notation); BABOK v3 §10.11 (Business Rules Analysis); BPM CBOK v4 §5.4 (Decision Modelling)"
+  standards_refs: "OMG DMN 1.4 (Decision Model and Notation); BABOK v3 §10.9 (Business Rules Analysis); BPM CBOK v4 §5.4 (Decision Modelling)"
   produces: decision-model.yaml, dmn-table.md
   consumes: pns.yaml
   depends_on: "okhp3-process-narrative-authoring"
@@ -60,10 +60,10 @@ Each decision table entry has:
 | `decision_id` | Stable identifier matching `pns.decision_points[].id` |
 | `decision_name` | Human-readable label |
 | `activity_id` | The PNS activity where this decision occurs |
-| `hit_policy` | `U` (Unique) \| `F` (First) \| `A` (Any) \| `C` (Collect) |
-| `inputs[]` | Each input: `name`, `type` (string\|number\|boolean), `values[]` |
+| `hit_policy` | `U` (Unique) \| `F` (First) \| `A` (Any) \| `C` (Collect) \| `R` (Rule Order) \| `O` (Output Order) |
+| `inputs[]` | Each input: `name`, `type` (string\|number\|boolean\|date\|enum), `values[]` |
 | `outputs[]` | Each output: `name`, `type`, `values[]` |
-| `rules[]` | Each rule: `id`, `conditions{}`, `output{}`, `annotation` |
+| `rules[]` | Each rule: `rule_id`, `conditions{}`, `output{}`, `annotation` |
 
 ---
 
@@ -87,6 +87,8 @@ For each decision:
 | Rules are ordered; first match wins | F (First) |
 | Multiple rules can fire but give the same output | A (Any) |
 | Multiple rules can fire and outputs are aggregated | C (Collect) |
+| Like Collect, with the outputs in the order of the rules | R (Rule Order) |
+| Like Collect, with the outputs sorted by priority | O (Output Order) |
 
 ### Step 4: Write rules
 
@@ -103,17 +105,17 @@ Run `node scripts/validate-decision-model.mjs decision-model.yaml pns.yaml`. Wit
 ## DMN Table Markdown Format
 
 ```markdown
-## Decision: Approve PO Request (gw-001)
+## Decision: Purchase Amount Approval Routing (gw-001)
 
 Hit policy: **U** (Unique)
 
-| Amount | Requester Level | → Outcome |
+| Purchase Amount | → Routing Outcome | Annotation |
 |---|---|---|
-| ≤ 1000 | any | Auto-approve |
-| > 1000 and ≤ 10000 | manager | Manual review |
-| > 1000 and ≤ 10000 | staff | Escalate to Director |
-| > 10000 | any | Board approval required |
+| <= 10000 | Within limit | Purchases up to $10,000 approved by Finance Manager per Finance Policy FP-003 §3.2 |
+| > 10000 | Exceeds limit | Purchases over $10,000 escalated to Director per Finance Policy FP-003 §3.3 |
 ```
+
+The annotation names the source of the rule. Use the source the PNS or the user gives; if there is none, write `not recorded`.
 
 ---
 
@@ -121,7 +123,7 @@ Hit policy: **U** (Unique)
 
 Pass decision-model.yaml and dmn-table.md to `okhp3-publication-handoff-packaging` for bundle assembly.
 
-Use `decision_id` values as gateway label annotations in the bpmn-beta.mmd diagram.
+In the bpmn-beta.mmd diagram, the gateway's label is the `decision_name`, and the `%% pns:` comment on the line above it holds the `decision_id`.
 
 ---
 
@@ -159,6 +161,10 @@ Version 0.2.0 (this pass) added the `compatibility` declaration, the script fall
 Version 0.3.0 reads one PNS shape, with sections as top-level keys (older spellings are still read), and the command line reads the whole decision model. Before, it kept only the process ID and rejected every file. The script also rejects a wrong `process_id`, an output that is not a PNS outcome, and identical rules that disagree under hit policy U or A. Rules that overlap through an open condition are rejected too. Overlapping rules are reported; coverage of every input is not checked. Classified minor per the versioning table.
 
 Version 0.3.1 corrects the example table, in which an amount over 10,000 matched two rules under hit policy U. The script is unchanged. Classified patch per the versioning table.
+
+Version 0.3.2 makes this file agree with its reference and script: all six hit policies and five input types are listed, a rule's identifier is `rule_id`, the example table has the annotation that every rule needs, and a gateway is labeled with the `decision_name`, not the `decision_id`. The script is unchanged. Classified patch per the versioning table.
+
+Version 0.3.3 brings the example in line with the example process record: the limit is checked after the review, and the table has only the input its rules use. The sample table in the text is now that example. The BABOK section number is corrected. The script is unchanged. Classified patch per the versioning table.
 
 ---
 

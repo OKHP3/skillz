@@ -31,6 +31,24 @@
 - The benchmark records of both Mermaid skills are now marked historical. No
   benchmark ran on the new texts.
 
+## 2026-12-31 Process skills caught up with BPMN for Mermaid
+
+- Copy 17 process skills from their home,
+  [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn) at `bda8949`.
+  They share one example record, so they move together. Each `SKILL.md` lists its
+  own changes. The largest ones:
+  - `okhp3-sop-work-instructions` 0.7.2 links work instructions back to their SOP
+    and process record, and turns a validated record into an agent skill.
+  - `okhp3-process-validation-scoring` 0.6.2 compares the answers of each decision
+    in the record with the diagram.
+  - `okhp3-process-narrative-authoring` 0.6.0 no longer counts `waiver: none` as a
+    waiver.
+  - `okhp3-future-state-change-strategy` 0.4.0 and `okhp3-process-measures-controls`
+    0.4.0 write `not recorded` where they used to fill in a value nobody had given.
+  - `okhp3-elicitation-interviews` 0.8.0 asks about missing outputs.
+- Bring the seven support copies in `.agents/skills/` to the same versions.
+- No evaluations were run for these copies.
+
 ## 2026-12-31 Indeed alerts: test search operators live, read back what was kept
 
 - Update `okhp3-indeed-job-board` to 0.2.0 as an exact mirror of its FoundRy
