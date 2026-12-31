@@ -79,7 +79,7 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 
 **Partial:** 1–2 nodes are unstyled, but they are minor annotations or connectors.
 
-**Fail:** Three or more nodes are unstyled, or any primary process/decision/external node is unstyled.
+**Fail:** Three or more nodes are unstyled, or any main step, decision or external node is unstyled.
 
 **Remediation:** Route to `okhp3-mermaid-update` to add missing class assignments using the declared library.
 
@@ -91,11 +91,11 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 
 **How to check:** Review each node's class assignment against its label and position in the flow.
 
-**Common misassignments:**
-- A decision gateway (diamond shape, branching edges) assigned `process` instead of `decision`
-- A database or file store assigned `external` instead of `dataStore`
-- An end event assigned `process` instead of `event`
-- An annotation box assigned `process` instead of `annotation`
+**Common misassignments** (use the names in the project's GOVERNANCE.md if they differ):
+- A decision gateway (diamond shape, branching edges) assigned `step` instead of `decision`
+- A database or file store assigned `external` instead of `data`
+- An end event assigned `step` instead of `startend`
+- An annotation box assigned `step` instead of `note`
 
 This check requires understanding the diagram content, not just the syntax.
 
