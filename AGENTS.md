@@ -146,8 +146,8 @@ Use `okhp3-process-intake-and-scope` for a new process, then compose downstream 
 | `okhp3-elicitation-interviews` | Prepare interviews, workshops, question plans, or targeted follow-up to fill process gaps. |
 | `okhp3-stakeholder-and-role-mapping` | Identify affected parties, influence, interest, engagement, or RACI-ready roles from a process intake. |
 | `okhp3-process-narrative-authoring` | Turn a completed intake and stakeholder register into a Process Narrative Specification. |
-| `okhp3-visual-process-modeling` | Turn a PNS or process notes into a Mermaid-native bpmn-beta diagram, or validate and repair one. |
-| `okhp3-bpmn-to-process-narrative` | Rebuild a draft PNS from an existing `bpmn-beta` diagram, with an open question for everything the diagram does not say. |
+| `okhp3-visual-process-modeling` | Turn a PNS or process notes into a Mermaid-native `process-map` diagram, or validate and repair one. Also open a `.bpmn` file from Camunda, Signavio, Bizagi or a similar tool as diagram text, or save a diagram as one. |
+| `okhp3-bpmn-to-process-narrative` | Rebuild a draft PNS from an existing `process-map` or older `bpmn-beta` diagram, with an open question for everything the diagram does not say. For a `.bpmn` file, load `okhp3-visual-process-modeling` first to open it as text. |
 | `okhp3-bpmn-recoverability-audit` | Check which PNS fields a diagram can and cannot carry, before a diagram-derived PNS is treated as complete. |
 | `okhp3-decision-model-authoring` | Convert three or more meaningful gateway decisions or explicit business rules into a DMN-aligned decision model. |
 | `okhp3-process-gap-exception-analysis` | Find deviations, missing steps, breakdowns, and undefined exception paths between current and intended process. |
@@ -515,6 +515,9 @@ node .agents/skills/catalog-integrity/run.mjs
 # Validate one skill with the bundled strict validator
 node .agents/skills/okhp3-skill-foundry/scripts/validate-skill-suite.cjs --root path/to/skill
 
+# Find placeholders and table cells that vanish when a SKILL.md is rendered
+python3 scripts/check_skill_text.py
+
 # Run one process-capture package's tests
 (cd process-capture/okhp3-process-intake-and-scope && node --test tests/*.test.mjs)
 
@@ -546,6 +549,7 @@ For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.ag
 - Keep employer references excluded by default. Every public-posting draft requires a public-context check; the LinkedIn post skill retains its explicit final scrub gate.
 - Do not add em dashes to generated content. Preserve a deliberate punchy standalone line, but do not stack them; `okhp3-linkedin-voice` defines the rhythm profiles. AutoCAD version references, when relevant, use locked R10 wording.
 - In `SKILL.md` prose, put a relative file path in code format only when that file ships in the package. Write a file the skill reads from or creates in the user's project as plain text (`pir.yaml` becomes pir.yaml) or as a name under a code-formatted folder (deploy-pages.yml under `.github/workflows/`). NVIDIA SkillSpector treats every code-formatted or slash-separated file name as a bundle reference and reports any it cannot find as incomplete analysis. Commands in fenced blocks keep their real paths; those gaps go to a signed review record.
+- In `SKILL.md`, put code marks around a placeholder such as `<date>` when it stands outside a code block, and never put a bare vertical bar inside code in a table row. Rendered Markdown drops the first and cuts the row at the second. `python3 scripts/check_skill_text.py` finds both.
 - A rendered diagram is disposable output unless explicitly requested for retention. Never delete source or rendered output as part of repair.
 
 ## Support documents

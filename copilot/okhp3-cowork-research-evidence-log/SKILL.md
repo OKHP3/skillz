@@ -88,7 +88,7 @@ proof; and that every recommendation names its evidence gap or confidence limit.
 
 | Claim | State | Source | Date | Evidence note | Gap or caveat |
 | --- | --- | --- | --- | --- | --- |
-| <claim> | confirmed/inferred/unknown | <label> | <date> | <support> | <limit> |
+| `<claim>` | confirmed/inferred/unknown | `<label>` | `<date>` | `<support>` | `<limit>` |
 
 Then return `Implications`, `Unresolved questions`, `Recommended next evidence`,
 and `Status: DRAFT — NOT PUBLISHED`.

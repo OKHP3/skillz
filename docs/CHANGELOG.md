@@ -1,18 +1,21 @@
 # Changelog
 
-## 2026-12-31 A skill cataloger that writes working links
+## 2026-12-31 Skill text that disappeared when rendered
 
-- Update `okhp3-skill-cataloger` to 1.8.0. With `--output`, links now start from
-  the file that holds the table. Before, a table written to a root README linked
-  to paths that did not exist.
-- `--check-current` finds README tables, `FAMILY.md` files and catalog metadata
-  that no longer match the skills. `--check` still validates only.
-- A line break or a `|` in a summary no longer splits a table row. The Language
-  Mediation and Social Posting rows in the root README were broken this way.
-- A run that finds nothing to change leaves every file alone, dates included.
-- `--full` stops in a repository whose only packages sit in a root `skills/`
-  folder. Before, it replaced the README table with an empty one.
-- The script runs on Python 3.9 again, as its guide says. CI now runs its tests.
+- Put code marks around 31 placeholders in eleven distribution skills and one support
+  copy. GitHub took names such as `<date>` or `<explicit promise>` for HTML tags and
+  dropped them, so five Copilot Cowork output templates showed empty cells. Three with a
+  slash, such as `<date/unknown>`, did show on GitHub and are marked to match.
+- `okhp3-notion-row-write`: the checkbox row of the property table lost everything after
+  the bar in `true|false`. It now lists the two payloads separately.
+- `okhp3-cloudflare-worker-api-proxy`: the Scope section split the opening sentence in
+  two. It now follows the sentence.
+- `okhp3-google-gis-client-auth`: keep the Authorization header example on one line, so it
+  copies as one string.
+- Add `scripts/check_skill_text.py`, which finds bare placeholders and cut table cells, and
+  run it on pull requests. Imported community skills stay as their authors wrote them.
+- No instruction changes meaning, so package versions stay the same. The review records
+  of `dispatch-handoff` and `dispatch-route` carry the new file hashes.
 
 ## 2026-12-31 Folder first, repository when it's earned
 
@@ -61,6 +64,20 @@ The handoff worked. These are the gaps it showed.
 - The same copy uses the class names from the ReFolDec registry, such as `step`
   and `decision`, from
   [Theme Builder #182](https://github.com/OKHP3/mermaid-theme-builder/pull/182).
+
+## 2026-12-31 A skill cataloger that writes working links
+
+- Update `okhp3-skill-cataloger` to 1.8.0. With `--output`, links now start from
+  the file that holds the table. Before, a table written to a root README linked
+  to paths that did not exist.
+- `--check-current` finds README tables, `FAMILY.md` files and catalog metadata
+  that no longer match the skills. `--check` still validates only.
+- A line break or a `|` in a summary no longer splits a table row. The Language
+  Mediation and Social Posting rows in the root README were broken this way.
+- A run that finds nothing to change leaves every file alone, dates included.
+- `--full` stops in a repository whose only packages sit in a root `skills/`
+  folder. Before, it replaced the README table with an empty one.
+- The script runs on Python 3.9 again, as its guide says. CI now runs its tests.
 
 ## 2026-12-30 Process skills that follow their own rules
 
@@ -189,6 +206,9 @@ The handoff worked. These are the gaps it showed.
 
 - `okhp3-visual-process-modeling` can now open BPMN 2.0 files as text and save
   diagrams as BPMN 2.0 files. Its report names what was changed or left out.
+  Since 2026-12-31 the routing index, the family page and the Forge process
+  stack say so too, and Forge search lists skills that hold the typed words
+  before near-spellings, so a search for Signavio or Bizagi finds this one.
 - Three packages now carry evaluation cases that have not been run, so the
   catalog counts them as `not-run` and no longer as `local-checks`.
 - Inventory unchanged: 430 distribution skills in 24 active families.
