@@ -44,6 +44,7 @@ const ARTIFACTS = ['data', 'store', 'note'];
 /** A word: letters of any script with their combining marks and joiners, digits, `_` and inner hyphens. */
 const PART = '[\\p{L}\\p{N}_][\\p{L}\\p{M}\\p{N}_\\u200c\\u200d]*';
 const WORD = new RegExp(`${PART}(?:-${PART})*`, 'uy');
+const HEADER = /^(process-map|bpmn-beta)(?:\s+(LR|RL|TB|TD|BT))?\s*(?:%%.*)?$/;
 /** `id@{ view: collapsed }` draws a sub-process folded. An id, its `@{ }`, and the rest of the line. */
 const VIEW = new RegExp(`^(${PART}(?:-${PART})*)(@\\{[^}]*\\}?)(.*)$`, 'su');
 /** An arrow in a label that has no quotes is the next flow, not text. */
@@ -233,6 +234,12 @@ export function readBpmnBeta(source) {
   let headerSeen = false;
   let frontTitle = null;
   let trace = null;
+  /** Trace comments with no element below them to name. */
+  const strayTraces = [];
+  const dropTrace = () => {
+    if (trace) strayTraces.push(trace);
+    trace = null;
+  };
   let inDirective = false;
   let inFrontMatter = false;
   let description = null;
@@ -474,12 +481,14 @@ export function readBpmnBeta(source) {
     if (!body) continue;
     if (!headerSeen && body === '---') { inFrontMatter = true; continue; }
     if (body.startsWith('%%')) {
-      trace = body.match(/^%%\s*pns:(\S+)$/)?.[1] ?? trace;
+      const next = body.match(/^%%\s*pns:(\S+)$/)?.[1];
+      if (next) dropTrace();
+      trace = next ?? trace;
       continue;
     }
     if (!headerSeen) {
       headerSeen = true;
-      const header = body.match(/^(process-map|bpmn-beta)(?:\s+(LR|RL|TB|TD|BT))?\s*(?:%%.*)?$/);
+      const header = body.match(HEADER);
       if (header) {
         if (header[1] === 'bpmn-beta') warn('OLD_KEYWORD', 'Start the diagram with process-map, which draws the same. The word bpmn-beta is proposed for Mermaid\'s own BPMN diagram.');
         if (header[2] && header[2] !== 'LR') warn('DIRECTION_IGNORED', `Only left to right is drawn. ${header[2]} is ignored.`);
@@ -487,7 +496,7 @@ export function readBpmnBeta(source) {
       }
       report('MISSING_HEADER', 'The first line must be process-map.');
       if (/^bpmn\b/i.test(body)) continue;
-    } else if (body === 'process-map' || body === 'bpmn-beta') { warn('REPEATED_LINE', 'The diagram has already started, so this line is ignored. Put a second diagram in a file of its own.'); continue; }
+    } else if (body.match(HEADER)) { warn('REPEATED_LINE', 'The diagram has already started, so this line is ignored. Put a second diagram in a file of its own.'); continue; }
 
     const hashTrace = body.match(/^#\s*pns:(\S+)$/);
     if (hashTrace) {
@@ -496,7 +505,7 @@ export function readBpmnBeta(source) {
       continue;
     }
     const directive = body.match(/^(accTitle|accDescr)\s*:\s*(.*)$/);
-    if (directive) { once(directive[1]); meta[directive[1]] = decode(directive[2]); continue; }
+    if (directive) { once(directive[1]); meta[directive[1]] = decode(directive[2].replace(/(^|\s)%%.*$/, '').trim()); continue; }
     const block = body.match(/^accDescr\s*\{\s*(.*)$/);
     if (block) {
       once('accDescr');
@@ -547,6 +556,7 @@ export function readBpmnBeta(source) {
         bare = null;
       } else report('UNEXPECTED_TEXT', 'This { does not follow a pool, lane, group, subprocess or call.');
     } else if (first.type === '}') {
+      dropTrace();
       if (stack.length) stack.pop();
       else report('UNEXPECTED_CLOSE_BRACE', 'Unexpected } because no block is open.');
       if (items.length > 1) report('UNEXPECTED_TEXT', 'Put } on a line of its own.');
@@ -555,17 +565,22 @@ export function readBpmnBeta(source) {
     } else if (items.some((item) => item.type === 'flow')) {
       if (first.type === 'word' && KEYWORDS.has(first.text) && items[1]?.type !== 'flow') {
         report('INVALID_FLOW', 'Declare elements on their own lines, then connect their ids.');
-      } else flowStatement(items);
+      } else {
+        dropTrace(); // it names an element, and this line declares none
+        flowStatement(items);
+      }
     } else if (first.type === 'word' && KEYWORDS.has(first.text)) {
       if (bare && indent > bare.indent && first.text !== 'boundary') {
         report('OTHER_SPELLING', `This line is indented under a ${bare.keyword} that has no braces. Write the ${bare.keyword} as a block: { on its line and } after its contents.`);
       }
+      if (['pool', 'lane', 'group'].includes(first.text)) dropTrace();
       declaration(items, indent);
     } else {
       report('UNKNOWN_STATEMENT', `This line is not a process-map statement and was not read: ${body}`);
     }
   }
 
+  dropTrace();
   line = 1;
   for (const block of stack) report('UNCLOSED_BLOCK', `This ${block.word} is never closed. Add } on its own line.`, { line: block.line });
   if (description) report('UNCLOSED_BLOCK', 'accDescr { is never closed.');
@@ -607,7 +622,7 @@ export function readBpmnBeta(source) {
   }
   checkConnections();
   issues.sort((a, b) => a.line - b.line);
-  return { valid: !issues.some((i) => i.severity === 'error'), issues, nodes, flows, pools, lanes, groups, views, links, ...meta };
+  return { valid: !issues.some((i) => i.severity === 'error'), issues, nodes, flows, pools, lanes, groups, views, links, strayTraces, ...meta };
 
   /** The rules the application warns about, under the same codes. */
   function titleOf(id) {

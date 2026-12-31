@@ -36,20 +36,21 @@ Completeness check: for each input column with finite `values[]`, verify every v
 - Every `decision_id` must match a `pns.decision_points[].id`
 - Every output value must match a `pns.decision_points[].outcomes[].label`
 - Every `activity_id` must match a `pns.activity_sequence.activities[].id`
-- If a gateway appears in `bpmn-beta.mmd`, its label must match the `decision_name`
+- If a gateway appears in `bpmn-beta.mmd`, its label must match the `decision_name`, and the `%% pns:` comment above it must hold the `decision_id`
 
 ## Annotation Rules
 
 Every rule must include an `annotation` field explaining the business rationale:
-- Good: `"Purchases under $1,000 are auto-approved per Finance Policy FP-003"`
+- Good: `"Purchases over $10,000 escalated to Director per Finance Policy FP-003 §3.3"`
 - Bad: `"auto-approve"` (no policy reference)
+- No source given: `"not recorded"`. Ask for it; do not make up a policy
 
 ## DMN Table Markdown Convention
 
 ```markdown
 ## Decision: <Decision Name> (<decision_id>)
 
-Hit policy: **<U|F|A|C>** — <one-line description>
+Hit policy: **<U|F|A|C|R|O>** (<policy name>)
 
 | <Input 1> | <Input 2> | → <Output> | Annotation |
 |---|---|---|---|

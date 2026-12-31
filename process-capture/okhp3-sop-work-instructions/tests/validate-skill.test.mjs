@@ -65,6 +65,14 @@ test('generateSop includes H1 heading with process name', async () => {
   assert.ok(result.sop.includes('My Test Process'), 'SOP must include process name in H1');
 });
 
+test('an SOP lists only the questions that are still open', async () => {
+  const { generateSop } = await import(pathToFileURL(join(SKILL_ROOT, 'scripts/generate-sop.mjs')).href);
+  const open_questions = [{ id: 'q1', question: 'Who covers holidays?' }, { id: 'q2', question: 'Which form?', resolved: true }, { id: 'q3', question: 'Which day?', resolved: 'yes' }];
+  assert.match(generateSop({ open_questions }).sop, /holidays/);
+  assert.doesNotMatch(generateSop({ open_questions }).sop, /Which/);
+  assert.doesNotMatch(generateSop({ open_questions: open_questions.slice(1) }).sop, /Open Questions/);
+});
+
 test('sop-structure-rules.md documents all required SOP sections', () => {
   const content = read('references/sop-structure-rules.md');
   assert.ok(content.includes('Purpose'));
@@ -75,4 +83,21 @@ test('sop-structure-rules.md documents all required SOP sections', () => {
 
 test('package.json test script correct', () => {
   assert.equal(JSON.parse(read('package.json')).scripts?.test, 'node --test tests/*.test.mjs');
+});
+
+test('an SOP starts as a draft, and a Responsible role gets the step in its work instructions', async () => {
+  const { generateSop, generateWorkInstructions } = await import(pathToFileURL(join(SKILL_ROOT, 'scripts/generate-sop.mjs')).href);
+  const pns = {
+    process_id: 'proc-x', process_name: 'X', process_box: { inputs: ['Order', { name: 'Label' }] },
+    activity_sequence: { activities: [{ id: 'a', description: 'Pack the order', actor_role_id: 'clerk' }] },
+    roles_and_raci: {
+      roles: [{ role_id: 'clerk', role_name: 'Clerk' }, { role_id: 'helper', role_name: 'Helper' }, { role_id: 'boss', role_name: 'Boss' }],
+      raci_matrix: [{ activity_id: 'a', responsible: ['clerk', 'helper'], accountable: 'boss' }],
+    },
+  };
+  assert.match(generateSop(pns).sop, /ORG-SOP-proc-x-v0\.1/);
+  assert.match(generateSop(pns).sop, /Inputs:\*\* Order, Label/);
+  const text = generateWorkInstructions(pns);
+  assert.match(text, /## Helper\n\n### Step 1 \(Pack the order\)/);
+  assert.doesNotMatch(text, /## Boss/);
 });
