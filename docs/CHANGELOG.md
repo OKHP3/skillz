@@ -11,6 +11,17 @@
   and `decision`, from
   [Theme Builder #182](https://github.com/OKHP3/mermaid-theme-builder/pull/182).
 
+## 2026-12-30 Process skills that follow their own rules
+
+- Sync five process-capture packages from [BPMN for Mermaid at ff02eeb](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/ff02eeb4bd793d461620002cc278541b20ca9b73):
+  `okhp3-stakeholder-and-role-mapping` 0.5.0, `okhp3-raci-governance-matrix` 0.4.0,
+  `okhp3-decision-model-authoring` 0.3.2, `okhp3-process-narrative-authoring` 0.5.1
+  and `okhp3-visual-process-modeling` 0.7.3.
+- The stakeholder and RACI scripts now warn about unknown actor types, unknown
+  influence values, nobody consulted, and an accountable role that does not own
+  the process. The diagram repair script leaves front matter and settings blocks as
+  the author wrote them.
+
 ## 2026-12-30 Class names from the ReFolDec registry
 
 - Update the class library in `okhp3-mermaid-governance`, now 1.2.0, to eight
