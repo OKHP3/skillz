@@ -146,8 +146,8 @@ Use `okhp3-process-intake-and-scope` for a new process, then compose downstream 
 | `okhp3-elicitation-interviews` | Prepare interviews, workshops, question plans, or targeted follow-up to fill process gaps. |
 | `okhp3-stakeholder-and-role-mapping` | Identify affected parties, influence, interest, engagement, or RACI-ready roles from a process intake. |
 | `okhp3-process-narrative-authoring` | Turn a completed intake and stakeholder register into a Process Narrative Specification. |
-| `okhp3-visual-process-modeling` | Turn a PNS or process notes into a Mermaid-native bpmn-beta diagram, or validate and repair one. |
-| `okhp3-bpmn-to-process-narrative` | Rebuild a draft PNS from an existing `bpmn-beta` diagram, with an open question for everything the diagram does not say. |
+| `okhp3-visual-process-modeling` | Turn a PNS or process notes into a Mermaid-native `process-map` diagram, or validate and repair one. Also open a `.bpmn` file from Camunda, Signavio, Bizagi or a similar tool as diagram text, or save a diagram as one. |
+| `okhp3-bpmn-to-process-narrative` | Rebuild a draft PNS from an existing `process-map` or older `bpmn-beta` diagram, with an open question for everything the diagram does not say. For a `.bpmn` file, load `okhp3-visual-process-modeling` first to open it as text. |
 | `okhp3-bpmn-recoverability-audit` | Check which PNS fields a diagram can and cannot carry, before a diagram-derived PNS is treated as complete. |
 | `okhp3-decision-model-authoring` | Convert three or more meaningful gateway decisions or explicit business rules into a DMN-aligned decision model. |
 | `okhp3-process-gap-exception-analysis` | Find deviations, missing steps, breakdowns, and undefined exception paths between current and intended process. |
