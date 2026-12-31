@@ -121,7 +121,7 @@ Take the full `.mmd` source as input.
 
 Run the conformance checklist in `references/conformance-checklist.md` against the diagram. For each item, grade: **Pass**, **Partial**, **Fail**, or **Not in standard** (see below).
 
-Produce a conformance report in this format:
+Produce a conformance report in this format. Any element except the palette match and provenance safety can also be **Not in standard**, see below the format.
 
 ```
 ## Conformance Report — [diagram filename or title]
@@ -137,7 +137,7 @@ Produce a conformance report in this format:
 | class assignments — semantic accuracy | Pass / Partial / Fail | [specific finding] |
 | audience fit | Pass / Partial / Fail | [specific finding] |
 | provenance safety | Pass / Partial / Fail | [specific finding] |
-| naming convention | Pass / Partial / Fail / Not in standard | [specific finding] |
+| naming convention | Pass / Partial / Fail | [specific finding] |
 
 **Overall:** [Compliant / Partially compliant (N items) / Non-compliant (N items)]
 

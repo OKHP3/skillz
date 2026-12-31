@@ -7,7 +7,7 @@ These rules apply to every diagram produced by any skill in the `mermaid/` famil
 ## Output Structure
 
 **One Mermaid block per response when a diagram is requested.**
-Never split a diagram across multiple fenced blocks. Never produce a partial diagram followed by "here's the rest." One request, one complete block.
+Never split a diagram across multiple fenced blocks. Never produce a partial diagram followed by "here's the rest." One request, one complete block. The exception is a repair that comes with other requested changes: that is two complete blocks, the repair alone and then the changed diagram.
 
 **No stray prose inside the fenced block.**
 The block contains only valid Mermaid syntax. Comments (`%%`) are allowed. Explanatory text belongs outside the block.
@@ -58,7 +58,7 @@ When an existing `.mmd` file is modified, the front matter, the `%%{init}%%` con
 Syntax repair means fixing the broken syntax and nothing else. Do not reorganize, relabel, restyle, or restructure during a repair pass. The minimum change that makes the diagram parse is the correct change.
 
 **Re-run the gates that the change can affect.**
-After an update, run all three: Gate 1 (syntax), Gate 2 (semantic) and Gate 3 (audience fit). After a repair that changed only syntax, run Gate 1. If the repair touched a label, an ID that carries meaning, or a link, run all three, because a repaired diagram that no longer represents the process has failed Gate 2.
+After an update, run all three: Gate 1 (syntax), Gate 2 (semantic) and Gate 3 (audience fit). After a repair that changed only syntax, run Gate 1. Renaming an ID everywhere it is used changes only syntax. If the repair changed the text of a label or a link, or split one ID into two, run all three, because a repaired diagram that no longer represents the process has failed Gate 2.
 
 ---
 

@@ -159,6 +159,8 @@ This check requires understanding the diagram content, not just the syntax.
 
 **Pass:** Filename follows the convention and DIAGRAMS.md entry exists.
 
+The file name and the registry entry are two rules. If the standard states only one of them, that one sets the grade, and the other is a remark.
+
 **Partial:** Minor naming deviation (e.g., missing audience suffix) but DIAGRAMS.md entry exists.
 
 **Fail:** File does not follow the naming convention beyond a minor deviation, or no DIAGRAMS.md entry exists.
