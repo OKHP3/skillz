@@ -131,6 +131,10 @@ downgrade the contract to vague "English" to proceed.
    record must state the exact target locale, decision, reviewer role, review
    date, source and target SHA-256 values, record reference, and unresolved terms.
    The validator rejects an approved pair whose files no longer match those hashes.
+   Put one approval in `target.review_record`, or one per file pair in the
+   `target.review_records` list. Run the validator with `--source-file` and
+   `--target-file` for each approved pair; without them it checks no hashes and
+   warns.
 8. Run `scripts/validate_en_us_to_en_uk.py` for a manifest and optional
    source/target pair. Run `scripts/plan_en_us_to_en_uk.py` to enumerate new
    or stale targets. Both helpers are read-only and cannot judge idiomatic
