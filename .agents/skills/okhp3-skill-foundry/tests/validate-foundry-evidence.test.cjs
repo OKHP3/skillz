@@ -12,12 +12,12 @@ const repositoryRoot = path.basename(path.dirname(packageDir)) === 'skills'
 const localMirror = path.join(repositoryRoot, '.agents', 'skills', 'okhp3-skill-foundry');
 const validator = path.join(packageDir, 'scripts', 'validate-skill-suite.cjs');
 
-async function versionFixture(versionLine, body = '') {
+async function versionFixture(versionLine, body = '', description = 'Validate version syntax.') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'semver-validator-'));
   const target = path.join(root, 'okhp3-semver-fixture');
   fs.mkdirSync(target);
   fs.writeFileSync(path.join(target, 'SKILL.md'),
-    ['---', 'name: okhp3-semver-fixture', 'description: Validate version syntax.',
+    ['---', 'name: okhp3-semver-fixture', 'description: ' + description,
       'metadata:', versionLine, '---', '## Scope', 'Verify versions.', body, '## About', 'Test fixture.'].join('\n'));
   try { return await run(target); }
   finally { fs.rmSync(root, { recursive: true, force: true }); }
@@ -47,19 +47,9 @@ for (const reference of ['references/missing-guide.md', 'references/0.1.0.md']) 
 for (const style of ['>', '|', '>-', '|-', '>+', '|2-', '>- # note']) {
   test(("measures a description written with " + (style)), async () => {
     for (const [text, valid] of [['Validate versions.', true], ['word '.repeat(300), false], ['', false]]) {
-      const root = fs.mkdtempSync(path.join(os.tmpdir(), 'description-validator-'));
-      const target = path.join(root, 'block-fixture');
-      fs.mkdirSync(target);
-      fs.writeFileSync(path.join(target, 'SKILL.md'),
-        ['---', 'name: block-fixture', ("description: " + (style)), ("  " + (text)), 'license: MIT', '---',
-          '## Scope', 'Verify descriptions.'].join('\n'));
-      try {
-        const result = await run(target);
-        assert.equal(result.status, valid ? 0 : 1, ("" + (text.slice(0, 20)) + ": " + (result.stderr)));
-        if (!valid) assert.match(result.stderr, /description must be 1-1024 characters/);
-      } finally {
-        fs.rmSync(root, { recursive: true, force: true });
-      }
+      const result = await versionFixture('  version: 1.2.3', '', ("" + (style) + "\n  " + (text)));
+      assert.equal(result.status, valid ? 0 : 1, ("" + (text.slice(0, 20)) + ": " + (result.stderr)));
+      if (!valid) assert.match(result.stderr, /description must be 1-1024 characters/);
     }
   });
 }

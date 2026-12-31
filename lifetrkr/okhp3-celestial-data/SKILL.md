@@ -127,8 +127,9 @@ silently expand the implementation.
 - `scripts/check-date.cjs` — deterministic CLI inspection for a supplied date.
 - `scripts/validate-mercury-dates.cjs` — ordering, overlap, ISO-format, gap,
   known-station, and matching-copy checks for the Mercury table.
-- `tests/celestial.test.cjs` — regression tests against hard-coded PyEphem dates.
-  Run with `node --test`; it needs a Node.js release that runs TypeScript files.
+- `tests/`: regression tests against hard-coded PyEphem dates. Run `node --test`
+  on the `.cjs` file (it needs a Node.js release that runs TypeScript files) and
+  `python3 -m unittest discover -s tests` for the two scripts.
 
 ## Output contract
 

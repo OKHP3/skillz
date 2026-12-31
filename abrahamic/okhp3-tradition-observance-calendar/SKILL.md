@@ -514,7 +514,7 @@ node .agents/skills/okhp3-tradition-observance-calendar/scripts/validate-easter.
 
 Validates Western and Orthodox Easter computation against 11 known-correct dates each (US Naval Observatory / Ecumenical Patriarchate). Exit 0 = clean. Run after any change to the Computus algorithm.
 
-Run `node --test tests/documented-dates.test.cjs` from the package directory after changing a sample date.
+Run `python3 -m unittest discover -s tests` from the package directory after changing a sample date.
 
 ---
 
