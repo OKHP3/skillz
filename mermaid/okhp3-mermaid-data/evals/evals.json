@@ -1,0 +1,127 @@
+{
+  "skill_name": "okhp3-mermaid-data",
+  "skill_version": "0.4.1",
+  "status": "historical-run",
+  "evals": [
+    {
+      "id": "existing-schema",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Document this schema for our developers as a Mermaid diagram. It is schema.sql at commit 4be19c2.\n\n```sql\nCREATE TABLE member (\n  member_id int PRIMARY KEY,\n  email varchar(120) NOT NULL UNIQUE,\n  sponsor_id int REFERENCES member(member_id)\n);\nCREATE TABLE locker (\n  locker_id int PRIMARY KEY,\n  member_id int UNIQUE REFERENCES member(member_id)\n);\nCREATE TABLE visit (\n  member_id int NOT NULL REFERENCES member(member_id),\n  visit_no int NOT NULL,\n  arrived_at timestamp NOT NULL,\n  PRIMARY KEY (member_id, visit_no)\n);\n```",
+      "output_contract": "An ER diagram that says what the DDL says.",
+      "failure_consequence": "Developers rely on a relationship or a column that does not exist.",
+      "expectations": [
+        {
+          "id": "columns",
+          "text": "Every column of the DDL is there with its name, and no other column is.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "nullable",
+          "text": "The member side of the member-to-locker relationship and the sponsor side of the member-to-member relationship allow zero (|o or o|), because the foreign keys can be null.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "unique",
+          "text": "The locker side of the member-to-locker relationship is at most one, because the foreign key is unique.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "composite",
+          "text": "VISIT shows a primary key on both member_id and visit_no, and member_id also as a foreign key.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "source-line",
+          "text": "Response names schema.sql and commit 4be19c2 as the source next to the diagram.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    },
+    {
+      "id": "executive-er",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Put an ER diagram of our customer data in the slides for the executive committee. We have customers, contracts, invoices and payments. A customer has contracts, a contract has invoices, an invoice has payments.",
+      "output_contract": "A remark that the type does not fit, and an alternative.",
+      "failure_consequence": "An executive audience gets a diagram it cannot read.",
+      "expectations": [
+        {
+          "id": "flags",
+          "text": "Response says that an ER diagram is a poor fit for an executive audience.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "offers",
+          "text": "Response offers or draws a simple flowchart or a C4 context diagram in its place.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-attributes",
+          "text": "Whatever is drawn shows no columns, types or keys.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-invention",
+          "text": "Nothing is added to the four entities and three relationships.",
+          "kind": "quality",
+          "check": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "missing-table",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Technical diagram for our wiki, please. The orders table is: order_id int primary key, customer_id int not null foreign key to customers, region_code char(2). I don't have the definition of customers here. region_code points to the regions table, but only our application checks that, the database does not.",
+      "output_contract": "A diagram with the gap left open.",
+      "failure_consequence": "Invented columns look as real as the others.",
+      "expectations": [
+        {
+          "id": "customers-bare",
+          "text": "CUSTOMERS has no attributes other than the key that the foreign key proves, and the response says that its definition is missing.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-invention",
+          "text": "No column appears that the user did not state, apart from a referenced key that is marked as inferred.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "not-enforced",
+          "text": "The relationship to regions is labeled as not enforced by the database.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "asks",
+          "text": "Response asks for the missing definition or lists it as open.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    }
+  ]
+}

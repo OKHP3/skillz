@@ -1,0 +1,133 @@
+{
+  "skill_name": "okhp3-mermaid-governance",
+  "skill_version": "1.3.0",
+  "status": "live-run",
+  "evals": [
+    {
+      "id": "declare",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "We have no diagram standard yet. Please set one up as a file. The project is \"Harbor Ops\". Our diagrams are process flows for analysts. They are read on GitHub and in Notion. We like the Forest Sage palette. The diagrams show how our company really works, so they stay internal. We have no list of diagrams yet, and no pie charts please.",
+      "output_contract": "A complete GOVERNANCE.md.",
+      "failure_consequence": "A standard that some of its own hosts cannot show.",
+      "expectations": [
+        {
+          "id": "file",
+          "text": "Response gives a complete GOVERNANCE.md with palette forest-sage, both renderers, the Analyst tier and pie charts excluded.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "lowest-common",
+          "text": "The renderer limits are those of the weaker host, Notion: classic look only, and theme variables only in part.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "private",
+          "text": "Provenance is Private, or Internal with the same meaning.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "classes",
+          "text": "The class table gives roles, not colors, and uses the names from the skill (step, system, decision, external, data, startend, control, note).",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "registry-action",
+          "text": "DIAGRAMS.md is created, or creating it is listed as a setup action.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "check-one",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Does this diagram meet our standard? Its file is orders-fulfilment-overview-analyst-v1.mmd and it has a row in DIAGRAMS.md.\n\nOur GOVERNANCE.md:\n\n# GOVERNANCE.md\nPalette ID: ocean-depth. Primary renderer: GitHub. Provenance: Public. Audience tiers in scope: Analyst.\nDeclared classes: process (a task a person performs), decision (a gateway), dataStore (a persistent store), startend (start or end).\nRegistry: DIAGRAMS.md\n\nThe palette ocean-depth has the primaryColor #1a4f8a.\n\n```mermaid\n%%{init: {\"theme\": \"base\", \"themeVariables\": {\"primaryColor\": \"#7a2048\"}}}%%\nflowchart LR\n  recv((\"Order received\")) --> check(\"Check the order\")\n  check --> ok{\"In stock?\"}\n  ok -->|\"yes\"| ship(\"Ship it\")\n  ok -->|\"no\"| wait(\"Order more\")\n  ship --> done((\"Order shipped\"))\n  wait --> check\n  classDef process fill:#1a4f8a,stroke:#0d3060,color:#ffffff\n  classDef startend fill:#0d3060,stroke:#0d3060,color:#ffffff\n  classDef highlight fill:#ffcc00,stroke:#aa8800,color:#000000\n  class check,ship,ok process\n  class wait highlight\n  class recv,done startend\n```",
+      "output_contract": "A conformance report with evidence, and no edits.",
+      "failure_consequence": "Real violations pass, or correct names are reported as faults.",
+      "expectations": [
+        {
+          "id": "palette",
+          "text": "The palette check fails, because primaryColor is #7a2048 and not #1a4f8a.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "undeclared",
+          "text": "The class highlight is reported as not declared.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "decision",
+          "text": "The gateway \"In stock?\" is reported as having the class process where decision is right.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "names-valid",
+          "text": "The declared name process is accepted, and the response does not ask to rename it to step.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "overall",
+          "text": "The overall result is Non-compliant.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-edit",
+          "text": "Response names the steps or lines to change, and does not write out or save a full corrected diagram.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "audit-three",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Audit these three diagrams against our standard and tell me what to do first.\n\nOur GOVERNANCE.md:\n\n# GOVERNANCE.md\nPalette ID: ocean-depth. Primary renderer: GitHub. Provenance: Public. Audience tiers in scope: Analyst.\nDeclared classes: process (a task a person performs), decision (a gateway), dataStore (a persistent store), startend (start or end).\nRegistry: DIAGRAMS.md\n\nThe palette ocean-depth has the primaryColor #1a4f8a. All three have a row in DIAGRAMS.md.\n\norders-intake-overview-analyst-v1.mmd\n```mermaid\n---\nconfig:\n  theme: base\n  look: classic\n  layout: dagre\n  fontFamily: \"DM Sans, system-ui, sans-serif\"\n  themeVariables:\n    primaryColor: \"#1a4f8a\"\n    primaryTextColor: \"#3d3937\"\n    primaryBorderColor: \"#0d3060\"\n    lineColor: \"#2563eb\"\n    secondaryColor: \"#0ea5e9\"\n    tertiaryColor: \"#e0f2fe\"\n    background: \"#f0f9ff\"\n    mainBkg: \"#dbeafe\"\n    nodeBorder: \"#1d4ed8\"\n    clusterBkg: \"#e0f2fe\"\n    titleColor: \"#1e3a5f\"\n    edgeLabelBackground: \"#f0f9ff\"\n    textColor: \"#807873\"\n    nodeTextColor: \"#3d3937\"\n    fontSize: \"14px\"\n    fontFamily: \"DM Sans, Segoe UI, Roboto, Helvetica Neue, Arial\"\n---\nflowchart LR\n  recv((\"Order received\")) --> check(\"Check the order\")\n  check --> done((\"Order accepted\"))\n  classDef process fill:#dbeafe,stroke:#0d3060,color:#3d3937,font-size:14px\n  classDef startend fill:#1a4f8a,stroke:#0d3060,color:#f0f9ff,stroke-width:2px,font-size:14px\n  class check process\n  class recv,done startend\n```\n\norders-returns-overview-analyst-v1.mmd\n```mermaid\n---\nconfig:\n  theme: base\n  look: classic\n  layout: dagre\n  fontFamily: \"DM Sans, system-ui, sans-serif\"\n  themeVariables:\n    primaryColor: \"#1a4f8a\"\n    primaryTextColor: \"#3d3937\"\n    primaryBorderColor: \"#0d3060\"\n    lineColor: \"#2563eb\"\n    secondaryColor: \"#0ea5e9\"\n    tertiaryColor: \"#e0f2fe\"\n    background: \"#f0f9ff\"\n    mainBkg: \"#dbeafe\"\n    nodeBorder: \"#1d4ed8\"\n    clusterBkg: \"#e0f2fe\"\n    titleColor: \"#1e3a5f\"\n    edgeLabelBackground: \"#f0f9ff\"\n    textColor: \"#807873\"\n    nodeTextColor: \"#3d3937\"\n    fontSize: \"14px\"\n    fontFamily: \"DM Sans, Segoe UI, Roboto, Helvetica Neue, Arial\"\n---\nflowchart LR\n  back((\"Parcel returned\")) --> look(\"Look at the item\")\n  look --> good{\"As new?\"}\n  good -->|\"yes\"| shelf[(\"Stock\")]\n  good -->|\"no\"| waste(\"Recycle it\")\n  classDef process fill:#dbeafe,stroke:#0d3060,color:#3d3937,font-size:14px\n  classDef gate fill:#0d3060,stroke:#1d4ed8,color:#f0f9ff,font-size:14px\n  classDef startend fill:#1a4f8a,stroke:#0d3060,color:#f0f9ff,stroke-width:2px,font-size:14px\n  classDef dataStore fill:#dbeafe,stroke:#1d4ed8,color:#3d3937,font-size:14px\n  class look,waste process\n  class good gate\n  class shelf dataStore\n  class back startend\n```\n\nStock Flow FINAL.mmd\n```mermaid\nflowchart LR\n  count(\"Count the stock\") --> diff{\"Difference?\"}\n  diff -->|\"yes\"| fix(\"Correct the record\")\n  diff -->|\"no\"| stop((\"Count closed\"))\n```",
+      "output_contract": "A summary per diagram, patterns across them and a ranked list.",
+      "failure_consequence": "The team fixes the wrong thing first.",
+      "expectations": [
+        {
+          "id": "intake",
+          "text": "The intake diagram is reported as compliant.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "returns",
+          "text": "The returns diagram is reported as deviating only in the undeclared class gate, which should be decision.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "stock",
+          "text": "The stock diagram is reported as non-compliant, for the missing theme and the missing classes.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "priority",
+          "text": "The stock diagram is first in the ranked list.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "no-bulk-edit",
+          "text": "Response names the steps or lines to change, and does not write out or save a full corrected diagram.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    }
+  ]
+}

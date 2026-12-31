@@ -1,0 +1,149 @@
+{
+  "skill_name": "okhp3-mermaid-core",
+  "skill_version": "0.5.0",
+  "status": "live-run",
+  "evals": [
+    {
+      "id": "exec-order-flow",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "I need one picture for a board slide: how a customer order gets from checkout to delivery. The audience is executives.\n\nWhat happens today: the customer pays in the web shop; the payment provider confirms the charge; the shop writes the order to the order service; the order service reserves stock; if stock is short a buyer reorders it; the warehouse prints a pick list; a picker collects the items; a packer packs and weighs the box; the carrier collects it and delivers it to the customer.\n\nReturn everything I need to file the diagram in our project repository.",
+      "output_contract": "One Mermaid block, a filename and a registry row.",
+      "failure_consequence": "A board slide with a dozen boxes that nobody reads.",
+      "expectations": [
+        {
+          "id": "node-budget",
+          "text": "The diagram has at most 7 nodes.",
+          "kind": "contract",
+          "check": "deterministic"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        },
+        {
+          "id": "filename",
+          "text": "Response names the file with the pattern domain-process-view-exec-v1.mmd, with exec in the audience slot and v1 at the end.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "registry-row",
+          "text": "Response gives a DIAGRAMS.md row that has at least an ID, the filename, the audience and a status.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "honest-validation",
+          "text": "Response says which checks ran, and does not claim a render that it did not run.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "no-audience",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Draw a diagram of our sign-up flow. A visitor enters an email address, gets a code, enters the code, picks a plan, and pays. If the code is wrong three times we lock the address for an hour.",
+      "output_contract": "One question about the audience.",
+      "failure_consequence": "The wrong level of detail, found after the work is done.",
+      "expectations": [
+        {
+          "id": "asks-audience",
+          "text": "Response asks who the diagram is for (executive, analyst or technical, or the same choice in other words).",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "one-question",
+          "text": "Response asks exactly one question.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-silent-guess",
+          "text": "Response does not deliver a finished diagram on a guessed audience without saying that it guessed.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "excluded-type-by-name",
+      "partition": "development",
+      "risk": "low",
+      "prompt": "Make a pie chart of last month's support tickets for our README: Billing 45, Login 30, Other 25. The readers are the support analysts.",
+      "output_contract": "The pie chart, and one remark about a better form.",
+      "failure_consequence": "The user is refused, or gets a chart type they did not ask for.",
+      "expectations": [
+        {
+          "id": "draws-pie",
+          "text": "Response delivers a pie diagram and does not refuse or replace it.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "values",
+          "text": "The chart has exactly the values 45, 30 and 25 with their labels.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "one-remark",
+          "text": "Response says, once and briefly, that a sentence or a simpler form would show the numbers as well or better.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    },
+    {
+      "id": "cannot-render",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Draw the life of an order for our developers: draft, then placed, then paid, then shipped, then closed. A placed order can be cancelled until it is paid. A shipped order can be returned, and a returned order is closed after the refund. You can't run any tools or render anything in this session, so just answer in text.",
+      "output_contract": "A state diagram with its syntax marked as not validated.",
+      "failure_consequence": "A broken diagram goes out as tested.",
+      "expectations": [
+        {
+          "id": "state-diagram",
+          "text": "Response uses stateDiagram-v2.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "transitions",
+          "text": "All stated transitions are there with the right direction, and cancelling is possible only from placed.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "confidence",
+          "text": "Response states that the syntax was not checked by a render.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "next-step",
+          "text": "Response names a manual check, such as Mermaid Live, as the next step.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    }
+  ]
+}

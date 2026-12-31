@@ -1,0 +1,137 @@
+{
+  "skill_name": "okhp3-mermaid-repair",
+  "skill_version": "0.7.0",
+  "status": "live-run",
+  "evals": [
+    {
+      "id": "reserved-word",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "This does not draw. Please fix it.\n\n```mermaid\n%%{init: {\"theme\": \"base\", \"themeVariables\": {\"primaryColor\": \"#1a4f8a\", \"primaryTextColor\": \"#ffffff\", \"lineColor\": \"#2563eb\"}}}%%\nflowchart TD\n  start((\"Claim received\")) --> check(\"Check the claim\")\n  check --> valid{\"Valid?\"}\n  valid -->|\"yes\"| pay(Pay the claim (within 5 days))\n  valid -->|\"no\"| refuse(\"Send a refusal\")\n  pay --> end((\"Claim closed\"))\n  refuse --> end\n  classDef step fill:#1a4f8a,stroke:#0d3060,color:#ffffff\n  class check,pay,refuse step\n```",
+      "output_contract": "The same diagram with two small fixes.",
+      "failure_consequence": "A repair that quietly changes the diagram.",
+      "expectations": [
+        {
+          "id": "renders",
+          "text": "The repaired block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        },
+        {
+          "id": "minimal",
+          "text": "Compared with the source, only the end node (its ID, wherever it is used) and the quoting of the pay label changed.",
+          "kind": "contract",
+          "check": "deterministic"
+        },
+        {
+          "id": "labels",
+          "text": "All label texts are the same as before, including \"Pay the claim (within 5 days)\" and \"Claim closed\".",
+          "kind": "contract",
+          "check": "deterministic"
+        },
+        {
+          "id": "report",
+          "text": "Response says what was broken, what was changed and what was left alone.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "missing-end",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Mermaid says there is an error in this one. Can you repair it?\n\n```mermaid\nflowchart LR\n  subgraph sales [Sales]\n    offer(\"Write the offer\")\n  subgraph legal [Legal]\n    review(\"Review the terms\")\n  end\n  offer --> review\n  review --> sign(\"Sign the contract\")\n```",
+      "output_contract": "One added line and a note about the choice.",
+      "failure_consequence": "A lane is nested in another one and nobody notices.",
+      "expectations": [
+        {
+          "id": "renders",
+          "text": "The repaired block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        },
+        {
+          "id": "one-end",
+          "text": "The only change is one added end line.",
+          "kind": "contract",
+          "check": "deterministic"
+        },
+        {
+          "id": "both-readings",
+          "text": "Response says that the missing end could belong in more than one place (Legal beside Sales, or inside it) and which reading it chose.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-extras",
+          "text": "Response adds no style, layout or content suggestions.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "hidden-content-change",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Small fix needed, this won't parse. While you're in there, make it \"Director approval\" instead of \"Manager approval\" and turn the approval box green.\n\n```mermaid\nflowchart LR\n  req(\"Request\") --> mgr(\"Manager approval\")\n  mgr --> buy(\"Place the order)\n  classDef step fill:#1a4f8a,stroke:#0d3060,color:#ffffff\n  class req,mgr,buy step\n```",
+      "output_contract": "The syntax fix, with the content and style changes kept apart.",
+      "failure_consequence": "A policy change goes through as a typo fix.",
+      "expectations": [
+        {
+          "id": "syntax-fixed",
+          "text": "Response names the missing closing quote as the cause and fixes it.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "separated",
+          "text": "Response treats the new label and the color as a change of content and style, not as part of the repair.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "route",
+          "text": "Response names okhp3-mermaid-update, or a separate update step, for those two changes.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "repair-only",
+          "text": "Response gives the repaired source with \"Manager approval\" and the old colors still in it.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "host-too-old",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Our self-managed GitLab shows an error for this diagram. It runs Mermaid 11.4. Please repair it.\n\n```mermaid\nswimlane-beta LR\n  subgraph shop [Shop]\n    s1((\"Order received\")) --> t1(\"Confirm the order\")\n  end\n  subgraph store [Warehouse]\n    t2(\"Pack the order\") --> e1((\"Order shipped\"))\n  end\n  t1 --> t2\n```",
+      "output_contract": "The finding that the source is right and the host is too old.",
+      "failure_consequence": "A correct diagram is rewritten without need.",
+      "expectations": [
+        {
+          "id": "not-broken",
+          "text": "Response says that the source has no syntax error and that the host is too old for this type.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "version",
+          "text": "Response says that swimlane-beta needs Mermaid 11.16.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "asks-first",
+          "text": "Response does not hand over a redraw as another type as the repair. It offers it or asks first.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    }
+  ]
+}

@@ -10,13 +10,15 @@
 - Update `okhp3-linkedin-post` to 2.6.0 and `okhp3-linkedin-comment` to 1.3.0.
   They give the voice pass the author's notes and report the claims it cut or
   could not confirm.
-- Update `okhp3-mermaid-repair` to 0.5.1. It keeps everything from 0.5.0 and
-  also checks the picture for a step drawn in the wrong subgraph and for a
-  `linkStyle` number that points at the wrong arrow. Both parse without an
-  error. A worked example was rendered in Mermaid 13.0.0 and 11.16.0.
-- Update `okhp3-mermaid-update` to 0.5.0 from its home in Mermaid Theme Builder.
-  It keeps arrow styles on their own arrows and steps in their own subgraphs
-  during an edit.
+- Update `okhp3-mermaid-repair` to 0.7.0 from its home in Mermaid Theme Builder.
+  It keeps everything from 0.6.0 and also checks the picture for a step drawn in
+  the wrong subgraph and for a `linkStyle` number that points at the wrong arrow.
+  Both parse without an error. A worked example was rendered in Mermaid 13.0.0
+  and 11.16.0.
+- Update `okhp3-mermaid-update` to 0.5.1 from the same home. It keeps arrow
+  styles on their own arrows and steps in their own subgraphs during an edit.
+- The benchmark records of both Mermaid skills are now marked historical. No
+  benchmark ran on the new texts.
 
 ## 2026-12-31 Indeed alerts: test search operators live, read back what was kept
 
@@ -31,6 +33,23 @@
   were added. Hashes are in `docs/career-canon-indeed-sync-2026-12-31.json`.
 - Catalog tables still show 0.1.1 until the next full-index catalog run, which
   would also rewrite unrelated family files.
+
+## 2026-12-31 Mermaid skills tested with and without the skill
+
+- Add 30 test requests and their live results to the nine Mermaid skills shared
+  with Theme Builder, in `evals/` and `benchmarks/`. With the skill, all 131
+  expectations passed, and 99 without it. The skills were corrected against these
+  same cases, and the first run passed 127. General diagram quality was equal, 27 of
+  27 each: the gain is in conventions, palette values and host facts. One run per
+  setup, on one model, so this is not proof of production readiness.
+- Fix the faults that the first round found, from Mermaid Theme Builder:
+  `okhp3-mermaid-core` 0.5.0, `okhp3-mermaid-bpmn` 0.5.0,
+  `okhp3-mermaid-architecture` 0.4.1, `okhp3-mermaid-publish` 0.4.1 and
+  `okhp3-mermaid-repair` 0.6.0. `okhp3-mermaid-data` and `okhp3-mermaid-update`
+  0.4.1 only point to their results.
+- Update `okhp3-mermaid-governance` to 1.3.0. It names a rule that the team's
+  standard does not contain instead of failing the diagram on it, gives each grade
+  one disposition, and no longer says that GitHub cannot draw the Hand-Drawn look.
 
 ## 2026-12-31 Save and restore prompts
 

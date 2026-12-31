@@ -3,7 +3,7 @@ name: okhp3-mermaid-governance
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.2.1"
+  version: "1.3.0"
   category: developer-tooling
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -66,8 +66,8 @@ Ask the user which of the seven OKHP3 palettes best fits the project's context a
 Which renderer(s) must this project's diagrams work in? Renderer constraints propagate to every diagram produced under this profile. Common choices:
 
 - **Mermaid Live + CLI** — full feature support; safe default for internal projects
-- **GitHub** — full init/themeVars support; no custom fonts (CSP); no Hand-Drawn look
-- **Notion** — partial themeVars only; pinned to Mermaid 10.x; no Neo/Hand-Drawn
+- **GitHub**: full init/themeVars support; no custom fonts or CSS
+- **Notion**: partial themeVars only; take the looks it draws from its renderer profile
 - **Confluence** — high risk; partial init; validate every diagram before publishing
 
 Multiple targets are allowed but note the lowest common denominator applies. See `../okhp3-mermaid-theme-builder/references/renderer-profiles.md` for full constraints.
@@ -119,9 +119,9 @@ Load the GOVERNANCE.md. If none is available, ask the user to share the declared
 
 Take the full `.mmd` source as input.
 
-Run the conformance checklist in `references/conformance-checklist.md` against the diagram. For each item, grade: **Pass**, **Partial**, or **Fail**.
+Run the conformance checklist in `references/conformance-checklist.md` against the diagram. For each item, grade: **Pass**, **Partial**, **Fail**, or **Not in standard** (see below).
 
-Produce a conformance report in this format:
+Produce a conformance report in this format. Any element except the palette match and provenance safety can also be **Not in standard**, see below the format.
 
 ```
 ## Conformance Report — [diagram filename or title]
@@ -146,6 +146,10 @@ Produce a conformance report in this format:
 2. ...
 ```
 
+If GOVERNANCE.md does not state the rule that an item checks, such as a file name pattern, use the status **Not in standard**. Say in the finding that this is the default of this skill, do not count it as a Partial or a Fail, and offer to add the rule to GOVERNANCE.md. If the palette or the provenance is not declared, ask for it before giving an overall grade.
+
+Name the lines to change. Do not write out or save a corrected diagram unless the user asks for one.
+
 For Partial or Fail items, route remediation appropriately:
 - Palette or `%%{init}%%` drift → `okhp3-mermaid-theme-builder` (Format E — extract and re-theme)
 - classDef colors → the class library in `okhp3-mermaid-theme-builder` Format C (prompt scaffold)
@@ -159,7 +163,7 @@ For Partial or Fail items, route remediation appropriately:
 
 Load the GOVERNANCE.md. Receive all `.mmd` sources (or file paths) in scope.
 
-Run Mode 2 (Check) on each diagram individually. Then produce a cross-diagram coherence summary:
+Run Mode 2 (Check) on each diagram individually. An audit reports: it does not write out or save corrected diagrams unless the user asks. Then produce a cross-diagram coherence summary:
 
 ```
 ## Governance Audit — [project name or date]
@@ -238,7 +242,11 @@ See SECURITY.md under `docs/`.
 
 ## Output contract
 
-Declare, check, and audit modes must return the profile path or proposed profile, the diagrams inspected, each failed rule with evidence, and a disposition of `pass`, `pass_with_exceptions`, or `needs_revision`. Never overwrite a profile or bulk-edit diagrams without explicit user authorization.
+Declare, check, and audit modes must return the profile path or proposed profile, the diagrams inspected, each failed rule with evidence, and a disposition: `pass` for Compliant, `pass_with_exceptions` for Partially compliant, `needs_revision` for Non-compliant. For an audit, the worst diagram decides. Never overwrite a profile or bulk-edit diagrams without explicit user authorization.
+
+## Evaluation and release
+
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
 
 ## About
 

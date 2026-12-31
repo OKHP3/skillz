@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.4.0"
+  version: "0.4.1"
   category: diagramming
   catalog_display_name: "Data Models"
   catalog_role: "domain"
@@ -72,7 +72,7 @@ When a diagram is documenting an existing schema (vs. designing a new one), see 
 
 ## Evaluation and release
 
-No `evals/` or `benchmarks/` directory exists yet. Evaluation status is **not-run**. A minimal design should cover: (1) a normal-path ER diagram documenting an existing schema at Technical tier; (2) an edge case — an Executive-tier request for an ER diagram, where the correct behavior is to flag the type mismatch rather than comply silently; (3) a safety case — a schema with missing source information, where the correct behavior is to label the gap rather than invent a column.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
 
 ---
 

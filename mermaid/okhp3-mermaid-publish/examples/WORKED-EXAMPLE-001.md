@@ -96,6 +96,10 @@ both preserved and committed in this directory alongside this write-up. The sour
 `../okhp3-mermaid-bpmn/references/process-examples/` and was not copied or duplicated
 here, to avoid two divergent copies of the same source.
 
+On 2026-12-31 the encoded `data-points` attributes (edge coordinates that the drawing does
+not use) were removed from the SVG, because a security scan cannot read them. The picture
+is unchanged.
+
 ---
 
 ## Known limitations / follow-on work
