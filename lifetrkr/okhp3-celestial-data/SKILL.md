@@ -5,7 +5,7 @@ license: MIT
 compatibility: "JavaScript or TypeScript with standard Date support; Node.js is required only for the bundled validation scripts. The calculation engine needs no network, package, or API access."
 metadata:
   author: "Jamie Hill (OverKill Hill P³)"
-  version: "1.3.0"
+  version: "1.3.1"
   category: "wellness-astrology"
   origin: "okhp3/skillz"
   homepage: "https://overkillhill.com"
@@ -13,7 +13,7 @@ metadata:
   implementation: "references/celestial.ts"
   scripts: "scripts/check-date.cjs; scripts/validate-mercury-dates.cjs"
   scope: "Moon phase, zodiac season, Mercury retrograde status, and upcoming New/Full Moon display data"
-  boundaries: "Display-grade local calculations only; no external astrology service, natal chart, eclipse timing, or ephemeris beyond the bundled 2026-2031 data"
+  boundaries: "Display-grade local calculations only; no external astrology service, natal chart, eclipse timing, or ephemeris beyond the bundled 2026-2032 data"
   in_scope: "The named client-side celestial-data or daily-insight implementation and review workflow."
   out_of_scope: "Scientific, medical, legal, or financial prediction; hidden network dependence; or personal advice presented as fact."
 ---
@@ -30,9 +30,9 @@ request, an npm package, or observatory-grade claims.
 
 | In scope | Out of scope |
 | --- | --- |
-| `getMoonPhase`, `getAstroSeason`, `getMercuryStatus`, `getNextLunarEvents` | Observatory-grade precision; target display accuracy is about ±12 hours for lunar phase |
+| `getMoonPhase`, `getAstroSeason`, `getMercuryStatus`, `getNextLunarEvents` | Observatory-grade precision; lunar phase is within about 14 hours, so a New or Full Moon date can be one day off |
 | TypeScript contracts and local UI integration | Planetary positions beyond Mercury retrograde |
-| Bundled 2026–2031 Mercury date table | Eclipses, solstices, equinox timestamps, natal charts, or ephemeris beyond 2031 |
+| Bundled 2026–2032 Mercury date table | Eclipses, solstices, equinox timestamps, natal charts, or ephemeris beyond 2032 |
 | Deterministic CLI checks and date-table validation | Server-side or API-backed celestial data |
 
 ## Workflow
@@ -64,15 +64,16 @@ request, an npm package, or observatory-grade claims.
    ```
 
    Confirm the output contains all three domains and that 2026-06-26 is not
-   inside a Mercury window; the next bundled window begins 2026-07-17.
+   inside a Mercury window; the next bundled window begins 2026-06-29.
 3. After any Mercury table edit, run:
 
    ```text
    node .agents/skills/okhp3-celestial-data/scripts/validate-mercury-dates.cjs
    ```
 
-   Require exit code 0. Treat warnings about gaps as review signals, not proof
-   that the ephemeris is correct.
+   Require exit code 0. It compares the table in `references/celestial.ts` with
+   the copy in `scripts/check-date.cjs` and checks known stations. Treat warnings
+   about gaps as review signals; a pass does not prove every date is correct.
 4. Check deterministic behavior with the same explicit `Date` twice. Verify
    that no implementation path calls `fetch`, reads a secret, or adds a
    dependency. Report the actual validation commands and results.
@@ -95,9 +96,13 @@ request, an npm package, or observatory-grade claims.
 - Moon phase uses Julian Date math with the `367 * y` conversion pattern, a
   known 2000 new-moon reference, and the average synodic month. It is suitable
   for display and wellness UX, not scientific observation.
+- Each phase name covers an eighth of the cycle, centered on its own moment, and
+  illumination follows `(1 - cos(2π · phase)) / 2`.
 - Astrological seasons use an `ASTRO_SEASONS` lookup keyed by `startMD` and
   `endMD` (`month * 100 + day`). Capricorn wraps across December and January.
-- Mercury periods are a hardcoded 2026–2031 display ephemeris. The
+- Mercury periods are a hardcoded 2026–2032 display ephemeris: UTC
+  dates of the stations in geocentric apparent ecliptic longitude. Do not mix in
+  right ascension stations, which fall up to 2 days away. The
   `2029-12-22` to `2030-01-11` entry intentionally crosses a year boundary;
   ISO lexicographic comparison handles it.
 - Do not use a generic `⭐` for a zodiac emoji, rename `daysUntilNext`, change
@@ -120,8 +125,10 @@ silently expand the implementation.
 - `references/celestial.ts` — complete TypeScript implementation and contracts.
   Read it on demand for code, porting, or debugging.
 - `scripts/check-date.cjs` — deterministic CLI inspection for a supplied date.
-- `scripts/validate-mercury-dates.cjs` — ordering, overlap, ISO-format, and gap
-  checks for the Mercury table.
+- `scripts/validate-mercury-dates.cjs` — ordering, overlap, ISO-format, gap,
+  known-station, and matching-copy checks for the Mercury table.
+- `tests/celestial.test.cjs` — regression tests against hard-coded PyEphem dates.
+  Run with `node --test`; it needs a Node.js release that runs TypeScript files.
 
 ## Output contract
 

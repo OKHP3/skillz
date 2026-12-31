@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Validates the MERCURY_RETROGRADE array in references/celestial.ts.
+ * Validates the MERCURY_RETROGRADE array in references/celestial.ts and its copy
+ * in scripts/check-date.cjs.
  *
  * Checks:
  * - No overlapping retrograde windows
@@ -8,6 +9,9 @@
  * - Windows are in ascending chronological order
  * - No gaps larger than 200 days (normal max spacing is ~115 days)
  * - Dates are valid ISO strings
+ * - Both files hold the same windows
+ * - Known stations fall on the window edges (geocentric apparent ecliptic
+ *   longitude, UTC dates)
  * - Last end date is at least 365 days in the future (coverage expiry guard)
  *
  * Usage:
@@ -21,6 +25,21 @@ const path = require("path");
 
 const SKILL_DIR = path.resolve(__dirname, "../");
 const CELESTIAL_TS = path.resolve(SKILL_DIR, "references/celestial.ts");
+const CHECK_DATE = path.resolve(SKILL_DIR, "scripts/check-date.cjs");
+
+// Computed with PyEphem 4 and kept apart from the table on purpose. The last
+// four are dates where stations in right ascension fall on another day.
+const KNOWN_STATIONS = [
+  { edge: "start", date: "2026-02-26" },
+  { edge: "end", date: "2026-03-20" },
+  { edge: "start", date: "2026-06-29" },
+  { edge: "start", date: "2027-06-10" },
+  { edge: "end", date: "2028-10-11" },
+  { edge: "end", date: "2029-01-27" },
+  { edge: "start", date: "2029-05-01" },
+  { edge: "end", date: "2030-12-25" },
+  { edge: "start", date: "2032-11-02" },
+];
 
 function extractDates(source) {
   // Matches: { start: '2026-03-15', end: '2026-04-07' }
@@ -34,6 +53,11 @@ function extractDates(source) {
     end: new Date(m[2]),
     raw: [m[1], m[2]],
   }));
+}
+
+function readTable(file) {
+  const block = fs.readFileSync(file, "utf8").match(/MERCURY_RETROGRADE = [\s\S]*?\]/);
+  return block ? extractDates(block[0]) : [];
 }
 
 function main() {
@@ -96,6 +120,26 @@ function main() {
           `[${i + 1}] LARGE GAP: ${Math.round(gapDays)} days between ${prev.raw[1]} and ${raw[0]} (max expected ~115)`
         );
       }
+    }
+  }
+
+  const rows = (table) => table.map(({ raw }) => raw.join(" -- "));
+  const here = rows(dates);
+  const there = rows(readTable(CHECK_DATE));
+  for (const row of here.filter((row) => !there.includes(row))) {
+    console.error(`TABLES DIFFER: ${row} is only in references/celestial.ts`);
+    errors++;
+  }
+  for (const row of there.filter((row) => !here.includes(row))) {
+    console.error(`TABLES DIFFER: ${row} is only in scripts/check-date.cjs`);
+    errors++;
+  }
+
+  for (const { edge, date } of KNOWN_STATIONS) {
+    const covered = dates.length > 0 && date >= dates[0].raw[0];
+    if (covered && !dates.some(({ raw }) => raw[edge === "start" ? 0 : 1] === date)) {
+      console.error(`WRONG STATION: no window has its ${edge} on ${date}`);
+      errors++;
     }
   }
 
