@@ -20,18 +20,18 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 431,
+  "distributionSkillCount": 432,
   "activeFamilyCount": 24,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 56,
   "maturityCounts": {
-    "draftable": 346,
+    "draftable": 347,
     "skeleton": 80,
     "usable": 5
   },
   "evidenceStatusCounts": {
     "historical": 10,
-    "not-run": 245,
+    "not-run": 246,
     "none": 116,
     "local-checks": 36,
     "analytical": 14,
@@ -56,7 +56,8 @@
         "okhp3-custom-gpt-builder",
         "okhp3-custom-gpt-readiness",
         "okhp3-gpt-behavior-baseline",
-        "okhp3-gpt-skill-conversion-plan"
+        "okhp3-gpt-skill-conversion-plan",
+        "prompt-capture-spec"
       ]
     },
     {
@@ -627,6 +628,6 @@
     ]
   },
   "distributionFamilyCount": 24,
-  "countsGeneratedAt": "2026-12-31T04:24:42.225Z",
+  "countsGeneratedAt": "2026-12-31T12:54:17.317Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }
