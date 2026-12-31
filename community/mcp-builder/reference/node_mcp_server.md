@@ -466,19 +466,24 @@ async function makeApiRequest<T>(
 
 ## Async/Await Best Practices
 
-Always use async/await for network requests and I/O operations:
+Prefer async/await when an I/O operation is followed by another step. Both
+examples accept a reader for an already configured data source. They can be
+tested with a local fixture without constructing a network request.
 
 ```typescript
-// Good: Async network request
-async function fetchData(resourceId: string): Promise<ResourceData> {
-  const response = await axios.get(`${API_URL}/resource/${resourceId}`);
-  return response.data;
+interface ResourceData {
+  title: string;
 }
 
-// Bad: Promise chains
-function fetchData(resourceId: string): Promise<ResourceData> {
-  return axios.get(`${API_URL}/resource/${resourceId}`)
-    .then(response => response.data);  // Harder to read and maintain
+type ResourceReader = (resourceId: string) => Promise<ResourceData>;
+
+async function readTitle(reader: ResourceReader, resourceId: string): Promise<string> {
+  const resource = await reader(resourceId);
+  return resource.title;
+}
+
+function readTitleWithThen(reader: ResourceReader, resourceId: string): Promise<string> {
+  return reader(resourceId).then(resource => resource.title);
 }
 ```
 
