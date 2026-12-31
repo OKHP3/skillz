@@ -3,7 +3,7 @@ name: okhp3-mermaid-repair
 description: >
   Syntax repair for broken Mermaid diagrams. Use when a .mmd file or fenced
   Mermaid block fails to parse - mmdc reports errors, Mermaid Live shows red,
-  or the rendered output is visually malformed. Diagnoses the parse failure,
+  or the rendered output is visually malformed or missing a label. Diagnoses the parse failure,
   applies the minimum fix, and re-runs Gate 1 (syntax validation). Does not
   restructure, restyle, relabel, or redesign. Does not change content. Load
   okhp3-mermaid-core first. For intentional content changes to a working
@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.4.0"
+  version: "0.5.0"
   maturity: usable
   category: diagramming
   catalog_display_name: "Repair"
@@ -64,11 +64,19 @@ Most common: `end` used as a node ID. Fix: rename to `endNode`, `finish`, or any
 **Unquoted label containing spaces or special characters.**
 Fix: wrap the label in double quotes. Do not change the label text.
 
-**Semicolons after statements.**
-Fix: remove the semicolons. Do not change anything else on the affected lines.
+**Semicolons.**
+Whether one is an error depends on the diagram type. Tested on Mermaid 10.9.8, 11.17.2, 12.4.1 and 13.0.0:
+- After a statement in a class, ER, Gantt, pie, journey, git, requirement or C4 diagram: usually an error. Fix: remove it.
+- After a line in a state diagram, timeline, mindmap, quadrant chart or block diagram: usually no error, but it shows up in the text or as a stray node. Fix: remove it.
+- After a statement in a flowchart or a sequence diagram: harmless. Leave it, because it is not the cause.
+- Inside sequence message text: it ends the message and breaks the line. Fix: write `#59;` in its place.
+- Inside a flowchart label: harmless. Leave it.
 
 **`classDef` or `class` assignment referencing an undefined class.**
 Fix: either define the missing class or remove the undefined assignment. Do not change the class definitions that are already present.
+
+**Same node ID with two different labels.**
+A flowchart draws without an error and keeps only the last label, so the first one is lost. It happens within one subgraph and across subgraphs. Look for it when a label or a step is missing from a drawing that renders. Repeating an ID without a label, or with the same label, is normal. Fix: if the labels mean two different steps, give the second one its own ID and move its links and class with it. If you can't tell which step a link belongs to, say so and ask. Do not guess.
 
 **Mismatched `subgraph` / `end` pairs.**
 Fix: add the missing `end` or remove the orphaned `end`. Do not restructure the swim lane logic.
