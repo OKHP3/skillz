@@ -25,10 +25,20 @@ for table_name in inspector.get_table_names():
     pk = inspector.get_pk_constraint(table_name)
     fks = inspector.get_foreign_keys(table_name)
     indexes = inspector.get_indexes(table_name)
-    unique_constraints = inspector.get_unique_constraints(table_name)
+    try:
+        unique_constraints = inspector.get_unique_constraints(table_name)
+    except NotImplementedError:  # MSSQL: get_indexes() already lists them as unique indexes
+        unique_constraints = []
 ```
 
-This same `get_columns()`/`get_unique_constraints()` call pair is what feeds `infer_cardinality()` in `scripts/schema_to_mermaid.py` (v1.1.0) -- each column's `nullable` flag plus whether it appears in a unique constraint is enough to derive Mermaid relationship cardinality without an extra query. See `references/mermaid-handoff.md` and `references/competitive-landscape.md`.
+These calls also feed `infer_cardinality()` in `scripts/schema_to_mermaid.py` (v1.1.0), so relationship cardinality needs no extra query. For each foreign key, with its `constrained_columns` as one set:
+
+- `fk_nullable`: true when any of those columns is nullable. One empty column is enough to switch the check off. The exception is a Postgres key declared `MATCH FULL` (`options["match"]`), which is true only when all of them are nullable.
+- `fk_unique`: true when a whole key lies inside the set, whether that key is the primary key (`pk["constrained_columns"]`), a unique constraint (`column_names`) or an index with `unique` set (`column_names`). A column that only appears in a wider key, such as one half of `UNIQUE (a, b)`, allows many children. Skip a unique index that has a filter (`postgresql_where`, `mssql_where` or `sqlite_where` in its `dialect_options`), because it doesn't cover every row. Skip one with `None` among its `column_names` too: that stands for an expression, so the named columns alone aren't unique.
+- `identifying` (optional): true when every column of the set is in the primary key.
+- `from` is `referred_table`, the parent. `to` is the table you asked about, the child.
+
+See `references/mermaid-handoff.md` and `references/competitive-landscape.md`.
 
 Use `sqlacodegen` (actively maintained) instead of hand-walking the inspector when the deliverable should include generated ORM model code (`declarative`, `dataclasses`, `sqlmodels`, or plain `tables` output styles) rather than just an inventory.
 

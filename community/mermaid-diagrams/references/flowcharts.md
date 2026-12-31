@@ -253,13 +253,13 @@ flowchart TD
     Check -->|No| NotFound[Return -1: Not found]
     NotFound --> End([End])
     
-    Check -->|Yes| CalcMid[mid = low + (high - low) / 2]
-    CalcMid --> Compare{array[mid] == target?}
+    Check -->|Yes| CalcMid["mid = low + (high - low) / 2"]
+    CalcMid --> Compare{"array[mid] == target?"}
     
     Compare -->|Yes| Found[Return mid: Found]
     Found --> End
     
-    Compare -->|No| CheckLess{array[mid] < target?}
+    Compare -->|No| CheckLess{"array[mid] < target?"}
     
     CheckLess -->|Yes| MoveLow[low = mid + 1]
     MoveLow --> Check
@@ -364,17 +364,17 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Start([Select deployment strategy]) --> Env{Environment?}
+    Start([Select deployment strategy]) --> EnvType{Environment?}
     
-    Env -->|Development| DevDecision{Automated tests?}
+    EnvType -->|Development| DevDecision{Automated tests?}
     DevDecision -->|Pass| DevDeploy[Auto-deploy to dev]
     DevDecision -->|Fail| Block[Block deployment]
     
-    Env -->|Staging| StageDecision{All checks pass?}
+    EnvType -->|Staging| StageDecision{All checks pass?}
     StageDecision -->|Yes| StageDeploy[Deploy to staging]
     StageDecision -->|No| Block
     
-    Env -->|Production| ProdDecision{Change type?}
+    EnvType -->|Production| ProdDecision{Change type?}
     
     ProdDecision -->|Hotfix| Urgent{Critical bug?}
     Urgent -->|Yes| FastTrack[Emergency approval + deploy]

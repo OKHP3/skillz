@@ -2,8 +2,8 @@
 family: knowledge-operations
 display_name: Knowledge Operations
 skill_count: 14
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-14T01:15:41Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-31T13:45:46Z
 ---
 
 # knowledge-operations
@@ -119,7 +119,7 @@ Portable lifecycle skills for capturing, classifying, researching, reconciling, 
 ## Skills (14)
 
 <!-- FAMILY_INVENTORY_START -->
-*14 skills &nbsp;·&nbsp; inventory last updated: **December 14, 2026 at 01:15 UTC***
+*14 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:45 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -129,9 +129,9 @@ Portable lifecycle skills for capturing, classifying, researching, reconciling, 
 | [okhp3-client-firewall](okhp3-client-firewall/SKILL.md) | Keep one party's material (an employer, a client, a partner) out of a personal knowledge canon, a... | 0.1.1 |
 | [okhp3-critical-review-mode](okhp3-critical-review-mode/SKILL.md) | Stress-test one artifact as a skeptical reviewer before it is promoted, published, or reused. Use... | 0.1.0 |
 | [okhp3-evidence-standard](okhp3-evidence-standard/SKILL.md) | Classify consequential claims as confirmed, inferred, proposal, or unknown and keep those tiers v... | 0.2.0 |
-| [okhp3-graduation-gate](okhp3-graduation-gate/SKILL.md) | Decide whether an active exploratory effort is ready to become formal, should remain active, shou... | 0.2.0 |
+| [okhp3-graduation-gate](okhp3-graduation-gate/SKILL.md) | Decide whether an active exploratory effort is ready to become formal, should remain active, shou... | 0.2.1 |
 | [okhp3-idea-label](okhp3-idea-label/SKILL.md) | Turn one raw idea into a short recoverable label without developing it. Use for "park this idea",... | 0.1.0 |
-| [okhp3-project-promotion](okhp3-project-promotion/SKILL.md) | Prepare an exploratory effort that cleared the graduation gate for owner-approved formalization. ... | 0.2.0 |
+| [okhp3-project-promotion](okhp3-project-promotion/SKILL.md) | Prepare an exploratory effort that cleared the graduation gate for owner-approved formalization. ... | 0.2.1 |
 | [okhp3-record-location-reconciliation](okhp3-record-location-reconciliation/SKILL.md) | Reconcile misplaced record folders, file versions, and references across a local library, synced ... | 0.1.0 |
 | [okhp3-research-file-renewal](okhp3-research-file-renewal/SKILL.md) | Revise or renew a sourced long-form research and retrieval knowledge file while preserving its or... | 1.0.0 |
 | [okhp3-source-backed-research](okhp3-source-backed-research/SKILL.md) | Produce research notes, comparisons, or recommendations with traceable sources, retrieval dates, ... | 0.2.0 |

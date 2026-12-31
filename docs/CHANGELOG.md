@@ -4,12 +4,13 @@
 
 Each fix has a test that fails on the earlier version.
 
-- Repository janitors: a branch is offered for deletion only when its local and remote
-  tips are both in the remote-tracking base. The remote's default branch and any branch
-  that a worktree has checked out or holds in a rebase or bisect are always kept. When
-  the base, the default branch or the remote tip can't be verified, the answer is
-  `review`. A squash-merged branch is reported for the owner. Fetches never prune. The
-  agent copy of the repository janitor matches its owner package again.
+- Repository janitors (`okhp3-replit-repository-janitor`, both copies, and
+  `okhp3-replit-repl-janitor`): a branch is offered for deletion only when its local and
+  remote tips are both in the base branch as it is on the remote now. The remote's
+  default branch and any branch that a worktree has checked out or holds in a rebase or
+  bisect are always kept. When the base, the default branch or the remote tip can't be
+  verified, or the remote pushes to another URL, the answer is `review`. A squash-merged
+  branch goes to the owner. Fetches never prune.
 - `okhp3-celestial-data` 1.3.1: Mercury retrograde dates for 2026 to 2032 are recomputed
   (geocentric apparent ecliptic longitude, UTC dates). The validator compares both
   copies of the table and checks known stations. Moon phases are centered on their exact
@@ -19,21 +20,25 @@ Each fix has a test that fails on the earlier version.
   or `none` can't hide a noindex, `max-image-preview: none` isn't read as one, and an
   in-scope route with no page and no record fails the check.
 - `okhp3-google-gis-client-auth` 1.2.1: the check finds the common ways of writing a
-  token to `localStorage`, and no longer fails on design tokens, CSRF flags or comments.
-  Its limits are documented.
+  token to `localStorage`, reads `.jsx`, `.mjs` and `.cjs` files too, and no longer
+  fails on names such as `design-tokens`, on CSRF flags or on comments. Its limits are
+  documented.
 - `okhp3-skill-foundry` 3.1.3: the validator measures descriptions that span lines in
   full, whichever YAML style they use.
 - The five `locale-translate` packages (1.2.2, French 1.3.3): placeholders, code and
   URLs may change order within a paragraph, but not move to another list item, table
-  cell, heading, HTML block or JSON key. Reordered link targets give a warning. An
-  approval no longer passes for files that changed after the review, one manifest can
-  hold an approval for each file pair in `target.review_records`, and a run that checks
-  no approval hashes says so.
+  cell, heading, HTML block or JSON key. Reordered or changed relative link targets give
+  a warning. Wrapped inline code and inline HTML that changes order no longer fail. In
+  ICU messages the branch text is free, while the argument, type, selectors and
+  placeholders are protected. A dropped `{0}`, `%s`, `%d` or link, and changed code in a
+  `~~~` fence, fail. An approval no longer passes for files that changed after the
+  review, one manifest can hold an approval for each file pair in
+  `target.review_records`, and a run that checks no approval hashes says so.
 - `okhp3-tradition-observance-calendar` 1.2.1: Rosh Hashanah 2026 is September 12 to 13
   and Yom Kippur is September 21. The Ramadan sample date is corrected.
 - `okhp3-project-compass` 1.3.1: listed public standards such as SHA-256 and ISO-8601 no
   longer count as ticket keys. Other keys with the same prefix, such as ISO-42, still
-  do.
+  do. The scan stays fast on very long lines.
 
 ## 2026-12-31 The Forge shows only what is recorded
 
@@ -41,13 +46,17 @@ Each fix has a test that fails on the earlier version.
   count and the bar come from the catalog. "Request final review" is now a link to a
   prefilled GitHub issue, shown when every checkpoint passes and nothing blocks release.
   An evaluation that was designed but never run doesn't count as recorded evidence.
-  "Supervised run" is now "Graded live run", because nothing records supervision.
+  "Supervised run" is now "Graded live run", because nothing records supervision. A
+  benchmark that declares itself historical is never shown as a live run: Daily Oracle's
+  is an earlier simulation, so its release stays blocked.
 - The Review Desk drops its simulated run, a command for a tool that doesn't exist and a
   fixed "schema valid" label. It ignores and clears the run results it stored before. A
   final review mark is a note in the reader's own browser.
 - Contracts show tables as tables, keep wrapped lines in their list item and keep
-  numbered steps in order, with sub-steps nested. Quotes, links and small headings are
-  readable on the dark panel. Family pages show formatted text once, not twice.
+  numbered steps in order, with sub-steps nested. Code samples that contain fences stay
+  whole, and names such as PROJECT_TYPE keep their underscores. All text on skill pages
+  has a contrast of at least 4.5:1 in both themes. Family pages show formatted text
+  once, not twice.
 - "When not to use" no longer repeats a skill's boundaries, and long bullets are no
   longer cut at the first line.
 - Full stacks and comparisons say so. The slash shortcut leaves text fields and browser
@@ -57,6 +66,18 @@ Each fix has a test that fails on the earlier version.
   publish health check no longer reports an issue that GitHub refused, can create its
   webhook label, and still reports a recovery when its closing comment is refused. Two
   browser checks now run in CI.
+
+## 2026-12-31 Folder first, repository when it's earned
+
+- Add `repo-route-idea` 0.1.0 to `universal`. It decides whether an idea belongs in
+  a folder of an existing repository or in its own. A repository needs a reason
+  that is true today: access, address, or system. It also says when to move work
+  out of a folder or back into one, and lists the steps for each move.
+- Point to it from `okhp3-repository-creator` 1.2.1, `okhp3-graduation-gate` 0.2.1,
+  and `okhp3-project-promotion` 0.2.1, where a new repository gets suggested.
+- Inventory: 432 distribution skills in 24 active families. The new skill is
+  draftable, with no recorded benchmark.
+
 ## 2026-12-31 Dispatch Desk fixes from its first pilot
 
 A supervised pilot on a live Notion hub handed a made-up task from Claude to ChatGPT.
@@ -112,6 +133,32 @@ The handoff worked. These are the gaps it showed.
   `process` becomes `step`, `dataStore` becomes `data`, `event` becomes `startend` or
   `control`, and `annotation` becomes `note`. `system` is new. A project that
   already declared other names keeps them.
+
+## 2026-12-30 The article's test as a skill
+
+- Add [`diagram-review-claims`](../universal/diagram-review-claims/) 0.1.0. It checks one
+  process diagram with three tests drawn from
+  [The First Diagram Is Usually a Liar](https://overkillhill.com/writings/first-diagram-is-a-liar/):
+  follow every "no", name who decides, find the exception. Draftable, development
+  cases not run. The catalog now lists 431 distribution skills in 24 active families.
+
+## 2026-12-30 Database diagrams that read the right way round
+
+- [`mermaid-diagrams`](../community/mermaid-diagrams/): the ER guide had the two
+  relationship lines swapped. A solid line (`--`) is identifying and a dashed line
+  (`..`) is not. The guide also listed two symbols that Mermaid rejects (`NN` and
+  `}{`) and one example with keys that don't parse. All its examples now parse.
+- [`okhp3-database-cartographer`](../universal/okhp3-database-cartographer/) 1.2.0: a
+  nullable foreign key now makes the parent optional (`|o--o{`). It used to change the
+  child side and draw every parent as required. The child side starts at zero, because
+  no foreign key makes a parent have a child. The guide says how to read keys with
+  several columns, a relationship can mark itself as identifying, and types such as
+  `NUMERIC(10, 2)` no longer break the diagram, nor do table names such as `class`.
+  The inventory loop runs on SQL Server, where SQLAlchemy can't list unique
+  constraints by themselves. The converter has its first tests.
+- One node in the flowchart guide is renamed from `Env` to `EnvType`, because the
+  package scanner seems to read it as the shell command `env` and stop there. The
+  binary search example now parses.
 
 ## 2026-12-30 Mermaid skills use process-map
 
@@ -228,6 +275,16 @@ The handoff worked. These are the gaps it showed.
 - Delete `skillz_restore.py` from the 2026-09-19 archive at the owner's request and
   update that archive's manifest and README. The current red-teaming skills are
   unchanged. Git history still holds the file.
+
+## 2026-12-30 Current process skills in the support folder
+
+- Replace three retired support copies under `.agents/skills/` with the skills that
+  succeeded them: `okhp3-future-state-change-strategy`,
+  `okhp3-publication-handoff-packaging` and `okhp3-process-gap-exception-analysis`.
+  Refresh the four process skills they work with. All seven match
+  [BPMN for Mermaid at ac29c9d](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/ac29c9dcf6b2f67ac20e1abf408b1fe4774312e2).
+  `okhp3-process-capture` stays, because the catalog names it as Project Compass's
+  project-local companion.
 
 ## 2026-12-29 Dispatch Desk rule gaps
 

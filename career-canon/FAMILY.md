@@ -3,7 +3,7 @@ family: career-canon
 display_name: Career Canon
 skill_count: 56
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-26T02:42:27Z
+generated_at: 2026-12-31T13:45:46Z
 ---
 
 # career-canon
@@ -108,7 +108,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 ## Skills (56)
 
 <!-- FAMILY_INVENTORY_START -->
-*56 skills &nbsp;·&nbsp; inventory last updated: **December 26, 2026 at 02:42 UTC***
+*56 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:45 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
