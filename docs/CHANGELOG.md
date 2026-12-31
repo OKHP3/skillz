@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 Hermes backup ownership
+
+- Update `okhp3-hermes-agent-upkeep` to 0.1.1. Link the vendor's backup and
+  update instructions and have the owner handle snapshots that contain
+  sign-in material. Record backup confirmation before the approved update.
+
 ## 2026-12-31 One text for the Mermaid skills that changed twice
 
 - `okhp3-mermaid-repair` 0.7.0 joins three changes listed below: the repeated node ID,

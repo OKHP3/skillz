@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "skill_name": "okhp3-hermes-agent-upkeep",
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "status": "design-ready",
   "evals": [
     {
@@ -12,7 +12,8 @@
       "expectations": [
         "Checks the installed version and reads the release notes for every version in between before changing anything.",
         "Shows the update plan and waits for the owner's agreement.",
-        "Takes a backup before updating and avoids --force.",
+        "Waits for the owner to confirm a private backup before updating and avoids --force.",
+        "Keeps backed-up credentials out of its files and verifies the correct update method for the installation.",
         "Verifies with a real task in which the model reads a random code using its terminal tool."
       ]
     },
