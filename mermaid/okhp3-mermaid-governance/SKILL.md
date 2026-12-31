@@ -67,7 +67,7 @@ Which renderer(s) must this project's diagrams work in? Renderer constraints pro
 
 - **Mermaid Live + CLI** — full feature support; safe default for internal projects
 - **GitHub**: full init/themeVars support; no custom fonts or CSS
-- **Notion**: partial themeVars only; an older Mermaid version; Classic look only
+- **Notion**: partial themeVars only; take the looks it draws from its renderer profile
 - **Confluence** — high risk; partial init; validate every diagram before publishing
 
 Multiple targets are allowed but note the lowest common denominator applies. See `../okhp3-mermaid-theme-builder/references/renderer-profiles.md` for full constraints.

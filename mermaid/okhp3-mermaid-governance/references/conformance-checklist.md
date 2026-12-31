@@ -37,7 +37,7 @@ If GOVERNANCE.md does not state the rule that an item checks, such as a file nam
 
 **Common failure modes:**
 - Custom `fontFamily` declared for a renderer that blocks custom fonts (GitHub, Notion)
-- `"look": "neo"` or `"look": "handDrawn"` declared for Notion or Confluence
+- `"look": "neo"` or `"look": "handDrawn"` declared for a renderer whose profile does not list that look
 - Full themeVariable set used with a renderer that only applies a subset (Notion, Confluence)
 
 **Pass:** No init block features exceed the renderer's support level.
