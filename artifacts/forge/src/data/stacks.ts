@@ -96,9 +96,9 @@ export const STACKS: Stack[] = [
       {
         label: 'Visual Model',
         skillNames: ['okhp3-visual-process-modeling'],
-        purpose: 'Translate the narrative into a governed Mermaid BPMN or flowchart.',
-        inputs: 'Process narrative',
-        outputs: 'Mermaid diagram, visual model artifact',
+        purpose: 'Translate the narrative into a BPMN process map in Mermaid text. The skill can also open and save BPMN 2.0 (.bpmn) files.',
+        inputs: 'Process narrative, or an existing .bpmn file',
+        outputs: 'Mermaid process map, optional .bpmn file',
         optional: true,
       },
       {
