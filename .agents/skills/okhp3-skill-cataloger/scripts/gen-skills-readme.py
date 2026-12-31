@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-gen-skills-readme.py — okhp3-skill-cataloger v1.7.2
+gen-skills-readme.py — okhp3-skill-cataloger v1.8.0
 OverKill Hill P³ · https://overkillhill.com · https://github.com/OKHP3
 =======================================================
 Bundled with the okhp3-skill-cataloger Agent Skill.
@@ -28,6 +28,16 @@ Two modes of operation:
     $ python3 scripts/gen-skills-readme.py --full --no-absorb-readme
 
 No external dependencies. Python 3.9+ only.
+
+What changed in v1.8.0 vs v1.7.2:
+  - Links are written relative to the output file, so --output works for a file
+    outside the scanned folder.
+  - --check-current fails when a generated table no longer matches the skills.
+  - A run that finds no change leaves every file alone, dates included.
+  - --full stops when it finds no families but skills/ holds packages. Before,
+    it replaced the README table with an empty one.
+  - A | in a description no longer splits a table row.
+  - Runs on Python 3.9 again, and writes LF line endings on every system.
 
 What changed in v1.7.2 vs v1.7.1:
   - Frontmatter block scalars with chomping or indentation indicators (>-, |-,
@@ -82,6 +92,7 @@ Usage:
     python3 scripts/gen-skills-readme.py --skills-dir .agents/skills
     python3 scripts/gen-skills-readme.py --mode library
     python3 scripts/gen-skills-readme.py --check
+    python3 scripts/gen-skills-readme.py --check-current
     python3 scripts/gen-skills-readme.py --json
     python3 scripts/gen-skills-readme.py --dry-run
     python3 scripts/gen-skills-readme.py --quiet
@@ -90,7 +101,10 @@ Usage:
     python3 scripts/gen-skills-readme.py --full --no-family-md
     python3 scripts/gen-skills-readme.py --full --no-absorb-readme
     python3 scripts/gen-skills-readme.py --full --output my-catalog.md
+    python3 scripts/gen-skills-readme.py --skills-dir skills --output README.md
 """
+
+from __future__ import annotations
 
 import argparse
 import json
@@ -99,6 +113,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 # Windows consoles can default to cp1252, while catalog warnings intentionally
 # include Unicode status glyphs. Keep stdout/stderr portable for interactive use.
@@ -107,7 +122,7 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-CATALOGER_VERSION = "1.7.2"
+CATALOGER_VERSION = "1.8.0"
 OKHP3_HOMEPAGE    = "https://overkillhill.com"
 OKHP3_GITHUB      = "https://github.com/OKHP3"
 
@@ -128,6 +143,44 @@ FAMILIES_TABLE_END   = "<!-- FAMILIES_TABLE_END -->"
 def display_timestamp(value: datetime) -> str:
     """Format a human timestamp without POSIX-only %-d directives."""
     return f"{value.strftime('%B')} {value.day}, {value.strftime('%Y at %H:%M UTC')}"
+
+
+def write_text(path: Path, text: str) -> None:
+    """Write UTF-8 with LF endings on every system."""
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
+def link_target(path: Path, output_dir: Path) -> str:
+    """Return a Markdown link target for path as seen from output_dir."""
+    try:
+        relative = os.path.relpath(path.resolve(), output_dir.resolve())
+    except ValueError as exc:  # Windows: the two paths are on different drives
+        raise ValueError(f"Cannot link from {output_dir} to {path}: {exc}") from exc
+    return quote(relative.replace(os.sep, "/"))
+
+
+def table_cell(value: str) -> str:
+    """Escape the one character that would split a Markdown table row."""
+    return re.sub(r"(?<!\\)\|", r"\\|", str(value))
+
+
+# Lines that record when a file was generated, or by which release. They are
+# ignored when deciding whether generated content changed.
+VOLATILE_PATTERNS = (
+    (re.compile(r"<!-- Generated: \d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})? UTC"),
+     "<!-- Generated: __TS__"),
+    (re.compile(r"((?:last )?updated: \*\*)[^*\n]+(\*\*)"), r"\1__TS__\2"),
+    (re.compile(r"^generated_(at|by): .*$", re.MULTILINE), r"generated_\1: __TS__"),
+)
+
+
+def without_dates(text: str) -> str:
+    """Return text with generation dates and tool versions blanked out."""
+    for pattern, replacement in VOLATILE_PATTERNS:
+        text = pattern.sub(replacement, text)
+    return text
+
 
 # Directories excluded from root scan in --full mode
 FULL_SKIP = frozenset({
@@ -412,8 +465,9 @@ def _build_family_inventory(skills: list[dict], now_disp: str) -> str:
     ]
     for s in sorted(skills, key=lambda x: x["name"]):
         flag = "⚠️ " if s["name_mismatch"] else ""
-        link = f"[{s['name']}]({s['dir_name'].replace(chr(92), '/')}/SKILL.md)"
-        rows.append(f"| {flag}{link} | {s['description']} | {s['version']} |")
+        link = f"[{s['name']}]({quote(s['dir_name'])}/SKILL.md)"
+        rows.append(f"| {flag}{link} | {table_cell(s['description'])} "
+                    f"| {table_cell(s['version'])} |")
     return "\n".join(rows)
 
 
@@ -423,6 +477,7 @@ def write_family_md(
     quiet: bool = False,
     dry_run: bool = False,
     absorb_readme: bool = True,
+    check: bool = False,
 ) -> bool:
     """
     Write or update FAMILY.md in family_dir.
@@ -454,7 +509,8 @@ def write_family_md(
       - Inventory is always regenerated.
       - README.md is never touched again.
 
-    Returns True if the file was created or changed.
+    Returns True if the file was created or changed. With check=True, nothing
+    is written and the result says whether a run would create or change it.
     """
     family_md  = family_dir / "FAMILY.md"
     readme_path = family_dir / "README.md"
@@ -538,20 +594,20 @@ def write_family_md(
         f"{FAMILY_INVENTORY_END}\n"
     )
 
-    # Check if already current (ignoring timestamp line)
-    if existed and not dry_run:
+    # Already current: leave the file and its dates alone.
+    current = False
+    if existed:
         try:
             old = family_md.read_text(encoding="utf-8")
-
-            def _strip_ts(s: str) -> str:
-                return re.sub(r"generated_at: .*", "generated_at: __TS__", s)
-
-            if _strip_ts(new_content) == _strip_ts(old):
-                if not quiet:
-                    print(f"  — Unchanged: {family_md}")
-                return False
+            current = without_dates(new_content) == without_dates(old)
         except (OSError, UnicodeDecodeError):
             pass
+    if check:
+        return not current
+    if current and not dry_run:
+        if not quiet:
+            print(f"  — Unchanged: {family_md}")
+        return False
 
     if dry_run:
         verb = "update" if existed else "create"
@@ -560,7 +616,7 @@ def write_family_md(
             print(f"  [DRY RUN] Would absorb and delete: {readme_path}")
         return True
 
-    family_md.write_text(new_content, encoding="utf-8")
+    write_text(family_md, new_content)
     verb = "Updated" if existed else "Created"
     if not quiet:
         print(f"  ✓ {verb}: {family_md}")
@@ -652,7 +708,7 @@ def build_families_table(families: list[dict], now_disp: str) -> str:
     for f in families:
         name_cell  = f"[`{f['name']}/`]({f['link']})"
         count_cell = str(f["skill_count"]) if not f["is_placeholder"] else "— placeholder"
-        lines.append(f"| {name_cell} | {count_cell} | {f['summary']} |")
+        lines.append(f"| {name_cell} | {count_cell} | {table_cell(f['summary'])} |")
 
     lines.append(FAMILIES_TABLE_END)
     return "\n".join(lines)
@@ -710,7 +766,7 @@ def validate(skills: list[dict]) -> tuple[list[str], list[str]]:
 
 # ── Table / section generation ────────────────────────────────────────────────
 
-def _project_table(skills: list[dict]) -> str:
+def _project_table(skills: list[dict], link) -> str:
     if not skills:
         return "_No skills installed yet._"
     rows = [
@@ -719,12 +775,13 @@ def _project_table(skills: list[dict]) -> str:
     ]
     for s in sorted(skills, key=lambda x: x["name"]):
         flag = " ⚠️" if s["name_mismatch"] else ""
-        link = f"[{s['name']}]({s['path'].replace(chr(92), '/')})"
-        rows.append(f"| {link}{flag} | {s['description']} | {s['version']} | {s['category']} |")
+        rows.append(f"| [{s['name']}]({link(s)}){flag} "
+                    f"| {table_cell(s['description'])} "
+                    f"| {table_cell(s['version'])} | {table_cell(s['category'])} |")
     return "\n".join(rows)
 
 
-def _library_sections(skills: list[dict]) -> str:
+def _library_sections(skills: list[dict], link) -> str:
     if not skills:
         return "_No skills in the library yet._"
     cats: dict[str, list[dict]] = {}
@@ -740,14 +797,25 @@ def _library_sections(skills: list[dict]) -> str:
             "|---|---|---|",
         ] + [
             f"| {'⚠️ ' if s['name_mismatch'] else ''}"
-            f"[{s['name']}]({s['path'].replace(chr(92), '/')}) "
-            f"| {s['description']} | {s['version']} |"
+            f"[{s['name']}]({link(s)}) "
+            f"| {table_cell(s['description'])} | {table_cell(s['version'])} |"
             for s in items
         ] + [""]
     return "\n".join(parts)
 
 
-def build_block(skills: list[dict], mode: str, full: bool = False) -> str:
+def build_block(skills: list[dict], mode: str, full: bool = False,
+                scan_root: Path = Path("."), output: Path | None = None) -> str:
+    """Build the generated section.
+
+    Links start from the folder that holds output. With no output, they start
+    from scan_root.
+    """
+    output_dir = output.parent if output is not None else scan_root
+
+    def link(skill: dict) -> str:
+        return link_target(scan_root / skill["path"], output_dir)
+
     now      = datetime.now(timezone.utc)
     now_iso  = now.strftime("%Y-%m-%d %H:%M UTC")
     now_disp = display_timestamp(now)
@@ -768,7 +836,7 @@ def build_block(skills: list[dict], mode: str, full: bool = False) -> str:
             f"*Catalog last updated: **{now_disp}** &nbsp;·&nbsp; "
             f"**{n}** {sw} across **{cats}** categories*",
             "",
-            _library_sections(skills),
+            _library_sections(skills, link),
         ]
     else:
         lines.append(
@@ -778,7 +846,7 @@ def build_block(skills: list[dict], mode: str, full: bool = False) -> str:
             "",
             f"*Catalog last updated: **{now_disp}** &nbsp;·&nbsp; **{n}** {sw} indexed*",
             "",
-            _project_table(skills),
+            _project_table(skills, link),
             "",
         ]
 
@@ -829,11 +897,9 @@ def inject_soft(output: Path, block: str) -> tuple[bool, str]:
 
 # ── Catalog meta JSON ─────────────────────────────────────────────────────────
 
-def write_catalog_meta(target_dir: Path, n: int, mode: str,
-                       repo: str, surface: str) -> None:
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    meta = {
-        "last_indexed": now_iso,
+def catalog_meta(n: int, mode: str, repo: str, surface: str) -> dict:
+    return {
+        "last_indexed": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "skill_count":  n,
         "mode":         mode,
         "surface":      surface,
@@ -842,9 +908,69 @@ def write_catalog_meta(target_dir: Path, n: int, mode: str,
         "homepage":     OKHP3_HOMEPAGE,
         "github":       OKHP3_GITHUB,
     }
-    (target_dir / ".catalog-meta.json").write_text(
-        json.dumps(meta, indent=2) + "\n", encoding="utf-8"
-    )
+
+
+def meta_is_current(target_dir: Path, meta: dict) -> bool:
+    """Compare everything except the date, tool version and repository name.
+
+    The repository name defaults to the checkout folder, which differs between
+    clones of the same repository.
+    """
+    try:
+        old = json.loads((target_dir / ".catalog-meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if not isinstance(old, dict):
+        return False
+    ignored = ("last_indexed", "indexed_by", "repo")
+    return ({k: v for k, v in old.items() if k not in ignored}
+            == {k: v for k, v in meta.items() if k not in ignored})
+
+
+def write_catalog_meta(target_dir: Path, meta: dict) -> None:
+    write_text(target_dir / ".catalog-meta.json",
+               json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+
+
+# ── Freshness check ───────────────────────────────────────────────────────────
+
+def check_current(args, skills: list[dict], families_map: dict[str, list[dict]],
+                  block: str, output: Path, scan_root: Path,
+                  meta_dir: Path, meta: dict) -> int:
+    """Report every generated file that a normal run would change."""
+    stale: list[Path] = []
+
+    text = output.read_text(encoding="utf-8") if output.exists() else ""
+    s, e = text.find(START_MARKER), text.find(END_MARKER)
+    if s == -1 or e == -1:
+        print(f"✗ No catalog section in {output}.", file=sys.stderr)
+        return 1
+    if without_dates(text[s:e + len(END_MARKER)]) != without_dates(block):
+        stale.append(output)
+
+    if args.full:
+        if not args.no_family_md:
+            for name in sorted(families_map):
+                if write_family_md(scan_root / name, families_map[name], quiet=True,
+                                   absorb_readme=not args.no_absorb_readme, check=True):
+                    stale.append(scan_root / name / "FAMILY.md")
+        table = build_families_table(discover_all_families(scan_root, skills),
+                                     display_timestamp(datetime.now(timezone.utc)))
+        _, new = inject_families_table(output, table)
+        if output not in stale and without_dates(new) != without_dates(text):
+            stale.append(output)
+
+    if not meta_is_current(meta_dir, meta):
+        stale.append(meta_dir / ".catalog-meta.json")
+
+    if stale:
+        print("✗ Out of date. Run the cataloger again without --check-current:",
+              file=sys.stderr)
+        for path in stale:
+            print(f"  {path}", file=sys.stderr)
+        return 1
+    print("✓ Catalog is current.")
+    return 0
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────
@@ -899,6 +1025,11 @@ def main() -> int:
         help="Repo name for .catalog-meta.json (default: current directory name)",
     )
     p.add_argument("--check",   action="store_true", help="Validate only — do not write files")
+    p.add_argument(
+        "--check-current", action="store_true",
+        help=("Validate, then fail if a generated table, FAMILY.md or "
+              ".catalog-meta.json is missing or out of date. Writes nothing."),
+    )
     p.add_argument("--json",    action="store_true", help="Print skill list as JSON to stdout")
     p.add_argument("--dry-run", action="store_true", help="Preview changes without writing files")
     p.add_argument("--quiet",   action="store_true", help="Suppress output unless errors/changes")
@@ -953,6 +1084,17 @@ def main() -> int:
               "correct catalog mode.", file=sys.stderr)
         return 1
 
+    if args.full and not skills:
+        flat = Path("skills")
+        if flat.is_dir() and discover_skills(flat, "project"):
+            print("✗ No family folders found, but skills/ holds a flat set of "
+                  "packages.\n"
+                  "  --full would replace the catalog with an empty one. "
+                  "Use catalog mode instead:\n"
+                  "  --skills-dir skills --mode project --output README.md",
+                  file=sys.stderr)
+            return 1
+
     if not args.quiet and not args.json:
         print(f"Found {len(skills)} skill(s) in {scan_root}")
 
@@ -973,7 +1115,7 @@ def main() -> int:
         print("\n✗ Fix errors before generating.", file=sys.stderr)
         return 1
 
-    if args.check:
+    if args.check and not args.check_current:
         if not args.full and output.exists():
             c = output.read_text(encoding="utf-8")
             if START_MARKER not in c or END_MARKER not in c:
@@ -983,7 +1125,22 @@ def main() -> int:
         return 0
 
     # ── Build catalog block ───────────────────────────────────────────────────
-    block = build_block(skills, effective_mode, full=args.full)
+    try:
+        block = build_block(skills, effective_mode, full=args.full,
+                            scan_root=scan_root, output=output)
+    except ValueError as exc:
+        print(f"✗ {exc}", file=sys.stderr)
+        return 1
+    meta = catalog_meta(len(skills), effective_mode, args.repo_name, surface)
+    families_map: dict[str, list[dict]] = {}
+    if args.full:
+        for s in skills:
+            families_map.setdefault(s["category"], []).append(s)
+
+    # ── Freshness check ──────────────────────────────────────────────────────
+    if args.check_current:
+        return check_current(args, skills, families_map, block, output,
+                             scan_root, meta_dir, meta)
 
     # ── Dry run ──────────────────────────────────────────────────────────────
     if args.dry_run:
@@ -992,9 +1149,6 @@ def main() -> int:
             print(f"[DRY RUN] Would write to: {output}"
                   + (" (create)" if not exists else " (update)"))
             if not args.no_family_md:
-                families_map: dict[str, list[dict]] = {}
-                for s in skills:
-                    families_map.setdefault(s["category"], []).append(s)
                 family_names = sorted(families_map)
                 absorb = not args.no_absorb_readme
                 print(f"[DRY RUN] Would write FAMILY.md for "
@@ -1008,7 +1162,9 @@ def main() -> int:
                         print(f"  [DRY RUN] Would absorb and delete: {fdir / 'README.md'}")
         else:
             try:
-                changed, _ = inject_strict(output, block)
+                _, new_content = inject_strict(output, block)
+                changed = (without_dates(new_content)
+                           != without_dates(output.read_text(encoding="utf-8")))
                 print(f"[DRY RUN] Would {'update' if changed else 'leave unchanged'}: {output}")
             except (FileNotFoundError, ValueError) as exc:
                 print(f"✗ {exc}", file=sys.stderr)
@@ -1020,16 +1176,19 @@ def main() -> int:
     # ── Write catalog README ──────────────────────────────────────────────────
     try:
         if args.full:
-            changed, new_content = inject_soft(output, block)
+            _, new_content = inject_soft(output, block)
         else:
-            changed, new_content = inject_strict(output, block)
+            _, new_content = inject_strict(output, block)
     except (FileNotFoundError, ValueError) as exc:
         print(f"✗ {exc}", file=sys.stderr)
         return 1
 
+    changed = (not output.exists()
+               or without_dates(new_content)
+               != without_dates(output.read_text(encoding="utf-8")))
     if changed:
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(new_content, encoding="utf-8")
+        write_text(output, new_content)
         if not args.quiet:
             print(f"✓ Updated: {output}")
     else:
@@ -1038,10 +1197,6 @@ def main() -> int:
 
     # ── Write FAMILY.md for each discovered family ────────────────────────────
     if args.full and not args.no_family_md:
-        families_map = {}
-        for s in skills:
-            families_map.setdefault(s["category"], []).append(s)
-
         if not args.quiet:
             n_fam = len(families_map)
             fw = "family" if n_fam == 1 else "families"
@@ -1063,8 +1218,11 @@ def main() -> int:
         now_disp = display_timestamp(datetime.now(timezone.utc))
         fam_block = build_families_table(families_list, now_disp)
         fam_changed, fam_content = inject_families_table(output, fam_block)
+        fam_changed = fam_changed and (
+            without_dates(fam_content)
+            != without_dates(output.read_text(encoding="utf-8")))
         if fam_changed:
-            output.write_text(fam_content, encoding="utf-8")
+            write_text(output, fam_content)
             if not args.quiet:
                 print(f"✓ Updated Families table: {output}")
         elif FAMILIES_TABLE_START not in (output.read_text(encoding="utf-8") if output.exists() else ""):
@@ -1073,9 +1231,13 @@ def main() -> int:
                       f"{FAMILIES_TABLE_END} markers to {output} to enable.")
 
     # ── Write catalog meta ────────────────────────────────────────────────────
-    write_catalog_meta(meta_dir, len(skills), effective_mode, args.repo_name, surface)
-    if not args.quiet:
-        print(f"\n✓ Written: {meta_dir / '.catalog-meta.json'}")
+    if meta_is_current(meta_dir, meta):
+        if not args.quiet:
+            print(f"\n— Unchanged: {meta_dir / '.catalog-meta.json'}")
+    else:
+        write_catalog_meta(meta_dir, meta)
+        if not args.quiet:
+            print(f"\n✓ Written: {meta_dir / '.catalog-meta.json'}")
 
     return 0
 

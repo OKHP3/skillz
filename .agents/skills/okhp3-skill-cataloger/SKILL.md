@@ -7,11 +7,12 @@ description: >
   list, audit, version-check, validate, or refresh skills under .agents/skills/,
   or to index a distribution repository’s root family folders. Choose catalog
   mode for a project surface and explicit --full mode for a distribution index;
-  use --check or --dry-run when no file changes are authorized.
+  use --check or --dry-run when no file changes are authorized, and
+  --check-current to find out-of-date tables.
 license: MIT
 metadata:
   author: "Jamie Hill (OverKill Hill P³)"
-  version: "1.7.2"
+  version: "1.8.0"
   category: "universal"
   origin: "okhp3/skillz"
   homepage: "https://overkillhill.com"
@@ -54,6 +55,20 @@ grouping. It does not catalog `.agents/skills/` or the root `skills/` publicatio
 mirror. In full mode, `--output` changes the root catalog path; family files and
 root metadata remain part of the run.
 
+A root `skills/` folder with packages directly inside it is a flat catalog, not
+a family. Use catalog mode for it. When that is the only layout present,
+`--full` stops with an error instead of writing an empty catalog.
+
+```bash
+SCRIPT=.agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py
+# Table in skills/README.md, then the same table in the root README.
+python3 ${SCRIPT} --skills-dir skills --mode project
+python3 ${SCRIPT} --skills-dir skills --mode project --output README.md
+```
+
+Links start from the folder that holds the output file, so both tables work
+where they are. Metadata always goes to the scanned folder.
+
 ## Workflow
 
 ### 1. Plan
@@ -77,6 +92,12 @@ selected layout, reports fatal metadata errors and warnings, and in
 catalog mode confirms that the output README has both markers. It never writes
 the README, FAMILY.md, or .catalog-meta.json; it does not prove the generated
 catalog is current.
+
+`--check-current` runs the same validation, then compares each generated file
+with what a normal run would write. It ignores dates, the tool version and the
+repository name. It writes nothing, lists every out-of-date file and exits with
+an error if it finds one. Use it in CI. Pass the same `--mode`, `--output`,
+`--no-family-md` and `--no-absorb-readme` options as the run that wrote the files.
 
 Resolve fatal errors before generation. A fatal error is an unindexed nested
 `SKILL.md`, directory/frontmatter name mismatch, duplicate skill name, or
@@ -103,6 +124,8 @@ python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py \
 python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py \
   --full --no-absorb-readme
 ```
+
+A run that finds nothing to change leaves every file alone, dates included.
 
 `--dry-run` validates and previews the generated block without writing any file.
 It reports full-mode FAMILY.md creates/updates and any first-run family README
