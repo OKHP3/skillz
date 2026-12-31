@@ -87,6 +87,7 @@ including lines borrowed from another draft or another model.
 | The author, by hand | Keep the claim. The author is the source. |
 | An AI, and the point stands without the detail | Cut the detail and keep the point. The author's own vaguer wording is fine. A vague version of an invented detail is not. |
 | An AI, and the line depends on the detail | Cut the line and name the missing fact in the change log. |
+| Mixed: an AI draft that the author edited, or a hand-written draft with borrowed lines | Treat each line by who wrote it. If that is not clear, use the next row. |
 | Unknown | Keep the wording, list the claim as unconfirmed, and ask the author to confirm it before posting. |
 
 An opinion, a joke, or an obvious exaggeration is not a factual claim. If an AI
@@ -99,6 +100,9 @@ If the cuts leave too little for a post, return what is supported and name the
 one or two facts that would help most. Do not write new material to fill it.
 
 ## Fact handling
+
+This section covers claims outside the first-person fact check. For first-person
+claims, that check decides.
 
 Specific factual claims must come from the supplied source packet or current
 runtime context. Do not create fact locks in this reference. If a fact cannot

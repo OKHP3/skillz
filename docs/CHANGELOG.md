@@ -6,7 +6,10 @@
   durations, quotes and events that an AI draft put in the author's mouth. When
   nobody knows who wrote the draft, it keeps the claim and asks the author. An
   earlier AI draft does not count as a source. The change log lists every such
-  claim. Three development cases cover the rule and have not been run.
+  claim. Four development cases cover the rule and have not been run.
+- Update `okhp3-linkedin-post` to 2.6.0 and `okhp3-linkedin-comment` to 1.3.0.
+  They give the voice pass the author's notes and report the claims it cut or
+  could not confirm.
 - Update `okhp3-mermaid-repair` to 0.5.0 from its home in Mermaid Theme Builder.
   It now checks the picture for a step drawn in the wrong subgraph and for a
   `linkStyle` number that points at the wrong arrow. Both parse without an

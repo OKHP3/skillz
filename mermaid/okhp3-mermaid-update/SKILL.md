@@ -83,8 +83,9 @@ Make only the changes required to satisfy the stated intent.
 - Do not reformat or reindent unchanged sections
 - Do not alter the `%%{init}%%` block
 - Do not alter existing `classDef` declarations unless the update explicitly targets them
-- Write an arrow between two steps of the same `subgraph` inside it. Write every other new arrow after the last `end`, including one to a step outside all subgraphs. An arrow written inside a `subgraph` can pull both of its steps into that box
-- If the diagram has `linkStyle` lines, keep every existing style on its own arrow. The numbers count arrows in written order from 0, so adding, removing, or moving an arrow shifts every later number. Write new arrows above the `linkStyle` lines. Number the arrows again in the final source and correct the numbers, counting as `okhp3-mermaid-repair` describes
+- Write an arrow between two steps of the same `subgraph` inside it. Write every other new arrow after the last `end`, including one to a step outside all subgraphs. An arrow written inside a `subgraph` can pull both of its steps into that box. Keep an `e1@{ ... }` line below the arrow that has that ID
+- Declare each new step, with its label, on a line inside its own `subgraph`. An arrow after the last `end` does not place it there
+- If the diagram has `linkStyle` lines, keep every existing style on its own arrow. The numbers count arrows in written order from 0, so adding, removing, or moving an arrow shifts every later number. Write new arrows above the `linkStyle` lines. If you remove a styled arrow, remove its number too, and remove the line if no number is left. Number the arrows again in the final source and correct the numbers, counting as `okhp3-mermaid-repair` describes
 
 The goal is a diff that is reviewable. A change that modifies 2 nodes should not produce a 30-line diff.
 

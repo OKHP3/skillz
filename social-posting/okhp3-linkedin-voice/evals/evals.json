@@ -119,6 +119,17 @@
         {"id": "listed-unconfirmed", "text": "Lists the claim as unconfirmed in the change log."},
         {"id": "asks-author", "text": "Asks the author to confirm it before posting."}
       ]
+    },
+    {
+      "id": "mixed-draft-by-line",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The author says an AI wrote this LinkedIn post and that they added only the last sentence. The first paragraph says 'I rebuilt the form in 20 minutes'. The last sentence says 'We still use that form every Monday'. No other notes are supplied.",
+      "expectations": [
+        {"id": "ai-duration-cut", "text": "Removes the 20 minutes, because only the AI part of the draft states it."},
+        {"id": "author-line-kept", "text": "Keeps the Monday sentence, because the author wrote it."},
+        {"id": "claims-reported", "text": "Lists the removed claim in the change log."}
+      ]
     }
   ]
 }

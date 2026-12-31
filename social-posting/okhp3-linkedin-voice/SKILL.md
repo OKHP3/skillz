@@ -33,7 +33,8 @@ publish content, or silently apply LinkedIn formatting to another platform.
 
 1. Read the draft and preserve its intended surface: standalone post, comment, reply, checkpoint, or public progress update.
 2. Check against every rule in `references/voice-rules.md`.
-3. Fix violations directly - do not just flag them, rewrite. Apply the active
+3. Fix violations directly - do not just flag them, rewrite. First-person
+   claims are the exception. Handle them only in step 4. Apply the active
    rhythm profile from `references/voice-rules.md`: `flowing` for standalone
    posts, `off` for comments and replies, `staccato` only when the user asked
    for short punchy lines, and `off` when the user supplied final copy and
@@ -50,6 +51,11 @@ publish content, or silently apply LinkedIn formatting to another platform.
 ## Relationship to other skills
 
 `okhp3-linkedin-post` should call this skill as its final step, not skip it assuming the draft is already compliant. `okhp3-linkedin-angles` does not need this skill — angle candidates aren't prose yet.
+
+Any skill that calls this one passes the author's notes and evidence with the
+draft, and says who wrote the draft. Without them, true claims look unsupported.
+It also passes the list of first-person claims that were cut, rewritten, or left
+unconfirmed on to the author.
 
 ## Platform note
 

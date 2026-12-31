@@ -103,10 +103,10 @@ If the failure mode does not match any of these patterns, describe the error and
 These two pass Gate 1. They only show in the picture. Check for both in every flowchart that has a `subgraph` or a `linkStyle`, even when the reported problem is something else. If you find one that nobody reported, name it and fix it as its own change.
 
 **A step drawn in the wrong phase.**
-An arrow written inside a `subgraph` pulls both of its steps into that box, wherever they are declared. Between separate boxes, the first one that mentions the step wins. Between nested boxes, the inner one wins, so a step in the inner box is not a fault. A mention outside every `subgraph` does not count.
+An arrow written inside a `subgraph` pulls both of its steps into that box, wherever they are declared. Between separate boxes, the first one that mentions the step wins. Between nested boxes, the inner one wins. An arrow in the outer box to a step of the inner box is therefore safe. An arrow in the inner box to a step that belongs directly to the outer box is a fault. A mention outside every `subgraph` does not count.
 Fix, in this order:
 
-1. Move only the arrow that leaves the phase to after the last `end`, and above any `linkStyle` line. This includes an arrow to a step that belongs outside every phase. Split a chain so that only the crossing arrow moves.
+1. Move every arrow that has at least one step belonging outside this phase to after the last `end`, and above any `linkStyle` line. A step can also belong outside every phase. Split a chain so that only those arrows move. In `A --> B --> C --> D`, if C and D belong elsewhere, move both `B --> C` and `C --> D`. If an arrow has an ID, such as `e1@-->`, move its `e1@{ ... }` line too and keep it below the arrow. Otherwise Mermaid draws `e1` as a step.
 2. If the moved line was the only place where a step was named in its own phase, leave that step there on a line of its own, with its label.
 3. If the correct phase never names the pulled step, add its ID on a line there.
 
