@@ -10,14 +10,14 @@ Each fix has a test that fails on the earlier version.
   the base, the default branch or the remote tip can't be verified, the answer is
   `review`. A squash-merged branch is reported for the owner. Fetches never prune. The
   agent copy of the repository janitor matches its owner package again.
-- `okhp3-celestial-data` 1.3.1: Mercury retrograde dates for 2026 to 2032 are
-  recomputed (geocentric apparent ecliptic longitude, UTC dates). The validator
-  compares both copies of the table and checks known stations. Moon phases are
-  centered on their exact moment and can be one day off. The benchmark notes that its
-  baseline answer, June 29, 2026, was right and the skill's old table was wrong.
+- `okhp3-celestial-data` 1.3.1: Mercury retrograde dates for 2026 to 2032 are recomputed
+  (geocentric apparent ecliptic longitude, UTC dates). The validator compares both
+  copies of the table and checks known stations. Moon phases are centered on their exact
+  moment and can be one day off. The benchmark notes that its baseline answer, June 29,
+  2026, was right and the skill's old table was wrong.
 - `okhp3-i18n-page-release` 1.1.2 and `okhp3-i18n-page-sync` 1.2.2: a second robots tag
-  or `none` can't hide a noindex, `max-image-preview: none` isn't read as one, and an in-scope route with no page and no record
-  fails the check.
+  or `none` can't hide a noindex, `max-image-preview: none` isn't read as one, and an
+  in-scope route with no page and no record fails the check.
 - `okhp3-google-gis-client-auth` 1.2.1: the check finds the common ways of writing a
   token to `localStorage`, and no longer fails on design tokens, CSRF flags or comments.
   Its limits are documented.
@@ -29,21 +29,22 @@ Each fix has a test that fails on the earlier version.
   approval no longer passes for files that changed after the review, one manifest can
   hold an approval for each file pair in `target.review_records`, and a run that checks
   no approval hashes says so.
-- `okhp3-tradition-observance-calendar` 1.2.1: Rosh Hashanah 2026 is September 12 to
-  13 and Yom Kippur is September 21. The Ramadan sample date is corrected.
+- `okhp3-tradition-observance-calendar` 1.2.1: Rosh Hashanah 2026 is September 12 to 13
+  and Yom Kippur is September 21. The Ramadan sample date is corrected.
 - `okhp3-project-compass` 1.3.1: listed public standards such as SHA-256 and ISO-8601 no
-  longer count as ticket keys. Other keys with the same prefix, such as ISO-42, still do.
+  longer count as ticket keys. Other keys with the same prefix, such as ISO-42, still
+  do.
 
 ## 2026-12-31 The Forge shows only what is recorded
 
 - Skill pages no longer offer a supervised run that ran nothing. Checkpoints, their
   count and the bar come from the catalog. "Request final review" is now a link to a
-  prefilled GitHub issue, shown when every checkpoint passes and nothing blocks release. An evaluation that was
-  designed but never run doesn't count as recorded evidence. "Supervised run" is now
-  "Graded live run", because nothing records supervision.
-- The Review Desk drops its simulated run, a command for a tool that doesn't exist and
-  a fixed "schema valid" label. It ignores and clears the run results it stored before.
-  A final review mark is a note in the reader's own browser.
+  prefilled GitHub issue, shown when every checkpoint passes and nothing blocks release.
+  An evaluation that was designed but never run doesn't count as recorded evidence.
+  "Supervised run" is now "Graded live run", because nothing records supervision.
+- The Review Desk drops its simulated run, a command for a tool that doesn't exist and a
+  fixed "schema valid" label. It ignores and clears the run results it stored before. A
+  final review mark is a note in the reader's own browser.
 - Contracts show tables as tables, keep wrapped lines in their list item and keep
   numbered steps in order, with sub-steps nested. Quotes, links and small headings are
   readable on the dark panel. Family pages show formatted text once, not twice.
@@ -54,8 +55,8 @@ Each fix has a test that fails on the earlier version.
 - The FAQ says that skills may be drafted with AI help.
 - Changes to evals, benchmarks, tests, references or scripts now publish the site. The
   publish health check no longer reports an issue that GitHub refused, can create its
-  webhook label, and still reports a recovery when its closing comment is refused. Two browser checks now run in CI.
-
+  webhook label, and still reports a recovery when its closing comment is refused. Two
+  browser checks now run in CI.
 ## 2026-12-31 Dispatch Desk fixes from its first pilot
 
 A supervised pilot on a live Notion hub handed a made-up task from Claude to ChatGPT.
