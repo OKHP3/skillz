@@ -61,6 +61,6 @@ flowchart LR
 
 ## Traps
 
-- `end` alone as an ID or label breaks the diagram. Write `endEvent` or quote a longer label.
+- `end` as an ID breaks the diagram. Write `endEvent` or quote a longer label.
 - A node ID that starts with `x` or `o` right before or after a link can be read as a cross or circle arrowhead: `x-->y` fails. Use IDs such as `t1`, `g1`, `e1`.
 - `endEvent` sets only a line width, so it keeps the colors of the theme. A class that sets a color must set `fill`, `stroke` and `color`.
