@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-31",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "claude/indeed-alert-lessons",
+  "canonical_commit": "5bfaa8bbe41766e7ffeee04e9c4185c6cb121946",
+  "canonical_pull_request": "https://github.com/OKHP3/askjamie-foundry/pull/298",
+  "canonical_base": "543a07ceede0fb5d2205e4183570d7c61fac1d7f",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "bd507014a320dfe9775653038fc3aaac5b24ac98",
+  "scope": "Indeed Job Board 0.2.0 tests search operators on the live site, has the candidate decide the pay step, reads every saved alert back and names Indeed's alert terms in the approval.",
+  "verification": "SHA-256 covers the committed package bytes. Compare the Git trees to check paths and modes as well.",
+  "evidence_limit": "The source reference identifies the reviewed draft PR revision at synchronization time. Structural validation and hash verification only. No live benchmark, unseen holdout or native-host acceptance.",
+  "packages": {
+    "okhp3-indeed-job-board": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-indeed-job-board",
+      "mirror_path": "career-canon/okhp3-indeed-job-board",
+      "prior_tree": "637b6ce2ff73a94b29ad43f1b1fca364e3ebf71d",
+      "tree": "d6623042242059299b95ee5c4ee9a99a8142ee41",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "a2e74c381668dd49d1ec7de06fe5349e1cbe03870e8500abe6be7d84e1d1c4c9",
+        "evals/evals.json": "822c70e0636af8dbe37eef595448770119f0b7f8490139499e7f1d91ea871a6a",
+        "references/apply-and-track.md": "f1b113de4c11aebd26ca055940367d7be6d7165a1603cecf4631fb49f40269dd",
+        "references/capability-matrix.md": "2f7f6957cabaa866f1dd822f3d7bdfbdcbdb83dca10a41871b2d21775c29841b",
+        "references/profile-and-resume.md": "bbe387eb62c15c068b9642fba6d1ee7ee97101180048326f4207fc2f5a87a900",
+        "references/search-and-alerts.md": "1ff3be73a442024836828af7a4b40aa7f35504208a77848cdd8fcbe5366906ad",
+        "references/sources.md": "1858e112f6380fb28b8a0a698ea248ddb77a234237d61b325c17338f95751361"
+      }
+    }
+  }
+}
