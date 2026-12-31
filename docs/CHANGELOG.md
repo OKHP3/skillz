@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-30 The article's test as a skill
+
+- Add [`diagram-review-claims`](../universal/diagram-review-claims/) 0.1.0. It checks one
+  process diagram with the three tests from
+  [The First Diagram Is Usually a Liar](https://overkillhill.com/writings/first-diagram-is-a-liar/):
+  follow every "no", name who decides, find the exception. Draftable, development
+  cases not run. The catalog now lists 431 distribution skills in 24 active families.
+
+## 2026-12-30 Database diagrams that read the right way round
+
+- [`mermaid-diagrams`](../community/mermaid-diagrams/): the ER guide had the two
+  relationship lines swapped. A solid line (`--`) is identifying and a dashed line
+  (`..`) is not. The guide also listed two symbols that Mermaid rejects (`NN` and
+  `}{`) and one example with keys that don't parse. All its examples now parse.
+- [`okhp3-database-cartographer`](../universal/okhp3-database-cartographer/) 1.1.1: a
+  nullable foreign key now makes the parent optional (`|o--o{`). It used to change the
+  child side and draw every parent as required. The child side starts at zero, because
+  no foreign key makes a parent have a child. The converter has its first tests.
+
 ## 2026-12-30 Process skill scripts the security scan can read
 
 - Sync eighteen process-capture packages from [BPMN for Mermaid at ac29c9d](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/ac29c9dcf6b2f67ac20e1abf408b1fe4774312e2).
