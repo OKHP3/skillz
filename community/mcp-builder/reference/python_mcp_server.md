@@ -556,8 +556,8 @@ async def get_setting(key: str, ctx: Context) -> str:
 FastMCP supports multiple return types beyond strings:
 
 ```python
-from typing import TypedDict
-from dataclasses import dataclass
+from datetime import datetime
+from typing import Any, TypedDict
 from pydantic import BaseModel
 
 # TypedDict for structured returns
@@ -577,7 +577,7 @@ class DetailedUser(BaseModel):
     name: str
     email: str
     created_at: datetime
-    metadata: Dict[str, Any]
+    metadata: dict[str, Any]
 
 @mcp.tool()
 async def get_user_detailed(user_id: str) -> DetailedUser:

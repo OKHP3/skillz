@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 MCP builder SDK examples
+
+The MCP builder now points its TypeScript and Python examples to the SDK
+revisions they use. The TypeScript document example lists and reads an explicit
+collection through the SDK resource API. The Python structured response
+example imports the types it declares.
+
 ## 2026-12-31 Dispatch Desk fixes from its first pilot
 
 A supervised pilot on a live Notion hub handed a made-up task from Claude to ChatGPT.

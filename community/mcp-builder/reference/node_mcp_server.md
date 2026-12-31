@@ -513,13 +513,8 @@ const UserSchema = z.object({
 type User = z.infer<typeof UserSchema>;
 
 async function getUser(id: string): Promise<User> {
-  const data = await apiCall(`/users/${id}`);
+  const data: unknown = await apiCall(`/users/${encodeURIComponent(id)}`);
   return UserSchema.parse(data);  // Runtime validation
-}
-
-// Bad: Using any
-async function getUser(id: string): Promise<any> {
-  return await apiCall(`/users/${id}`);  // No type safety
 }
 ```
 
@@ -544,7 +539,7 @@ async function getUser(id: string): Promise<any> {
     "node": ">=18"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.6.1",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "axios": "^1.7.9",
     "zod": "^3.23.8"
   },
@@ -761,51 +756,37 @@ if (transport === 'http') {
 
 ### Resource Registration
 
-Expose data as resources for efficient, URI-based access:
+Expose only the documents authorized for this server. The resource opens a key from an explicit map of available documents.
 
 ```typescript
-import { ResourceTemplate } from "@modelcontextprotocol/sdk/types.js";
+import { ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 
-// Register a resource with URI template
+const documents = new Map([
+  ["welcome", "Welcome to the documentation."],
+  ["overview", "This server exposes a small set of published documents."]
+]);
+
 server.registerResource(
-  {
-    uri: "file://documents/{name}",
-    name: "Document Resource",
-    description: "Access documents by name",
-    mimeType: "text/plain"
-  },
-  async (uri: string) => {
-    // Extract parameter from URI
-    const match = uri.match(/^file:\/\/documents\/(.+)$/);
-    if (!match) {
-      throw new Error("Invalid URI format");
+  "documents",
+  new ResourceTemplate("file://documents/{name}", {
+    list: async () => ({
+      resources: Array.from(documents.keys(), (name) => ({
+        uri: `file://documents/${name}`,
+        name,
+        mimeType: "text/plain"
+      }))
+    })
+  }),
+  { description: "Read a published document by name", mimeType: "text/plain" },
+  async (uri, { name }) => {
+    const text = typeof name === "string" ? documents.get(name) : undefined;
+    if (text === undefined) {
+      throw new McpError(ErrorCode.InvalidParams, "Unknown document");
     }
-
-    const documentName = match[1];
-    const content = await loadDocument(documentName);
-
-    return {
-      contents: [{
-        uri,
-        mimeType: "text/plain",
-        text: content
-      }]
-    };
+    return { contents: [{ uri: uri.href, mimeType: "text/plain", text }] };
   }
 );
-
-// List available resources dynamically
-server.registerResourceList(async () => {
-  const documents = await getAvailableDocuments();
-  return {
-    resources: documents.map(doc => ({
-      uri: `file://documents/${doc.name}`,
-      name: doc.name,
-      mimeType: "text/plain",
-      description: doc.description
-    }))
-  };
-});
 ```
 
 **When to use Resources vs Tools:**
