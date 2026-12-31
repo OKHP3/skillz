@@ -56,7 +56,12 @@ function renderBlock(block: BlockNode, key: string, sourceUrl?: string) {
       const ListTag = block.ordered ? 'ol' : 'ul';
       return (
         <ListTag key={key} className="full-contract-list" {...(block.start !== undefined ? { start: block.start } : {})}>
-          {block.items.map((item, i) => <li key={i}>{renderInline(item, `${key}-${i}`, sourceUrl)}</li>)}
+          {block.items.map((item, i) => (
+            <li key={i}>
+              {renderInline(item.children, `${key}-${i}`, sourceUrl)}
+              {item.lists.map((list, n) => renderBlock(list, `${key}-${i}-l${n}`, sourceUrl))}
+            </li>
+          ))}
         </ListTag>
       );
     }

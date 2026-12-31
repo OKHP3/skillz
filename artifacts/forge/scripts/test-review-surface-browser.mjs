@@ -95,6 +95,28 @@ async function expectKeyboardFocus(page, locator, label) {
   assert(focus.withinViewport, `${label} is clipped outside the viewport.`);
 }
 
+async function expectEvidenceRow(rows, label, passed, value, skill) {
+  const row = rows.filter({ hasText: label });
+  assert(await row.count() === 1, `${skill.name} must show one "${label}" row.`);
+  const shown = await row.locator('strong').innerText();
+  assert(shown === value && await row.evaluate(element => element.classList.contains('is-passed')) === passed,
+    `${skill.name} "${label}" row must restate the recorded evidence, got "${shown}".`);
+}
+
+// An evaluation that was designed but never run is not evidence, on the
+// checkpoints or on the Validation tab.
+async function expectNotRunStaysOpen(browser, skill) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(route(skill), { waitUntil: 'domcontentloaded' });
+  await expectReviewSurface(page, skill);
+  await page.getByRole('tab', { name: 'Validation' }).click();
+  const rows = page.locator('.skill-validation-list .skill-validation-row');
+  await rows.first().waitFor();
+  await expectEvidenceRow(rows, 'Evidence recorded', false, 'not-run', skill);
+  await expectEvidenceRow(rows, 'Graded live run', false, 'not recorded', skill);
+  await page.close();
+}
+
 // Rows, count, and bar must all restate the catalog record. Nothing in this
 // section may run a check or change what is recorded.
 async function expectRecordedCheckpoints(page, skill) {
@@ -107,12 +129,48 @@ async function expectRecordedCheckpoints(page, skill) {
     `${skill.name} checkpoint count must match its rows.`);
   const width = await grid.locator('.skill-gate-progress span').evaluate(element => parseFloat(element.style.width));
   assert(Math.abs(width - (passed / total) * 100) < 0.1, `${skill.name} progress bar must match its rows.`);
-  const supervised = await rows.filter({ hasText: 'Supervised run' }).locator('strong').innerText();
-  assert(supervised === (skill.evidence.status === 'live' ? 'recorded' : 'not recorded'),
-    `${skill.name} supervised run must restate the recorded evidence, got "${supervised}".`);
+  const status = skill.evidence.status;
+  await expectEvidenceRow(rows, 'Graded live run', status === 'live', status === 'live' ? 'recorded' : 'not recorded', skill);
+  await expectEvidenceRow(rows, 'Evidence recorded', !['none', 'not-run'].includes(status), status, skill);
+  assert(!/supervised run/i.test(await grid.innerText()), `${skill.name} must not claim a supervised run, which nothing records.`);
   const contract = await rows.filter({ hasText: 'Contract' }).locator('strong').innerText();
   assert((contract === 'complete') === !['placeholder', 'skeleton'].includes(skill.maturity),
     `${skill.name} contract checkpoint must follow its maturity, got "${contract}".`);
+}
+
+// Every element that holds its own text in the contract, on the background
+// that is painted behind it.
+async function expectReadableText(page, skill, required = []) {
+  const found = await page.locator('.full-contract').evaluate(panel => {
+    const channels = color => color.match(/[\d.]+/g).map(Number);
+    const luminance = color => {
+      const [r, g, b] = channels(color).slice(0, 3).map(value => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const background = element => {
+      const color = getComputedStyle(element).backgroundColor;
+      return (channels(color)[3] ?? 1) > 0 || !element.parentElement ? color : background(element.parentElement);
+    };
+    return [...panel.querySelectorAll('*')]
+      .filter(element => [...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.data.trim()))
+      .map(element => {
+        const text = luminance(getComputedStyle(element).color);
+        const behind = luminance(background(element));
+        return {
+          name: element.className ? `${element.localName}.${element.className}` : element.localName,
+          ratio: (Math.max(text, behind) + 0.05) / (Math.min(text, behind) + 0.05),
+        };
+      });
+  });
+  for (const name of required) {
+    assert(found.some(entry => entry.name === name), `${skill.name} contract must include ${name} for the contrast check.`);
+  }
+  const unreadable = new Map(found.filter(entry => entry.ratio < 4.5).map(entry => [entry.name, entry.ratio.toFixed(2)]));
+  assert(unreadable.size === 0,
+    `${skill.name} contract text is unreadable on its panel (${[...unreadable].map(([name, ratio]) => `${name} ${ratio}`).join(', ')}).`);
 }
 
 async function expectReadableContract(browser, skills) {
@@ -124,22 +182,21 @@ async function expectReadableContract(browser, skills) {
   await table.waitFor();
   assert(await table.locator('th[scope="col"]').count() > 1, 'Contract tables need column headers.');
   assert(await table.locator('tbody tr').count() > 0, 'Contract tables need rows.');
-  const contrast = await table.locator('td').first().evaluate(cell => {
-    const luminance = color => {
-      const [r, g, b] = color.match(/[\d.]+/g).slice(0, 3).map(value => {
-        const channel = Number(value) / 255;
-        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-      });
-      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    };
-    const text = luminance(getComputedStyle(cell).color);
-    const panel = luminance(getComputedStyle(cell.closest('.full-contract')).backgroundColor);
-    return (Math.max(text, panel) + 0.05) / (Math.min(text, panel) + 0.05);
-  });
-  assert(contrast >= 4.5, `Contract table text is unreadable on its panel (contrast ${contrast.toFixed(2)}).`);
+  await expectReadableText(page, skill);
   assert(!/\|\s*-{3}/.test((await page.locator('.full-contract-body > p').allInnerTexts()).join('\n')), 'Contract shows a raw table delimiter row.');
   await expectKeyboardFocus(page, page.locator('.full-contract-table').last(), 'Contract table');
   await expectNoHorizontalOverflow(page, 'narrow contract with tables');
+  for (const [name, required] of [
+    ['okhp3-tradition-observance-calendar', ['blockquote.full-contract-quote', 'span.full-contract-link-domain']],
+    ['breakdown-test', ['h5']],
+  ]) {
+    const fixture = skills.find(candidate => candidate.name === name);
+    assert(fixture, `Catalog must include the contrast fixture ${name}.`);
+    await page.goto(route(fixture));
+    await page.locator('.detail-header h1').filter({ hasText: fixture.displayName || fixture.name }).waitFor();
+    await page.locator('.full-contract-body').waitFor();
+    await expectReadableText(page, fixture, required);
+  }
   await page.close();
 }
 
@@ -666,6 +723,9 @@ async function main() {
     await expectReviewSurface(narrow, blocked);
     console.log(`✓ review surface covers loading, stale, blocked, validation, and recorded live states (${blocked.name}, ${stale.name}, ${unlocked.name})`);
 
+    const notRun = skills.find(s => s.evidence.status === 'not-run');
+    assert(notRun, 'Catalog must contain a skill whose evaluation has not run.');
+    await expectNotRunStaysOpen(browser, notRun);
     await expectReadableContract(browser, skills);
     await expectFamilyNarrative(browser, catalog.families);
     await expectHonestLimits(browser, skills);

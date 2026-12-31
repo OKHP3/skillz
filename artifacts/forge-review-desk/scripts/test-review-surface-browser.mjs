@@ -107,7 +107,7 @@ async function expectNoInventedControls(page) {
     assert(await page.getByTestId(id).count() === 0, `Review desk still shows ${id}.`);
   }
   const copy = await page.locator('main').innerText();
-  assert(!/forge inspect|schema valid|review requested|waiting for a reviewer/i.test(copy), 'Review desk claims something it does not do.');
+  assert(!/forge inspect|schema valid|review requested|waiting for a reviewer|supervised run/i.test(copy), 'Review desk claims something it does not do.');
 }
 
 async function expectOldRunIgnored(page, key) {

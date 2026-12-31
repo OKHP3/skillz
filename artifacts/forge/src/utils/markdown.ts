@@ -21,7 +21,8 @@ export type InlineNode = InlineText | InlineBold | InlineItalic | InlineCode | I
 
 export interface HeadingBlock { kind: 'heading'; depth: number; id: string; text: string; children: InlineNode[] }
 export interface ParagraphBlock { kind: 'paragraph'; children: InlineNode[] }
-export interface ListBlock { kind: 'list'; ordered: boolean; start?: number; items: InlineNode[][] }
+export interface ListItem { children: InlineNode[]; lists: ListBlock[] }
+export interface ListBlock { kind: 'list'; ordered: boolean; start?: number; items: ListItem[] }
 export interface TableBlock { kind: 'table'; header: InlineNode[][]; rows: InlineNode[][][] }
 export interface CodeBlock { kind: 'code'; lang: string | null; value: string }
 export interface QuoteBlock { kind: 'quote'; children: InlineNode[] }
@@ -123,8 +124,16 @@ function flattenText(children: InlineNode[]): string {
   }).join('');
 }
 
-const LIST_ITEM = /^\s*([-*+]|\d+\.)\s+(.*)$/;
+const LIST_ITEM = /^(\s*)([-*+]|\d+\.)\s+(.*)$/;
 const FENCE_START = /^\s*(```|~~~)/;
+/** Columns an item must sit right of its parent to be nested inside it. */
+const NEST_INDENT = 2;
+
+function matchListItem(line: string | undefined) {
+  const m = line?.match(LIST_ITEM);
+  if (!m) return null;
+  return { indent: m[1].replace(/\t/g, '    ').length, ordered: /\d/.test(m[2]), number: parseInt(m[2], 10), text: m[3] };
+}
 
 function isTableStart(lines: string[], i: number): boolean {
   return lines[i].includes('|')
@@ -138,6 +147,38 @@ function parseTableRow(line: string): InlineNode[][] {
   return line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '')
     .split(/(?<!\\)\|/)
     .map(cell => parseInline(cell.trim().replace(/\\\|/g, '|')));
+}
+
+/** Parses the list that starts at `lines[i]`: consecutive bullet or numbered
+ *  lines, the indented lines that wrap an item, and deeper items as lists
+ *  inside the item above them. An ordered list keeps the number it starts
+ *  with. Returns the index of the first line after the list. */
+function parseList(lines: string[], i: number): { list: ListBlock; next: number } {
+  const first = matchListItem(lines[i])!;
+  const items: ListItem[] = [];
+  while (i < lines.length) {
+    const item = matchListItem(lines[i]);
+    if (!item) break;
+    if (items.length > 0 && item.indent >= first.indent + NEST_INDENT) {
+      const nested = parseList(lines, i);
+      items[items.length - 1].lists.push(nested.list);
+      i = nested.next;
+      continue;
+    }
+    if (item.ordered !== first.ordered || item.indent <= first.indent - NEST_INDENT) break;
+    const itemLines = [item.text];
+    i++;
+    while (
+      i < lines.length && /^\s+\S/.test(lines[i])
+      && !LIST_ITEM.test(lines[i]) && !FENCE_START.test(lines[i]) && !isTableStart(lines, i)
+    ) {
+      itemLines.push(lines[i].trim());
+      i++;
+    }
+    items.push({ children: parseInline(itemLines.join(' ')), lists: [] });
+  }
+  const start = first.ordered && first.number !== 1 ? { start: first.number } : {};
+  return { list: { kind: 'list', ordered: first.ordered, ...start, items }, next: i };
 }
 
 /** Parses a SKILL.md body (post-frontmatter) into a safe block tree plus a
@@ -215,29 +256,10 @@ export function parseMarkdownSubset(source: string): ParsedContract {
       continue;
     }
 
-    // List: consecutive bullet or numbered lines, plus the indented lines
-    // that wrap an item. An ordered list keeps the number it starts with.
-    const listItemMatch = line.match(LIST_ITEM);
-    if (listItemMatch) {
-      const ordered = /\d+\./.test(listItemMatch[1]);
-      const start = ordered ? parseInt(listItemMatch[1], 10) : 1;
-      const items: InlineNode[][] = [];
-      while (i < lines.length) {
-        const m = lines[i].match(LIST_ITEM);
-        if (!m) break;
-        if (/\d+\./.test(m[1]) !== ordered) break;
-        const itemLines = [m[2]];
-        i++;
-        while (
-          i < lines.length && /^\s+\S/.test(lines[i])
-          && !LIST_ITEM.test(lines[i]) && !FENCE_START.test(lines[i]) && !isTableStart(lines, i)
-        ) {
-          itemLines.push(lines[i].trim());
-          i++;
-        }
-        items.push(parseInline(itemLines.join(' ')));
-      }
-      blocks.push({ kind: 'list', ordered, ...(start !== 1 ? { start } : {}), items });
+    if (LIST_ITEM.test(line)) {
+      const { list, next } = parseList(lines, i);
+      blocks.push(list);
+      i = next;
       continue;
     }
 

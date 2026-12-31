@@ -184,10 +184,14 @@ jobs:
               curl -fsS -X PATCH -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
                 "$API/issues/$issue_number" \
                 -d "$(node -e "console.log(JSON.stringify({ state: 'closed' }))")" > /dev/null
-              curl -fsS -X POST -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
+              # The issue is closed, so the recovery is a fact. A refused
+              # comment must not hide it from the notification step.
+              echo "recovered=true" >> "$GITHUB_OUTPUT"
+              if ! curl -fsS -X POST -H "$AUTH_HEADER" -H "$ACCEPT_HEADER" \
                 "$API/issues/$issue_number/comments" \
-                -d "$(node -e "console.log(JSON.stringify({ body: 'Healthy again: $RUN_URL' }))")" > /dev/null
-                echo "recovered=true" >> "$GITHUB_OUTPUT"
+                -d "$(node -e "console.log(JSON.stringify({ body: 'Healthy again: $RUN_URL' }))")" > /dev/null; then
+                echo "::warning::Closed tracking issue #$issue_number but could not add the recovery comment."
+              fi
               echo "Closed tracking issue #$issue_number"
             else
               echo "Healthy; no tracking issue to close."
