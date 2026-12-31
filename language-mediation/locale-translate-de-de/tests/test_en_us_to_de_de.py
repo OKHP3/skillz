@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -283,6 +284,128 @@ class EnUsToDeDeValidatorTests(unittest.TestCase):
         self.assertEqual(payload["errors"], [])
         self.assertTrue(any("JSON keys differ" in item for item in payload["warnings"]))
         self.assertTrue(any("target is not valid JSON" in item for item in self.compare_texts('{"a": "one"}', '{"a": "two"', ".json")))
+
+    def assert_clean(self, source, target, suffix=".md"):
+        with self.subTest(source=source, target=target):
+            payload = self.compare_payload(source, target, suffix)
+            self.assertEqual((payload["errors"], payload["warnings"]), ([], []))
+
+    def assert_reported(self, source, target, message, suffix=".md", level="errors"):
+        with self.subTest(source=source, target=target):
+            self.assertTrue(any(message in item for item in self.compare_payload(source, target, suffix)[level]))
+
+    def test_wrapped_inline_code_is_one_token(self):
+        for source, target in (
+            ("Run `npm run\ncheck` before `git push` now.", "First `npm run check`,\nthen `git\npush`."),
+            ("- Run `npm run\n  check` and `a`.", "- `a`, `npm run check`!"),
+            ("> Run `npm run\n> check` now.", "> Now `npm run check`."),
+            ("Use ``a ` b`` or\n`c`.", "`c`, ``a `\nb``!"),
+            ("- Run\n  `a`\n- Run `b`", "-\n  `a`!\n-\n  `b`!"),
+            ("Wrap in `<div\nid=x>` or `y`.", "`y` or `<div id=x>`!"),
+        ):
+            self.assert_clean(source, target)
+        self.assert_reported("Run `npm run\ncheck` now.", "Run `npm run\ntest` now!", "inline_code drift")
+        self.assert_reported("- A stray ` here\n- Use `x`", "- One stray ` here\n- Use `y`", "inline_code drift")
+
+    def test_inline_html_may_change_order_but_block_html_may_not(self):
+        self.assert_clean("Press <kbd>Esc</kbd> to leave the <em>editor</em>.", "To leave the <em>editor</em>, press <kbd>Esc</kbd>.")
+        self.assert_clean("Replace <name> with <id>.", "Put <id> for <name>.")
+        self.assert_clean("Press <kbd>Esc</kbd> <em>now</em>.", "<em>Now</em> <kbd>Esc</kbd>!", ".html")
+        self.assert_clean("See <Link href=\"/a\">a</Link> and {b}.", "{b}, <Link href=\"/a\">a</Link>.", ".mdx")
+        self.assert_reported("Press <kbd>Esc</kbd>.", "Press Esc!", "inline_html drift")
+        self.assert_reported("- <b>One</b>\n- <i>Two</i>", "- <i>One</i>\n- <b>Two</b>", "inline_html drift")
+        self.assert_reported("<h2>a</h2><p>b</p>", "<p>b</p><h2>a</h2>", "html_structure drift")
+
+    def test_icu_messages_protect_syntax_and_free_the_branch_text(self):
+        def message(value):
+            return json.dumps({"m": value})
+
+        plural = "{count, plural, one {item} other {items}}"
+        for source, target in (
+            ("{gender, select, male {He} female {She} other {They}}", "{gender, select, female {A} male {B} other {C}}"),
+            (plural, "{count, plural, one {thing} other {things}}"),
+            ("{count, plural, =0 {None} one {One item} other {# items in {place}}}", "{count, plural,\n  =0 {No}\n  one {# thing}\n  other {In {place}: {count}}}"),
+            ("{n, plural, one {<b>#</b> day} other {<b>#</b> days}} for {name}", "{name}: {n, plural, one {<b>#</b> d} other {<b>#</b> ds}}"),
+            ("{n, plural, other {{g, select, a {# x} other {# y}}}}", "{n, plural, other {{g, select, a {# v} other {# w}}}}"),
+            ("{when, date, short} {price, number, percent}", "{price, number, percent} {when, date, short}"),
+            ("{when, date, MM/dd/yyyy}", "{when, date, dd.MM.yyyy}"),
+            ("{n, plural, other {a '{literal}' b}}", "{n, plural, other {c '{literal}' d}}"),
+        ):
+            self.assert_clean(message(source), message(target), ".json")
+        self.assert_clean("m: >\n  {n, plural,\n  one {item}\n  other {items}}\n", "m: >\n  {n, plural,\n  one {thing}\n  other {things}}\n", ".yaml")
+        for target in (
+            "{anzahl, plural, ein {item} other {items}}",
+            "{count, plural, ein {item} other {items}}",
+            "{count, select, one {item} other {items}}",
+            "{count, plural, other {items}}",
+            "{count, plural, one {item} zero {none} other {items}}",
+            "items",
+            "{count, plural, one {item} other {items}",
+        ):
+            self.assert_reported(message(plural), message(target), "placeholders drift", ".json")
+        self.assert_reported(message("{n, plural, one {day} other {# days}}"), message("{n, plural, one {x} other {days!}}"), "placeholders drift", ".json")
+        self.assert_reported(message("{g, select, a {Hi {name}} other {Hi}}"), message("{g, select, a {Hi} other {Hi {name}}}"), "placeholders drift", ".json")
+        self.assert_reported(message("{g, select, a {A} other {B}}"), message("{g, select, x {A} other {B}}"), "placeholders drift", ".json")
+        self.assert_reported(message("{p, number, percent}"), message("{p, number}!"), "placeholders drift", ".json")
+
+    def test_plural_categories_follow_the_target_locale(self):
+        def errors(source, target):
+            return self.compare_texts(json.dumps({"m": source}), json.dumps({"m": target}), ".json")
+
+        plural = "{n, plural, one {# <b>day</b>} other {# <b>days</b>}}"
+        many = "{n, plural, one {# <b>x</b>} many {# <b>y</b>} other {# <b>z</b>}}"
+        self.assertEqual(not errors(plural, many), False)
+        self.assertTrue(errors(plural, many.replace("many {# ", "many {")))
+        ordinal = "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}"
+        self.assertEqual(errors(ordinal, "{n, selectordinal, other {#.}}"), [])
+        self.assertTrue(errors(ordinal, "{n, selectordinal, one {#st} two {#nd} few {#rd}}"))
+
+    def test_numbered_and_printf_placeholders_are_protected(self):
+        for source, target in (
+            ("Hi {0}, {1}.", "Hi {0}."), ("Found {} files.", "Found files!"), ("Costs {0:.2f}.", "Costs {0:.1f}."),
+            ("Hi %s.", "Hi!"), ("%d files", "files"), ("Took %ds.", "Took s."), ("%1$s of %2$s", "%1$s of %1$s"),
+            ("%@ sent %.2f", "%@ sent %.1f"), ("%s has %d files", "%d files: %s"),
+        ):
+            self.assert_reported(source, target, "placeholders drift")
+        for source, target in (
+            ("{0} of {1}", "{1}: {0}"), ("%s has %d files", "%2$d files: %1$s"), ("Took %ds.", "%d s!"),
+            ("I am 100 % sure.", "I am certain, 100 %."), ("I am 100% sure.", "100 % certain."), ("50%discount", "50 % off"),
+            ("On %m/%d/%Y.", "Am %d.%m.%Y."), ("See [x](/a%2Fb) 100%.", "[x](/a%2Fb): 100 %!"),
+        ):
+            self.assert_clean(source, target)
+        self.assert_reported("Save 50 %d today.", "Save 50 today.", "possible placeholders after a number", level="warnings")
+        self.assertEqual(self.compare_texts("Save 50 %d today.", "Save 50 today."), [])
+
+    def test_relative_link_targets_are_checked(self):
+        self.assert_reported("Read [more](/a) now.", "Read [more](/b) now!", "link targets changed;", level="warnings")
+        self.assert_reported("Read [more](/a) now.", "Read more now!", "link target drift")
+        self.assert_reported("Read <a href='/a'>more</a> now.", "Read <a>more</a> now!", "link target drift", ".html")
+        self.assert_reported("![x](img/a.png)", "![y](img/b.png)", "link targets changed;", level="warnings")
+
+    def test_every_kind_of_code_fence_is_exact(self):
+        for source, target in (
+            ("~~~js\nlet a = 1\n~~~\nText", "~~~js\nlet b = 1\n~~~\nTexte"),
+            ("````md\n```\na\n```\n````\nText", "````md\n```\nb\n```\n````\nTexte"),
+            ("- Item\n  ~~~\n  a\n  ~~~", "- Point\n  ~~~\n  b\n  ~~~"),
+        ):
+            self.assert_reported(source, target, "fenced_code drift")
+        self.assert_clean("Text `a`\n~~~\n\n# ` {x\n~~~\nand `b`", "Texte `a`\n~~~\n\n# ` {x\n~~~\net `b`")
+        self.assert_reported("Text\n~~~\na", "Texte\n~~~\nb", "never closed", level="warnings")
+
+    def test_guillemets_after_a_url_are_punctuation(self):
+        self.assert_clean("Open \u201chttps://example.test/a\u201d.", "\u00bbhttps://example.test/a\u00ab!")
+        self.assert_clean("Open \u201chttps://example.test/a\u201d.", "\u00abhttps://example.test/a\u00bb!")
+
+    def test_hostile_input_is_checked_in_linear_time(self):
+        size = 10000
+        text = "\n\n".join((
+            "<a " * size, "[\n" * size, "`" + " ``" * size, "{a, plural, one {" * size, "{a, plural, one {'{" * size,
+            "{n, plural, " + "one {a} " * size, "|" + " " * size + "x|", "* * *" + " " * size + "x", "~~~~ a\n~~~ b\n" * size, "](" * size,
+            "%" + "0" * size, "{n, plural, other {" * 2000 + "}}" * 2000,
+        ))
+        started = time.monotonic()
+        self.compare_payload(text, text + " x")
+        self.assertLess(time.monotonic() - started, 25)
 
     @staticmethod
     def review_record(source, target):
