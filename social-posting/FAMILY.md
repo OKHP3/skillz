@@ -3,7 +3,7 @@ family: social-posting
 display_name: Social posting
 skill_count: 42
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-26T02:42:27Z
+generated_at: 2026-12-31T06:35:52Z
 ---
 
 # social-posting
@@ -120,7 +120,7 @@ Telegram.
 ## Skills (42)
 
 <!-- FAMILY_INVENTORY_START -->
-*42 skills &nbsp;·&nbsp; inventory last updated: **December 26, 2026 at 02:42 UTC***
+*42 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 06:35 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -146,7 +146,7 @@ Telegram.
 | [okhp3-linkedin-post](okhp3-linkedin-post/SKILL.md) | Draft a source-backed LinkedIn post from a chosen angle or named topic. Use for standalone posts,... | 2.5.0 |
 | [okhp3-linkedin-publish-ops](okhp3-linkedin-publish-ops/SKILL.md) | Get an approved LinkedIn post live: package it with its document and first comment, then schedule... | 1.2.1 |
 | [okhp3-linkedin-series-continuity](okhp3-linkedin-series-continuity/SKILL.md) | Plan a source-backed continuation of a LinkedIn post series. Use when a follow-up must connect pr... | 0.10.0 |
-| [okhp3-linkedin-voice](okhp3-linkedin-voice/SKILL.md) | Apply the platform-specific voice contract to any LinkedIn-bound text. Use as the final pass on a... | 2.3.0 |
+| [okhp3-linkedin-voice](okhp3-linkedin-voice/SKILL.md) | Apply the platform-specific voice contract to any LinkedIn-bound text. Use as the final pass on a... | 2.4.0 |
 | [okhp3-patreon-comment](okhp3-patreon-comment/SKILL.md) | Draft a Patreon comment or reply from supplied post and access context. Use when the user needs a... | 1.0.0 |
 | [okhp3-patreon-post](okhp3-patreon-post/SKILL.md) | Draft a Patreon post with a supplied access boundary and post form. Use when the user needs publi... | 1.0.0 |
 | [okhp3-pinterest-comment](okhp3-pinterest-comment/SKILL.md) | Draft a Pinterest comment or reply from supplied Pin and conversation context. Use when the user ... | 1.0.0 |

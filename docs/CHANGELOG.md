@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-31 Invented first-person facts and faults that parse
+
+- Update `okhp3-linkedin-voice` to 2.4.0. A new hard rule removes numbers,
+  durations, quotes and events that an AI draft put in the author's mouth. An
+  earlier AI draft does not count as a source. The change log lists every such
+  claim. Two development cases cover the rule and have not been run.
+- Update `okhp3-mermaid-repair` to 0.5.0 from its home in Mermaid Theme Builder.
+  It now checks the picture for a step drawn in the wrong subgraph and for a
+  `linkStyle` number that points at the wrong arrow. Both parse without an
+  error. A worked example was rendered in Mermaid 13.0.0 and 11.16.0.
+
 ## 2026-12-31 Theme builder scripts the security scan can read
 
 - Update `okhp3-mermaid-theme-builder` to 0.7.4 from

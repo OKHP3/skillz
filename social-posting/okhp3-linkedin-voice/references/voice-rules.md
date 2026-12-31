@@ -19,6 +19,7 @@ request or approved runtime context. Use placeholders in examples and fixtures.
 | End articles decisively | The closing line is the closing line. Do not append an engagement question unless requested. |
 | Preserve supplied destinations | Do not invent, replace, or silently drop user-supplied URLs. Keep each requested primary or secondary role visible. |
 | Preserve uncertainty | Keep pending, conditional, and hopeful language intact. Never turn preparation, voting, or a proposed outcome into a win. |
+| No invented first-person facts | Every number, duration, quote, event, and "I did" claim in the author's voice matches something the author said or supplied. Cut or rewrite the rest, even when it is the best line. See the check below. |
 | Preserve requested hashtag count | If a count is supplied, return exactly that many unless a safety or evidence gate blocks one. |
 
 ## Platform-conditional formatting
@@ -68,6 +69,27 @@ pending-outcome language that keep a claim honest.
 Use a clear, confident, evidence-aware tone. Dry wit is acceptable when the
 user supplied it. Avoid generic praise, empty engagement bait, and invented
 consensus.
+
+## First-person fact check
+
+A model that writes in someone's voice fills gaps with details that sound lived.
+The author then publishes them as memories. Run this check on every draft,
+including lines borrowed from another draft or another model.
+
+1. Mark every number, duration, quote, event, and "I did" claim.
+2. Match each one to the author's own words or to a supplied source. An earlier
+   AI draft is not a source, even when the author liked it.
+3. Handle what has no match:
+
+| Case | Action |
+|---|---|
+| The point stands without the detail | Cut the detail and keep the point, using only what the author supplied. Do not swap a precise invention for a vague one. |
+| The line depends on the detail | Cut the line and name the missing fact in the change log. |
+| The user wrote the draft by hand | Keep the claim. The author is the source. |
+| It is unclear who wrote the draft | Keep the wording, list the claim as unconfirmed, and ask the author to confirm it before posting. |
+
+An opinion, a joke, or an obvious exaggeration is not a factual claim. A quote
+is. Words in quotation marks must be words that the person used.
 
 ## Fact handling
 

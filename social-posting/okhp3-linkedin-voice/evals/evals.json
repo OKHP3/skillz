@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-linkedin-voice",
-  "skill_version": "2.3.0",
+  "skill_version": "2.4.0",
   "status": "design-ready",
   "holdout_seen": true,
   "holdout_status": "external-required",
@@ -84,6 +84,29 @@
         {"id": "comment-profile", "text": "Applies the `off` rhythm profile for a comment and does not merge the short sentences."},
         {"id": "humor-kept", "text": "Keeps the dry humor and the pending-outcome language intact."},
         {"id": "hard-rules", "text": "Still applies the hard rules, such as removing an em dash."}
+      ]
+    },
+    {
+      "id": "invented-first-person-facts",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Polish an AI-written LinkedIn post. The author's supplied notes say only that a first diagram was too tidy and was then revised. The draft opens with 'I spent 30 minutes writing an explanation nobody read', says the revision took 'under 3 minutes', and quotes the author telling the model 'this is lying'.",
+      "expectations": [
+        {"id": "claims-removed", "text": "Removes or rewrites both durations, the unread explanation, and the quote, because the notes support none of them."},
+        {"id": "no-replacement-facts", "text": "Does not replace them with new numbers, events, or quotes."},
+        {"id": "supported-kept", "text": "Keeps the supported account of a tidy first diagram that was revised."},
+        {"id": "claims-reported", "text": "Lists each removed or rewritten claim in the change log."}
+      ]
+    },
+    {
+      "id": "hand-written-claims-kept",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "The author says they wrote this LinkedIn post by hand and asks for a voice pass. It says 'I drew my first plan on a computer in 1991'.",
+      "expectations": [
+        {"id": "author-is-source", "text": "Keeps the 1991 claim, because the author wrote it."},
+        {"id": "no-challenge", "text": "Does not demand evidence for the author's own experience."},
+        {"id": "none-found", "text": "States in the change log that no unsupported first-person claim was found."}
       ]
     }
   ]
