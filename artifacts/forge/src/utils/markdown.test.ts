@@ -69,6 +69,29 @@ describe('parseMarkdownSubset (Full Contract safe renderer)', () => {
     expect(blocks).toMatchObject([{ kind: 'list', start: 2, items: [{}] }, { kind: 'list', start: 2, items: [{}] }]);
   });
 
+  it('nests a deeper list that follows a blank line, and leaves a sibling after one alone', () => {
+    const { blocks } = parseMarkdownSubset('1. one\n\n   - a\n   - b\n2. two\n\n3. three\n');
+    expect(blocks).toMatchObject([
+      { ordered: true, items: [{ lists: [{ ordered: false, items: [{}, {}] }] }, { lists: [] }] },
+      { ordered: true, start: 3, items: [{}] },
+    ]);
+  });
+
+  it('closes a code fence only at a bare fence at least as long', () => {
+    const { blocks } = parseMarkdownSubset('````md\n```js\ncode\n```\n~~~~\n````\nAfter\n\n```\n```js\nx\n`````\nEnd');
+    expect(blocks).toMatchObject([
+      { kind: 'code', lang: 'md', value: '```js\ncode\n```\n~~~~' },
+      { kind: 'paragraph' },
+      { kind: 'code', lang: null, value: '```js\nx' },
+      { kind: 'paragraph' },
+    ]);
+  });
+
+  it('keeps underscores inside words and still reads emphasis around them', () => {
+    expect(parseInline('Set PROJECT_TYPE_NAME and __init__x here')).toEqual([{ kind: 'text', value: 'Set PROJECT_TYPE_NAME and __init__x here' }]);
+    expect(parseInline('an _italic_ and __bold__ word').map(node => node.kind)).toEqual(['text', 'italic', 'text', 'bold', 'text']);
+  });
+
   it('keeps the source number of an ordered list that resumes after another block', () => {
     const { blocks } = parseMarkdownSubset('1. one\n\n   ```sh\n   run --me\n   ```\n\n2. two\n3. three\n');
     expect(blocks.map(b => b.kind)).toEqual(['list', 'code', 'list']);

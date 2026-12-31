@@ -48,7 +48,7 @@ function buildTrustSummary(skill: Skill, isStale: boolean): string {
   ];
 
   if (skill.evidence.blockers.length > 0) {
-    parts.push(`It has not moved further because: ${skill.evidence.blockers.join('; ')}.`);
+    parts.push(`It has not moved further because: ${skill.evidence.blockers.map(blocker => blocker.replace(/\.$/, '')).join('; ')}.`);
   }
 
   if (isStale) {
@@ -599,7 +599,7 @@ export default function SkillDetail() {
               <dt>Evidence status (v2)</dt>
               <dd>
                 {skill.evidence.status}
-                {skill.evidence.status === 'historical' && skill.evidence.evaluatedSkillVersion && skill.version && (
+                {skill.evidence.status === 'historical' && staleEvidence && (
                   <> — historical benchmark for version {skill.evidence.evaluatedSkillVersion}, while the live package is version {skill.version}.</>
                 )}
               </dd>

@@ -57,8 +57,9 @@ export function parseInline(text: string): InlineNode[] {
   const nodes: InlineNode[] = [];
   // Order matters: links and inline code first (their contents must not be
   // re-processed for bold/italic), then bold before italic so `**x**`
-  // isn't first consumed as two italics.
-  const pattern = /\[([^\]\n]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)|`([^`\n]+)`|\*\*([^*\n]+)\*\*|__([^_\n]+)__|\*([^*\n]+)\*|_([^_\n]+)_/g;
+  // isn't first consumed as two italics. Underscores inside a word, as in
+  // PROJECT_TYPE, are text.
+  const pattern = /\[([^\]\n]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)|`([^`\n]+)`|\*\*([^*\n]+)\*\*|(?<![\p{L}\p{N}_])__([^_\n]+)__(?![\p{L}\p{N}_])|\*([^*\n]+)\*|(?<![\p{L}\p{N}_])_([^_\n]+)_(?![\p{L}\p{N}_])/gu;
   let lastIndex = 0;
   let m: RegExpExecArray | null;
   while ((m = pattern.exec(text)) !== null) {
@@ -157,8 +158,12 @@ function parseList(lines: string[], i: number): { list: ListBlock; next: number 
   const first = matchListItem(lines[i])!;
   const items: ListItem[] = [];
   while (i < lines.length) {
-    const item = matchListItem(lines[i]);
-    if (!item) break;
+    // A blank line does not detach a deeper list from the item above it.
+    let ahead = i;
+    while (ahead < lines.length && lines[ahead].trim() === '') ahead++;
+    const item = matchListItem(lines[ahead]);
+    if (!item || (ahead > i && item.indent < first.indent + NEST_INDENT)) break;
+    i = ahead;
     if (items.length > 0 && item.indent >= first.indent + NEST_INDENT) {
       const nested = parseList(lines, i);
       items[items.length - 1].lists.push(nested.list);
@@ -197,13 +202,15 @@ export function parseMarkdownSubset(source: string): ParsedContract {
     if (line.trim() === '') { i++; continue; }
 
     // Fenced code block — contents kept verbatim, never inline-parsed.
-    const fenceMatch = line.match(/^(\s*)(```|~~~)\s*(\S*)\s*$/);
+    // It ends at a bare fence of the same character, at least as long.
+    const fenceMatch = line.match(/^(\s*)(`{3,}|~{3,})\s*(\S*)\s*$/);
     if (fenceMatch) {
       const [, indent, fence] = fenceMatch;
       const lang = fenceMatch[3] || null;
       const codeLines: string[] = [];
       i++;
-      while (i < lines.length && !(indent ? lines[i].trimStart() : lines[i]).startsWith(fence)) {
+      const closes = (text: string) => text.length >= fence.length && text === fence[0].repeat(text.length);
+      while (i < lines.length && !closes((indent ? lines[i].trim() : lines[i].trimEnd()))) {
         codeLines.push(lines[i].startsWith(indent) ? lines[i].slice(indent.length) : lines[i].trimStart());
         i++;
       }

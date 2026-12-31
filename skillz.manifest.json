@@ -30,12 +30,12 @@
     "usable": 5
   },
   "evidenceStatusCounts": {
-    "historical": 12,
+    "historical": 13,
     "not-run": 244,
     "none": 116,
     "local-checks": 36,
     "analytical": 14,
-    "live": 8
+    "live": 7
   },
   "evidencePolicy": "Evidence status is separate from maturity. Historical or design-only records do not validate a newer package version; validated maturity requires fresh version-matched evaluation and a protected holdout.",
   "families": [

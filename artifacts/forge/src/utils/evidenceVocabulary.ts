@@ -41,7 +41,7 @@ export const MATURITY_DESCRIPTIONS: Record<Maturity, string> = {
 // `none` means no evaluation of any kind exists for the package at all.
 export const EVIDENCE_V2_LABELS: Record<EvidenceStatusV2, string> = {
   live: 'Live',
-  historical: 'Historical (version-mismatched)',
+  historical: 'Historical (no live run of this version)',
   analytical: 'Analytical (design/review only, not executed)',
   'not-run': 'Not run (designed, not yet executed)',
   none: 'No evidence record',
@@ -52,7 +52,7 @@ export const EVIDENCE_V2_LABELS: Record<EvidenceStatusV2, string> = {
 // table cell) is useful.
 export const EVIDENCE_V2_SUMMARY_LINES: Record<EvidenceStatusV2, (skill: Skill) => string> = {
   live: () => 'a live, version-matched evaluation is on file',
-  historical: (skill) => `only a historical benchmark exists (evaluated against version ${skill.evidence.evaluatedSkillVersion ?? 'unknown'}), not the current ${skill.version ?? 'unversioned'} package`,
+  historical: (skill) => !isEvidenceStale(skill) ? 'only a historical benchmark exists, with no live run of the current package' : `only a historical benchmark exists (evaluated against version ${skill.evidence.evaluatedSkillVersion ?? 'unknown'}), not the current ${skill.version ?? 'unversioned'} package`,
   analytical: () => 'only design or structural review exists; no graded run has been executed',
   'not-run': () => 'an evaluation is designed but has not yet been executed',
   none: () => 'no evaluation of any kind is recorded for this package',
