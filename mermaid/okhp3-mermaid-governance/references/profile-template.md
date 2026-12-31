@@ -110,7 +110,7 @@ A diagram is **Compliant** with this profile when all of the following are true:
 6. Provenance is respected: if this profile is Private, diagram content does not appear in public-facing artifacts.
 7. The diagram has an entry in `DIAGRAMS.md`.
 
-A diagram is **Partially compliant** if 1–2 items fail and neither is item 1 or 6. It is **Non-compliant** if 3 or more fail, or if items 1 or 6 fail (palette mismatch and provenance violation are always critical). The conformance checklist in `okhp3-mermaid-governance` says what counts as a pass, a partial pass or a fail.
+A diagram is **Partially compliant** if 1–2 items fail or only partly pass, and neither item 1 nor item 6 fails. It is **Non-compliant** if 3 or more items fail or only partly pass, or if item 1 or 6 fails (palette mismatch and provenance violation are always critical). The conformance checklist in `okhp3-mermaid-governance` says what counts as a pass, a partial pass or a fail.
 
 To check conformance: load `okhp3-mermaid-governance` in Check mode and provide this GOVERNANCE.md alongside the diagram.
 

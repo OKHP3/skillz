@@ -11,13 +11,14 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 **How to check:**
 1. Extract the `%%{init}%%` block (or YAML frontmatter) from the diagram.
 2. Compare it with what `okhp3-mermaid-theme-builder` writes for the declared palette. From that skill's folder, run `node scripts/check-drift.mjs --theme <palette ID> --renderer <renderer ID> <diagram>`, which reports each difference and changes nothing. Use the first declared renderer that is not mermaid.live, or `mermaid-live` if there is no other. Do not compare with `palettes.json` alone: for every other host the theme builder changes some text and title colors so they stay readable. If the script cannot run, compare the diagram with a copy themed for that renderer (Format E).
-3. Check that `"theme": "base"` is present.
+3. Count every difference the script reports. Leave out a `look` setting that the profile itself declares.
+4. Check that `"theme": "base"` is present.
 
-**Pass:** All themeVariable hex values match the theme builder's output. `theme: base` is present.
+**Pass:** `theme: base` is present and there are no differences.
 
-**Partial:** `theme: base` is present and `primaryColor` matches, but 1–3 other variables differ (e.g., `edgeLabelBackground` or `fontFamily` only).
+**Partial:** `theme: base` is present and `primaryColor` matches, but there are 1–3 differences (e.g., `edgeLabelBackground` or `fontFamily` only).
 
-**Fail:** `theme: base` is missing, `primaryColor` does not match, four or more variables differ, or no init block is present.
+**Fail:** `theme: base` is missing, `primaryColor` does not match, there are four or more differences, the script reports unreadable settings, or no init block is present.
 
 **Remediation:** Route to `okhp3-mermaid-theme-builder` Format E (extract and re-theme with the declared palette).
 
@@ -54,13 +55,13 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 **How to check:**
 1. List all `classDef` statements in the diagram.
 2. Compare each class name against the declared semantic class library.
-3. Flag any class names not in the library (undeclared classes) or declared classes with color values that do not match the class library in `okhp3-mermaid-theme-builder` Format C for the declared palette. That library is the reference because it adjusts a few text colors for contrast.
+3. Flag any class names not in the library (undeclared classes) or declared classes with color values that do not match the class library in `okhp3-mermaid-theme-builder` Format C for the declared palette. That library is the reference because it adjusts a few text colors for contrast. For a declared name it doesn't have, such as `process` or `dataStore`, compare with the class that has the same role, here `step` or `data`.
 
 **Pass:** All `classDef` names are in the library. Color values match the Format C class library.
 
-**Partial:** All class names are declared, but 1–2 non-critical color values differ from the class library (e.g., stroke color only).
+**Partial:** All class names are declared and `fill` and `color` match, but 1–2 other color values differ from the class library (e.g., stroke color only).
 
-**Fail:** One or more class names are not in the declared library, or primary color values (`fill`, `color`) in classDef blocks do not match the class library.
+**Fail:** One or more class names are not in the declared library, or primary color values (`fill`, `color`) in classDef blocks do not match the class library, or three or more other color values differ.
 
 **Remediation:** Take the correct `classDef` lines from the class library in `okhp3-mermaid-theme-builder` Format C (re-theming a diagram does not write them); route to `okhp3-mermaid-update` to rename undeclared class names to declared ones.
 
@@ -103,7 +104,7 @@ This check requires understanding the diagram content, not just the syntax.
 
 **Partial:** 1–2 minor misassignments (e.g., an intermediate event labeled as a process step) with no impact on diagram readability.
 
-**Fail:** Primary structural elements (decisions, events, external systems) are misassigned.
+**Fail:** Primary structural elements (decisions, events, external systems) are misassigned, or there are three or more minor misassignments.
 
 **Remediation:** Route to `okhp3-mermaid-update` to correct class assignments.
 
