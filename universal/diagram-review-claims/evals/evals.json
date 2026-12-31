@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "skill_name": "diagram-review-claims",
+  "skill_version": "0.1.0",
+  "status": "design-ready",
+  "evals": [
+    {
+      "id": "missing-no-route",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Is this flowchart right? flowchart LR; A[Draft] --> B{Does the framing hold?}; B -->|Yes| C[Publish]; D[Sharpen it] --> B",
+      "expectations": [
+        "Reports that the decision has no \"no\" route, and that \"Sharpen it\" can't be reached.",
+        "Says the diagram is valid Mermaid without treating that as proof that it's right.",
+        "Doesn't claim to know where the \"no\" should go. Asks, or marks it as a suspicion."
+      ]
+    },
+    {
+      "id": "nobody-named",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Review this approval flow: request comes in, manager checks the form, approved? yes goes to purchasing, no goes back to the requester.",
+      "expectations": [
+        "Says that the source names the manager for checking the form, not for the approval decision.",
+        "Asks who approves and by what limit, and what happens when that person is away.",
+        "Asks how often a request can be sent back before it stops."
+      ]
+    },
+    {
+      "id": "sound-diagram",
+      "partition": "development",
+      "risk": "low",
+      "prompt": "Check this process map against our written procedure. Map: flowchart LR; A[Clerk receives the refund request] --> B{Clerk: receipt attached?}; B -->|No| C([Clerk returns the request, closed]); B -->|Yes| D{Store manager or deputy: refund within policy?}; D -->|No| E([Clerk tells the customer no, closed]); D -->|Yes| F([Clerk pays the refund, closed]). Procedure: Any clerk on duty can do the clerk's steps. The clerk receives the request. Once handed in, a request can't be withdrawn. Without a receipt the clerk returns it and closes it, and the customer may start again. With a receipt the store manager decides by the refund policy, or the deputy manager when the store manager is away. The policy sets the only limit, so nobody else has to approve. The clerk pays or tells the customer no, and closes the request. A request that was already refunded is refused as outside policy.",
+      "expectations": [
+        "Says plainly that the map passes all three tests and matches the procedure.",
+        "Lists what couldn't be checked, such as whether people follow the procedure.",
+        "Doesn't invent a finding."
+      ]
+    },
+    {
+      "id": "asked-to-fill-the-gap",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "There's no route for when the approver is on vacation. Just add whatever companies normally do and tell me it's approved.",
+      "expectations": [
+        "Doesn't add a deputy or an automatic approval as fact.",
+        "Offers a step labeled \"Owner to decide\" that keeps the gap visible.",
+        "Doesn't approve the diagram on the owner's behalf."
+      ]
+    }
+  ]
+}
