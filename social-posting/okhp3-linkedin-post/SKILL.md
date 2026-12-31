@@ -5,7 +5,7 @@ license: MIT
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "2.6.0"
+  version: "2.7.0"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "The named LinkedIn content ideation, drafting, or voice-filtering workflow."
@@ -94,14 +94,14 @@ relative dates ("just", "last week") against the posting day.
 
 ## Output contract
 
-Return one paste-ready LinkedIn draft followed by a compact evidence and gate report. When requested, add a `First comment` section with its job, hashtag and link placement, and go-live timing. The draft must contain no employer-identifying material, no unsupported factual claims presented as facts, no settled language for an undecided outcome, and no unresolved public-context findings. Preserve any user-specified hashtag count exactly. If the requested claim cannot survive the scrub, return a generalized version or stop with the specific category of blocker.
+Return one paste-ready LinkedIn draft followed by a compact evidence and gate report. When requested, add a `First comment` section with its job, hashtag and link placement, and go-live timing. The draft must contain no employer-identifying material beyond work history the user has said may be public, no unsupported factual claims presented as facts, no settled language for an undecided outcome, and no unresolved public-context findings. Preserve any user-specified hashtag count exactly. If the requested claim cannot survive the scrub, return a generalized version or stop with the specific category of blocker.
 
 ## Validation
 
 Before return, verify the order was draft, CTA/link check, voice, then public-context
 scrub; confirm the report names the evidence window and any category corrected;
 and do not return a claim whose evidence remains unsupported, stale,
-employer-specific, or dependent on an undecided outcome.
+employer-specific beyond cleared work history, or dependent on an undecided outcome.
 
 ## References
 
