@@ -2,8 +2,8 @@
 family: language-mediation
 display_name: Language Mediation
 skill_count: 5
-generated_by: okhp3-skill-cataloger v1.7.1
-generated_at: 2026-12-25T07:21:57Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-31T11:10:53Z
 ---
 
 # language-mediation
@@ -85,13 +85,13 @@ authority, technical meaning, or uncertainty.
 ## Skills (5)
 
 <!-- FAMILY_INVENTORY_START -->
-*5 skills &nbsp;·&nbsp; inventory last updated: **December 25, 2026 at 07:21 UTC***
+*5 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 11:10 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
-| [locale-translate-de-de](locale-translate-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.1 |
-| [locale-translate-en-gb](locale-translate-en-gb/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.1 |
-| [locale-translate-es-es](locale-translate-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.1 |
-| [locale-translate-es-mx](locale-translate-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.1 |
-| [locale-translate-fr-fr](locale-translate-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.2 |
+| [locale-translate-de-de](locale-translate-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.2 |
+| [locale-translate-en-gb](locale-translate-en-gb/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.2 |
+| [locale-translate-es-es](locale-translate-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.2 |
+| [locale-translate-es-mx](locale-translate-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.2 |
+| [locale-translate-fr-fr](locale-translate-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.3 |
 <!-- FAMILY_INVENTORY_END -->

@@ -2,8 +2,8 @@
 family: lifetrkr
 display_name: LifeTrkr
 skill_count: 2
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-10-25T13:53:09Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-31T11:10:53Z
 ---
 
 # lifetrkr
@@ -15,10 +15,10 @@ A family of 2 skills. Calculate moon phase, astrological season, and Mercury ret
 ## Skills (2)
 
 <!-- FAMILY_INVENTORY_START -->
-*2 skills &nbsp;·&nbsp; inventory last updated: **October 25, 2026 at 13:53 UTC***
+*2 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 11:10 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
-| [okhp3-celestial-data](okhp3-celestial-data/SKILL.md) | OverKill Hill P³ offline celestial data engine. Use when implementing or reviewing moon-phase, zo... | 1.3.0 |
+| [okhp3-celestial-data](okhp3-celestial-data/SKILL.md) | OverKill Hill P³ offline celestial data engine. Use when implementing or reviewing moon-phase, zo... | 1.3.1 |
 | [okhp3-daily-oracle](okhp3-daily-oracle/SKILL.md) | OverKill Hill P³ daily oracle workflow. Use when building or reviewing a stable reading that comb... | 1.3.0 |
 <!-- FAMILY_INVENTORY_END -->
