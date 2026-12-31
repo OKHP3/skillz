@@ -55,6 +55,30 @@ class I18nPageReleaseTests(unittest.TestCase):
             self.write_fixture(root, french_state="draft-noindex")
             self.assertEqual(MODULE.main(["--root", str(root), "--registry", "i18n/locale-registry.json", "--check"]), 0)
 
+    def check_french_robots(self, state, tags):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.write_fixture(root, french_state=state)
+            page_path = root / "fr" / "about" / "index.html"
+            robots = "noindex, follow" if state == "draft-noindex" else "index, follow"
+            text = page_path.read_text(encoding="utf-8")
+            page_path.write_text(text.replace(f'<meta name="robots" content="{robots}">', tags), encoding="utf-8")
+            return MODULE.main(["--root", str(root), "--registry", "i18n/locale-registry.json", "--check"])
+
+    def test_every_way_to_block_indexing_fails_an_indexable_page(self):
+        for tags in (
+            '<meta name="robots" content="none">',
+            '<meta name="robots" content="noindex"><meta name="robots" content="max-snippet:50">',
+            '<meta name="googlebot" content="noindex">',
+        ):
+            with self.subTest(tags=tags):
+                self.assertEqual(self.check_french_robots("indexable", tags), 1)
+        self.assertEqual(self.check_french_robots("indexable", '<meta name="robots" content="index"><meta name="googlebot" content="max-snippet:50">'), 0)
+
+    def test_draft_must_block_every_crawler(self):
+        self.assertEqual(self.check_french_robots("draft-noindex", '<meta name="robots" content="none">'), 0)
+        self.assertEqual(self.check_french_robots("draft-noindex", '<meta name="googlebot" content="noindex">'), 1)
+
     def test_wrong_language_and_draft_alternates_fail(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

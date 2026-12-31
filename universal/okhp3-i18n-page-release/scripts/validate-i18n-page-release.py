@@ -17,18 +17,30 @@ VALID_STATES = {"indexable", "draft-noindex"}
 BCP47_SYNTAX_RE = re.compile(r"^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$")
 
 
+def blocks_indexing(contents: list[str]) -> bool:
+    """Combine every tag, because crawlers apply the most restrictive directive."""
+    return not {"noindex", "none"}.isdisjoint(re.split(r"[,\s]+", " ".join(contents).lower()))
+
+
 @dataclass
 class PageMetadata:
     lang: str = ""
     canonicals: list[str] = field(default_factory=list)
     og_url: str = ""
-    robots: str = ""
+    robots: list[str] = field(default_factory=list)
+    googlebot: list[str] = field(default_factory=list)
     alternates: dict[str, list[str]] = field(default_factory=dict)
     outside_head: list[str] = field(default_factory=list)
 
     @property
     def noindex(self) -> bool:
-        return "noindex" in self.robots.lower()
+        """Every crawler is told not to index the page."""
+        return blocks_indexing(self.robots)
+
+    @property
+    def indexing_blocked(self) -> bool:
+        """At least one checked crawler is told not to index the page."""
+        return blocks_indexing(self.robots + self.googlebot)
 
 
 class MetadataParser(HTMLParser):
@@ -45,11 +57,14 @@ class MetadataParser(HTMLParser):
         elif tag == "head":
             self.in_head = True
         elif tag == "meta":
-            if not self.in_head and (values.get("name", "").lower() == "robots" or values.get("property", "").lower() == "og:url"):
+            name = values.get("name", "").lower()
+            if not self.in_head and (name in {"robots", "googlebot"} or values.get("property", "").lower() == "og:url"):
                 self.metadata.outside_head.append("meta metadata")
                 return
-            if values.get("name", "").lower() == "robots":
-                self.metadata.robots = values.get("content", "")
+            if name == "robots":
+                self.metadata.robots.append(values.get("content", ""))
+            if name == "googlebot":
+                self.metadata.googlebot.append(values.get("content", ""))
             if values.get("property", "").lower() == "og:url":
                 self.metadata.og_url = values.get("content", "")
         elif tag == "link":
@@ -165,7 +180,7 @@ def validate_page(
         errors.append(f"{path}: canonical is {metadata.canonicals[0]!r}, expected self URL {expected_url!r}")
     if check_og and metadata.og_url != expected_url:
         errors.append(f"{path}: og:url is {metadata.og_url!r}, expected {expected_url!r}")
-    if state == "indexable" and metadata.noindex:
+    if state == "indexable" and metadata.indexing_blocked:
         errors.append(f"{path}: indexable page must not be noindex")
     if state == "draft-noindex":
         if not metadata.noindex:
