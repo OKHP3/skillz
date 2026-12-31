@@ -45,7 +45,7 @@ silently.
    original publishers.
 5. Cross-check key numbers, dates, and names across two independent sources.
    When they disagree, keep both.
-6. Record retrieval dates. Mark anything time-sensitive "as of <date>".
+6. Record retrieval dates. Mark anything time-sensitive "as of `<date>`".
 7. Classify each finding: confirmed, inferred, proposal, or unknown.
    Record what each finding applies to (population, task type, version, or
    date range) so downstream writers can't stretch it past its evidence.
