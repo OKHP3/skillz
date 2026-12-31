@@ -3,7 +3,7 @@ family: universal
 display_name: Universal
 skill_count: 29
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-26T23:34:39Z
+generated_at: 2026-12-31T13:22:16Z
 ---
 
 # universal
@@ -15,7 +15,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 ## Skills (29)
 
 <!-- FAMILY_INVENTORY_START -->
-*29 skills &nbsp;·&nbsp; inventory last updated: **December 26, 2026 at 23:34 UTC***
+*29 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:22 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -45,7 +45,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-skill-promotion](okhp3-skill-promotion/SKILL.md) | Promote and synchronize a project-local Agent Skill into a portable, reviewable distribution pack... | 0.1.0 |
 | [okhp3-skillz-library](okhp3-skillz-library/SKILL.md) | Find, read and contribute to the shared OKHP3/skillz library from any local agent. Use before sta... | 0.2.0 |
 | [okhp3-task-resumption](okhp3-task-resumption/SKILL.md) | Find and resume an interrupted task in its original conversation. Use when restarting an archived... | 0.2.0 |
-| [okhp3-token-aware-routing](okhp3-token-aware-routing/SKILL.md) | Plan which AI tool does which step of a build so that cheap or expiring token capacity reduces am... | 0.1.0 |
+| [okhp3-token-aware-routing](okhp3-token-aware-routing/SKILL.md) | Plan which AI tool does which step of a build so that lower-cost token capacity reduces ambiguity... | 0.2.0 |
 | [okhp3-vite-github-pages](okhp3-vite-github-pages/SKILL.md) | OverKill Hill P³ Vite-to-GitHub-Pages deployment runbook. Use when deploying or troubleshooting t... | 1.1.0 |
 | [record-author-decision](record-author-decision/SKILL.md) | Turn a question, option set, or discussion into a decision memo with options, trade-offs, one cle... | 0.1.0 |
 <!-- FAMILY_INVENTORY_END -->

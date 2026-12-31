@@ -1,7 +1,7 @@
 ---
 name: okhp3-token-aware-routing
 description: >
-  Plan which AI tool does which step of a build so that cheap or expiring
+  Plan which AI tool does which step of a build so that lower-cost
   token capacity reduces ambiguity before expensive execution tokens are
   spent. Use for "which tool should do this", "I have unused subscription
   capacity", or designing an ideation-to-repository workflow across chat
@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.2.0
   maturity: draftable
   category: universal
   origin: okhp3/skillz
@@ -27,7 +27,7 @@ metadata:
 
 ## Routing principle
 
-Use cheap or expiring token capacity to reduce ambiguity before expensive
+Use lower-cost token capacity to reduce ambiguity before expensive
 execution tokens are spent. Ambiguity resolved in a chat assistant is cheaper
 than ambiguity discovered by a build agent mid-implementation.
 
@@ -61,8 +61,9 @@ reported as a gap, not filled with a tool the user does not have.
    without recording which assistant wrote which part.
 4. Gate execution on requirements: acceptance criteria, file paths,
    constraints, and test expectations exist before the build agent starts.
-5. Use spare capacity as a research intern: turn unused subscription capacity
-   into reusable knowledge assets, each with its source and date.
+5. Give research the work already needs to a lower-cost tool, and record each
+   source and date. Choose by capability, access, and privacy first. Unused
+   allowance only breaks a tie; it never creates work.
 6. Treat the Git repository as a versioned corpus, not a vector database.
    Retrieval needs a separate layer.
 7. Check every plan against the failure modes below and name the guard for
