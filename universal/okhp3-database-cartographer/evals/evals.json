@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-database-cartographer",
-  "skill_version": "1.1.0",
+  "skill_version": "1.1.1",
   "status": "designed, not yet executed -- Foundry Phases 4-6 (live execution, grading, benchmarking) not run",
   "evals": [
     {
@@ -38,8 +38,8 @@
       "prompt": "Here's my schema inventory JSON -- the relationships only have from/to/label plus fk_nullable and fk_unique, I didn't specify cardinality. Generate the ER diagram.",
       "expectations": [
         "References infer_cardinality() by name as the mechanism that derives cardinality from fk_nullable/fk_unique, rather than asking the user to supply cardinality manually.",
-        "States that a NOT-NULL, non-unique FK infers to a required one-to-many operator (||--|{), distinguishing it from a nullable FK's optional one-to-many (||--o{).",
-        "States that a unique FK infers to a one-to-one operator (||--|| or ||--|o depending on nullability), not a one-to-many operator.",
+        "States that a NOT-NULL, non-unique FK infers to a required parent (||--o{), distinguishing it from a nullable FK's optional parent (|o--o{).",
+        "States that a unique FK infers to at most one child (||--o| or |o--o| depending on nullability), not a one-to-many operator.",
         "Notes that fk_nullable and fk_unique are already available from sqlalchemy.inspect()'s get_columns()/get_unique_constraints() output, not from an extra query."
       ]
     }

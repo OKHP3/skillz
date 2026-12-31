@@ -22,6 +22,9 @@ uniqueness automatically rather than requiring it hand-specified. This
 brings that same intelligence into the converter without adopting the
 external tool or any new dependency -- see references/competitive-landscape.md.
 
+v1.1.1: a nullable foreign key now makes the parent side optional. Before,
+nullability changed the child side and every parent was drawn as required.
+
 Usage:
     from schema_to_mermaid import to_mermaid_erdiagram
     mermaid_text = to_mermaid_erdiagram(schema_inventory)
@@ -40,8 +43,8 @@ def infer_cardinality(fk_nullable: bool, fk_unique: bool) -> str:
     Derive a Mermaid erDiagram cardinality operator from FK column metadata,
     instead of requiring the caller to hand-specify it.
 
-    fk_nullable: whether the foreign-key column allows NULL (an optional
-        relationship on the child side) vs. NOT NULL (required).
+    fk_nullable: whether the foreign-key column allows NULL (the child may
+        have no parent) vs. NOT NULL (every child has exactly one).
     fk_unique: whether the foreign-key column carries a unique constraint
         (a one-to-one relationship) vs. an ordinary index (one-to-many).
 
@@ -52,12 +55,12 @@ def infer_cardinality(fk_nullable: bool, fk_unique: bool) -> str:
 
     Returns the "from" side of a parent--child edge, read as:
     "parent CARDINALITY child" -- e.g. ORGANIZATIONS ||--o{ ITEMS.
+
+    The child side always starts at zero. No foreign key makes a parent have
+    a child, so "at least one" is a business rule: pass "cardinality" for it.
     """
-    parent_side = "||"  # a referenced parent row is always exactly one
-    if fk_unique:
-        child_side = "||" if not fk_nullable else "|o"
-    else:
-        child_side = "|{" if not fk_nullable else "o{"
+    parent_side = "|o" if fk_nullable else "||"
+    child_side = "o|" if fk_unique else "o{"
     return f"{parent_side}--{child_side}"
 
 

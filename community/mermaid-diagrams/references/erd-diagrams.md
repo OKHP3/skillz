@@ -39,21 +39,22 @@ erDiagram
 - `PK` - Primary Key
 - `FK` - Foreign Key
 - `UK` - Unique Key
-- `NN` - Not Null
+
+Mermaid has no key for "not null". Put it in the comment: `string name "NOT NULL"`.
 
 ## Relationships
 
 ### Relationship Symbols
 
-**Cardinality indicators:**
-- `||` - Exactly one
-- `|o` - Zero or one
-- `}{` - One or many
-- `}o` - Zero or many
+**Cardinality indicators** (left side, right side):
+- `||`, `||` - Exactly one
+- `|o`, `o|` - Zero or one
+- `}|`, `|{` - One or many
+- `}o`, `o{` - Zero or many
 
 **Relationship line:**
-- `--` - Non-identifying relationship
-- `..` - Identifying relationship (rare in practice)
+- `--` - Solid line, identifying relationship: the child can't be identified without its parent
+- `..` - Dashed line, non-identifying relationship: the child has an identity of its own
 
 ### Common Relationships
 
@@ -432,8 +433,8 @@ erDiagram
     }
     
     ENROLLMENT {
-        uuid student_id FK PK
-        uuid course_id FK PK
+        uuid student_id PK, FK
+        uuid course_id PK, FK
         date enrolled_date
         varchar grade
     }

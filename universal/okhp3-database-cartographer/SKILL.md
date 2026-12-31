@@ -18,7 +18,7 @@ license: MIT
 compatibility: Requires Python 3.9+, SQLAlchemy 2.x, and network or file access to the target database. MS Access requires pyodbc + the Access ODBC driver (Windows) or COM/DAO.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.1.0"
+  version: "1.1.1"
   category: universal
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -85,7 +85,7 @@ Full discipline and worked examples: `references/severity-classification.md`. Th
 
 ### Step 3 -- Diagram
 
-Run the schema-inventory JSON through `scripts/schema_to_mermaid.py`. It emits Mermaid `erDiagram` text with no external dependency -- no Graphviz, no ER-diagram-specific library. If a relationship's cardinality wasn't hand-specified, `infer_cardinality()` derives it from the FK's nullability and uniqueness -- no extra query needed, since that metadata already comes back from `inspector.get_columns()`/`get_unique_constraints()` in Step 1. Validate the output (Mermaid Chart tooling, or hand it to `okhp3-mermaid-*`/`mermaid-diagrams` for polish and rendering). Full syntax-mapping notes: `references/mermaid-handoff.md`; how this compares to the wider marketplace (mermerd, SchemaCrawler, and others) and what was learned from it: `references/competitive-landscape.md`.
+Run the schema-inventory JSON through `scripts/schema_to_mermaid.py`. It emits Mermaid `erDiagram` text with no external dependency -- no Graphviz, no ER-diagram-specific library. If a relationship's cardinality wasn't hand-specified, `infer_cardinality()` derives it from the FK's nullability and uniqueness -- no extra query needed, since that metadata already comes back from `inspector.get_columns()`/`get_unique_constraints()` in Step 1. A nullable FK draws an optional parent (`|o`), a unique FK draws at most one child (`o|`), and a parent is never shown as needing a child, because no foreign key proves that. Validate the output (Mermaid Chart tooling, or hand it to `okhp3-mermaid-*`/`mermaid-diagrams` for polish and rendering). Full syntax-mapping notes: `references/mermaid-handoff.md`; how this compares to the wider marketplace (mermerd, SchemaCrawler, and others) and what was learned from it: `references/competitive-landscape.md`.
 
 ## Security and safety
 
