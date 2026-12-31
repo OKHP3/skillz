@@ -1,10 +1,10 @@
 {
-  "last_indexed": "2026-12-31T04:23:11Z",
+  "last_indexed": "2026-12-31T05:21:34Z",
   "skill_count": 431,
   "mode": "library",
   "surface": "distribution",
   "indexed_by": "okhp3-skill-cataloger v1.7.2",
-  "repo": "skillz",
+  "repo": "repo",
   "homepage": "https://overkillhill.com",
   "github": "https://github.com/OKHP3"
 }

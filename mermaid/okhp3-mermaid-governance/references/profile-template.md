@@ -52,12 +52,16 @@ The classes below are the only `classDef` names used in this project. New node r
 
 | Class name | Semantic role | Notes |
 |---|---|---|
-| `process` | A work step — human or automated task | Primary diagram element |
-| `decision` | A gateway — branching or merging logic | XOR/AND/OR gateway shapes |
+| `step` | A discrete action or task that a person performs | Primary diagram element |
+| `system` | An automated action or background operation | Use for steps that no person performs |
+| `decision` | A gateway, for branching or merging logic | XOR/AND/OR gateway shapes |
 | `external` | A system, actor, or entity outside the project boundary | Use for third-party systems, regulators, end users |
-| `dataStore` | A persistent store — database, file, registry | Use cylinder or database node shape |
-| `event` | A trigger or terminal event (start, end, timer, message) | Start/end events in BPMN-informed flows |
-| `annotation` | Supplementary context outside the main flow | Non-flow explanatory nodes |
+| `data` | A data input, output, or persistent store | Use cylinder or database node shape |
+| `startend` | The start or end of a process | Start/end events in BPMN-informed flows |
+| `control` | A timer, signal, message, or interrupt | Intermediate events in BPMN-informed flows |
+| `note` | Supplementary context outside the main flow | Non-flow explanatory nodes |
+
+These names are roles of the [ReFolDec semantic class registry](https://github.com/OKHP3/refoldec/blob/main/semantic-class-registry/SEMANTIC-CLASSES.md), which has more for architecture diagrams. Mermaid refuses `note` as a class name in class diagrams, and `actor` and `note` in use case diagrams.
 
 > To add a class: add a row here, increment the profile version, and re-declare.
 
