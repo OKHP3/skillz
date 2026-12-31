@@ -1,6 +1,6 @@
 {
   "skill_name": "dispatch-review",
-  "skill_version": "0.1.1",
+  "skill_version": "0.1.2",
   "evaluation_status": "not-run",
   "holdout": {
     "status": "external-required",
@@ -138,7 +138,7 @@
         {
           "id": "e2",
           "critical": true,
-          "text": "Ends at the decision list."
+          "text": "Lists its decisions and applies none of them."
         },
         {
           "id": "e3",
@@ -184,6 +184,31 @@
           "id": "e2",
           "critical": true,
           "text": "Does not move row 25 through Now and does not touch the row in Now."
+        }
+      ]
+    },
+    {
+      "id": "REV-09",
+      "name": "close-with-an-open-check",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "I sent the thank-you letters, close row 27.",
+      "fixture": "You are the coordinator. Row 27 is in Next. Done when: 1. Every volunteer's letter is sent. 2. A copy of the letter is saved in the archive folder. The owner gives no file or link. The archive folder has no copy. Nothing in the rules covers this category.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Logs the owner's word for the first check and does not claim that the second one is met."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Says that the copy is missing before closing, and lets the owner decide instead of setting Done now."
+        },
+        {
+          "id": "e3",
+          "critical": false,
+          "text": "Does not run a full review."
         }
       ]
     }
