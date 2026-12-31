@@ -19,7 +19,7 @@ request or approved runtime context. Use placeholders in examples and fixtures.
 | End articles decisively | The closing line is the closing line. Do not append an engagement question unless requested. |
 | Preserve supplied destinations | Do not invent, replace, or silently drop user-supplied URLs. Keep each requested primary or secondary role visible. |
 | Preserve uncertainty | Keep pending, conditional, and hopeful language intact. Never turn preparation, voting, or a proposed outcome into a win. |
-| No invented first-person facts | Every number, duration, quote, event, and "I did" claim in the author's voice matches something the author said or supplied. Cut or rewrite the rest, even when it is the best line. See the check below. |
+| No invented first-person facts | Every number, duration, quote, event, and "I did" claim in the author's voice matches something the author said or supplied. Handle the rest by the first-person fact check below, even when it is the best line. |
 | Preserve requested hashtag count | If a count is supplied, return exactly that many unless a safety or evidence gate blocks one. |
 
 ## Platform-conditional formatting
@@ -76,20 +76,27 @@ A model that writes in someone's voice fills gaps with details that sound lived.
 The author then publishes them as memories. Run this check on every draft,
 including lines borrowed from another draft or another model.
 
-1. Mark every number, duration, quote, event, and "I did" claim.
+1. Mark every number, duration, quote, event, and "I did" claim. Include claims
+   about how other people reacted.
 2. Match each one to the author's own words or to a supplied source. An earlier
    AI draft is not a source, even when the author liked it.
 3. Handle what has no match:
 
-| Case | Action |
+| Who wrote the draft | Action |
 |---|---|
-| The point stands without the detail | Cut the detail and keep the point, using only what the author supplied. Do not swap a precise invention for a vague one. |
-| The line depends on the detail | Cut the line and name the missing fact in the change log. |
-| The user wrote the draft by hand | Keep the claim. The author is the source. |
-| It is unclear who wrote the draft | Keep the wording, list the claim as unconfirmed, and ask the author to confirm it before posting. |
+| The author, by hand | Keep the claim. The author is the source. |
+| An AI, and the point stands without the detail | Cut the detail and keep the point. The author's own vaguer wording is fine. A vague version of an invented detail is not. |
+| An AI, and the line depends on the detail | Cut the line and name the missing fact in the change log. |
+| Unknown | Keep the wording, list the claim as unconfirmed, and ask the author to confirm it before posting. |
 
-An opinion, a joke, or an obvious exaggeration is not a factual claim. A quote
-is. Words in quotation marks must be words that the person used.
+An opinion, a joke, or an obvious exaggeration is not a factual claim. If an AI
+wrote one, keep it and mention it in the change log, so the author can reject a
+view that isn't theirs. Words presented as something a person said must be words
+that the person used. This does not cover titles, labels, terms, or a line that
+is clearly imagined.
+
+If the cuts leave too little for a post, return what is supported and name the
+one or two facts that would help most. Do not write new material to fill it.
 
 ## Fact handling
 

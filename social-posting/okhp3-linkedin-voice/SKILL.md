@@ -40,8 +40,9 @@ publish content, or silently apply LinkedIn formatting to another platform.
    asked for no cadence edits.
 4. Run the first-person fact check in `references/voice-rules.md` on every
    draft, whatever the rhythm profile. Match each number, duration, quote,
-   event, and "I did" claim to something the author said or supplied. Cut or
-   rewrite what has no match. Never fill the gap with a new detail.
+   event, and "I did" claim to something the author said or supplied. Handle
+   what has no match by the table in that check. Never fill the gap with a new
+   detail.
 5. Preserve factual uncertainty. Do not turn preparation into completion, hope into a win, or a supplied activity count into a stronger claim. Do not add metrics, links, hashtags, or examples that were not supplied.
 6. For articles specifically: verify the closing line is hard (no appended "what do you think?" or similar softening).
 7. Return the corrected draft. If a rule required a judgment call (for example, which single line earns standalone status under the `flowing` profile), note the call made and the before and after rhythm counts.
@@ -62,7 +63,7 @@ Return the revised text, then a short change log listing only the rule categorie
 
 Before return, check every applicable rule in `references/voice-rules.md`,
 confirm that no factual or employer context was introduced, confirm that every
-remaining first-person claim has a source, and ensure a
+remaining first-person claim has a source or is listed as unconfirmed, and ensure a
 non-LinkedIn input is routed rather than silently reformatted.
 
 ## References
