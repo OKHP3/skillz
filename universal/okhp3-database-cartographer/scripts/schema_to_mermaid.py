@@ -40,6 +40,7 @@ Or as a CLI, reading a JSON inventory from stdin or a file:
 import json
 import re
 import sys
+import unicodedata
 
 
 def infer_cardinality(fk_nullable: bool, fk_unique: bool, identifying: "bool | None" = None) -> str:
@@ -73,15 +74,32 @@ def infer_cardinality(fk_nullable: bool, fk_unique: bool, identifying: "bool | N
     return f"{parent_side}{line}{child_side}"
 
 
+# Words that Mermaid's ER grammar claims for itself. Unquoted, they stop a table of that name from parsing.
+_RESERVED = re.compile(
+    r"(?:acctitle|accdescr|class|classdef|end|erdiagram|many|one|style|subgraph|to|u|[pfu]k)(?!\w)", re.ASCII | re.IGNORECASE
+)
+_KEYS = ("PK", "FK", "UK")
+
+
 def _word(value: str) -> str:
     """Mermaid reads a type or an attribute name as one word, so NUMERIC(10, 2) needs its comma and space replaced."""
-    word = re.sub(r"[^\w()\[\]\-]+", "_", value, flags=re.UNICODE).strip("_") or "_"
-    return word if re.match(r"[^\W\d]", word) else f"_{word.lstrip('_')}"
+    # Mermaid takes no letters or digits between U+0080 and U+00BF, such as a superscript 2. Their plain forms work.
+    word = re.sub(r"[\x80-\xbf]", lambda match: unicodedata.normalize("NFKC", match[0]), value)
+    word = re.sub(r"[^\w()\[\]\-]+", "_", word)
+    if word != value:
+        word = word.strip("_")
+    # A word starts with a letter or an underscore, and PK, FK and UK are keys, not words.
+    if not re.match(r"[^\W\d]", word) or re.match(r"[pfu]k(?!\w)", word, re.ASCII | re.IGNORECASE):
+        word = f"_{word}"
+    return word
 
 
 def _entity(name: str) -> str:
-    """Quote a table name that isn't a plain word, such as Order Details."""
-    return name if re.fullmatch(r"[A-Za-z_][\w\-]*", name, flags=re.ASCII) else '"' + name.replace('"', "'") + '"'
+    """Quote a table name that Mermaid can't read as a plain word, such as Order Details or class."""
+    if re.fullmatch(r"[A-Za-z_][\w\-]*", name, flags=re.ASCII) and not _RESERVED.match(name):
+        return name
+    # Mermaid takes no percent sign, backslash or line break inside the quotes.
+    return '"' + re.sub(r"[%\\\x00-\x1f]+", "_", name.replace('"', "'")) + '"'
 
 
 def to_mermaid_erdiagram(inventory: dict) -> str:
@@ -132,9 +150,13 @@ def to_mermaid_erdiagram(inventory: dict) -> str:
             # via live render during v1.1.0 testing). Comma-joining ("FK, UK")
             # is the syntax Mermaid actually accepts for a column carrying
             # more than one constraint keyword.
-            constraints = ", ".join(col.get("constraints", []))
+            # Anything but a key, such as NOT NULL, goes into the note: Mermaid
+            # would reject it or read it as one more column.
+            given = col.get("constraints") or []
+            constraints = ", ".join(item.upper() for item in given if item.upper() in _KEYS)
+            others = [item for item in given if item.upper() not in _KEYS]
             changed = [raw for raw, word in ((raw_type, col_type), (raw_name, col_name)) if raw and raw != word]
-            note = "; ".join([*changed, *filter(None, [col.get("note", "")])])
+            note = "; ".join([*changed, *others, *filter(None, [col.get("note")])])
 
             piece = f"        {col_type} {col_name}"
             if constraints:
@@ -155,7 +177,7 @@ def to_mermaid_erdiagram(inventory: dict) -> str:
                 fk_nullable=rel["fk_nullable"], fk_unique=rel["fk_unique"],
                 identifying=rel.get("identifying"),
             )
-        safe_label = rel.get("label", "").replace('"', "'")
+        safe_label = (rel.get("label") or "").replace('"', "'")
         lines.append(f'    {_entity(rel["from"])} {cardinality} {_entity(rel["to"])} : "{safe_label}"')
 
     return "\n".join(lines).rstrip() + "\n"

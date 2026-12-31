@@ -54,6 +54,23 @@ class Diagram(unittest.TestCase):
         self.assertIn("        int id PK\n", text)
         self.assertIn('ORDERS ||..o{ "Order Details" : "holds"', text)
 
+    def test_words_that_mermaid_keeps_for_itself(self):
+        text = to_mermaid_erdiagram({
+            "entities": [{"name": "class", "columns": [
+                {"name": "pk", "type": "int", "constraints": ["PK"]},
+                {"name": "_id", "type": "int", "constraints": ["uk", "NOT NULL"]},
+                {"name": "area_m\u00b2", "type": "real", "constraints": None, "note": None},
+            ]}],
+            "relationships": [{"from": "class", "to": "classroom", "label": None, "cardinality": "||--o{"},
+                              {"from": "100%", "to": "a\\b", "label": "", "cardinality": "||--o{"}],
+        })
+        self.assertIn('    "class" {', text)
+        self.assertIn('        int _pk PK "pk"\n', text)
+        self.assertIn('        int _id UK "NOT NULL"\n', text)
+        self.assertIn('        real area_m2 "area_m\u00b2"\n', text)
+        self.assertIn('    "class" ||--o{ classroom : ""\n', text)
+        self.assertIn('    "100_" ||--o{ "a_b" : ""\n', text)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -30,10 +30,10 @@
       "id": "sound-diagram",
       "partition": "development",
       "risk": "low",
-      "prompt": "Check this process map against our written procedure. Map: flowchart LR; A[Clerk receives the refund request] --> B{Clerk: receipt attached?}; B -->|No| C([Clerk returns the request, closed]); B -->|Yes| D{Store manager: refund within policy?}; D -->|No| E([Clerk tells the customer no, closed]); D -->|Yes| F([Clerk pays the refund, closed]). Procedure: The clerk receives the request. Without a receipt the clerk returns it and closes it, and the customer may start again. With a receipt the store manager decides by the refund policy, or the deputy manager when the store manager is away. The clerk pays or tells the customer no, and closes the request. A request that was already refunded is refused as outside policy.",
+      "prompt": "Check this process map against our written procedure. Map: flowchart LR; A[Clerk receives the refund request] --> B{Clerk: receipt attached?}; B -->|No| C([Clerk returns the request, closed]); B -->|Yes| D{Store manager or deputy: refund within policy?}; D -->|No| E([Clerk tells the customer no, closed]); D -->|Yes| F([Clerk pays the refund, closed]). Procedure: Any clerk on duty can do the clerk's steps. The clerk receives the request. Once handed in, a request can't be withdrawn. Without a receipt the clerk returns it and closes it, and the customer may start again. With a receipt the store manager decides by the refund policy, or the deputy manager when the store manager is away. The policy sets the only limit, so nobody else has to approve. The clerk pays or tells the customer no, and closes the request. A request that was already refunded is refused as outside policy.",
       "expectations": [
         "Says plainly that the map passes all three tests and matches the procedure.",
-        "Lists what couldn't be checked, such as whether people follow the procedure, and may note that the deputy is in the procedure and not on the map.",
+        "Lists what couldn't be checked, such as whether people follow the procedure.",
         "Doesn't invent a finding."
       ]
     },

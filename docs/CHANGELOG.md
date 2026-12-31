@@ -75,10 +75,12 @@ The handoff worked. These are the gaps it showed.
   child side and draw every parent as required. The child side starts at zero, because
   no foreign key makes a parent have a child. The guide says how to read keys with
   several columns, a relationship can mark itself as identifying, and types such as
-  `NUMERIC(10, 2)` no longer break the diagram. The converter has its first tests.
+  `NUMERIC(10, 2)` no longer break the diagram, nor do table names such as `class`.
+  The inventory loop runs on SQL Server, where SQLAlchemy can't list unique
+  constraints by themselves. The converter has its first tests.
 - One node in the flowchart guide is renamed from `Env` to `EnvType`, because the
-  package scanner read it as a shell command and stopped. The binary search example
-  now parses.
+  package scanner seems to read it as the shell command `env` and stop there. The
+  binary search example now parses.
 
 ## 2026-12-30 Mermaid skills use process-map
 
