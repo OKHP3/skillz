@@ -306,6 +306,7 @@ class EnUsToEnUkValidatorTests(unittest.TestCase):
         ):
             self.assert_clean(source, target)
         self.assert_reported("Run `npm run\ncheck` now.", "Run `npm run\ntest` now!", "inline_code drift")
+        self.assert_reported('Run `printf "a  b"` now.', 'Now run `printf "a b"`!', "inline_code drift")
         self.assert_reported("- A stray ` here\n- Use `x`", "- One stray ` here\n- Use `y`", "inline_code drift")
 
     def test_inline_html_may_change_order_but_block_html_may_not(self):

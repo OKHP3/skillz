@@ -323,7 +323,7 @@ def fences(text: str) -> Tuple[List[Tuple[int, int, str]], bool]:
 
 
 def code_spans(text: str) -> List[Tuple[int, int, str]]:
-    """Return (start, end, code) for inline code. A span may wrap, so white space in it is collapsed."""
+    """Return (start, end, code) for inline code. A span may wrap, so a line break in it counts as one space. Other spaces stay."""
     runs = [match.span() for match in re.finditer(r"\x60+", text)]
     closing: List[Optional[int]] = [None] * len(runs)
     latest: Dict[int, int] = {}
@@ -340,7 +340,7 @@ def code_spans(text: str) -> List[Tuple[int, int, str]]:
         if last is None or escaped:
             index += 1
             continue
-        spans.append((start, runs[last][1], " ".join(text[end:runs[last][0]].split())))
+        spans.append((start, runs[last][1], re.sub(r"\s*\n\s*", " ", text[end:runs[last][0]]).strip()))
         index = last + 1
     return spans
 
