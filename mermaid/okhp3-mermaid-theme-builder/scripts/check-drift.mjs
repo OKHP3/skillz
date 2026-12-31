@@ -16,10 +16,17 @@ import {
   writeFileSync,
 } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
-import { isMain } from "./lib/cli.mjs";
+import { isMain, printable, UsageError } from "./lib/cli.mjs";
 import { dedent, findDiagrams, splitLines } from "./lib/markdown.mjs";
-import { detectDiagram, parseThemeImport, RENDERER_PROFILES } from "./lib/theme-core.mjs";
-import { builtinTheme, readThemeSettings, themedCode } from "./lib/theme.mjs";
+import {
+  describeLongLine,
+  detectDiagram,
+  findLongLine,
+  RENDERER_PROFILES,
+} from "./lib/theme-core.mjs";
+import { hostProfile, loadTheme, readThemeSettings, themedCode } from "./lib/theme.mjs";
+
+export { loadTheme };
 
 const USAGE =
   "Usage: node check-drift.mjs --theme <theme.json or palette id> [--renderer <id>] [--fix] [--json] <files or folders>";
@@ -32,37 +39,6 @@ const STATUS = {
   "unreadable-settings": "unreadable settings",
 };
 const SHOWN_DIFFERENCES = 5;
-
-class UsageError extends Error {}
-
-export function loadTheme(source) {
-  const builtin = builtinTheme(source);
-  if (builtin) return builtin;
-  let text;
-  try {
-    text = readFileSync(source, "utf8").replace(/^\uFEFF/, "");
-  } catch {
-    throw new UsageError(`--theme: "${source}" is not a palette id or a readable file`);
-  }
-  const parsed = parseThemeImport(text);
-  if (!parsed.ok) throw new UsageError(`--theme: ${parsed.error}`);
-  if (parsed.themes.length !== 1) {
-    throw new UsageError(
-      `--theme: the file holds ${parsed.themes.length} themes. Export a single theme.`
-    );
-  }
-  const [theme] = parsed.themes;
-  const invalid = [
-    ...(parsed.diagnostics?.invalidValues ?? []),
-    ...theme.colors.filter(({ value }) => /^\[(?:invalid|type:)/.test(value)),
-  ];
-  if (invalid.length > 0) {
-    throw new UsageError(
-      `--theme: invalid color value for ${invalid.map((c) => c.key).join(", ")}`
-    );
-  }
-  return theme;
-}
 
 /** Spelling differences that Mermaid would draw the same way. */
 function comparable(path, value) {
@@ -119,13 +95,17 @@ function rewrite(lines, block, code, eol) {
   ) {
     same++;
   }
+  // A quote marker takes the space after it, so indented text needs one more.
+  const gap = (text) => (block.lead.endsWith(">") && /^[ \t]/.test(text) ? " " : "");
   const written = next.slice(0, next.length - same).map((text) => ({
-    text: text ? block.lead + text : block.lead.trimEnd(),
+    text: text ? block.lead + gap(text) + text : block.lead.trimEnd(),
     eol,
   }));
   if (same === 0) written[written.length - 1].eol = content[content.length - 1].eol;
   return [...written, ...content.slice(content.length - same), ...old.slice(old.length - blank)];
 }
+
+const lineName = ({ line }) => "Line " + line + " of this diagram";
 
 function processFile(path, theme, renderer, fix) {
   const bytes = readFileSync(path);
@@ -135,8 +115,9 @@ function processFile(path, theme, renderer, fix) {
   const whole = DIAGRAM_FILES.has(extname(path).toLowerCase());
   const blocks = whole
     ? [{ line: 1, start: 0, end: lines.length, lead: "", closed: true }]
-    : findDiagrams(lines);
+    : findDiagrams(lines, { mdx: extname(path).toLowerCase() === ".mdx" });
   const eol = lines.find((line) => line.eol)?.eol ?? "\n";
+  const host = hostProfile(theme, renderer);
   const results = [];
   let changed = false;
 
@@ -147,6 +128,10 @@ function processFile(path, theme, renderer, fix) {
     if (!code.trim()) continue;
     const result = { line: block.line, ...checkDiagram(code, theme, renderer) };
     results.unshift(result);
+    const longLine = findLongLine(host, code);
+    if (longLine) {
+      result.warning = describeLongLine(host, longLine, lineName(longLine));
+    }
     if (!fix || result.status === "matches") continue;
 
     let reason;
@@ -162,6 +147,10 @@ function processFile(path, theme, renderer, fix) {
       if (verified.status === "matches" && verified.family === result.family) {
         lines = [...lines.slice(0, block.start), ...replacement, ...lines.slice(block.end)];
         result.fixed = true;
+        const left = findLongLine(host, codeOf(replacement));
+        if (left) {
+          result.warning = describeLongLine(host, left, lineName(left));
+        } else delete result.warning;
         changed = true;
       } else reason = "the themed result could not be verified";
     }
@@ -216,10 +205,10 @@ function collect(paths) {
     try {
       stats = statSync(path);
     } catch {
-      throw new UsageError(`No such file or folder: ${path}`);
+      throw new UsageError("No such file or folder: " + path);
     }
     if (stats.isDirectory()) walk(path, path);
-    else if (!supported(path)) throw new UsageError(`Not a Mermaid or Markdown file: ${path}`);
+    else if (!supported(path)) throw new UsageError("Not a Mermaid or Markdown file: " + path);
     else add(path, lstatSync(path).isSymbolicLink());
   }
   return { files: [...files.values()], skipped };
@@ -249,8 +238,6 @@ export function checkDrift({ theme, renderer, fix = false, paths }) {
   return { results, skipped, summary };
 }
 
-// File names and values are untrusted. A line break could forge CI log commands.
-const printable = (value) => String(value).replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, "?");
 const shown = (value) =>
   value === null ? "unset" : printable(typeof value === "string" ? value : JSON.stringify(value));
 
@@ -264,6 +251,7 @@ function report({ results, skipped, summary }) {
     console.log(
       `${printable(result.file)}:${result.line}  ${result.family}  ${STATUS[result.status]}${note}`
     );
+    if (result.warning) console.log(`    Warning: ${printable(result.warning)}`);
     if (result.status !== "different-theme" || result.fixed) continue;
     for (const d of result.differences.slice(0, SHOWN_DIFFERENCES)) {
       console.log(
@@ -289,17 +277,17 @@ function parseArgs(argv) {
     if (arg === "--fix") args.fix = true;
     else if (arg === "--json") args.json = true;
     else if (arg === "--theme" || arg === "--renderer") {
-      if (argv[i + 1] === undefined) throw new UsageError(`${arg} needs a value`);
+      if (argv[i + 1] === undefined) throw new UsageError(arg + " needs a value");
       args[arg.slice(2)] = argv[++i];
     } else if (arg === "--") args.paths.push(...argv.splice(i + 1));
-    else if (arg.startsWith("-")) throw new UsageError(`Unknown option: ${arg}`);
+    else if (arg.startsWith("-")) throw new UsageError("Unknown option: " + arg);
     else args.paths.push(arg);
   }
   if (!args.theme) throw new UsageError("--theme is required");
   if (args.paths.length === 0) throw new UsageError("Name at least one file or folder");
   const ids = RENDERER_PROFILES.map((profile) => profile.id);
   if (args.renderer !== undefined && !ids.includes(args.renderer)) {
-    throw new UsageError(`Unknown renderer "${args.renderer}". Use one of: ${ids.join(", ")}`);
+    throw new UsageError('Unknown renderer "' + args.renderer + '". Use one of: ' + ids.join(", "));
   }
   return args;
 }
@@ -312,7 +300,7 @@ export function main(argv) {
     if (args.json) {
       const header = {
         theme: { id: theme.id, name: theme.name },
-        renderer: (args.renderer ?? theme.rendererTarget) || null,
+        renderer: hostProfile(theme, args.renderer)?.id ?? null,
       };
       console.log(JSON.stringify({ ...header, ...outcome }, null, 2));
     } else report(outcome);

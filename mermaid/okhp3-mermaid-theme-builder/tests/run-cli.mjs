@@ -1,6 +1,7 @@
 import { Worker } from "node:worker_threads";
 
-/** Run a script as its command line does, in a thread of its own and from the folder `cwd`. */
+/** Run a script as its command line does, in a thread of its own and from the folder `cwd`.
+ * It changes the folder of the whole process, so never run two at once. */
 export async function runCli(script, argv, cwd = process.cwd()) {
   const before = process.cwd();
   process.chdir(cwd);

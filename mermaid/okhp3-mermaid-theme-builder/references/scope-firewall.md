@@ -14,7 +14,7 @@ Never include any of the following in skill output:
 - Any employer branding, job postings, corporate messaging, or organizational content unrelated to this tool
 - Any content that implies this skill, the tool, or its author has an affiliation with any unrelated corporate entity
 
-**Why this matters:** The root codebase includes a legal disassociation disclaimer that names a third-party company. Reproducing that company name in skill output risks creating a false association. The disclaimer stays in the app; agent-facing skill output must not reference any unrelated corporate entity by name.
+**Why this matters:** Naming an unrelated company can suggest an affiliation that does not exist.
 
 ---
 
@@ -61,7 +61,7 @@ When a renderer has `"partial"` support, always include a caveat explaining the 
 Never output:
 
 - Unresolved stub markers (e.g. `FIXME`)
-- Unresolved template text in square brackets
+- Unresolved template text in square brackets, except `[PASTE ERROR HERE]` in the format C repair prompt, which the user fills in
 - Ellipsis `...` in a JSON block where actual values should appear
 - Palette hex values derived from memory instead of `assets/palettes.json`
 - Renderer profile data derived from memory instead of `assets/renderer-profiles.json`
@@ -72,7 +72,7 @@ Never output:
 
 Before generating any themed output, verify:
 
-1. **Palette ID exists** - The palette ID must match one of the IDs in `assets/palettes.json`
+1. **The theme exists** - A palette ID from `assets/palettes.json`, or a theme the user supplied
 
 2. **Hex values are exact** - Built-in colors must match `assets/palettes.json`. Family variables come from the scripts. Do not round, approximate, or adjust.
 
@@ -84,24 +84,7 @@ Before generating any themed output, verify:
 
 ---
 
-## 3. Private / Internal Content
-
-The following source files exist in the repo for internal use only. Their content must not be reproduced in skill output:
-
-| File | Reason |
-|---|---|
-| `docs/product-brief.md` | Internal product strategy |
-| `docs/market-research.md` | Internal competitive analysis |
-| `docs/prototype-to-product-retrospective.md` | Internal retrospective notes |
-| `docs/roadmap.md` | Internal planning |
-| `docs/legal.md` | Internal legal notes |
-| `docs/product-positioning.md` | Internal positioning strategy |
-
-The following are safe to reference: `docs/renderer-compatibility.md`, `docs/mermaid-theming-reference.md`, `docs/mermaid-capability-registry.md`, `docs/capability-crosswalk.md`.
-
----
-
-## 4. Out-of-Scope Features
+## 3. Out-of-Scope Features
 
 Do not attempt to provide, simulate, or reference:
 

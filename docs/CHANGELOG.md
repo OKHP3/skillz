@@ -10,6 +10,106 @@ blocks and gives the model a generic message on tool failures. Warnings about
 malformed connection arguments omit the argument values. The TypeScript async
 example uses a supplied data reader and can run against a local fixture.
 
+## 2026-12-31 Theme builder skill 0.7.8
+
+- Update `okhp3-mermaid-theme-builder` from 0.7.4 to 0.7.8, copied from its
+  home, Mermaid Theme Builder, after its
+  [PR 213](https://github.com/OKHP3/mermaid-theme-builder/pull/213).
+- The scripts refuse an unknown renderer, scaffold format or theme color, and
+  say so in one line. The drift check reads fences in nested lists and quotes,
+  MkDocs containers and MDX components, which it used to skip without a word.
+- Diagrams inside a flowchart, swimlane or state node get their own colors.
+- Themes for Notion and Microsoft 365 follow the Mermaid versions those hosts
+  ran on 2026-12-31. Loop's limit on long lines is respected.
+- Harmful font, color or theme names can no longer add lines, tags or settings
+  to a diagram.
+- The package now has a plugin manifest. The icon beside it stays in Theme
+  Builder, because the security scan reports a package with a picture as
+  incomplete. Every other file is identical.
+- The benchmark ran on 0.7.4 and is marked historical.
+
+## 2026-12-31 Hermes backup ownership
+
+- Update `okhp3-hermes-agent-upkeep` to 0.1.1. Link the vendor's backup and
+  update instructions and have the owner handle snapshots that contain
+  sign-in material. Record backup confirmation before the approved update.
+  Extend the same handoff to configuration recovery and keep approvals enabled
+  throughout maintenance. Verify local listeners and test model swaps with
+  synthetic input at the context size that Ollama actually serves.
+
+## 2026-12-31 One text for the Mermaid governance skill
+
+- `okhp3-mermaid-governance` 1.3.1 joins the corrections of 1.2.1 with 1.3.0. It says
+  how to compare a diagram that uses a look other than Classic. The recorded results
+  are for 1.3.0 and were not run again, so the catalog counts them as historical.
+
+## 2026-12-31 Bundled scripts that gave wrong or false results
+
+Each fix has a test that fails on the earlier version.
+
+- Repository janitors (`okhp3-replit-repository-janitor`, both copies, and
+  `okhp3-replit-repl-janitor`): a branch is offered for deletion only when its local and
+  remote tips are both in the base branch as it is on the remote now. The remote's
+  default branch and any branch that a worktree has checked out or holds in a rebase or
+  bisect are always kept. When the base, the default branch or the remote tip can't be
+  verified, or the remote pushes to another URL, the answer is `review`. A squash-merged
+  branch goes to the owner. Fetches never prune.
+- `okhp3-celestial-data` 1.3.1: Mercury retrograde dates for 2026 to 2032 are recomputed
+  (geocentric apparent ecliptic longitude, UTC dates). The validator compares both
+  copies of the table and checks known stations. Moon phases are centered on their exact
+  moment and can be one day off. The benchmark notes that its baseline answer, June 29,
+  2026, was right and the skill's old table was wrong.
+- `okhp3-i18n-page-release` 1.1.2 and `okhp3-i18n-page-sync` 1.2.2: a second robots tag
+  or `none` can't hide a noindex, `max-image-preview: none` isn't read as one, and an
+  in-scope route with no page and no record fails the check.
+- `okhp3-google-gis-client-auth` 1.2.1: the check finds the common ways of writing a
+  token to `localStorage`, reads `.jsx`, `.mjs` and `.cjs` files too, and no longer
+  fails on names such as `design-tokens`, on CSRF flags or on comments. Its limits are
+  documented.
+- `okhp3-skill-foundry` 3.1.3: the validator measures descriptions that span lines in
+  full, whichever YAML style they use.
+- The five `locale-translate` packages (1.2.2, French 1.3.3): placeholders, code and
+  URLs may change order within a paragraph, but not move to another list item, table
+  cell, heading, HTML block or JSON key. Reordered or changed relative link targets give
+  a warning. Wrapped inline code and inline HTML that changes order no longer fail. In
+  ICU messages the branch text is free, while the argument, type, selectors and
+  placeholders are protected. A dropped `{0}`, `%s`, `%d` or link, and changed code in a
+  `~~~` fence, fail. An approval no longer passes for files that changed after the
+  review, one manifest can hold an approval for each file pair in
+  `target.review_records`, and a run that checks no approval hashes says so.
+- `okhp3-tradition-observance-calendar` 1.2.1: Rosh Hashanah 2026 is September 12 to 13
+  and Yom Kippur is September 21. The Ramadan sample date is corrected.
+- `okhp3-project-compass` 1.3.1: listed public standards such as SHA-256 and ISO-8601 no
+  longer count as ticket keys. Other keys with the same prefix, such as ISO-42, still
+  do. The scan stays fast on very long lines.
+
+## 2026-12-31 The Forge shows only what is recorded
+
+- Skill pages no longer offer a supervised run that ran nothing. Checkpoints, their
+  count and the bar come from the catalog. "Request final review" is now a link to a
+  prefilled GitHub issue, shown when every checkpoint passes and nothing blocks release.
+  An evaluation that was designed but never run doesn't count as recorded evidence.
+  "Supervised run" is now "Graded live run", because nothing records supervision. A
+  benchmark that declares itself historical is never shown as a live run: Daily Oracle's
+  is an earlier simulation, so its release stays blocked.
+- The Review Desk drops its simulated run, a command for a tool that doesn't exist and a
+  fixed "schema valid" label. It ignores and clears the run results it stored before. A
+  final review mark is a note in the reader's own browser.
+- Contracts show tables as tables, keep wrapped lines in their list item and keep
+  numbered steps in order, with sub-steps nested. Code samples that contain fences stay
+  whole, and names such as PROJECT_TYPE keep their underscores. All text on skill pages
+  has a contrast of at least 4.5:1 in both themes. Family pages show formatted text
+  once, not twice.
+- "When not to use" no longer repeats a skill's boundaries, and long bullets are no
+  longer cut at the first line.
+- Full stacks and comparisons say so. The slash shortcut leaves text fields and browser
+  shortcuts alone, and following a link in the stack panel closes it.
+- The FAQ says that skills may be drafted with AI help.
+- Changes to evals, benchmarks, tests, references or scripts now publish the site. The
+  publish health check no longer reports an issue that GitHub refused, can create its
+  webhook label, and still reports a recovery when its closing comment is refused. Two
+  browser checks now run in CI.
+
 ## 2026-12-31 Cleared work history, and no work made from spare allowance
 
 - Update `okhp3-linkedin-post` to 2.7.0 and `okhp3-linkedin-comment` to 1.4.0.
@@ -40,6 +140,24 @@ example uses a supplied data reader and can run against a local fixture.
   styles on their own arrows and steps in their own subgraphs during an edit.
 - The benchmark records of both Mermaid skills are now marked historical. No
   benchmark ran on the new texts.
+
+## 2026-12-31 Process skills caught up with BPMN for Mermaid
+
+- Copy 17 process skills from their home,
+  [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn) at `bda8949`.
+  They share one example record, so they move together. Each `SKILL.md` lists its
+  own changes. The largest ones:
+  - `okhp3-sop-work-instructions` 0.7.2 links work instructions back to their SOP
+    and process record, and turns a validated record into an agent skill.
+  - `okhp3-process-validation-scoring` 0.6.2 compares the answers of each decision
+    in the record with the diagram.
+  - `okhp3-process-narrative-authoring` 0.6.0 no longer counts `waiver: none` as a
+    waiver.
+  - `okhp3-future-state-change-strategy` 0.4.0 and `okhp3-process-measures-controls`
+    0.4.0 write `not recorded` where they used to fill in a value nobody had given.
+  - `okhp3-elicitation-interviews` 0.8.0 asks about missing outputs.
+- Bring the seven support copies in `.agents/skills/` to the same versions.
+- No evaluations were run for these copies.
 
 ## 2026-12-31 Indeed alerts: test search operators live, read back what was kept
 

@@ -13,10 +13,10 @@ ledger record yet.
 
 Three modes:
 
-  --report   Read-only. Print the drift report. Never writes.
-  --check    Same as --report, but exits 1 if actionable drift exists
+  --mode report  Read-only, the default. Print the drift report. Never writes.
+  --mode check   Same as report, but exits 1 if actionable drift exists
              (missing or stale routes). Intended for CI. Never writes.
-  --adopt    Write mode. For every target-locale page that already exists
+  --mode adopt   Write mode. For every target-locale page that already exists
              but has no ledger record, record its current source hash as the
              confirmed baseline. Run this once to bootstrap an existing
              locale, and again after a human or agent completes a real
@@ -27,7 +27,7 @@ Three modes:
 
 A route flagged ``missing`` or ``stale`` should be handed to the matching
 ``locale-translate-<target>`` skill to produce or update the draft, then
-confirmed here with --adopt. This script performs the detection stage only;
+confirmed here with --mode adopt. This script performs the detection stage only;
 it does not perform or substitute for the translation stage.
 """
 
@@ -164,6 +164,12 @@ def scan(root: Path, config: Dict[str, Any], ledger: Dict[str, Any], only_routes
         [entry["root"] for entry in target_locales.values()],
         in_scope_routes,
     )
+    unknown = sorted(set(in_scope_routes or []) - set(routes) - set(ledger["pages"]))
+    if unknown:
+        raise ValueError(
+            f"in_scope_routes not found as pages in {search_index_path}: {', '.join(unknown)}. "
+            "Use the exact url from the search index, including its trailing slash"
+        )
     if only_routes is not None:
         routes = [route for route in routes if route in set(only_routes)]
 
@@ -258,7 +264,7 @@ def report(results: Dict[str, Any], output_format: str) -> None:
         for item in results[status]:
             print(f"  {status.upper():14} {item['route']:30} -> {item['locale']}  (use {item['skill']})")
     if results["needs_baseline"]:
-        print(f"  {len(results['needs_baseline'])} translated route(s) exist without a ledger record; run --adopt to bootstrap them")
+        print(f"  {len(results['needs_baseline'])} translated route(s) exist without a ledger record; run --mode adopt to bootstrap them")
         for item in results["needs_baseline"]:
             print(f"    UNBASELINED    {item['route']:30} -> {item['locale']}")
     if results["orphan"]:
@@ -275,7 +281,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--config", type=Path, default=None, help=f"path to sync config (default: <root>/{DEFAULT_CONFIG})")
     parser.add_argument("--mode", choices=("report", "check", "adopt"), default="report")
     parser.add_argument("--routes", nargs="*", default=None, help="limit to these routes (adopt mode: only adopt these)")
-    parser.add_argument("--refresh-stale", action="store_true", help="with --adopt --routes, explicitly replace stale source-byte baselines after review")
+    parser.add_argument("--refresh-stale", action="store_true", help="with --mode adopt --routes, explicitly replace stale source-byte baselines after review")
     parser.add_argument("--format", choices=("text", "json"), default="text")
     args = parser.parse_args(argv)
 

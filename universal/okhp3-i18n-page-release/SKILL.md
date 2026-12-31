@@ -13,7 +13,7 @@ compatibility: >
   language-detection adapter is optional and must be available locally.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.1.1"
+  version: "1.1.2"
   category: universal
   origin: okhp3/skillz
   homepage: https://overkillhill.com

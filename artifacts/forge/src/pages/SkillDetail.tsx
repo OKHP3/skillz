@@ -3,7 +3,7 @@ import { canonicalSkillIdentity, skillMigration } from '../utils/skillMigrations
 import { useState, useEffect } from 'react';
 import { useCatalog } from '../contexts/CatalogContext';
 import { getRelatedSkills, buildWorkflowPath } from '../utils/search';
-import { comparePathWithSkill } from '../utils/compare';
+import { compareLimitFeedback, comparePathWithSkill, loadCompareSelection } from '../utils/compare';
 import { copyInstallUrl as copyInstallCommand, copyRawUrl, shareSkill, useFavorites } from '../utils/clipboard';
 import { copyFeedback, favoriteFeedback, shareFeedback } from '../utils/feedback';
 import SkillPathway from '../components/ui/SkillPathway';
@@ -48,7 +48,7 @@ function buildTrustSummary(skill: Skill, isStale: boolean): string {
   ];
 
   if (skill.evidence.blockers.length > 0) {
-    parts.push(`It has not moved further because: ${skill.evidence.blockers.join('; ')}.`);
+    parts.push(`It has not moved further because: ${skill.evidence.blockers.map(blocker => blocker.replace(/\.$/, '')).join('; ')}.`);
   }
 
   if (isStale) {
@@ -79,8 +79,6 @@ export default function SkillDetail() {
   const migration = skillMigration(migratedFrom);
   const migrationContext = migration?.to.family === canonical.family && migration.to.name === canonical.name ? migration : undefined;
   const [activeContractTab, setActiveContractTab] = useState<'contract' | 'validation'>('contract');
-  const [liveEvidenceAttached, setLiveEvidenceAttached] = useState(false);
-  const [supervisedCheckRunning, setSupervisedCheckRunning] = useState(false);
 
   // Release 1: the Full Contract body (raw markdown) is not part of the
   // main catalog payload — every route paying for every skill's full body
@@ -154,21 +152,16 @@ export default function SkillDetail() {
     announce(shareFeedback(displayName, await shareSkill(skill!, migrationContext?.from.name)));
   }
 
+  function handleCompare() {
+    const limitMessage = compareLimitFeedback(loadCompareSelection(), skill!.name);
+    if (limitMessage) announce(limitMessage);
+    navigate(comparePathWithSkill(skill!.name));
+  }
+
   function handleFavorite() {
     const outcome = toggleFavorite(skill!.name);
     forceUpdate(n => n + 1);
     announce(favoriteFeedback(displayName, outcome));
-  }
-
-  function attachLiveEvidence() {
-    if (!skill || supervisedCheckRunning || liveEvidenceAttached || skill.evidence.status === 'live') return;
-    setSupervisedCheckRunning(true);
-    announce(`Supervised check started for ${displayName}.`);
-    window.setTimeout(() => {
-      setSupervisedCheckRunning(false);
-      setLiveEvidenceAttached(true);
-      announce(`Live evidence attached for ${displayName}. Final review is now unlocked.`);
-    }, 1100);
   }
 
   const displayName = skill.displayName || skill.name;
@@ -180,8 +173,20 @@ export default function SkillDetail() {
   // condition, same meaning, so a visitor sees the same warning wherever
   // they land.
   const staleEvidence = isEvidenceStale(skill);
-  const liveEvidenceReady = liveEvidenceAttached || skill.evidence.status === 'live' || skill.releaseReadiness === 'published';
-  const releaseReady = liveEvidenceReady && skill.evidence.blockers.length === 0;
+  // Checkpoints restate recorded catalog fields only. The page cannot run or
+  // attach a check, so the count and the bar always come from these rows.
+  const contractComplete = skill.maturity !== 'placeholder' && skill.maturity !== 'skeleton';
+  // A designed evaluation that never ran is a plan, not recorded evidence.
+  const evidenceRecorded = skill.evidence.status !== 'none' && skill.evidence.status !== 'not-run';
+  // `live` means a graded benchmark run exists. Nothing records supervision.
+  const gradedRunRecorded = skill.evidence.status === 'live';
+  const checkpoints = [
+    { label: 'Contract', value: contractComplete ? 'complete' : skill.maturity, passed: contractComplete },
+    { label: 'Evidence recorded', value: skill.evidence.status, passed: evidenceRecorded },
+    { label: 'Graded live run', value: gradedRunRecorded ? 'recorded' : 'not recorded', passed: gradedRunRecorded },
+  ];
+  const checkpointsPassed = checkpoints.filter(checkpoint => checkpoint.passed).length;
+  const releaseReady = checkpointsPassed === checkpoints.length && skill.evidence.blockers.length === 0;
 
   return (
     <div data-page="skill-detail" className="skill-review-page">
@@ -245,19 +250,31 @@ export default function SkillDetail() {
 
           <section className="skill-review-grid" aria-label="Review checkpoints">
             <div className="skill-validation-card">
-              <div className="skill-panel-heading"><span>▣ Review checkpoints</span><span>{liveEvidenceReady ? '4 / 4 ready' : '3 / 4 ready'}</span></div>
+              <div className="skill-panel-heading"><span>▣ Review checkpoints</span><span>{checkpointsPassed} / {checkpoints.length} ready</span></div>
               <div className="skill-validation-rows">
-                <div className="is-passed">✓ Contract is present <strong>complete</strong></div>
-                <div className={skill.evidence.status !== 'none' ? 'is-passed' : 'is-blocked'}>{skill.evidence.status !== 'none' ? '✓' : '◷'} Evidence recorded <strong>{skill.evidence.status}</strong></div>
-                <div className={liveEvidenceReady ? 'is-passed' : 'is-blocked'}><button type="button" aria-label={`Supervised run: ${liveEvidenceReady ? 'attached' : supervisedCheckRunning ? 'running' : 'attach evidence'}`} onClick={attachLiveEvidence} disabled={liveEvidenceReady || supervisedCheckRunning}>{liveEvidenceReady ? '✓' : '◷'} Supervised run <strong>{liveEvidenceReady ? 'attached' : supervisedCheckRunning ? 'running…' : 'attach evidence'}</strong></button></div>
+                {checkpoints.map(({ label, value, passed }) => (
+                  <div key={label} className={passed ? 'is-passed' : 'is-blocked'}><span>{passed ? '✓' : '◷'} {label}</span> <strong>{value}</strong></div>
+                ))}
               </div>
             </div>
             <div className="skill-gate-panel">
               <div className="skill-panel-heading"><span>▣ Release readiness</span><span aria-hidden>♙</span></div>
               <h2>{releaseReady ? 'Reviewable' : 'Blocked'}</h2>
-              <div className="skill-gate-progress"><span style={{ width: `${releaseReady ? 100 : 75}%` }} /></div>
+              <div className="skill-gate-progress"><span style={{ width: `${(checkpointsPassed / checkpoints.length) * 100}%` }} /></div>
               {skill.evidence.blockers.length > 0 && <p>{skill.evidence.blockers[0]}</p>}
-              <button className="btn btn-primary" aria-label={`Request final review: ${liveEvidenceReady || releaseReady ? 'enabled' : 'blocked'}`} disabled={!liveEvidenceReady && !releaseReady} onClick={() => announce(`Final review requested for ${displayName}.`)}>Request final review</button>
+              {releaseReady && (
+                <a
+                  className="btn btn-primary"
+                  href={issueUrl({
+                    title: `Final review: ${skill.name}`,
+                    body: `**Skill:** \`${skill.name}\`\n**File:** \`${skill.path}\`\n**Version:** ${skill.version ?? 'not declared'}\n**Recorded evidence:** ${skill.evidence.status}\n\n**Notes for the reviewer:**`,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Request final review on GitHub
+                </a>
+              )}
             </div>
           </section>
 
@@ -272,7 +289,7 @@ export default function SkillDetail() {
               Open on GitHub
             </a>
             <button className="btn-ghost" onClick={handleShare}>Share</button>
-            <button className="btn-ghost" onClick={() => navigate(comparePathWithSkill(skill!.name))}>Compare</button>
+            <button className="btn-ghost" onClick={handleCompare}>Compare</button>
             <button
               className="btn-ghost"
               onClick={handleFavorite}
@@ -582,7 +599,7 @@ export default function SkillDetail() {
               <dt>Evidence status (v2)</dt>
               <dd>
                 {skill.evidence.status}
-                {skill.evidence.status === 'historical' && skill.evidence.evaluatedSkillVersion && skill.version && (
+                {skill.evidence.status === 'historical' && staleEvidence && (
                   <> — historical benchmark for version {skill.evidence.evaluatedSkillVersion}, while the live package is version {skill.version}.</>
                 )}
               </dd>
@@ -640,13 +657,13 @@ export default function SkillDetail() {
               </p>
             )}
             {activeContractTab === 'contract' && contractState.status === 'ready' && (
-              <div id="contract-panel-raw" role="tabpanel" aria-labelledby="contract-tab-raw" tabIndex={0}><FullContract rawBody={contractState.body} sourceUrl={skill.githubUrl} /></div>
+              <div id="contract-panel-raw" className="skill-contract-body" role="tabpanel" aria-labelledby="contract-tab-raw" tabIndex={0}><FullContract rawBody={contractState.body} sourceUrl={skill.githubUrl} /></div>
             )}
             {activeContractTab === 'validation' && (
               <div id="contract-panel-validation" className="skill-validation-list" role="tabpanel" aria-labelledby="contract-tab-validation" tabIndex={0}>
-                <div className="skill-validation-row is-passed"><span>✓ Contract body loaded</span><strong>{contractState.status === 'ready' ? 'passed' : 'pending'}</strong></div>
-                <div className={skill.evidence.status !== 'none' ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{skill.evidence.status !== 'none' ? '✓' : '◷'} Evidence record</span><strong>{skill.evidence.status}</strong></div>
-                <div className={liveEvidenceReady ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{liveEvidenceReady ? '✓' : '◷'} Supervised run</span><strong>{liveEvidenceReady ? 'attached' : supervisedCheckRunning ? 'running…' : 'missing'}</strong></div>
+                <div className={contractState.status === 'ready' ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{contractState.status === 'ready' ? '✓' : contractState.status === 'error' ? '✗' : '◷'} Contract body loaded</span><strong>{contractState.status === 'ready' ? 'passed' : contractState.status === 'error' ? 'failed' : 'pending'}</strong></div>
+                <div className={evidenceRecorded ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{evidenceRecorded ? '✓' : '◷'} Evidence recorded</span><strong>{skill.evidence.status}</strong></div>
+                <div className={gradedRunRecorded ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{gradedRunRecorded ? '✓' : '◷'} Graded live run</span><strong>{gradedRunRecorded ? 'recorded' : 'not recorded'}</strong></div>
               </div>
             )}
           </div>
