@@ -52,7 +52,8 @@ function scalar(frontmatter, key) {
   const index = lines.findIndex(line => new RegExp(("^" + (key) + ":\\s*")).test(line));
   if (index < 0) return '';
   const first = lines[index].replace(new RegExp(("^" + (key) + ":\\s*")), '').trim();
-  if (first !== '>' && first !== '|') return first.replace(/^['"]|['"]$/g, '');
+  // Block scalars may carry an indentation or chomping indicator and a comment.
+  if (!/^[>|][-+0-9]*(?:\s+#.*)?$/.test(first)) return first.replace(/^['"]|['"]$/g, '');
   const continuation = [];
   for (const line of lines.slice(index + 1)) {
     if (/^[A-Za-z0-9_-]+:/.test(line)) break;

@@ -44,6 +44,25 @@ for (const reference of ['references/missing-guide.md', 'references/0.1.0.md']) 
     assert.match(result.stderr, /missing referenced file/);
   });
 }
+for (const style of ['>', '|', '>-', '|-', '>+', '|2-', '>- # note']) {
+  test(("measures a description written with " + (style)), async () => {
+    for (const [text, valid] of [['Validate versions.', true], ['word '.repeat(300), false], ['', false]]) {
+      const root = fs.mkdtempSync(path.join(os.tmpdir(), 'description-validator-'));
+      const target = path.join(root, 'block-fixture');
+      fs.mkdirSync(target);
+      fs.writeFileSync(path.join(target, 'SKILL.md'),
+        ['---', 'name: block-fixture', ("description: " + (style)), ("  " + (text)), 'license: MIT', '---',
+          '## Scope', 'Verify descriptions.'].join('\n'));
+      try {
+        const result = await run(target);
+        assert.equal(result.status, valid ? 0 : 1, ("" + (text.slice(0, 20)) + ": " + (result.stderr)));
+        if (!valid) assert.match(result.stderr, /description must be 1-1024 characters/);
+      } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+      }
+    }
+  });
+}
 test('rejects absent and duplicate metadata versions', async () => {
   for (const versionLine of ['', '  version: 1.2.3\n  version: 1.2.3']) {
     assert.notEqual((await versionFixture(versionLine)).status, 0);
