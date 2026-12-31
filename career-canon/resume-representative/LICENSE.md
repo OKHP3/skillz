@@ -1,3 +1,3 @@
 # License
 
-This candidate is governed by the [AskJamie FoundRy license](../../../../LICENSE.md).
+This candidate is governed by the AskJamie FoundRy license.
