@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -373,6 +374,36 @@ def section_validate(c, root):
     v7 = [x for x in report["checks"] if x["id"] == "V7"][0]
     c.ok("firewall-catches-ticket-key-and-confidentiality-marker",
          v7["status"] == "FAIL", json.dumps(v7))
+
+    import scan_repo
+    import validate_compass
+    for module in (scan_repo, validate_compass):
+        ticket = dict(module.FIREWALL)["ticket-key"]
+        standards = [t for t in ("SHA-256", "ISO-8601", "RFC-2119", "AES-128",
+                                 "CVE-2024-1234", "UTF-16", "SHA-1", "UTF-8",
+                                 "ISO-27001:2022", "ISO-3166-1", "PEP-484")
+                     if ticket.search(t)]
+        c.ok("%s-ticket-key-skips-standards" % module.__name__,
+             not standards, json.dumps(standards))
+        c.ok("%s-ticket-key-still-catches-tickets" % module.__name__,
+             all(ticket.search(t) for t in ("PROJ-4412", "SHAPE-256", "see AES-128, OPS-77",
+                                            "ISO-42", "PEP-77", "SHA-2567", "CVE-42",
+                                            "RFC-0042", "AES-512")))
+
+        started = time.monotonic()
+        for unit in ("a.", "a-", "a", "_", "sk-", "AB-1 "):
+            for _, pattern in module.FIREWALL:
+                pattern.search(unit * (160_000 // len(unit)))
+        c.ok("%s-firewall-stays-fast-on-long-lines" % module.__name__,
+             time.monotonic() - started < 5)
+    scan_only = [p for label, p in scan_repo.FIREWALL
+                 if label in ("corp-host", "credential-setting", "url-userinfo")]
+    c.ok("bounded-patterns-still-catch-hits",
+         all(any(p.search(t) for p in scan_only) for t in (
+             "build.corp", "a-b.c.internal", "a..lan", "my-api_key = x", "x-token: y",
+             "authorization: y", "git+ssh://me@host"))
+         and not any(p.search(t) for p in scan_only for t in (
+             "see .local", "corporate", "https://host/a@b", "reauthorization: y")))
 
     with open(charter, "a") as fh:
         fh.write("\nAn em dash \u2014 sneaks in here.\n")

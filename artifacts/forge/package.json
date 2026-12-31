@@ -11,6 +11,7 @@
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:review-browser": "node scripts/test-review-surface-browser.mjs",
+    "test:route-anchors": "node scripts/test-route-anchors-browser.mjs",
     "test:review-published": "node scripts/test-review-surface-published.mjs",
     "test:review-published-fixtures": "node scripts/test-review-surface-published-fixtures.mjs",
     "test:preview-generation": "node scripts/test-preview-generation.mjs"

@@ -302,6 +302,13 @@ function countDirFiles(dirPath) {
   } catch { return 0; }
 }
 
+// A benchmark that says what it is outranks any inference from the presence
+// of runs or an executor. Returns null when it declares nothing or live.
+function declaredNonLiveStatus(benchmarkMeta) {
+  const declared = String(benchmarkMeta.evaluation_status ?? benchmarkMeta.status ?? '').toLowerCase();
+  return declared.match(/^(historical|analytical|not-run|designed|design-ready|development-design)\b/)?.[1] ?? null;
+}
+
 // Evidence contract v2 (2026-07-31 spec, section 6.1). Coarser 4-value
 // status plus counts/blockers/review metadata, computed from the same
 // evals.json/benchmark.json/tests//scripts/ signals as the v1 `deriveEvidence`
@@ -328,12 +335,14 @@ function deriveEvidenceV2(filePath, currentVersion) {
     benchmark?.notes, evalMeta.note,
   ].flat().filter(Boolean).join(' ').toLowerCase();
 
+  const declared = declaredNonLiveStatus(benchmarkMeta);
   let status;
-  // Rule 3: an evidence record evaluating a different version is historical.
-  if (versionMismatch && runs.length > 0) {
+  // Rule 3: an evidence record evaluating a different version, or one that
+  // declares itself historical, is historical.
+  if (runs.length > 0 && (versionMismatch || declared === 'historical')) {
     status = 'historical';
   // Rule: a declared live record needs a graded run against the current version.
-  } else if (runs.length > 0 && (statusText.includes('live') || benchmarkMeta.executor_model || benchmarkMeta.runner)) {
+  } else if (runs.length > 0 && !declared && (statusText.includes('live') || benchmarkMeta.executor_model || benchmarkMeta.runner)) {
     status = 'live';
   // Rule 4: an eval design with no graded run is not-run.
   } else if (statusText.includes('not-run') || statusText.includes('not yet executed') || (evals && runs.length === 0 && !benchmark)) {
@@ -364,6 +373,7 @@ function deriveEvidenceV2(filePath, currentVersion) {
   if (blockers.length === 0) {
     if (status === 'not-run') blockers.push('No executed evaluation exists for the current package version.');
     else if (status === 'none') blockers.push('No evaluation design or executable check exists for this package.');
+    else if (status === 'historical' && !versionMismatch) blockers.push('The recorded benchmark is historical; no live run of the current package is recorded.');
     else if (status === 'historical') blockers.push(`Evidence evaluates version ${evaluatedSkillVersion}, not the current ${currentVersion ?? 'unversioned'} package.`);
     else if (status === 'analytical') blockers.push('Only design or structural review exists; no graded live run has been executed.');
   }
@@ -505,7 +515,11 @@ function deriveEvidence(filePath, currentVersion) {
   if (versionMismatch && runs.length > 0) {
     return { evidenceStatus: 'historical', evidenceNote: `Benchmark evidence is for ${evaluatedVersion}, not ${currentVersion}.` };
   }
-  if (runs.length > 0 && (statusText.includes('live') || benchmarkMeta.executor_model || benchmarkMeta.runner)) {
+  const declared = declaredNonLiveStatus(benchmarkMeta);
+  if (runs.length > 0 && declared === 'historical') {
+    return { evidenceStatus: 'historical', evidenceNote: 'The benchmark record is historical; no live run of the current package is recorded.' };
+  }
+  if (runs.length > 0 && !declared && (statusText.includes('live') || benchmarkMeta.executor_model || benchmarkMeta.runner)) {
     return { evidenceStatus: 'live', evidenceNote: 'Version-matched executor evidence is recorded in the package benchmark.' };
   }
   // Evidence status schema split (2026-08-06): this rule previously only
@@ -687,11 +701,28 @@ function extractSection(body, headings) {
 }
 
 function extractListItems(text) {
-  return text
-    .split('\n')
-    .filter(l => l.match(/^[-*+]\s+/))
-    .map(l => l.replace(/^[-*+]\s+/, '').trim())
-    .filter(Boolean);
+  const items = [];
+  let inItem = false;
+  for (const line of text.split('\n')) {
+    const marker = line.match(/^[-*+]\s+(.*)$/);
+    if (marker) {
+      items.push(marker[1].trim());
+      inItem = true;
+    } else if (inItem && /^\s+\S/.test(line) && !/^\s+([-*+]|\d+\.|```|~~~)/.test(line)) {
+      // An indented line without its own marker wraps the item above it.
+      items[items.length - 1] += ` ${line.trim()}`;
+    } else {
+      inItem = false;
+    }
+  }
+  return items.map(item => item.trim()).filter(Boolean);
+}
+
+/** A `## Purpose` section wins; the narrative is hand-written FAMILY.md prose
+ *  too, so either one is authored. */
+function familyPurpose(section, narrative) {
+  const value = section || narrative || null;
+  return { value, source: value ? 'authored' : 'generated' };
 }
 
 function extractTriggers(body) {
@@ -705,7 +736,7 @@ function extractTriggers(body) {
 function extractAvoid(body) {
   const section = extractSection(body, [
     'When Not to Use', 'When not to use', 'Do Not Use',
-    'Anti-patterns', 'Not for', 'Boundaries',
+    'Anti-patterns', 'Not for',
   ]);
   return extractListItems(section);
 }
@@ -1228,11 +1259,9 @@ function readFamilyNarrative(familySlug) {
     const afterH1 = text.split(/^#\s+.+$/m)[1];
     if (!afterH1) return null;
     // Cut at the generated summary marker AND at the first `##` subheading
-    // (e.g. "## Current skills") — that subsection is a hand-maintained
+    // (e.g. "## Current skills"): that subsection is a hand-maintained
     // bullet list of skill names/descriptions that duplicates the actual
-    // skill list FamilyDetail renders separately, and its `` `code` ``/list
-    // markdown would otherwise leak into the page as literal characters
-    // since this field is rendered as plain paragraphs, not parsed markdown.
+    // skill list FamilyDetail renders separately.
     const narrative = afterH1
       .split('<!-- FAMILY_SUMMARY_START -->')[0]
       .split(/^##\s+/m)[0]
@@ -1292,9 +1321,7 @@ const RELEASE_READINESS_RANK = {
 function buildFamilyOrientation(familySlug, familySkills) {
   const authored = readFamilyOrientationSections(familySlug);
 
-  const purpose = authored['purpose']
-    ? { value: authored['purpose'], source: 'authored' }
-    : { value: readFamilyNarrative(familySlug), source: 'generated' };
+  const purpose = familyPurpose(authored['purpose'], readFamilyNarrative(familySlug));
 
   const commonOutcomes = authored['common outcomes']
     ? { value: authored['common outcomes'].split(/\n+/).map(l => l.replace(/^[-*]\s*/, '').trim()).filter(Boolean), source: 'authored' }
@@ -1581,6 +1608,8 @@ if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpath
 // re-running the full repo walk.
 export {
   applyEvidencePolicy,
+  deriveEvidence,
+  deriveEvidenceV2,
   getUnresolvedCompanionReferences,
   getStaleApprovedCompanionReferences,
   getApprovedCompanionRegistryReport,
@@ -1594,4 +1623,7 @@ export {
   deriveMaturity,
   deriveMaturitySource,
   pruneSkillDetailFiles,
+  extractAvoid,
+  extractListItems,
+  familyPurpose,
 };
