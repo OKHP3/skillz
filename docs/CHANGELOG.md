@@ -37,6 +37,17 @@ The handoff worked. These are the gaps it showed.
   and `decision`, from
   [Theme Builder #182](https://github.com/OKHP3/mermaid-theme-builder/pull/182).
 
+## 2026-12-31 Governance checks that match the theme builder
+
+- `okhp3-mermaid-governance` 1.2.1 corrects its conformance checks. Colors are
+  compared with what `okhp3-mermaid-theme-builder` writes for the declared
+  renderer, because it changes some text colors for every host except
+  mermaid.live. The grading table now treats palette and provenance as the
+  critical items, as the text below it already did.
+- The template says where `classDef` lines come from: the prompt scaffold, not
+  re-theming a diagram. The class name note covers state diagrams, and the
+  link to the family guide works.
+
 ## 2026-12-30 Process skills that follow their own rules
 
 - Sync five process-capture packages from [BPMN for Mermaid at ff02eeb](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/ff02eeb4bd793d461620002cc278541b20ca9b73):
