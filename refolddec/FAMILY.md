@@ -3,7 +3,7 @@ family: refolddec
 display_name: ReFolDec
 skill_count: 1
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T13:45:46Z
+generated_at: 2026-12-31T15:16:51Z
 ---
 
 # refolddec
@@ -86,7 +86,7 @@ Agent Skills for ReFolDec operations — recursive folding, unfolding, and refol
 ## Skills (1)
 
 <!-- FAMILY_INVENTORY_START -->
-*1 skill &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:45 UTC***
+*1 skill &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:16 UTC***
 
 | Skill | Description | Version |
 |---|---|---|

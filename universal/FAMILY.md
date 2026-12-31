@@ -3,7 +3,7 @@ family: universal
 display_name: Universal
 skill_count: 31
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T13:45:46Z
+generated_at: 2026-12-31T15:16:51Z
 ---
 
 # universal
@@ -15,7 +15,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 ## Skills (31)
 
 <!-- FAMILY_INVENTORY_START -->
-*31 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:45 UTC***
+*31 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:16 UTC***
 
 | Skill | Description | Version |
 |---|---|---|

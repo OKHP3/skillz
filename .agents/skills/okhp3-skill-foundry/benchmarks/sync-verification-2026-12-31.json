@@ -7,7 +7,7 @@
     "commit_or_hash": "sha256:9661C3D45A88736B2CB915713CC68A8E929A0CBA8F1F6FDE35B5272B77EABE8E"
   },
   "authorization_for_this_verification": "Repository maintenance authorization to reconcile the current canonical package and project-local mirror and run deterministic checks.",
-  "historical_limit": "This record verifies listed portable package bytes and mirror equality at this review. It makes no live behavior, host execution, performance, uplift, or production-readiness claim.",
+  "historical_limit": "This record verifies listed portable package bytes and mirror equality at this review. It makes no live behavior, host execution, performance, uplift, or production-readiness claim. It also covers the change that replaced one private repository name in the 2026-07-28 historical record with a neutral label.",
   "self_hash_exclusions": [
     "benchmarks/sync-verification-2026-12-31.json"
   ],
@@ -20,7 +20,7 @@
     "benchmarks/benchmark.json": "54B6C79E3B4240BF134F91EA6DB3E34FBC57155CBF315D9BE1873CF659E1B564",
     "benchmarks/equilibrium-review-2026-07-28.json": "ADB95AA970EEAA2C7CC5F7F50E616494EF1B0D7406D1044AF555A393147CC551",
     "benchmarks/evolution-review-2026-07-27.md": "02687029BBAB673705F5A5FB95D288C5DDC1B1593990D80EE6B69B0296427C39",
-    "benchmarks/historical-sync-verification-2026-07-28.json": "6AB829AF91180D642FD0478EF529C350AEBFAFBCC6892E194C42BC7944332E63",
+    "benchmarks/historical-sync-verification-2026-07-28.json": "F5D10EEA07B00E0B9686A385FD70A9C851BB0846AF51FDB41408CE62B8A47496",
     "benchmarks/learning-ledger-2026-07-27.json": "E96C7FC217839326AA9592C850EEE62AE6469EE36FB80242E39C95C71C0CD1FA",
     "benchmarks/learning-ledger-2026-07-28.json": "4D00E96A7D170ABCB6A8519CB8ED84B67E4CECE515C4343D9A8AF372B71E47EE",
     "benchmarks/learning-ledger-2026-10-11.json": "46CAF518C48F827ACBF83C84C54C822B8670415B1BF9547D1F484CADEB459C19",
