@@ -151,18 +151,24 @@ def write_text(path: Path, text: str) -> None:
         handle.write(text)
 
 
-def link_target(path: Path, output_dir: Path) -> str:
-    """Return a Markdown link target for path as seen from output_dir."""
+def link_target(base: Path, relative_path: str, output_dir: Path) -> str:
+    """Return a Markdown link to base/relative_path as seen from output_dir.
+
+    Only the two folders are resolved. A package that is itself a symlink keeps
+    the path a reader sees in the repository.
+    """
     try:
-        relative = os.path.relpath(path.resolve(), output_dir.resolve())
+        folder = os.path.relpath(base.resolve(), output_dir.resolve())
     except ValueError as exc:  # Windows: the two paths are on different drives
-        raise ValueError(f"Cannot link from {output_dir} to {path}: {exc}") from exc
-    return quote(relative.replace(os.sep, "/"))
+        raise ValueError(f"Cannot link from {output_dir} to {base}: {exc}") from exc
+    target = os.path.normpath(os.path.join(folder, relative_path))
+    link = quote(target.replace(os.sep, "/"))
+    return link + "/" if relative_path.endswith("/") else link
 
 
 def table_cell(value: str) -> str:
-    """Escape the one character that would split a Markdown table row."""
-    return re.sub(r"(?<!\\)\|", r"\\|", str(value))
+    """Keep a value inside one Markdown table cell."""
+    return re.sub(r"(?<!\\)\|", r"\\|", re.sub(r"\s+", " ", str(value)))
 
 
 # Lines that record when a file was generated, or by which release. They are
@@ -170,7 +176,8 @@ def table_cell(value: str) -> str:
 VOLATILE_PATTERNS = (
     (re.compile(r"<!-- Generated: \d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})? UTC"),
      "<!-- Generated: __TS__"),
-    (re.compile(r"((?:last )?updated: \*\*)[^*\n]+(\*\*)"), r"\1__TS__\2"),
+    (re.compile(r"^(\*(?:Catalog last updated|\d+ .*updated): \*\*)[^*\n]+(\*\*)",
+                re.MULTILINE), r"\1__TS__\2"),
     (re.compile(r"^generated_(at|by): .*$", re.MULTILINE), r"generated_\1: __TS__"),
 )
 
@@ -180,6 +187,17 @@ def without_dates(text: str) -> str:
     for pattern, replacement in VOLATILE_PATTERNS:
         text = pattern.sub(replacement, text)
     return text
+
+
+def marked_section(text: str, start: str, end: str, source: Path) -> tuple[int, int] | None:
+    """Return the span from start to end marker, or None if one is missing."""
+    s, e = text.find(start), text.find(end)
+    if s == -1 or e == -1:
+        return None
+    if e < s:
+        raise ValueError(f"Markers are in the wrong order in {source}: "
+                         f"{end} comes before {start}.")
+    return s, e + len(end)
 
 
 # Directories excluded from root scan in --full mode
@@ -688,8 +706,10 @@ def discover_all_families(root: Path, skills: list[dict]) -> list[dict]:
     return families
 
 
-def build_families_table(families: list[dict], now_disp: str) -> str:
-    """Build the auto-generated families table block."""
+def build_families_table(families: list[dict], now_disp: str,
+                         root: Path = Path("."), output: Path | None = None) -> str:
+    """Build the auto-generated families table block, linked from output."""
+    output_dir = output.parent if output is not None else root
     now_iso   = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     n_active  = sum(1 for f in families if not f["is_placeholder"])
     n_total   = len(families)
@@ -706,7 +726,7 @@ def build_families_table(families: list[dict], now_disp: str) -> str:
     ]
 
     for f in families:
-        name_cell  = f"[`{f['name']}/`]({f['link']})"
+        name_cell  = f"[`{f['name']}/`]({link_target(root, f['link'], output_dir)})"
         count_cell = str(f["skill_count"]) if not f["is_placeholder"] else "— placeholder"
         lines.append(f"| {name_cell} | {count_cell} | {table_cell(f['summary'])} |")
 
@@ -714,25 +734,12 @@ def build_families_table(families: list[dict], now_disp: str) -> str:
     return "\n".join(lines)
 
 
-def inject_families_table(readme: Path, block: str) -> tuple[bool, str]:
-    """
-    Inject the families table block into README.md between FAMILIES_TABLE markers.
-    Returns (changed, new_content). If markers are absent, returns (False, original).
-    """
-    if not readme.exists():
-        return False, ""
-    try:
-        content = readme.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
-        return False, ""
-
-    if FAMILIES_TABLE_START not in content or FAMILIES_TABLE_END not in content:
-        return False, content
-
-    s = content.find(FAMILIES_TABLE_START)
-    e = content.find(FAMILIES_TABLE_END) + len(FAMILIES_TABLE_END)
-    new = content[:s] + block + content[e:]
-    return new != content, new
+def inject_families_table(content: str, block: str, source: Path) -> str:
+    """Replace the families table in content. Without markers, return it as is."""
+    span = marked_section(content, FAMILIES_TABLE_START, FAMILIES_TABLE_END, source)
+    if span is None:
+        return content
+    return content[:span[0]] + block + content[span[1]:]
 
 
 # ── Validation ────────────────────────────────────────────────────────────────
@@ -814,7 +821,7 @@ def build_block(skills: list[dict], mode: str, full: bool = False,
     output_dir = output.parent if output is not None else scan_root
 
     def link(skill: dict) -> str:
-        return link_target(scan_root / skill["path"], output_dir)
+        return link_target(scan_root, skill["path"], output_dir)
 
     now      = datetime.now(timezone.utc)
     now_iso  = now.strftime("%Y-%m-%d %H:%M UTC")
@@ -856,7 +863,7 @@ def build_block(skills: list[dict], mode: str, full: bool = False,
 
 # ── README injection ──────────────────────────────────────────────────────────
 
-def inject_strict(readme: Path, block: str) -> tuple[bool, str]:
+def inject_strict(readme: Path, block: str) -> str:
     """
     Catalog mode injection: requires README to exist with markers in place.
     Errors hard on missing file or missing markers.
@@ -867,32 +874,46 @@ def inject_strict(readme: Path, block: str) -> tuple[bool, str]:
             f"Create it with {START_MARKER} and {END_MARKER} markers first."
         )
     content = readme.read_text(encoding="utf-8")
-    s = content.find(START_MARKER)
-    e = content.find(END_MARKER)
-    if s == -1 or e == -1:
+    span = marked_section(content, START_MARKER, END_MARKER, readme)
+    if span is None:
         raise ValueError(
             f"Catalog markers not found in {readme}.\n"
             f"The README must contain:\n"
             f"  {START_MARKER}\n"
             f"  {END_MARKER}"
         )
-    new = (content[:s] + block + "\n" + content[e + len(END_MARKER):]).rstrip() + "\n"
-    return new != content, new
+    return (content[:span[0]] + block + content[span[1]:]).rstrip() + "\n"
 
 
-def inject_soft(output: Path, block: str) -> tuple[bool, str]:
+def inject_soft(output: Path, block: str) -> str:
     """
-    Full index mode injection: creates output file if not present.
+    Full index mode injection: works when the output file is not present.
     If markers exist, replaces between them. Otherwise appends.
     """
     original = output.read_text(encoding="utf-8") if output.exists() else ""
-    if START_MARKER in original and END_MARKER in original:
-        s = original.find(START_MARKER)
-        e = original.find(END_MARKER)
-        new = (original[:s] + block + "\n" + original[e + len(END_MARKER):]).rstrip() + "\n"
+    span = marked_section(original, START_MARKER, END_MARKER, output)
+    if span is not None:
+        new = original[:span[0]] + block + original[span[1]:]
     else:
-        new = ((original.rstrip() + "\n\n" if original.strip() else "") + block).rstrip() + "\n"
-    return new != original, new
+        new = (original.rstrip() + "\n\n" if original.strip() else "") + block
+    return new.rstrip() + "\n"
+
+
+def render_output(output: Path, block: str, skills: list[dict],
+                  scan_root: Path, full: bool) -> str:
+    """Return the whole output file as a run would write it."""
+    if not full:
+        return inject_strict(output, block)
+    table = build_families_table(discover_all_families(scan_root, skills),
+                                 display_timestamp(datetime.now(timezone.utc)),
+                                 scan_root, output)
+    return inject_families_table(inject_soft(output, block), table, output)
+
+
+def output_is_current(output: Path, new_content: str) -> bool:
+    """Compare the file with new content, ignoring dates."""
+    return (output.exists() and without_dates(new_content)
+            == without_dates(output.read_text(encoding="utf-8")))
 
 
 # ── Catalog meta JSON ─────────────────────────────────────────────────────────
@@ -910,11 +931,11 @@ def catalog_meta(n: int, mode: str, repo: str, surface: str) -> dict:
     }
 
 
-def meta_is_current(target_dir: Path, meta: dict) -> bool:
-    """Compare everything except the date, tool version and repository name.
+def meta_is_current(target_dir: Path, meta: dict, compare_repo: bool) -> bool:
+    """Compare everything except the date and the tool version.
 
-    The repository name defaults to the checkout folder, which differs between
-    clones of the same repository.
+    The repository name counts only when the caller passed one. Its default is
+    the checkout folder, which differs between clones of the same repository.
     """
     try:
         old = json.loads((target_dir / ".catalog-meta.json").read_text(encoding="utf-8"))
@@ -922,7 +943,7 @@ def meta_is_current(target_dir: Path, meta: dict) -> bool:
         return False
     if not isinstance(old, dict):
         return False
-    ignored = ("last_indexed", "indexed_by", "repo")
+    ignored = {"last_indexed", "indexed_by"} | (set() if compare_repo else {"repo"})
     return ({k: v for k, v in old.items() if k not in ignored}
             == {k: v for k, v in meta.items() if k not in ignored})
 
@@ -934,33 +955,20 @@ def write_catalog_meta(target_dir: Path, meta: dict) -> None:
 
 # ── Freshness check ───────────────────────────────────────────────────────────
 
-def check_current(args, skills: list[dict], families_map: dict[str, list[dict]],
-                  block: str, output: Path, scan_root: Path,
-                  meta_dir: Path, meta: dict) -> int:
+def check_current(args, families_map: dict[str, list[dict]], new_content: str,
+                  output: Path, scan_root: Path, meta_dir: Path,
+                  meta_current: bool) -> int:
     """Report every generated file that a normal run would change."""
     stale: list[Path] = []
-
-    text = output.read_text(encoding="utf-8") if output.exists() else ""
-    s, e = text.find(START_MARKER), text.find(END_MARKER)
-    if s == -1 or e == -1:
-        print(f"✗ No catalog section in {output}.", file=sys.stderr)
-        return 1
-    if without_dates(text[s:e + len(END_MARKER)]) != without_dates(block):
+    if not output_is_current(output, new_content):
         stale.append(output)
-
-    if args.full:
-        if not args.no_family_md:
-            for name in sorted(families_map):
-                if write_family_md(scan_root / name, families_map[name], quiet=True,
-                                   absorb_readme=not args.no_absorb_readme, check=True):
-                    stale.append(scan_root / name / "FAMILY.md")
-        table = build_families_table(discover_all_families(scan_root, skills),
-                                     display_timestamp(datetime.now(timezone.utc)))
-        _, new = inject_families_table(output, table)
-        if output not in stale and without_dates(new) != without_dates(text):
-            stale.append(output)
-
-    if not meta_is_current(meta_dir, meta):
+    if not args.no_family_md:
+        stale += [
+            scan_root / name / "FAMILY.md" for name in sorted(families_map)
+            if write_family_md(scan_root / name, families_map[name], quiet=True,
+                               absorb_readme=not args.no_absorb_readme, check=True)
+        ]
+    if not meta_current:
         stale.append(meta_dir / ".catalog-meta.json")
 
     if stale:
@@ -1021,7 +1029,7 @@ def main() -> int:
         help="Catalog mode: auto (default), project (flat), library (categorized)",
     )
     p.add_argument(
-        "--repo-name", default=Path.cwd().name,
+        "--repo-name", default=None,
         help="Repo name for .catalog-meta.json (default: current directory name)",
     )
     p.add_argument("--check",   action="store_true", help="Validate only — do not write files")
@@ -1034,6 +1042,9 @@ def main() -> int:
     p.add_argument("--dry-run", action="store_true", help="Preview changes without writing files")
     p.add_argument("--quiet",   action="store_true", help="Suppress output unless errors/changes")
     args = p.parse_args()
+    if args.json and (args.check or args.check_current):
+        p.error("--json lists skills without checking them. "
+                "Run --check or --check-current separately.")
 
     # ── Resolve paths ────────────────────────────────────────────────────────
     if args.full:
@@ -1085,15 +1096,15 @@ def main() -> int:
         return 1
 
     if args.full and not skills:
-        flat = Path("skills")
-        if flat.is_dir() and discover_skills(flat, "project"):
-            print("✗ No family folders found, but skills/ holds a flat set of "
-                  "packages.\n"
-                  "  --full would replace the catalog with an empty one. "
-                  "Use catalog mode instead:\n"
-                  "  --skills-dir skills --mode project --output README.md",
-                  file=sys.stderr)
-            return 1
+        mirror = Path("skills")
+        for mode in ("project", "library"):
+            if mirror.is_dir() and discover_skills(mirror, mode):
+                print("✗ No family folders found, but skills/ holds packages.\n"
+                      "  --full would replace the catalog with an empty one. "
+                      "Use catalog mode instead:\n"
+                      f"  --skills-dir skills --mode {mode} --output README.md",
+                      file=sys.stderr)
+                return 1
 
     if not args.quiet and not args.json:
         print(f"Found {len(skills)} skill(s) in {scan_root}")
@@ -1117,8 +1128,13 @@ def main() -> int:
 
     if args.check and not args.check_current:
         if not args.full and output.exists():
-            c = output.read_text(encoding="utf-8")
-            if START_MARKER not in c or END_MARKER not in c:
+            try:
+                span = marked_section(output.read_text(encoding="utf-8"),
+                                      START_MARKER, END_MARKER, output)
+            except ValueError as exc:
+                print(f"✗ {exc}", file=sys.stderr)
+                return 1
+            if span is None:
                 print("✗ README missing catalog markers.", file=sys.stderr)
                 return 1
         print("✓ Check passed.")
@@ -1128,10 +1144,13 @@ def main() -> int:
     try:
         block = build_block(skills, effective_mode, full=args.full,
                             scan_root=scan_root, output=output)
-    except ValueError as exc:
+        new_content = render_output(output, block, skills, scan_root, args.full)
+    except (FileNotFoundError, ValueError) as exc:
         print(f"✗ {exc}", file=sys.stderr)
         return 1
-    meta = catalog_meta(len(skills), effective_mode, args.repo_name, surface)
+    meta = catalog_meta(len(skills), effective_mode,
+                        args.repo_name or Path.cwd().name, surface)
+    meta_current = meta_is_current(meta_dir, meta, args.repo_name is not None)
     families_map: dict[str, list[dict]] = {}
     if args.full:
         for s in skills:
@@ -1139,61 +1158,29 @@ def main() -> int:
 
     # ── Freshness check ──────────────────────────────────────────────────────
     if args.check_current:
-        return check_current(args, skills, families_map, block, output,
-                             scan_root, meta_dir, meta)
+        return check_current(args, families_map, new_content, output,
+                             scan_root, meta_dir, meta_current)
 
     # ── Dry run ──────────────────────────────────────────────────────────────
     if args.dry_run:
-        if args.full:
-            exists = output.exists()
-            print(f"[DRY RUN] Would write to: {output}"
-                  + (" (create)" if not exists else " (update)"))
-            if not args.no_family_md:
-                family_names = sorted(families_map)
-                absorb = not args.no_absorb_readme
-                print(f"[DRY RUN] Would write FAMILY.md for "
-                      f"{len(family_names)} family/families:")
-                for fname in family_names:
-                    fdir = scan_root / fname
-                    existed = (fdir / "FAMILY.md").exists()
-                    verb = "update" if existed else "create"
-                    print(f"  [DRY RUN] Would {verb}: {fdir / 'FAMILY.md'}")
-                    if not existed and (fdir / "README.md").exists() and absorb:
-                        print(f"  [DRY RUN] Would absorb and delete: {fdir / 'README.md'}")
-        else:
-            try:
-                _, new_content = inject_strict(output, block)
-                changed = (without_dates(new_content)
-                           != without_dates(output.read_text(encoding="utf-8")))
-                print(f"[DRY RUN] Would {'update' if changed else 'leave unchanged'}: {output}")
-            except (FileNotFoundError, ValueError) as exc:
-                print(f"✗ {exc}", file=sys.stderr)
-                return 1
+        verb = ("leave unchanged" if output_is_current(output, new_content)
+                else "update" if output.exists() else "create")
+        print(f"[DRY RUN] Would {verb}: {output}")
+        if args.full and not args.no_family_md:
+            absorb = not args.no_absorb_readme
+            unchanged = 0
+            for fname in sorted(families_map):
+                fdir = scan_root / fname
+                if write_family_md(fdir, families_map[fname], quiet=True,
+                                   absorb_readme=absorb, check=True):
+                    write_family_md(fdir, families_map[fname], quiet=True,
+                                    dry_run=True, absorb_readme=absorb)
+                else:
+                    unchanged += 1
+            print(f"[DRY RUN] Would leave {unchanged} FAMILY.md file(s) unchanged.")
         print(f"[DRY RUN] {len(skills)} skill(s) · mode: {effective_mode}")
         print(f"\n[DRY RUN] Block preview:\n\n{block}")
         return 0
-
-    # ── Write catalog README ──────────────────────────────────────────────────
-    try:
-        if args.full:
-            _, new_content = inject_soft(output, block)
-        else:
-            _, new_content = inject_strict(output, block)
-    except (FileNotFoundError, ValueError) as exc:
-        print(f"✗ {exc}", file=sys.stderr)
-        return 1
-
-    changed = (not output.exists()
-               or without_dates(new_content)
-               != without_dates(output.read_text(encoding="utf-8")))
-    if changed:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        write_text(output, new_content)
-        if not args.quiet:
-            print(f"✓ Updated: {output}")
-    else:
-        if not args.quiet:
-            print("✓ Already current — no changes written.")
 
     # ── Write FAMILY.md for each discovered family ────────────────────────────
     if args.full and not args.no_family_md:
@@ -1212,26 +1199,24 @@ def main() -> int:
                 absorb_readme=not args.no_absorb_readme,
             )
 
-    # ── Write Families table into root README.md ──────────────────────────────
+    # ── Write the output file ─────────────────────────────────────────────────
+    # The families table reads FAMILY.md, so render again now that those are done.
     if args.full:
-        families_list = discover_all_families(scan_root, skills)
-        now_disp = display_timestamp(datetime.now(timezone.utc))
-        fam_block = build_families_table(families_list, now_disp)
-        fam_changed, fam_content = inject_families_table(output, fam_block)
-        fam_changed = fam_changed and (
-            without_dates(fam_content)
-            != without_dates(output.read_text(encoding="utf-8")))
-        if fam_changed:
-            write_text(output, fam_content)
-            if not args.quiet:
-                print(f"✓ Updated Families table: {output}")
-        elif FAMILIES_TABLE_START not in (output.read_text(encoding="utf-8") if output.exists() else ""):
-            if not args.quiet:
-                print(f"  ℹ Families table: add {FAMILIES_TABLE_START} / "
-                      f"{FAMILIES_TABLE_END} markers to {output} to enable.")
+        new_content = render_output(output, block, skills, scan_root, True)
+    if output_is_current(output, new_content):
+        if not args.quiet:
+            print("✓ Already current — no changes written.")
+    else:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        write_text(output, new_content)
+        if not args.quiet:
+            print(f"✓ Updated: {output}")
+    if args.full and FAMILIES_TABLE_START not in new_content and not args.quiet:
+        print(f"  ℹ Families table: add {FAMILIES_TABLE_START} / "
+              f"{FAMILIES_TABLE_END} markers to {output} to enable.")
 
     # ── Write catalog meta ────────────────────────────────────────────────────
-    if meta_is_current(meta_dir, meta):
+    if meta_current:
         if not args.quiet:
             print(f"\n— Unchanged: {meta_dir / '.catalog-meta.json'}")
     else:

@@ -94,8 +94,8 @@ the README, FAMILY.md, or .catalog-meta.json; it does not prove the generated
 catalog is current.
 
 `--check-current` runs the same validation, then compares each generated file
-with what a normal run would write. It ignores dates, the tool version and the
-repository name. It writes nothing, lists every out-of-date file and exits with
+with what a normal run would write. It ignores dates, the tool version and a
+repository name you did not pass. It writes nothing, lists every out-of-date file and exits with
 an error if it finds one. Use it in CI. Pass the same `--mode`, `--output`,
 `--no-family-md` and `--no-absorb-readme` options as the run that wrote the files.
 

@@ -70,11 +70,10 @@ the root `skills/` publication mirror, and produces:
   `FAMILIES_TABLE_END` markers already exist.
 
 `--output custom.md` changes only the root catalog file. It does not relocate
-family files or metadata. Skill links follow the new location. Links in the
-Families table still start from the repository root.
+family files or metadata. All links follow the new location.
 
-If the run finds no families but `skills/` holds packages directly, it stops
-with an error. That layout is a flat catalog: use
+If the run finds no families but `skills/` holds packages, it stops
+with an error and names the catalog command to use. A flat layout needs
 `--skills-dir skills --mode project`.
 
 ## Safe inspection and mutation rules
@@ -84,7 +83,7 @@ with an error. That layout is a flat catalog: use
 | `--check` | yes | yes | no | no |
 | `--check-current` | yes | yes, plus out-of-date files | no | no |
 | `--dry-run` | yes | yes | yes | no |
-| `--json` | yes | discovery only | JSON stdout | no |
+| `--json` (not with a check) | yes | discovery only | JSON stdout | no |
 | no safety flag | yes | yes | no | yes, after validation |
 
 In full mode, the normal write path may absorb a family `README.md` into a new

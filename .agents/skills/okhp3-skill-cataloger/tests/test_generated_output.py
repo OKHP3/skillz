@@ -130,6 +130,106 @@ class GeneratedOutputTests(unittest.TestCase):
         self.assertNotEqual((self.root / "one/FAMILY.md").read_bytes(), old["one/FAMILY.md"])
         self.assertEqual((self.root / "two/FAMILY.md").read_bytes(), old["two/FAMILY.md"])
 
+    def test_text_after_the_markers_does_not_grow(self):
+        self.skill("skills/alpha")
+        self.skill("one/alpha")
+        after = "\n\n\nAfter\n\n"
+        for args, target in (
+            (("--skills-dir", "skills", "--mode", "project"), "skills/README.md"),
+            (("--full",), "README.md"),
+        ):
+            with self.subTest(target=target):
+                self.write(target, MARKERS + after + FAMILY_MARKERS + after)
+                self.run_tool(*args)
+                old = self.age(target)
+                self.run_tool(*args, "--check-current")
+                self.run_tool(*args)
+                self.assertEqual((self.root / target).read_bytes(), old)
+
+    def test_check_current_sees_changes_outside_the_markers(self):
+        args = ("--skills-dir", "skills", "--mode", "project")
+        self.skill("skills/alpha")
+        readme = self.write("skills/README.md", MARKERS)
+        self.run_tool(*args)
+        readme.write_text(readme.read_text(encoding="utf-8") + "\n\n", encoding="utf-8")
+        self.run_tool(*args, "--check-current", code=1)
+
+    def test_description_that_looks_like_a_date_line_still_updates(self):
+        args = ("--skills-dir", "skills", "--mode", "project")
+        self.write("skills/README.md", MARKERS)
+        for word in ("one", "two"):
+            self.skill("skills/alpha", description=f"Shows updated: **{word}** here")
+            self.run_tool(*args, "--check-current", code=1)
+            self.run_tool(*args)
+            self.assertIn(word, (self.root / "skills/README.md").read_text(encoding="utf-8"))
+
+    def test_reversed_markers_are_an_error(self):
+        self.skill("skills/alpha")
+        self.skill("one/alpha")
+        swapped = "".join(reversed(MARKERS.splitlines(keepends=True)))
+        swapped_families = "".join(reversed(FAMILY_MARKERS.splitlines(keepends=True)))
+        for args, target, text in (
+            (("--skills-dir", "skills"), "skills/README.md", swapped),
+            (("--full",), "README.md", swapped),
+            (("--full",), "README.md", MARKERS + swapped_families),
+        ):
+            with self.subTest(args=args, text=text):
+                file = self.write(target, text)
+                for flags in ((), ("--check-current",), ("--dry-run",)):
+                    self.assertIn("wrong order", self.run_tool(*args, *flags, code=1).stderr)
+                self.assertEqual(file.read_text(encoding="utf-8"), text)
+                self.assertFalse((self.root / "one/FAMILY.md").exists())
+
+    def test_symlinked_package_keeps_its_visible_path(self):
+        self.skill("elsewhere/alpha")
+        self.write("skills/README.md", MARKERS)
+        try:
+            (self.root / "skills/alpha").symlink_to(
+                self.root / "elsewhere/alpha", target_is_directory=True)
+        except OSError:
+            self.skipTest("symlinks are not available")
+        self.run_tool("--skills-dir", "skills", "--mode", "project")
+        self.assertIn("(alpha/SKILL.md)",
+                      (self.root / "skills/README.md").read_text(encoding="utf-8"))
+
+    def test_families_table_links_and_rows(self):
+        self.skill("my fam/alpha")
+        self.write("my fam/README.md", "# x\n\nFirst line of the summary\nand | a second.\n")
+        self.write("docs/catalog.md", FAMILY_MARKERS + MARKERS)
+        self.run_tool("--full", "--output", "docs/catalog.md")
+        text = (self.root / "docs/catalog.md").read_text(encoding="utf-8")
+        self.assertIn("](../my%20fam/FAMILY.md)", text)
+        self.assertIn("First line of the summary and \\| a second. |", text)
+        self.run_tool("--full", "--output", "docs/catalog.md", "--check-current")
+
+    def test_repo_name_updates_metadata_only_when_passed(self):
+        args = ("--skills-dir", "skills", "--mode", "project")
+        self.skill("skills/alpha")
+        self.write("skills/README.md", MARKERS)
+        self.run_tool(*args, "--repo-name", "first")
+        self.run_tool(*args)
+        meta = self.root / "skills/.catalog-meta.json"
+        self.assertEqual(json.loads(meta.read_text(encoding="utf-8"))["repo"], "first")
+        self.run_tool(*args, "--repo-name", "second")
+        self.assertEqual(json.loads(meta.read_text(encoding="utf-8"))["repo"], "second")
+
+    def test_full_mode_refuses_a_categorized_skills_folder(self):
+        self.skill("skills/group/alpha")
+        result = self.run_tool("--full", code=1)
+        self.assertIn("--skills-dir skills --mode library", result.stderr)
+
+    def test_json_cannot_hide_a_check(self):
+        self.skill("skills/alpha")
+        self.run_tool("--skills-dir", "skills", "--json", "--check-current", code=2)
+
+    def test_dry_run_reports_unchanged_files(self):
+        self.skill("one/alpha")
+        self.assertIn("Would create", self.run_tool("--full", "--dry-run").stdout)
+        self.run_tool("--full")
+        result = self.run_tool("--full", "--dry-run").stdout
+        self.assertIn("Would leave unchanged: README.md", result)
+        self.assertIn("leave 1 FAMILY.md file(s) unchanged", result)
+
     def test_full_mode_refuses_a_flat_skills_folder(self):
         self.skill("skills/alpha")
         readme = self.write("README.md", MARKERS)
