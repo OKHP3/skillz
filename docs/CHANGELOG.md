@@ -4,8 +4,8 @@
 
 - `okhp3-mermaid-governance` 1.2.1 corrects its conformance checks. Colors are
   compared with what `okhp3-mermaid-theme-builder` writes for the declared
-  renderer, because it changes some text colors for GitHub, Notion and
-  Confluence. The grading table now treats palette and provenance as the
+  renderer, because it changes some text colors for every host except
+  mermaid.live. The grading table now treats palette and provenance as the
   critical items, as the text below it already did.
 - The template says where `classDef` lines come from: the prompt scaffold, not
   re-theming a diagram. The class name note covers state diagrams, and the
