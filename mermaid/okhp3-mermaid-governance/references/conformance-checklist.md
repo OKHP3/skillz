@@ -10,14 +10,15 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 
 **How to check:**
 1. Extract the `%%{init}%%` block (or YAML frontmatter) from the diagram.
-2. Compare the `primaryColor` hex value against the declared palette ID in `okhp3-mermaid-theme-builder/assets/palettes.json`.
-3. Check that `"theme": "base"` is present.
+2. Compare it with what `okhp3-mermaid-theme-builder` writes for the declared palette. From that skill's folder, run `node scripts/check-drift.mjs --theme <palette ID> --renderer <renderer ID> <diagram>`, which reports each difference and changes nothing. Use the first declared renderer that is not mermaid.live, or `mermaid-live` if there is no other. Do not compare with `palettes.json` alone: for every other host the theme builder changes some text and title colors so they stay readable. If the script cannot run, compare the diagram with a copy themed for that renderer (Format E).
+3. Count every difference the script reports. A palette ID stands for the Classic look. If the profile declares another look, set it in the Theme Builder app, export the theme as `.theme.json` and pass that file to `--theme` instead of the palette ID. Other settings change with the look, so do not subtract differences by hand.
+4. Check that `"theme": "base"` is present. For a profile that declares the Neo look on mermaid.live, `"theme": "neo"` is right instead. The items below call this the right base theme.
 
-**Pass:** All themeVariable hex values match the declared palette. `theme: base` is present.
+**Pass:** The right base theme is present and there are no differences.
 
-**Partial:** `theme: base` is present and most hex values match, but 1–3 non-critical variables differ (e.g., `edgeLabelBackground` or `fontFamily` only).
+**Partial:** The right base theme is present and `primaryColor` matches, but there are 1–3 differences (e.g., `edgeLabelBackground` or `fontFamily` only).
 
-**Fail:** `theme: base` is missing, `primaryColor` does not match the declared palette, or no init block is present.
+**Fail:** The right base theme is missing, `primaryColor` does not match, there are four or more differences, the script reports unreadable settings, or no init block is present.
 
 **Remediation:** Route to `okhp3-mermaid-theme-builder` Format E (extract and re-theme with the declared palette).
 
@@ -54,15 +55,15 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 **How to check:**
 1. List all `classDef` statements in the diagram.
 2. Compare each class name against the declared semantic class library.
-3. Flag any class names not in the library (undeclared classes) or declared classes with color values that do not match the palette (palette drift in class definitions).
+3. Flag any class names not in the library (undeclared classes) or declared classes with color values that do not match the class library in `okhp3-mermaid-theme-builder` Format C for the declared palette. That library is the reference because it adjusts a few text colors for contrast. For a declared name it doesn't have, such as `process` or `dataStore`, compare with the class that has the same role, here `step` or `data`.
 
-**Pass:** All `classDef` names are in the library. Color values match the declared palette.
+**Pass:** All `classDef` names are in the library. Color values match the Format C class library.
 
-**Partial:** All class names are declared, but 1–2 non-critical color values have drifted from the palette (e.g., stroke color only).
+**Partial:** All class names are declared and `fill` and `color` match, but 1–2 other color values differ from the class library (e.g., stroke color only).
 
-**Fail:** One or more class names are not in the declared library, or primary color values (`fill`, `color`) in classDef blocks do not match the palette.
+**Fail:** One or more class names are not in the declared library, or primary color values (`fill`, `color`) in classDef blocks do not match the class library, or three or more other color values differ.
 
-**Remediation:** Route to `okhp3-mermaid-theme-builder` for classDef color correction; route to `okhp3-mermaid-update` to rename undeclared class names to declared ones.
+**Remediation:** Take the correct `classDef` lines from the class library in `okhp3-mermaid-theme-builder` Format C (re-theming a diagram does not write them); route to `okhp3-mermaid-update` to rename undeclared class names to declared ones.
 
 ---
 
@@ -79,7 +80,7 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 
 **Partial:** 1–2 nodes are unstyled, but they are minor annotations or connectors.
 
-**Fail:** Three or more nodes are unstyled, or any main step, decision or external node is unstyled.
+**Fail:** Three or more nodes are unstyled, or any unstyled node is more than a minor annotation or connector.
 
 **Remediation:** Route to `okhp3-mermaid-update` to add missing class assignments using the declared library.
 
@@ -103,7 +104,7 @@ This check requires understanding the diagram content, not just the syntax.
 
 **Partial:** 1–2 minor misassignments (e.g., an intermediate event labeled as a process step) with no impact on diagram readability.
 
-**Fail:** Primary structural elements (decisions, events, external systems) are misassigned.
+**Fail:** Primary structural elements (decisions, events, external systems) are misassigned, or there are three or more minor misassignments.
 
 **Remediation:** Route to `okhp3-mermaid-update` to correct class assignments.
 
@@ -131,14 +132,14 @@ This check requires understanding the diagram content, not just the syntax.
 
 ## Item 7 — provenance safety
 
-**What to check:** If the profile is Private, does the diagram contain content that must not appear in public-facing artifacts?
+**What to check:** If the profile is Private, has the diagram appeared in a public-facing artifact?
 
 **How to check:**
 1. Read the provenance declaration in GOVERNANCE.md.
 2. If Public: no check required — pass automatically.
-3. If Private: scan for employer names, internal system names, organizational structure details, confidential process names, or other content that would be inappropriate in a public artifact.
+3. If Private: find out where the diagram is stored and shared. Also list any employer names, internal system names, organizational structure details, confidential process names, or other content that would need redaction before public sharing.
 
-**Pass:** Profile is Public, or profile is Private and no confidential content is present.
+**Pass:** Profile is Public, or profile is Private and the diagram is not in any public-facing artifact.
 
 **Fail:** Profile is Private and the diagram is present in a public-facing artifact (committed to a public repo, shared via public Mermaid Chart link, embedded in a published post).
 
@@ -158,7 +159,7 @@ This check requires understanding the diagram content, not just the syntax.
 
 **Partial:** Minor naming deviation (e.g., missing audience suffix) but DIAGRAMS.md entry exists.
 
-**Fail:** File does not follow the naming convention, or no DIAGRAMS.md entry exists.
+**Fail:** File does not follow the naming convention beyond a minor deviation, or no DIAGRAMS.md entry exists.
 
 **Remediation:** Rename the file and add or update the DIAGRAMS.md entry.
 
@@ -171,7 +172,7 @@ After running all 8 items, aggregate the results:
 | Grade | Condition |
 |---|---|
 | **Compliant** | All 8 items Pass |
-| **Partially compliant** | 1–2 Fail/Partial items, none in items 1 or 6 |
+| **Partially compliant** | 1–2 Fail/Partial items, with no Fail in items 1 or 7 |
 | **Non-compliant** | 3+ Fail/Partial items, OR item 1 (palette) fails, OR item 7 (provenance) fails |
 
 Items 1 (palette match) and 7 (provenance safety) are always critical — a single Fail on either makes the diagram Non-compliant regardless of other scores.

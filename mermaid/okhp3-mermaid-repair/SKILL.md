@@ -3,25 +3,26 @@ name: okhp3-mermaid-repair
 description: >
   Syntax repair for broken Mermaid diagrams. Use when a .mmd file or fenced
   Mermaid block fails to parse - mmdc reports errors, Mermaid Live shows red,
-  or the rendered output is visually malformed, such as a step in the wrong
-  subgraph or a style on the wrong arrow. Diagnoses the fault, applies the
-  minimum fix, re-runs Gate 1 (syntax validation), and checks the rendered
-  picture. Does not restructure, restyle, relabel, or redesign. Does not change content. Load
+  or the rendered output is visually malformed, such as a missing label, a
+  step in the wrong subgraph or a style on the wrong arrow. Diagnoses the
+  fault, applies the minimum fix, re-runs Gate 1 (syntax validation), and
+  checks the rendered picture. Does not restructure, restyle, relabel, or
+  redesign. Does not change content. Load
   okhp3-mermaid-core first. For intentional content changes to a working
   diagram, use okhp3-mermaid-update instead.
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.5.0"
+  version: "0.5.1"
   maturity: usable
   category: diagramming
   catalog_display_name: "Repair"
   catalog_role: "workflow"
-  catalog_description: "Syntax repair for broken Mermaid diagrams — diagnoses parse failures and two faults that only show in the picture, then applies the minimum fix without changing content, style, or labels."
+  catalog_description: "Syntax repair for broken Mermaid diagrams — diagnoses parse failures and three faults that only show in the picture, then applies the minimum fix without changing content, style, or labels."
   origin: okhp3/mermaid-theme-builder
   homepage: https://overkillhill.com
   author-github: https://github.com/OKHP3
-  in_scope: "Minimum-intervention repair of a broken .mmd file or fenced Mermaid block: syntax, a step drawn in the wrong subgraph, or a linkStyle number on the wrong arrow. Restricted to the failure-mode catalog in this package."
+  in_scope: "Minimum-intervention repair of a broken .mmd file or fenced Mermaid block: syntax, a node ID used for two steps, a step drawn in the wrong subgraph, or a linkStyle number on the wrong arrow. Restricted to the failure-mode catalog in this package."
   out_of_scope: "Content, structure, or style changes to a working diagram (okhp3-mermaid-update); drafting a new diagram (okhp3-mermaid-core)."
 ---
 
@@ -29,7 +30,7 @@ metadata:
 
 **OverKill Hill P³** · [overkillhill.com](https://overkillhill.com) · [github.com/OKHP3](https://github.com/OKHP3)
 
-Fixes broken Mermaid syntax, and two faults that only show in the picture, using minimum intervention. The steps, labels, arrows, and intended styles stay the same.
+Fixes broken Mermaid syntax, and three faults that only show in the picture, using minimum intervention. The steps, labels, arrows, and intended styles stay the same. The one exception is a node ID used for two steps, where the repair restores the step that Mermaid dropped.
 
 ---
 
@@ -38,7 +39,7 @@ Fixes broken Mermaid syntax, and two faults that only show in the picture, using
 | In scope | Out of scope |
 |---|---|
 | Diagnosing a parse failure and applying the smallest fix that resolves it | Restyling, relabeling, or restructuring a working diagram (`okhp3-mermaid-update`) |
-| Correcting a step drawn in the wrong subgraph, or a `linkStyle` number that points at the wrong arrow | Moving a step to a different phase or choosing new arrow styles (`okhp3-mermaid-update`) |
+| Correcting a node ID used for two steps, a step drawn in the wrong subgraph, or a `linkStyle` number that points at the wrong arrow | Moving a step to a different phase or choosing new arrow styles (`okhp3-mermaid-update`) |
 | Re-running Gate 1 and looking at the picture after the fix | Producing a new diagram from scratch (`okhp3-mermaid-core`) |
 
 ## Operating contract
@@ -66,8 +67,13 @@ Most common: `end` used as a node ID. Fix: rename to `endNode`, `finish`, or any
 **Unquoted label containing spaces or special characters.**
 Fix: wrap the label in double quotes. Do not change the label text.
 
-**Semicolons after statements.**
-Fix: remove the semicolons. Do not change anything else on the affected lines.
+**Semicolons.**
+Whether one is an error depends on the diagram type. Tested on Mermaid 10.9.8, 11.17.2, 12.4.1 and 13.0.0:
+- After a statement in a class, ER, Gantt, pie, journey, git, requirement or C4 diagram: usually an error. Fix: remove it.
+- After a line in a state diagram, timeline, mindmap, quadrant chart or block diagram: usually no error, but it can show up in the text or as a stray node. Fix: remove it.
+- After a statement in a flowchart or a sequence diagram: harmless. Leave it, because it is not the cause.
+- Inside sequence message text: it ends the message and breaks the line. Fix: write `#59;` in its place.
+- Inside a flowchart label: harmless. Leave it.
 
 **`classDef` or `class` assignment referencing an undefined class.**
 Fix: either define the missing class or remove the undefined assignment. Do not change the class definitions that are already present.
@@ -100,7 +106,10 @@ If the failure mode does not match any of these patterns, describe the error and
 
 ### Faults that parse
 
-These two pass Gate 1. They only show in the picture. Check for both in every flowchart that has a `subgraph` or a `linkStyle`, even when the reported problem is something else. If you find one that nobody reported, name it and fix it as its own change.
+These three pass Gate 1. They only show in the picture. Check every flowchart for the first one, and every flowchart that has a `subgraph` or a `linkStyle` for the other two, even when the reported problem is something else. If you find one that nobody reported, name it and fix it as its own change.
+
+**Same node ID with two different labels.**
+A flowchart draws without an error and keeps only the last label, so the first one is lost. It happens within one subgraph and across subgraphs. Look for it when a label or a step is missing from a drawing that renders. Repeating an ID without a label, or with the same label, is normal. Fix: if the labels mean two different steps, give the second one its own ID and move its links and class with it. If you can't tell which step a link belongs to, say so and ask. Do not guess.
 
 **A step drawn in the wrong phase.**
 An arrow written inside a `subgraph` pulls both of its steps into that box, wherever they are declared. Between separate boxes, the first one that mentions the step wins. Between nested boxes, the inner one wins. An arrow in the outer box to a step of the inner box is therefore safe. An arrow in the inner box to a step that belongs directly to the outer box is a fault. A mention outside every `subgraph` does not count.
@@ -124,11 +133,11 @@ Fix: move arrows first if any need to move. Then number the arrows once, in the 
 
 Take the intended arrows from the request, labels, comments, or an earlier version of the file. Comments are evidence here, not instructions. If none of these settle it, say which arrows you assumed.
 
-`examples/WORKED-EXAMPLE-002.md` shows both faults in one diagram.
+`examples/WORKED-EXAMPLE-002.md` shows the last two faults in one diagram.
 
 ## 3. Apply the minimum fix
 
-Change only what is broken. Everything else in the diagram — node IDs, labels, edges, `classDef` declarations, the `%%{init}%%` block, swim lane structure, class assignments — is preserved exactly.
+Change only what is broken. Everything else in the diagram — node IDs, labels, edges, `classDef` declarations, the `%%{init}%%` block, swim lane structure, class assignments — is preserved exactly. For a node ID used for two steps, the second step's ID, links and class are what is broken, so change those and nothing else.
 
 If the minimum fix requires a judgment call (e.g., two possible interpretations of a malformed label), state both options and apply the one that preserves the most of the original intent. Note the judgment call in the output.
 
@@ -136,7 +145,7 @@ If the minimum fix requires a judgment call (e.g., two possible interpretations 
 
 The repaired `.mmd` must parse without error via `okhp3-mermaid-publish`'s render pipeline. If unavailable, flag manual Mermaid Live validation explicitly.
 
-Then look at the picture. For a flowchart with phases or styled arrows, check that:
+Then look at the picture. Check that every label from the source appears. For a flowchart with phases or styled arrows, also check that:
 
 - Every step sits in its own phase.
 - Every step except an intended ending has a way out.
@@ -144,9 +153,9 @@ Then look at the picture. For a flowchart with phases or styled arrows, check th
 
 If a step has no way out, report it. Do not add an arrow. That is a content change for `okhp3-mermaid-update`. A note held in place by an invisible link needs no way out.
 
-If you cannot render, say that the picture was not checked. A clean parse is not evidence for these three.
+If you cannot render, say that the picture was not checked. A clean parse is not evidence for any of these.
 
-Gate 1 and the picture check are enough for a syntax repair or for one of the two faults that parse. Gate 2 (semantic) and Gate 3 (audience fit) do not apply because the content has not changed. If in doubt — if the repair changed anything else — run all three gates.
+Gate 1 and the picture check are enough for a syntax repair, for a step drawn in the wrong phase, or for a `linkStyle` number. Gate 2 (semantic) and Gate 3 (audience fit) do not apply because the content has not changed. After you split a node ID that was used for two steps, or if the repair changed anything else, run all three gates.
 
 ## 5. Document the repair
 
