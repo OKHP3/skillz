@@ -178,7 +178,8 @@
     "rationale": "Set after the runs, so they describe the result and do not test a prediction."
   },
   "notes": [
-    "The replies without the skill come from round 1 and were graded again together with the new replies, because the prompts did not change."
+    "The replies without the skill come from round 1 and were graded again together with the new replies, because the prompts did not change.",
+    "After the run, one phrase about fenced blocks in SKILL.md was reworded and unused coordinate data was removed from the sample SVG. The cases were not run again for that."
   ],
   "history": [
     {

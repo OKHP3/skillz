@@ -212,6 +212,6 @@
     "rationale": "Set after the runs, so they describe the result and do not test a prediction."
   },
   "notes": [
-    "Run on 0.4.0. Version 0.4.1 changes only the evaluation section and, in the update skill, one file path, so these results are historical, not a run of 0.4.1."
+    "Run on 0.4.0. Version 0.4.1 changes only the evaluation section and, in okhp3-mermaid-update, one file path, so these results are historical, not a run of 0.4.1."
   ]
 }

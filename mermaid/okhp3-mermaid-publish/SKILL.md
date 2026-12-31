@@ -69,7 +69,7 @@ If the MCP is not connected, fall back to local render and note in the registry 
 
 ## Output format selection
 
-Three output shapes — `.mmd` file, fenced ` ```mermaid ` block in a `.md` file, or both (source + embed). See `references/output-formats.md` for the selection logic (default `.mmd`; fenced block when the user says "embed"/"add to docs"/"README", or the target is already a `.md` file).
+Three output shapes — `.mmd` file, fenced `mermaid` block in a `.md` file, or both (source + embed). See `references/output-formats.md` for the selection logic (default `.mmd`; fenced block when the user says "embed"/"add to docs"/"README", or the target is already a `.md` file).
 
 ## Privacy
 
