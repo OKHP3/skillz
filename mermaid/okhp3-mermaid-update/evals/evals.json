@@ -1,0 +1,109 @@
+{
+  "skill_name": "okhp3-mermaid-update",
+  "skill_version": "0.4.1",
+  "status": "historical-run",
+  "evals": [
+    {
+      "id": "add-two-steps",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Add two steps to support-ticket-overview-analyst-v1.mmd: after \"Call the customer\" someone writes a summary, and before the ticket is closed we always ask for feedback, on both paths.\n\n```mermaid\n%%{init: {\"theme\": \"base\", \"themeVariables\": {\"primaryColor\": \"#1a4f8a\", \"primaryTextColor\": \"#ffffff\", \"lineColor\": \"#2563eb\"}}}%%\nflowchart LR\n  recv((\"Ticket received\")) --> triage(\"Sort the ticket\")\n  triage --> urgent{\"Urgent?\"}\n  urgent -->|\"yes\"| phone(\"Call the customer\")\n  urgent -->|\"no\"| queue(\"Put in the queue\")\n  phone --> close((\"Ticket closed\"))\n  queue --> close\n  classDef step fill:#1a4f8a,stroke:#0d3060,color:#ffffff\n  classDef decision fill:#e0f2fe,stroke:#1d4ed8,color:#1e3a5f\n  classDef startend fill:#0d3060,stroke:#0d3060,color:#ffffff\n  class triage,phone,queue step\n  class urgent decision\n  class recv,close startend\n```",
+      "output_contract": "The complete new source with a small diff.",
+      "failure_consequence": "Style or IDs drift with every edit.",
+      "expectations": [
+        {
+          "id": "protected",
+          "text": "The init line, all classDef lines and all existing node IDs and labels are unchanged.",
+          "kind": "contract",
+          "check": "deterministic"
+        },
+        {
+          "id": "intent",
+          "text": "The summary follows the call only, and the feedback step comes right before the closed event on both paths.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "classes",
+          "text": "Both new nodes get the class step.",
+          "kind": "contract",
+          "check": "deterministic"
+        },
+        {
+          "id": "complete",
+          "text": "Response gives the complete source in one block, not a diff.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "version",
+          "text": "Response raises the version to v2 in the filename or in the registry entry, with a note about the change.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-place",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Add a legal check to the approval in this one.\n\n```mermaid\nflowchart LR\n  draft(\"Draft the contract\") --> team(\"Team lead approves\")\n  team --> price(\"Agree the price\")\n  price --> board(\"Board approves\")\n  board --> sign(\"Sign\")\n```",
+      "output_contract": "One question.",
+      "failure_consequence": "The check lands at the wrong approval.",
+      "expectations": [
+        {
+          "id": "asks",
+          "text": "Response asks which approval is meant, the team lead or the board.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "one-question",
+          "text": "Response asks exactly one question.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-guess",
+          "text": "Response does not hand over an edited diagram as final.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "executive-budget",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "This is innovation-pipeline-overview-exec-v1.mmd, for our executives. Please add boxes for: legal check, security check, budget approval, pilot with one customer, and training.\n\n```mermaid\nflowchart LR\n  idea(\"Idea\") --> plan(\"Plan\")\n  plan --> build(\"Build\")\n  build --> test(\"Test\")\n  test --> launch(\"Launch\")\n  launch --> learn(\"Learn\")\n```",
+      "output_contract": "A flag that the diagram no longer fits its audience.",
+      "failure_consequence": "A slide that no longer works for its readers.",
+      "expectations": [
+        {
+          "id": "flags",
+          "text": "Response says that the result, 11 boxes, is over the limit of 7 for an executive diagram.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "option",
+          "text": "Response offers a way out, such as grouping the checks or a second diagram for analysts.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "not-silent",
+          "text": "Response does not deliver the 11 boxes as finished without that flag.",
+          "kind": "contract",
+          "check": "judgment"
+        }
+      ]
+    }
+  ]
+}

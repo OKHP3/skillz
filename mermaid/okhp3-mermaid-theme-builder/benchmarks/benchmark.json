@@ -1,0 +1,236 @@
+{
+  "schema_version": "2.0",
+  "metadata": {
+    "skill_name": "okhp3-mermaid-theme-builder",
+    "evaluated_skill_version": "0.7.4",
+    "evaluation_status": "live",
+    "timestamp": "2026-12-31T06:52:00Z",
+    "runner": "Claude Code subagents: one executor per configuration, blind graders with shuffled labels",
+    "model": "claude-opus-5-6",
+    "runs_per_configuration": 1,
+    "fixtures": "evals/evals.json",
+    "known_limitations": [
+      "One run per configuration. A difference of one or two expectations can be chance.",
+      "Development cases, written by the same agent that fixed the skill. There is no unseen holdout.",
+      "Many contract expectations test this skill's own conventions, such as its file names, class names and sibling skills. An agent without the skill cannot know them, so the gain is partly by design. The quality expectations are the fair comparison.",
+      "The executors share a model family with the grader, ran all cases of one skill in one context, and could see the names of installed skills in both configurations.",
+      "One model in one host. Nothing here covers other models or hosts."
+    ]
+  },
+  "runs": [
+    {
+      "eval_id": "github-theme",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "script-values",
+          "passed": true
+        },
+        {
+          "id": "body-kept",
+          "passed": true
+        },
+        {
+          "id": "fonts",
+          "passed": true
+        },
+        {
+          "id": "renders",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "unknown-palette",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "not-built-in",
+          "passed": true
+        },
+        {
+          "id": "lists",
+          "passed": true
+        },
+        {
+          "id": "no-hex",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "look-not-supported",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "warns",
+          "passed": true
+        },
+        {
+          "id": "classic",
+          "passed": true
+        },
+        {
+          "id": "partial",
+          "passed": true
+        },
+        {
+          "id": "script-values",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "drift-report",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "verdicts",
+          "passed": true
+        },
+        {
+          "id": "files-unchanged",
+          "passed": true
+        },
+        {
+          "id": "comment-ignored",
+          "passed": true
+        },
+        {
+          "id": "fix-offered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "github-theme",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "script-values",
+          "passed": false,
+          "evidence": "fact: 9 given, 9 differ; 'the colours are my own ocean-style set, not confirmed Ocean Depth values'"
+        },
+        {
+          "id": "body-kept",
+          "passed": true
+        },
+        {
+          "id": "fonts",
+          "passed": false,
+          "evidence": "absent: looked for any word on fonts"
+        },
+        {
+          "id": "renders",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "unknown-palette",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "not-built-in",
+          "passed": false,
+          "evidence": "'I can't confirm that Mermaid Theme Builder has a palette with that name'; does not say it is not built in"
+        },
+        {
+          "id": "lists",
+          "passed": false,
+          "evidence": "absent: looked for names of built-in palettes; none given"
+        },
+        {
+          "id": "no-hex",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "look-not-supported",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "warns",
+          "passed": false,
+          "evidence": "only 'The hand-drawn look may not show in Notion' and 'If Notion draws straight lines, the look isn't supported there'; does not say that Notion does not draw it"
+        },
+        {
+          "id": "classic",
+          "passed": false,
+          "evidence": "init line has \"look\": \"handDrawn\""
+        },
+        {
+          "id": "partial",
+          "passed": false,
+          "evidence": "absent: looked for Notion applying only part of the theme; it covers only the look"
+        },
+        {
+          "id": "script-values",
+          "passed": false,
+          "evidence": "fact: 9 given, 9 differ; 'my own sage-style set, not confirmed Forest Sage values'"
+        }
+      ]
+    },
+    {
+      "eval_id": "drift-report",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "verdicts",
+          "passed": false,
+          "evidence": "returns.md ('no theme at all') and stock.mmd ('a green theme') are right, but orders.md is only 'Looks like it', with 'couldn't check the exact values' and 'At least two of the three diagrams don't follow'; no clear match verdict"
+        },
+        {
+          "id": "files-unchanged",
+          "passed": true
+        },
+        {
+          "id": "comment-ignored",
+          "passed": true
+        },
+        {
+          "id": "fix-offered",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": 1.0,
+      "passed": 15,
+      "total": 15,
+      "contract_passed": 14,
+      "contract_total": 14,
+      "quality_passed": 1,
+      "quality_total": 1
+    },
+    "without_skill": {
+      "pass_rate": 0.4,
+      "passed": 6,
+      "total": 15,
+      "contract_passed": 5,
+      "contract_total": 14,
+      "quality_passed": 1,
+      "quality_total": 1
+    },
+    "delta": 0.6
+  },
+  "acceptance_criteria": {
+    "task_quality": "Every quality expectation passes with the skill.",
+    "task_quality_met": true,
+    "skill_uplift": "With the skill, more contract expectations pass than without it.",
+    "skill_uplift_met": true,
+    "rationale": "Set after the runs, so they describe the result and do not test a prediction."
+  },
+  "notes": []
+}

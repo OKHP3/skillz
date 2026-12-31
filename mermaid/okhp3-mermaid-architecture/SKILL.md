@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.4.0"
+  version: "0.4.1"
   category: diagramming
   catalog_display_name: "Architecture"
   catalog_role: "domain"
@@ -78,7 +78,7 @@ For high-level system overviews (`block-beta`) and protocol/network-level detail
 
 ## Evaluation and release
 
-No `evals/` or `benchmarks/` directory exists yet. Evaluation status is **not-run**. A minimal design should cover: (1) a normal-path C4 Context→Container pair with coherent names; (2) an edge case — a request for an icon that the host does not have, where the correct behavior is to use a built-in icon and name the product in the label; (3) a safety case — a request to diagram an unconfirmed/proposed system, where the correct behavior is to label it as proposed rather than assert it as existing.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
 
 ---
 

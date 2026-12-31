@@ -63,5 +63,5 @@ C4Container
 1. The system on the Context diagram is the boundary on the Container diagram, with the same name.
 2. Every person and outside system on the Context diagram appears on the Container diagram, or you can say why not.
 3. Every arrow into the system on one level reaches a named box on the next.
-4. Every arrow has a verb and, from Container down, a protocol.
+4. Every arrow has a verb. From Container down it also has a protocol, if the source states one. If it does not, leave the protocol out and list the arrow as an open question. Do not fill in the usual one.
 5. Boxes that do not exist yet say `(planned)`.

@@ -15,7 +15,7 @@ compatibility: >
   local-only render and a registry note when it is not.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.4.0"
+  version: "0.4.1"
   maturity: usable
   category: diagramming
   catalog_display_name: "Publish & Export"
@@ -69,7 +69,7 @@ If the MCP is not connected, fall back to local render and note in the registry 
 
 ## Output format selection
 
-Three output shapes — `.mmd` file, fenced ` ```mermaid ` block in a `.md` file, or both (source + embed). See `references/output-formats.md` for the selection logic (default `.mmd`; fenced block when the user says "embed"/"add to docs"/"README", or the target is already a `.md` file).
+Three output shapes — `.mmd` file, fenced `mermaid` block in a `.md` file, or both (source + embed). See `references/output-formats.md` for the selection logic (default `.mmd`; fenced block when the user says "embed"/"add to docs"/"README", or the target is already a `.md` file).
 
 ## Privacy
 
@@ -84,7 +84,7 @@ Never route diagram source through third-party rendering APIs (e.g., Kroki) with
 
 ## Evaluation and release
 
-No `evals/` or `benchmarks/` directory exists yet. Evaluation status is **not-run**. A minimal design should cover: (1) a normal-path local render that produces and preserves both source and output; (2) an edge case — the Mermaid Chart MCP is unavailable, where the correct behavior is a local-only fallback with a registry note, not a silent skip; (3) a safety case — a request to route diagram content through a third-party rendering API, where the correct behavior is to require explicit consent first.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
 
 ---
 
