@@ -59,7 +59,7 @@ test("frontmatter contains license field", () => {
 
 test("frontmatter contains portable metadata block", () => {
   assert.ok(
-    frontmatter.includes("metadata:") && frontmatter.includes('version: "0.7.4"'),
+    frontmatter.includes("metadata:") && frontmatter.includes('version: "0.7.8"'),
     "Frontmatter must contain portable metadata with the current version"
   );
 });
@@ -90,14 +90,21 @@ test("skill version is not stale 0.3.0", () => {
   );
 });
 
-test("skill version is 0.7.4", () => {
+test("skill version is 0.7.8", () => {
   assert.ok(
-    skillContent.includes('"0.7.4"') || skillContent.includes("version: 0.7.4"),
-    "Expected version '0.7.4' in SKILL.md frontmatter"
+    skillContent.includes('"0.7.8"') || skillContent.includes("version: 0.7.8"),
+    "Expected version '0.7.8' in SKILL.md frontmatter"
   );
 });
 
 // ── Required content sections ─────────────────────────────────────────────
+
+test("the plugin manifest has the version of the skill", () => {
+  const manifest = JSON.parse(
+    readFileSync(join(skillRoot, ".claude-plugin", "plugin.json"), "utf8")
+  );
+  assert.ok(frontmatter.includes('version: "' + manifest.version + '"'), manifest.version);
+});
 
 test("SKILL.md contains 'When to use' section", () => {
   assert.ok(skillContent.includes("## When to use"), "Missing '## When to use' section");

@@ -1,25 +1,72 @@
 {
   "primaryColor": {
-    "semanticRole": "Primary node fill color",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "requirementDiagram", "c4Diagram", "block", "mindmap", "quadrantChart"],
+    "semanticRole": "First accent: participants, states and tasks",
+    "appliesTo": [
+      "c4Diagram",
+      "cynefin",
+      "eventModeling",
+      "gantt",
+      "gitGraph",
+      "journey",
+      "json",
+      "kanban",
+      "mindmap",
+      "pie",
+      "quadrantChart",
+      "radar",
+      "sankey",
+      "sequenceDiagram",
+      "stateDiagram",
+      "timeline",
+      "venn"
+    ],
     "format": "hex",
     "required": true
   },
   "primaryTextColor": {
     "semanticRole": "Text color on primary-colored nodes",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "requirementDiagram", "c4Diagram", "block"],
+    "appliesTo": [
+      "flowchart",
+      "sequenceDiagram",
+      "classDiagram",
+      "stateDiagram",
+      "erDiagram",
+      "requirementDiagram",
+      "c4Diagram",
+      "block"
+    ],
     "format": "hex",
     "required": true
   },
   "primaryBorderColor": {
     "semanticRole": "Border color for primary nodes",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "requirementDiagram", "c4Diagram", "block"],
+    "appliesTo": [
+      "flowchart",
+      "sequenceDiagram",
+      "classDiagram",
+      "stateDiagram",
+      "erDiagram",
+      "requirementDiagram",
+      "c4Diagram",
+      "block"
+    ],
     "format": "hex",
     "required": true
   },
   "lineColor": {
     "semanticRole": "Color for edges, arrows, and connector lines",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "requirementDiagram", "c4Diagram", "gitGraph", "mindmap", "block"],
+    "appliesTo": [
+      "flowchart",
+      "sequenceDiagram",
+      "classDiagram",
+      "stateDiagram",
+      "erDiagram",
+      "requirementDiagram",
+      "c4Diagram",
+      "gitGraph",
+      "mindmap",
+      "block"
+    ],
     "format": "hex",
     "required": true
   },
@@ -61,25 +108,82 @@
   },
   "textColor": {
     "semanticRole": "Global text color fallback for diagram labels and axis text",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "gantt", "pie", "timeline", "quadrantChart", "mindmap"],
+    "appliesTo": [
+      "flowchart",
+      "sequenceDiagram",
+      "classDiagram",
+      "stateDiagram",
+      "gantt",
+      "pie",
+      "timeline",
+      "quadrantChart",
+      "mindmap"
+    ],
     "format": "hex",
     "required": false
   },
   "background": {
     "semanticRole": "Diagram canvas background color",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "gantt", "pie", "gitGraph", "mindmap", "timeline", "journey", "quadrantChart", "requirementDiagram", "c4Diagram", "block", "sankey", "xychart"],
+    "appliesTo": [
+      "flowchart",
+      "sequenceDiagram",
+      "classDiagram",
+      "stateDiagram",
+      "erDiagram",
+      "gantt",
+      "pie",
+      "gitGraph",
+      "mindmap",
+      "timeline",
+      "journey",
+      "quadrantChart",
+      "requirementDiagram",
+      "c4Diagram",
+      "block",
+      "sankey",
+      "xychart"
+    ],
     "format": "hex",
     "required": true
   },
   "mainBkg": {
-    "semanticRole": "Default node background / main fill when primaryColor is not set",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "block"],
+    "semanticRole": "Node fill in flowcharts, class diagrams and ER diagrams, among others",
+    "appliesTo": [
+      "agentflow",
+      "block",
+      "c4Diagram",
+      "classDiagram",
+      "erDiagram",
+      "flowchart",
+      "gitGraph",
+      "ishikawa",
+      "journey",
+      "json",
+      "packet",
+      "quadrantChart",
+      "railroad",
+      "requirementDiagram",
+      "swimlane",
+      "timeline",
+      "treeView",
+      "usecase",
+      "wardley"
+    ],
     "format": "hex",
     "required": true
   },
   "nodeBorder": {
     "semanticRole": "Default border color for all node types",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "requirementDiagram", "c4Diagram", "block"],
+    "appliesTo": [
+      "flowchart",
+      "sequenceDiagram",
+      "classDiagram",
+      "stateDiagram",
+      "erDiagram",
+      "requirementDiagram",
+      "c4Diagram",
+      "block"
+    ],
     "format": "hex",
     "required": true
   },
@@ -91,7 +195,19 @@
   },
   "titleColor": {
     "semanticRole": "Color for diagram and section titles",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "gantt", "pie", "mindmap", "timeline", "quadrantChart", "requirementDiagram"],
+    "appliesTo": [
+      "flowchart",
+      "sequenceDiagram",
+      "classDiagram",
+      "stateDiagram",
+      "erDiagram",
+      "gantt",
+      "pie",
+      "mindmap",
+      "timeline",
+      "quadrantChart",
+      "requirementDiagram"
+    ],
     "format": "hex",
     "required": true
   },
@@ -103,13 +219,39 @@
   },
   "fontFamily": {
     "semanticRole": "CSS font stack for all diagram text",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "gantt", "pie", "gitGraph", "mindmap", "timeline", "journey", "quadrantChart", "requirementDiagram", "c4Diagram", "block", "sankey", "xychart"],
+    "appliesTo": [
+      "flowchart",
+      "sequenceDiagram",
+      "classDiagram",
+      "stateDiagram",
+      "erDiagram",
+      "gantt",
+      "pie",
+      "gitGraph",
+      "mindmap",
+      "timeline",
+      "journey",
+      "quadrantChart",
+      "requirementDiagram",
+      "c4Diagram",
+      "block",
+      "sankey",
+      "xychart"
+    ],
     "format": "font-string",
     "required": false
   },
   "fontSize": {
     "semanticRole": "Global base font size for node labels",
-    "appliesTo": ["flowchart", "sequenceDiagram", "classDiagram", "stateDiagram", "erDiagram", "gantt", "block"],
+    "appliesTo": [
+      "flowchart",
+      "sequenceDiagram",
+      "classDiagram",
+      "stateDiagram",
+      "erDiagram",
+      "gantt",
+      "block"
+    ],
     "format": "px",
     "required": false
   },

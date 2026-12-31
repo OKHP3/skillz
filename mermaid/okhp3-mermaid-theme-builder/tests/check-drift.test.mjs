@@ -274,3 +274,23 @@ test("bad usage and unreadable theme files exit 2", async () => {
     assert.ok(result.stderr.trim());
   }
 });
+
+test("warns about a line that Loop refuses, and only for Loop", async () => {
+  const code = "flowchart TD\n  A[" + "x".repeat(240) + "]";
+  const loop = { renderer: "m365-loop" };
+  const root = folder({ "a.mmd": themed(code, "ocean-depth", loop), "b.mmd": code });
+  const args = ["--theme", "ocean-depth", "--renderer", "m365-loop", "a.mmd"];
+  const { status, stdout } = await run(root, ...args);
+  assert.equal(status, 0);
+  assert.match(stdout, /Warning: Loop refuses a diagram with any line over 200 characters/);
+
+  const fixed = await check(root, "--renderer", "m365-loop", "--fix", "b.mmd");
+  assert.equal(fixed.results[0].fixed, true);
+  assert.match(fixed.results[0].warning, /has 245/);
+  assert.equal((await check(root, "b.mmd")).results[0].warning, undefined);
+
+  const apply = join(dirname(script), "apply-theme.mjs");
+  const applied = await runCli(apply, ["ocean-depth", "b.mmd", "m365-loop"], root);
+  assert.match(applied.stderr, /Loop refuses/);
+  assert.ok(applied.stdout.includes("x".repeat(240)));
+});

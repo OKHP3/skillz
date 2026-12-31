@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-31 Theme builder skill 0.7.8
+
+- Update `okhp3-mermaid-theme-builder` from 0.7.4 to 0.7.8, copied from its
+  home, Mermaid Theme Builder, after its
+  [PR 213](https://github.com/OKHP3/mermaid-theme-builder/pull/213).
+- The scripts refuse an unknown renderer, scaffold format or theme color, and
+  say so in one line. The drift check reads fences in nested lists and quotes,
+  MkDocs containers and MDX components, which it used to skip without a word.
+- Diagrams inside a flowchart, swimlane or state node get their own colors.
+- Themes for Notion and Microsoft 365 follow the Mermaid versions those hosts
+  ran on 2026-12-31. Loop's limit on long lines is respected.
+- Harmful font, color or theme names can no longer add lines, tags or settings
+  to a diagram.
+- The package now has a plugin manifest. The icon beside it stays in Theme
+  Builder, because the security scan reports a package with a picture as
+  incomplete. Every other file is identical.
+- The benchmark ran on 0.7.4 and is marked historical.
+
 ## 2026-12-31 Hermes backup ownership
 
 - Update `okhp3-hermes-agent-upkeep` to 0.1.1. Link the vendor's backup and

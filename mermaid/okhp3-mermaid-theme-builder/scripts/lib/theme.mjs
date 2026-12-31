@@ -1,23 +1,70 @@
 /** How the skill turns a theme into app export options, and reads a theme back. */
 
+import { readFileSync } from "node:fs";
+import { UsageError } from "./cli.mjs";
 import {
   BUILTIN_PALETTES,
   completeThemeToPalette,
   createGovernanceProfile,
   frontmatterEnd,
   generateThemedCode,
+  getCopyFormat,
   getRendererDefaultOutputFormat,
+  KNOWN_COLOR_KEYS,
   paletteToCompleteTheme,
+  parseThemeImport,
   readDiagramSource,
   RENDERER_PROFILES,
 } from "./theme-core.mjs";
 
 const METADATA = /^%% Created with: Mermaid Theme Builder/m;
+// Hex, a CSS color function or a name. Mermaid draws all of these.
+const COLOR =
+  /^(?:#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|(?:(?:rgb|hsl)a?|hwb|(?:ok)?(?:lab|lch)|color)\([\d\s.,%/a-z+-]+\)|[a-z]+)$/i;
 const BADGE = /^\s*(?:MTB_ATTR|_mtb_attr)\s*[([]/m;
 
 export function builtinTheme(id) {
   const palette = BUILTIN_PALETTES.find((entry) => entry.id === id);
   return palette ? paletteToCompleteTheme(palette) : null;
+}
+
+/** The theme that a palette id or a theme file names. */
+export function loadTheme(source) {
+  const builtin = builtinTheme(source);
+  if (builtin) return builtin;
+  let text;
+  try {
+    text = readFileSync(source, "utf8").replace(/^\uFEFF/, "");
+  } catch {
+    throw new UsageError('theme: "' + source + '" is not a palette id or a readable file');
+  }
+  const parsed = parseThemeImport(text);
+  if (!parsed.ok) throw new UsageError("theme: " + parsed.error);
+  if (parsed.themes.length !== 1) {
+    throw new UsageError(
+      "theme: the file holds " + parsed.themes.length + " themes. Export a single theme."
+    );
+  }
+  const [theme] = parsed.themes;
+  const invalid = new Set(parsed.diagnostics?.invalidValues?.map(({ key }) => key));
+  for (const { key, value } of theme.colors) {
+    if (value && KNOWN_COLOR_KEYS.has(key) && key !== "fontFamily" && !COLOR.test(value))
+      invalid.add(key);
+  }
+  if (invalid.size > 0) {
+    throw new UsageError("theme: invalid color value for " + [...invalid].join(", "));
+  }
+  return theme;
+}
+
+/** The renderer to write for: the one named, or else the one the theme records. */
+export function hostProfile(theme, renderer) {
+  const named = RENDERER_PROFILES.find(({ id }) => id === renderer);
+  if (renderer && !named) {
+    const ids = RENDERER_PROFILES.map(({ id }) => id).join(", ");
+    throw new UsageError('Unknown renderer "' + renderer + '". Use one of: ' + ids);
+  }
+  return named ?? RENDERER_PROFILES.find(({ id }) => id === theme.rendererTarget);
 }
 
 /** Accept a palette id, a skill palette (`themeVariables`) or an app theme. */
@@ -57,15 +104,15 @@ function hasSettings(code) {
 
 /** The options the app would use to export `source` with `theme`. */
 export function exportOptions(theme, family, { renderer, source = "" } = {}) {
-  const rendererTarget = renderer ?? theme.rendererTarget;
-  const profile = RENDERER_PROFILES.find((entry) => entry.id === rendererTarget);
+  const profile = hostProfile(theme, renderer);
+  const rendererTarget = profile?.id;
   let outputFormat = theme.outputFormatOverridden
     ? theme.outputFormat
     : getRendererDefaultOutputFormat(rendererTarget);
   // Keep the format the diagram already uses.
   if (hasSettings(source.slice(0, frontmatterEnd(source)))) outputFormat = "frontmatter";
   else if (hasSettings(source)) outputFormat = "init-directive";
-  if (profile?.initDirectiveSupport === "partial") outputFormat = "init-directive";
+  if (profile) outputFormat = getCopyFormat(profile, outputFormat);
   return {
     palette: completeThemeToPalette(theme),
     customThemeName: theme.name,

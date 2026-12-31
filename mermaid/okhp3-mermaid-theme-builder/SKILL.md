@@ -19,11 +19,11 @@ compatibility: >
   Mermaid text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.7.4"
+  version: "0.7.8"
   category: diagram-governance
   catalog_display_name: "Theme Builder"
   catalog_role: "tooling"
-  catalog_description: "Apply reusable color palettes and visual governance to Mermaid diagrams — themeVariables blocks, %%{init}%% configuration, and renderer-safe styled output."
+  catalog_description: "Apply reusable color palettes and visual governance to Mermaid diagrams: themeVariables blocks, %%{init}%% configuration, and renderer-safe styled output."
   origin: okhp3/mermaid-theme-builder
   homepage: https://overkillhill.com
   author-github: https://github.com/OKHP3
@@ -61,10 +61,10 @@ Visual governance for Mermaid diagram code: apply a palette or team theme, check
 
 ## 6-step workflow
 
-1. **Get the code.** `normalize-mermaid.mjs` strips fences and prose. With no code, ask for it or start from `assets/fixtures/`.
+1. **Get the code.** `normalize-mermaid.mjs` strips fences and prose. With no code, ask for it or start from a sample such as `assets/fixtures/flowchart-basic.mmd`.
 2. **Detect the family.** `detect-diagram.mjs` covers the 35 families in the registry. `--list` prints each with its stability and styling level.
-3. **Pick a theme.** A palette ID, a skill palette object, or the app's `.theme.json`.
-4. **Pick a renderer.** Omit it for code that works on Mermaid 10 to 13. Name one of the 8 renderer profiles for a specific host.
+3. **Pick a theme.** A palette ID, a skill palette object, or a theme file exported by the app.
+4. **Pick a renderer.** Omit it for code that works on Mermaid 10 to 13. Name one of the 8 renderer profiles for a specific host. When you omit it, a theme file that records a renderer still uses that one.
 5. **Apply.** `apply-theme.mjs`. Do not hand-write theme blocks or hex values.
 6. **Validate and report.** `validate-theme.mjs`, then tell the user about warnings and renderer caveats.
 
@@ -81,7 +81,7 @@ As modules: `applyTheme(code, palette, { renderer })`, `detectDiagramFamily(code
 
 - **`mermaid-live`**: Mermaid 13 only. `theme: base`, or `theme: neo` for the Neo look. Hand-Drawn is `handDrawn: true`, not `look`, and the host must register Mermaid's hand-drawn plugin.
 - **No renderer, or any other one**: `theme: base` with `look` pinned, plus the names that Mermaid 10 to 12 read. Works in Mermaid 13 too. `layout: dagre` is written only for the types that Mermaid 12 would lay out in a new way. For a named host, text outside shapes also reads on light and dark pages.
-- **Author settings are preserved**: title, layout, curve, per-diagram options. Only theme settings are replaced. Mermaid 13 output leaves out settings that version no longer reads.
+- **Author settings are preserved**: title, layout, curve, per-diagram options. Only theme settings are replaced. YAML comments under `config:` are lost. Mermaid 13 output leaves out settings that version no longer reads.
 - If existing front matter or an init directive cannot be read, `applyTheme` stops instead of dropping it. Ask the user to fix it.
 - Live recoloring on a Mermaid 13 page uses CSS variables named `--mermaid-<camelCaseName>`, such as `--mermaid-primaryColor`. Kebab-case names do nothing. Not for hosts that block CSS, such as GitHub.
 - Mermaid ignores unknown `themeVariables` without a warning, so check names with `validate-theme.mjs`.
@@ -91,7 +91,7 @@ As modules: `applyTheme(code, palette, { renderer })`, `detectDiagramFamily(code
 | Mode | Use when | How |
 |---|---|---|
 | Format A | Paste-ready themed code | `applyTheme` (directive) |
-| Format B | Host prefers front matter | Same. Chosen for sources that already use `config:` front matter, for the `github`, `obsidian` and `mermaid-live` renderers, or when the theme file asks |
+| Format B | Host prefers front matter | Same. Chosen for the `github` and `mermaid-live` renderers, for sources that already use `config:` front matter, or when the theme file asks. `obsidian`, `confluence`, `notion` and `m365-loop` always get the directive |
 | Format C | Pre-prompting a model | `generatePromptScaffold` |
 | Format D | Publishable Markdown page | Themed code in a `mermaid` fence, plus theme name and renderer caveats |
 | Format E | Re-theme existing code | `applyTheme` replaces the old theme settings |
@@ -103,9 +103,9 @@ Details: `references/output-format-contract.md`.
 
 Read the current values from `detect-diagram.mjs --list` or `assets/renderer-profiles.json`. Do not quote them from memory.
 
-- Promise a feature only when the profile says `full`. State the caveat for `partial`. Leave it out for `none`, and say why.
-- When a look parameter is requested, check the renderer's Look support first. If unsupported, warn and use Classic.
-- GitHub and GitLab block CSS injection and custom web fonts. Notion, Confluence and Microsoft Loop apply only part of a theme.
+- Promise a feature only when the profile says `full`. State the caveat for `partial`. Leave it out for `none`, and say why. `unknown` means nobody has tested it: say that, not that it is unsupported.
+- When a look parameter is requested, check the `neo` and `handDrawn` columns of `--list` first. For `none`, warn and use Classic. For `unknown`, warn that it is untested.
+- GitHub and GitLab block CSS injection and custom web fonts. Notion, Confluence and Microsoft Loop may apply only part of a theme. Loop refuses a diagram with a line of more than 200 characters. `apply-theme.mjs` and `check-drift.mjs` warn about such a line.
 - For families marked beta or experimental, say the diagram may not render everywhere, especially in Notion and Confluence.
 
 ## Enforce a theme in CI
@@ -126,7 +126,7 @@ node scripts/check-drift.mjs --theme team.theme.json [--renderer github] [--fix]
 
 1. **Never invent themeVariable names or hex values.** Take them from the scripts.
 2. Never claim a renderer supports what its profile does not.
-3. Only the palettes in `assets/palettes.json` are built in. Say so if asked for another by name.
+3. Only the palettes in `assets/palettes.json` are built in. Say so if asked for another by name. OverKill Hill P³ is `overkill-hill`, listed as OKHP3.
 4. Output uses `"theme": "base"`, or `neo` for the Neo look. Hex colors only. `fontSize` ends in `px`.
 5. No employer or unrelated corporate names in output. See `references/scope-firewall.md`.
 
@@ -142,3 +142,10 @@ All processing is local. The scripts make no network calls. Diagrams often descr
 - `references/mermaid-theme-variables.md`: variables and live CSS names
 - `references/prompt-scaffold-patterns.md`: scaffold formats
 - `references/scope-firewall.md`: what never to output
+
+## About
+
+Built by [Jamie Hill](https://overkillhill.com) · [OverKill Hill P³](https://overkillhill.com)
+Published at [github.com/OKHP3](https://github.com/OKHP3)
+Part of the [OKHP3/mermaid-theme-builder](https://github.com/OKHP3/mermaid-theme-builder) Agent Skill family.
+MIT License: free to use, fork, and adapt. A nod to the source is appreciated.
