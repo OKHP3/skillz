@@ -125,7 +125,7 @@ silently expand the implementation.
 - `references/celestial.ts` — complete TypeScript implementation and contracts.
   Read it on demand for code, porting, or debugging.
 - `scripts/check-date.cjs` — deterministic CLI inspection for a supplied date.
-- `scripts/validate-mercury-dates.cjs` — ordering, overlap, ISO-format, gap,
+- `scripts/validate-mercury-dates.cjs`: ordering, overlap, ISO-format, gap,
   known-station, and matching-copy checks for the Mercury table.
 - `tests/`: regression tests against hard-coded PyEphem dates. Run `node --test`
   on the `.cjs` file (it needs a Node.js release that runs TypeScript files) and
