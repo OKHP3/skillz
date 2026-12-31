@@ -11,14 +11,14 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 **How to check:**
 1. Extract the `%%{init}%%` block (or YAML frontmatter) from the diagram.
 2. Compare it with what `okhp3-mermaid-theme-builder` writes for the declared palette. From that skill's folder, run `node scripts/check-drift.mjs --theme <palette ID> --renderer <renderer ID> <diagram>`, which reports each difference and changes nothing. Use the first declared renderer that is not mermaid.live, or `mermaid-live` if there is no other. Do not compare with `palettes.json` alone: for every other host the theme builder changes some text and title colors so they stay readable. If the script cannot run, compare the diagram with a copy themed for that renderer (Format E).
-3. Count every difference the script reports. Leave out a `look` setting that the profile itself declares.
-4. Check that `"theme": "base"` is present.
+3. Count every difference the script reports. Leave out the `look` setting, and `theme: neo` with it, when the profile itself declares that look.
+4. Check that `"theme": "base"` is present. For a profile that declares the Neo look on mermaid.live, `"theme": "neo"` is right instead. The items below call this the right base theme.
 
-**Pass:** `theme: base` is present and there are no differences.
+**Pass:** The right base theme is present and there are no differences.
 
-**Partial:** `theme: base` is present and `primaryColor` matches, but there are 1–3 differences (e.g., `edgeLabelBackground` or `fontFamily` only).
+**Partial:** The right base theme is present and `primaryColor` matches, but there are 1–3 differences (e.g., `edgeLabelBackground` or `fontFamily` only).
 
-**Fail:** `theme: base` is missing, `primaryColor` does not match, there are four or more differences, the script reports unreadable settings, or no init block is present.
+**Fail:** The right base theme is missing, `primaryColor` does not match, there are four or more differences, the script reports unreadable settings, or no init block is present.
 
 **Remediation:** Route to `okhp3-mermaid-theme-builder` Format E (extract and re-theme with the declared palette).
 
@@ -80,7 +80,7 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 
 **Partial:** 1–2 nodes are unstyled, but they are minor annotations or connectors.
 
-**Fail:** Three or more nodes are unstyled, or any main step, decision or external node is unstyled.
+**Fail:** Three or more nodes are unstyled, or any unstyled node is more than a minor annotation or connector.
 
 **Remediation:** Route to `okhp3-mermaid-update` to add missing class assignments using the declared library.
 
@@ -159,7 +159,7 @@ This check requires understanding the diagram content, not just the syntax.
 
 **Partial:** Minor naming deviation (e.g., missing audience suffix) but DIAGRAMS.md entry exists.
 
-**Fail:** File does not follow the naming convention, or no DIAGRAMS.md entry exists.
+**Fail:** File does not follow the naming convention beyond a minor deviation, or no DIAGRAMS.md entry exists.
 
 **Remediation:** Rename the file and add or update the DIAGRAMS.md entry.
 
