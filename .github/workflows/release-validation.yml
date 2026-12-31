@@ -43,6 +43,8 @@ on:
       - "universal/okhp3-repository-settings/**"
       - "universal/okhp3-github-notification-maintainer/**"
       - "universal/okhp3-github-mirror-janitor/**"
+      - "universal/okhp3-database-cartographer/**"
+      - "scripts/test_schema_to_mermaid.py"
   push:
     branches:
       - main
@@ -87,6 +89,8 @@ on:
       - "universal/okhp3-repository-settings/**"
       - "universal/okhp3-github-notification-maintainer/**"
       - "universal/okhp3-github-mirror-janitor/**"
+      - "universal/okhp3-database-cartographer/**"
+      - "scripts/test_schema_to_mermaid.py"
   workflow_dispatch:
 
 permissions:
@@ -162,6 +166,9 @@ jobs:
 
       - name: Exercise offline GitHub inventory and incident gates
         run: python3 -m unittest discover -s universal/okhp3-github-notification-maintainer/tests -v
+
+      - name: Exercise database diagram cardinality
+        run: python3 -B -m unittest scripts.test_schema_to_mermaid -v
 
       - name: Exercise mirror-janitor remote ref verification
         run: python3 -B -m unittest discover -s universal/okhp3-github-mirror-janitor/tests -v
