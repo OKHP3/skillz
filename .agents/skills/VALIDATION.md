@@ -72,7 +72,7 @@ broken build or review flow must fail the pipeline before merge.
 
 | Check | Use when | Success | Release-blocking failure |
 | --- | --- | --- | --- |
-| Review Desk type-check + build + browser smoke test | On every push/PR touching `artifacts/forge-review-desk/**` | `pnpm --filter @workspace/forge-review-desk run typecheck`, `run build`, and `run test:review-browser` all pass, confirming the review workspace compiles and its evidence-selection, supervised-check, final-review-gate, and mobile-navigation flows still work | Non-zero exit from any of the three steps fails the `review-desk-surface` job before merge |
+| Review Desk type-check + build + browser smoke test | On every push/PR touching `artifacts/forge-review-desk/**` | `pnpm --filter @workspace/forge-review-desk run typecheck`, `run build`, and `run test:review-browser` all pass, confirming the review workspace compiles and its evidence-selection, recorded-evidence-only, local review mark, and mobile-navigation flows still work | Non-zero exit from any of the three steps fails the `review-desk-surface` job before merge |
 
 Warnings about shallow history are expected during local development when the
 catalog builder is allowed to proceed. In CI, the catalog builder must fail

@@ -40,6 +40,82 @@ describe('parseMarkdownSubset (Full Contract safe renderer)', () => {
     expect(blocks[1]).toMatchObject({ kind: 'list', ordered: true });
   });
 
+  it('keeps wrapped lines inside their list item', () => {
+    const { blocks } = parseMarkdownSubset('1. first line\n   wraps here\n2. second\n\n- bullet\n  wraps too\n');
+    expect(blocks).toHaveLength(2);
+    expect(blocks[0]).toMatchObject({ ordered: true, items: [
+      { children: [{ kind: 'text', value: 'first line wraps here' }], lists: [] },
+      { children: [{ kind: 'text', value: 'second' }], lists: [] },
+    ] });
+    expect(blocks[1]).toMatchObject({ ordered: false, items: [{ children: [{ kind: 'text', value: 'bullet wraps too' }], lists: [] }] });
+  });
+
+  it('nests indented items so they never join the parent count', () => {
+    const { blocks } = parseMarkdownSubset('4. four\n   1. sub one\n      wraps\n   2. sub two\n      - deep\n5. five\n   - bullet\n6. six\n');
+    expect(blocks).toHaveLength(1);
+    const text = (value: string) => [{ kind: 'text', value }];
+    expect(blocks[0]).toEqual({ kind: 'list', ordered: true, start: 4, items: [
+      { children: text('four'), lists: [{ kind: 'list', ordered: true, items: [
+        { children: text('sub one wraps'), lists: [] },
+        { children: text('sub two'), lists: [{ kind: 'list', ordered: false, items: [{ children: text('deep'), lists: [] }] }] },
+      ] }] },
+      { children: text('five'), lists: [{ kind: 'list', ordered: false, items: [{ children: text('bullet'), lists: [] }] }] },
+      { children: text('six'), lists: [] },
+    ] });
+  });
+
+  it('ends an indented list at a shallower item instead of counting it', () => {
+    const { blocks } = parseMarkdownSubset('   2. sub two\n2. two\n');
+    expect(blocks).toMatchObject([{ kind: 'list', start: 2, items: [{}] }, { kind: 'list', start: 2, items: [{}] }]);
+  });
+
+  it('nests a deeper list that follows a blank line, and leaves a sibling after one alone', () => {
+    const { blocks } = parseMarkdownSubset('1. one\n\n   - a\n   - b\n2. two\n\n3. three\n');
+    expect(blocks).toMatchObject([
+      { ordered: true, items: [{ lists: [{ ordered: false, items: [{}, {}] }] }, { lists: [] }] },
+      { ordered: true, start: 3, items: [{}] },
+    ]);
+  });
+
+  it('closes a code fence only at a bare fence at least as long', () => {
+    const { blocks } = parseMarkdownSubset('````md\n```js\ncode\n```\n~~~~\n````\nAfter\n\n```\n```js\nx\n`````\nEnd');
+    expect(blocks).toMatchObject([
+      { kind: 'code', lang: 'md', value: '```js\ncode\n```\n~~~~' },
+      { kind: 'paragraph' },
+      { kind: 'code', lang: null, value: '```js\nx' },
+      { kind: 'paragraph' },
+    ]);
+  });
+
+  it('keeps underscores inside words and still reads emphasis around them', () => {
+    expect(parseInline('Set PROJECT_TYPE_NAME and __init__x here')).toEqual([{ kind: 'text', value: 'Set PROJECT_TYPE_NAME and __init__x here' }]);
+    expect(parseInline('an _italic_ and __bold__ word').map(node => node.kind)).toEqual(['text', 'italic', 'text', 'bold', 'text']);
+  });
+
+  it('keeps the source number of an ordered list that resumes after another block', () => {
+    const { blocks } = parseMarkdownSubset('1. one\n\n   ```sh\n   run --me\n   ```\n\n2. two\n3. three\n');
+    expect(blocks.map(b => b.kind)).toEqual(['list', 'code', 'list']);
+    expect(blocks[1]).toMatchObject({ lang: 'sh', value: 'run --me' });
+    expect(blocks[2]).toMatchObject({ ordered: true, start: 2 });
+  });
+
+  it('parses a pipe table into header cells and rows', () => {
+    const { blocks } = parseMarkdownSubset('Intro\n| Name | Use |\n|---|:--|\n| `a` | x \\| y |\n| b |\n\nAfter');
+    expect(blocks.map(b => b.kind)).toEqual(['paragraph', 'table', 'paragraph']);
+    expect(blocks[1]).toEqual({
+      kind: 'table',
+      header: [[{ kind: 'text', value: 'Name' }], [{ kind: 'text', value: 'Use' }]],
+      rows: [
+        [[{ kind: 'code', value: 'a' }], [{ kind: 'text', value: 'x | y' }]],
+        [[{ kind: 'text', value: 'b' }], []],
+      ],
+    });
+  });
+
+  it('leaves text with a pipe but no delimiter row as a paragraph', () => {
+    expect(parseMarkdownSubset('a | b\nc | d').blocks.map(b => b.kind)).toEqual(['paragraph']);
+  });
+
   it('parses bold, italic, and inline code without dropping surrounding text', () => {
     const nodes = parseInline('a **bold** b *italic* c `code` d');
     const kinds = nodes.map(n => n.kind);

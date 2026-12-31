@@ -4,7 +4,7 @@ description: Check, update, verify, repair or roll back a self-hosted Nous Herme
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: draftable
   category: universal
   origin: okhp3/skillz
@@ -22,13 +22,12 @@ Keep Hermes Agent current and working on one Mac. For Open WebUI, Ollama, LM Stu
 
 ## Safety rules
 
-1. Check freely. Change the host only when the owner asks, one component at a time.
-2. Never read, print, type or store the contents of the .env or auth.json files in the Hermes home folder, or any key, token or password. The owner signs in.
-3. Never run Hermes with `--yolo`, and never set `approvals.mode` to `off`.
-4. Don't use `hermes update --force` for a routine update. It interrupts running work.
-5. Don't connect a chat platform unless a user allowlist and an isolated terminal (`terminal.backend: docker`) are set first.
-6. Never delete the Hermes home folder (.hermes in the user's home). It holds memory, sessions, skills and sign-ins.
-7. Keep `skills.write_approval: true`. Hermes can edit skills it reads from a shared folder.
+1. Begin with read-only checks. Change one component at a time after the owner approves the affected installation and services.
+2. The owner handles sign-in, copying and restoring installed configuration, and any backup that contains sign-in material. Use targeted CLI queries for approved, non-sensitive values. Record only redacted diagnostics and backup completion.
+3. Keep interactive approvals and `skills.write_approval: true` throughout upkeep. Skills in shared folders can be edited by Hermes.
+4. Use the standard graceful updater. Wait for the owner's running work to finish before updating or restarting services.
+5. Keep chat connections outside this maintenance workflow. The separate setup requires an explicit owner decision, a user allowlist and an isolated terminal (`terminal.backend: docker`).
+6. Preserve the installed Hermes home and its existing permissions. It holds memory, sessions, skills and sign-ins.
 
 ## Find the setup first
 
@@ -40,25 +39,26 @@ Keep Hermes Agent current and working on one Mac. For Open WebUI, Ollama, LM Stu
 ## Update
 
 1. **Check.** `hermes update --check`, plus any settings that drifted from the owner's standard.
-2. **Read the release notes** at github.com/NousResearch/hermes-agent/releases for every version in between. Flag config migrations, removed settings, and changes to approvals, sign-in or the custom model provider. Report before changing anything.
-3. **Update.** Show `hermes update --plan`. After the owner agrees, take `hermes backup --quick`, then update. Ask the owner to quit the Hermes app first.
-4. **Verify.** Gateway running, settings unchanged, web search answering, nothing listening on the network, and one real task: the model reads a random code from a file with its terminal tool. Then review `hermes doctor`.
-5. **Check the fallback** if one is set: `hermes fallback check`.
-6. **Record** the version before and after, the result, and anything odd.
+2. **Read the [release notes](https://github.com/NousResearch/hermes-agent/releases)** for every version in between. Flag config migrations, removed settings, and changes to approvals, sign-in or the custom model provider. Report before changing anything.
+3. **Prepare.** Check the local help and show the owner the scope from `hermes update --plan` when available. The owner runs and secures their backup using the [Hermes backup documentation](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/reference/cli-commands.md#hermes-backup). The quick snapshot includes sign-in material. Record only the owner's confirmation that the backup completed.
+4. **Update.** Wait for owner approval covering the target installation and affected services. Ask the owner to quit the Hermes app. Use the update procedure for the installation type confirmed by the plan.
+5. **Verify.** Check that the gateway runs, the approved settings and interactive approvals are intact, and web search works. Confirm that any Hermes or Ollama listener for this local setup binds only to loopback. Have the model use its terminal tool to read a random code from a temporary test file. Then review `hermes doctor`.
+6. **Check the fallback** if one is set: `hermes fallback check`.
+7. **Record** the version before and after, the result, and anything odd.
 
 ## Change the local model
 
-A replacement must support tool calls, offer at least 64,000 tokens of context, and run fully on the GPU. Test it on the owner's real jobs against the current model before switching. Back up config.yaml, set `model.default`, `model.context_length` and `model.ollama_num_ctx` together, restart the gateway, then run the verify step. Restore the backup if it fails.
+A replacement must support tool calls, serve at least 64,000 tokens of context, and run fully on the GPU. Compare it with the current model using an owner-approved synthetic task on the local endpoint. After the owner confirms the backup and approves the switch, update the model.default, model.context_length and model.ollama_num_ctx settings together. Set the context values to match the window Ollama actually serves. Restart the gateway and run the verify step. Have the owner restore the saved configuration if verification fails.
 
 ## Roll back
 
-For a bad settings change, restore the saved config.yaml and restart the gateway.
+For a bad settings change, have the owner restore the saved configuration before restarting the approved gateway.
 
-For a bad version, confirm these steps against the current Updating page in the Hermes docs first. Sessions created after the update are not in the snapshot.
+For a bad version, confirm the recovery procedure against the [Hermes update reference](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/reference/cli-commands.md#hermes-update) for the installation type. A source checkout can use the steps below. The owner handles restoring any snapshot that contains sign-in material. Preserve sessions created after the snapshot before the owner restores it.
 
 1. `hermes gateway stop`
 2. Check out the previous release tag in the managed source folder and reinstall dependencies as the docs describe.
-3. Restore the pre-update snapshot or full backup.
+3. Have the owner restore the pre-update snapshot or full backup when a state restore is necessary.
 4. `hermes gateway start`, then verify.
 
 ## Troubleshooting
@@ -69,9 +69,9 @@ For a bad version, confirm these steps against the current Updating page in the 
 | Very slow | `ollama ps` not at 100% GPU. Unload other large models |
 | Falls back to a cloud model | Ollama down or model missing: `ollama list` |
 | Cloud sign-in unavailable | The owner signs in again with `hermes auth add` |
-| Web search fails with 403 | SearXNG settings.yml lost `json` under `search: formats:` |
+| Web search fails with 403 | Check whether SearXNG still permits JSON responses |
 | Gateway not running after a restart | FileVault needs a login first. Then `hermes gateway status` and the gateway error log |
-| Update stopped partway | The update.log in the Hermes logs folder, then `hermes doctor` |
+| Update stopped partway | Run the approved diagnostic and record a redacted update error summary |
 
 ## Report
 
@@ -79,8 +79,8 @@ One-sentence outcome, then a table: Component, Before, After, Result, Rollback. 
 
 ## Validation and known limits
 
-Development cases are in [evals/evals.json](evals/evals.json). They have not
-been run. Version 0.1.0 is draftable: it was written from one working macOS
+Development cases are in [the evaluation specification](./evals/evals.json). They have not
+been run. Version 0.1.1 is draftable. The skill was written from one working macOS
 setup on Hermes Agent 1.0.8, and no update or rollback has been carried out by
 following it. Commands and settings change between releases, so check them
 against `hermes --help` and the current Hermes docs before acting.

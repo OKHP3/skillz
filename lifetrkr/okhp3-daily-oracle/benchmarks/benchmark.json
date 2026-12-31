@@ -3,6 +3,7 @@
     "skill_name": "okhp3-daily-oracle",
     "skill_path": ".agents/skills/okhp3-daily-oracle",
     "skill_version": "1.3.0",
+    "evaluation_status": "historical",
     "executor_model": "main-agent-graded",
     "analyzer_model": "main-agent-grader",
     "timestamp": "2026-06-26T00:00:00Z",

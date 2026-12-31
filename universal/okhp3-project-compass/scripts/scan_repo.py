@@ -77,13 +77,32 @@ INTENT_RE = re.compile(
 HEADING_RE = re.compile(r"^(#{1,4})\s+(.{1,120})")
 LINK_RE = re.compile(r"https?://[^\s)>\]\"']+")
 
+# Names of public standards share the shape of a ticket key. Only these exact
+# identifiers are skipped, so a project key such as ISO-42 is still reported.
+# Add a standard here when it causes a false hit.
+PUBLIC_STANDARDS = (
+    r"SHA-(?:224|256|384|512)|AES-(?:128|192|256)|UTF-(?:16|32)"
+    r"|RSA-(?:1024|2048|3072|4096|8192)|CVE-\d{4}-\d{4,}|RFC-[1-9]\d{2,3}"
+    r"|ISO-(?:639|690|2022|3166|4217|7816|8601|8859|9001|9241|10646|11179|12207"
+    r"|13485|14001|14971|15288|15408|15489|17025|19005|19011|19510|20000|20022"
+    r"|21500|22301|25010|26000|26262|27001|27002|27017|27018|27701|29119|31000"
+    r"|32000|42001|42010|45001|50001)"
+    r"|BCP-(?:14|38|47|78|79)|ECMA-(?:262|334|335|376|402|404|408)"
+    r"|IEEE-(?:610|754|802|829|830|1003|1471|1588)|WCAG-2[0-2]"
+    r"|PEP-(?:20|257|328|333|343|420|440|484|508|517|518|526|557|563|585|593|604"
+    r"|612|621|634|639|649|668|695|701|703|723|735|3107|3119|3132|3333)"
+)
+TICKET_KEY = re.compile(
+    r"\b(?!(?:" + PUBLIC_STANDARDS + r")\b)[A-Z]{2,6}-\d{2,6}\b")
+
 # Generic scope-firewall detectors. No employer name is ever hard-coded here.
 FIREWALL = [
     ("confidentiality-marker",
      re.compile(r"\b(confidential|internal use only|proprietary and "
                 r"confidential|do not distribute|restricted distribution)\b", re.I)),
-    ("ticket-key", re.compile(r"\b[A-Z]{2,6}-\d{2,6}\b")),
-    ("corp-host", re.compile(r"\b[\w.-]+\.(corp|internal|intranet|local|lan)\b", re.I)),
+    ("ticket-key", TICKET_KEY),
+    # Bounded prefixes keep these linear on long unbroken lines.
+    ("corp-host", re.compile(r"\w[.-]{0,5}\.(corp|internal|intranet|local|lan)\b", re.I)),
     ("sso-vpn", re.compile(r"\b(okta|pingfed|adfs|sso\.|vpn\.|citrix|servicenow)\b", re.I)),
     ("secretish", re.compile(r"\b(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|"
                              r"xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*"
@@ -99,9 +118,9 @@ SENSITIVE_FILES = (".env", ".env.*", ".npmrc", ".pypirc", ".netrc", "*.pem",
 FIREWALL += [
     ("secretish", re.compile(r"\b(?:github_pat_|gh[oprsu]_|sk-)[A-Za-z0-9_-]{12,}")),
     ("credential-setting", re.compile(
-        r"\b(?:[\w-]*(?:token|password|passwd|secret|api[_-]?key)|authorization)"
+        r"(?:token|password|passwd|secret|api[_-]?key|\bauthorization)"
         r"""["']?\s*[:=]\s*\S""", re.I)),
-    ("url-userinfo", re.compile(r"\b[a-z][a-z0-9+.-]*://[^/\s]+@", re.I)),
+    ("url-userinfo", re.compile(r"\b[a-z][a-z0-9+.-]{0,30}://[^/\s]+@", re.I)),
 ]
 
 MAX_BYTES = 400_000

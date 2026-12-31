@@ -51,14 +51,29 @@ function scalar(frontmatter, key) {
   const lines = frontmatter.split(/\r?\n/);
   const index = lines.findIndex(line => new RegExp(("^" + (key) + ":\\s*")).test(line));
   if (index < 0) return '';
-  const first = lines[index].replace(new RegExp(("^" + (key) + ":\\s*")), '').trim();
-  if (first !== '>' && first !== '|') return first.replace(/^['"]|['"]$/g, '');
+  // A tag such as !!str or an anchor may come before the value.
+  const first = lines[index].replace(new RegExp(("^" + (key) + ":\\s*")), '').trim()
+    .replace(/^(?:(?:![^\s]*|&[^\s]+)(?:\s+|$))+/, '');
   const continuation = [];
   for (const line of lines.slice(index + 1)) {
-    if (/^[A-Za-z0-9_-]+:/.test(line)) break;
+    if (/^\S/.test(line)) break;
     continuation.push(line.trim());
   }
-  return continuation.join(' ').trim();
+  // Block scalars may carry an indentation or chomping indicator and a comment.
+  if (/^[>|][-+0-9]*(?:\s+#.*)?$/.test(first)) return continuation.join(' ').trim();
+  // Plain and quoted scalars may also continue on indented lines, or start there.
+  const text = [first, ...continuation].join('\n').trim();
+  const double = text.match(/^"((?:\\[\s\S]|[^"\\])*)"/);
+  if (double) return fold(double[1].replace(/\\\n\s*/g, '')).replace(/\\(?:x.{2}|u.{4}|U.{8}|.)/g, escape => (
+    /^\\["\\\/ ]$/.test(escape) ? escape[1] : '?'));
+  const single = text.match(/^'((?:''|[^'])*)'/);
+  if (single) return fold(single[1]).replace(/''/g, "'");
+  // A comment ends a plain scalar.
+  return fold(text.replace(/(?:^|\s)#[\s\S]*$/, ''));
+}
+// YAML folds one line break into a space and keeps the others.
+function fold(text) {
+  return text.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n+/g, run => (run.length === 1 ? ' ' : run.slice(1)));
 }
 function metadataScalar(frontmatter, key) {
   const match = frontmatter.match(new RegExp(("^\\s{2}" + (key) + ":\\s*(.+)$"), 'm'));
