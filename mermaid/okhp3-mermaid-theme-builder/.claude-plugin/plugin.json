@@ -1,0 +1,15 @@
+{
+  "name": "okhp3-mermaid-theme-builder",
+  "displayName": "Mermaid Theme Builder",
+  "version": "0.7.8",
+  "description": "Restyle Mermaid diagrams without changing what they say. Apply a palette, target GitHub, GitLab, Notion and other destinations, and check a repository for diagrams that lost the team theme. Runs locally with Node 20 or newer.",
+  "author": {
+    "name": "Jamie Hill"
+  },
+  "homepage": "https://overkillhill.com/projects/mermaid-theme-builder/",
+  "repository": "https://github.com/OKHP3/mermaid-theme-builder",
+  "license": "MIT",
+  "keywords": ["mermaid", "diagrams", "theming", "accessibility", "documentation"],
+  "documentationUrl": "https://github.com/OKHP3/mermaid-theme-builder/blob/main/skills/okhp3-mermaid-theme-builder/README.md",
+  "supportUrl": "https://github.com/OKHP3/mermaid-theme-builder/issues"
+}

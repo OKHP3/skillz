@@ -158,3 +158,12 @@ test("writes for every Mermaid version unless the renderer is Mermaid Live", () 
   assert.match(applyTheme(flowchart, "askjamie", { renderer: "github" }), look);
   assert.doesNotMatch(applyTheme(flowchart, "askjamie", { renderer: "mermaid-live" }), look);
 });
+
+test("writes an init directive for the hosts that need one, whatever the diagram used", () => {
+  const source = "---\ntitle: Release flow\nconfig:\n  theme: forest\n---\n" + flowchart;
+  for (const renderer of ["notion", "m365-loop", "confluence", "obsidian"]) {
+    const result = applyTheme(source, "ocean-depth", { renderer });
+    assert.match(result, /^---\ntitle: Release flow\n---\n[\s\S]*%%\{init:/, renderer);
+  }
+  assert.match(applyTheme(source, "ocean-depth", { renderer: "github" }), /themeVariables:/);
+});

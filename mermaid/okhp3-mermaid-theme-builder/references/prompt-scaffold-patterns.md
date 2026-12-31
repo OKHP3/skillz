@@ -3,7 +3,7 @@
 Generate scaffolds from the engine so the directive inside them cannot drift:
 
 ```bash
-node scripts/generate-prompt-scaffold.mjs <theme id> [renderer] [A|B|C]
+node scripts/generate-prompt-scaffold.mjs <theme id or .theme.json> [renderer] [A|B|C]
 ```
 
 | Format | Contents | Use when |

@@ -5,8 +5,7 @@
  *        node scripts/detect-diagram.mjs --list   families, palettes and renderers
  */
 
-import { readFileSync } from "node:fs";
-import { isMain } from "./lib/cli.mjs";
+import { isMain, readText, runScript } from "./lib/cli.mjs";
 import {
   BUILTIN_PALETTES,
   DIAGRAM_CAPABILITIES,
@@ -62,7 +61,7 @@ function list() {
 if (isMain(import.meta.url)) {
   const [arg] = process.argv.slice(2);
   if (arg === "--list") list();
-  else if (arg) console.log(JSON.stringify(detectDiagramFamily(readFileSync(arg, "utf8"))));
+  else if (arg) runScript(() => console.log(JSON.stringify(detectDiagramFamily(readText(arg)))));
   else {
     console.error("Usage: node detect-diagram.mjs <file> | --list");
     process.exit(2);

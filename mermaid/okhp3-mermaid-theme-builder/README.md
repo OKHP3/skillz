@@ -4,11 +4,14 @@ Apply one visual theme to Mermaid diagrams and keep it applied. The skill runs t
 
 ## Install
 
-Copy this whole folder, not only `SKILL.md`, because the instructions call the scripts.
+Copy this whole folder, not only `SKILL.md`, because the instructions call the scripts. Create the skills folder first if you do not have one.
+
+Run this from a clone of this repository:
 
 ```bash
-cp -r skills/okhp3-mermaid-theme-builder ~/.claude/skills/     # personal
-cp -r skills/okhp3-mermaid-theme-builder .claude/skills/       # one project
+mkdir -p ~/.claude/skills /path/to/your-project/.claude/skills
+cp -r skills/okhp3-mermaid-theme-builder ~/.claude/skills/                       # personal
+cp -r skills/okhp3-mermaid-theme-builder /path/to/your-project/.claude/skills/   # one project
 ```
 
 For other agents, put the folder wherever the agent reads skills, or point its instructions file at `SKILL.md`.
@@ -35,6 +38,7 @@ docs/new.mmd:1  erDiagram  no theme
 - `--fix` rewrites drifted diagrams only. It leaves unreadable settings, unclosed fences and unknown families for a person.
 - Give the same `--renderer` in CI as you used to theme the files. Text outside shapes has a color that reads on light and dark pages with `--renderer github`, and the theme's own color without a renderer. `--renderer mermaid-live` leaves out what only older Mermaid versions read.
 - A `mermaid` block that is only a fragment is reported as family `unknown`. Tag it `text` to leave it out.
+- Fences inside lists, quotes, MkDocs admonitions and tabs, and MDX components are read. Any other fence indented by four spaces is left out, because Markdown reads it as plain code.
 - `.git`, other dot folders and `node_modules` are skipped unless named. Symlinks inside a folder are not followed.
 
 ### GitHub Actions
@@ -85,3 +89,5 @@ git diff --cached --name-only --diff-filter=ACMR -z -- '*.md' '*.mdx' '*.mmd' '*
 ## Maintaining
 
 In the app repository, `node scripts/build-skill-core.mjs` regenerates `scripts/lib/theme-core.mjs`, `assets/palettes.json` and `assets/renderer-profiles.json` from `src/`. A unit test fails when they are stale. Skill tests: `node --test tests/*.test.mjs`.
+
+Run the security scan again after a change to a script. It marks a file as unread when an imported function gets a template literal with a value in it, so join plain strings there.
