@@ -7,7 +7,9 @@ topic, or source example here.
 Check the draft for:
 
 - [ ] Employer or organization names, abbreviations, nicknames, or other
-  identifying combinations.
+  identifying combinations, unless the user has said that part of their work
+  history may be public. Clearance covers the employer, role, and dates only.
+  A figure needs its own clearance, and being true or on a résumé isn't one.
 - [ ] Internal initiative, workflow, system, product, platform, tool, document,
   role, or structure details that would not be meaningful outside the context.
 - [ ] Private account information, personal data, private URLs, identifiers, or
