@@ -22,13 +22,12 @@ Keep Hermes Agent current and working on one Mac. For Open WebUI, Ollama, LM Stu
 
 ## Safety rules
 
-1. Check freely. Change the host only when the owner asks, one component at a time.
-2. Leave sign-in and credential-bearing backups to the owner. Keep .env and auth.json contents, keys, tokens, and passwords outside the assistant's input, output, and files.
-3. Never run Hermes with `--yolo`, and never set `approvals.mode` to `off`.
-4. Don't use `hermes update --force` for a routine update. It interrupts running work.
-5. Don't connect a chat platform unless a user allowlist and an isolated terminal (`terminal.backend: docker`) are set first.
-6. Never delete the Hermes home folder (.hermes in the user's home). It holds memory, sessions, skills and sign-ins.
-7. Keep `skills.write_approval: true`. Hermes can edit skills it reads from a shared folder.
+1. Begin with read-only checks. Change one component at a time after the owner approves the affected installation and services.
+2. The owner handles sign-in, copying and restoring installed configuration, and any backup that contains sign-in material. Use targeted CLI queries for approved, non-sensitive values. Record only redacted diagnostics and backup completion.
+3. Keep interactive approvals and `skills.write_approval: true` throughout upkeep. Skills in shared folders can be edited by Hermes.
+4. Use the standard graceful updater. Wait for the owner's running work to finish before updating or restarting services.
+5. Keep chat connections outside this maintenance workflow. The separate setup requires an explicit owner decision, a user allowlist and an isolated terminal (`terminal.backend: docker`).
+6. Preserve the installed Hermes home and its existing permissions. It holds memory, sessions, skills and sign-ins.
 
 ## Find the setup first
 
@@ -49,11 +48,11 @@ Keep Hermes Agent current and working on one Mac. For Open WebUI, Ollama, LM Stu
 
 ## Change the local model
 
-A replacement must support tool calls, offer at least 64,000 tokens of context, and run fully on the GPU. Test it on the owner's real jobs against the current model before switching. Back up config.yaml, set `model.default`, `model.context_length` and `model.ollama_num_ctx` together, restart the gateway, then run the verify step. Restore the backup if it fails.
+A replacement must support tool calls, offer at least 64,000 tokens of context, and run fully on the GPU. Test it on the owner's real jobs against the current model before switching. After the owner confirms the backup and approves the switch, set `model.default`, `model.context_length` and `model.ollama_num_ctx` together, restart the gateway, and run the verify step. Have the owner restore the saved configuration if verification fails.
 
 ## Roll back
 
-For a bad settings change, restore the saved config.yaml and restart the gateway.
+For a bad settings change, have the owner restore the saved configuration before restarting the approved gateway.
 
 For a bad version, confirm the recovery procedure against the [Hermes update reference](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/reference/cli-commands.md#hermes-update) for the installation type. A source checkout can use the steps below. The owner handles restoring any snapshot that contains sign-in material. Preserve sessions created after the snapshot before the owner restores it.
 
@@ -70,9 +69,9 @@ For a bad version, confirm the recovery procedure against the [Hermes update ref
 | Very slow | `ollama ps` not at 100% GPU. Unload other large models |
 | Falls back to a cloud model | Ollama down or model missing: `ollama list` |
 | Cloud sign-in unavailable | The owner signs in again with `hermes auth add` |
-| Web search fails with 403 | SearXNG settings.yml lost `json` under `search: formats:` |
+| Web search fails with 403 | Check whether SearXNG still permits JSON responses |
 | Gateway not running after a restart | FileVault needs a login first. Then `hermes gateway status` and the gateway error log |
-| Update stopped partway | The update.log in the Hermes logs folder, then `hermes doctor` |
+| Update stopped partway | Run the approved diagnostic and record a redacted update error summary |
 
 ## Report
 
@@ -80,7 +79,7 @@ One-sentence outcome, then a table: Component, Before, After, Result, Rollback. 
 
 ## Validation and known limits
 
-Development cases are in [evals/evals.json](evals/evals.json). They have not
+Development cases are in [the evaluation specification](./evals/evals.json). They have not
 been run. Version 0.1.1 is draftable. The skill was written from one working macOS
 setup on Hermes Agent 1.0.8, and no update or rollback has been carried out by
 following it. Commands and settings change between releases, so check them

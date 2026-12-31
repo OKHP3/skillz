@@ -5,6 +5,8 @@
 - Update `okhp3-hermes-agent-upkeep` to 0.1.1. Link the vendor's backup and
   update instructions and have the owner handle snapshots that contain
   sign-in material. Record backup confirmation before the approved update.
+  Extend the same handoff to configuration recovery and keep approvals enabled
+  throughout maintenance.
 
 ## 2026-12-31 Cleared work history, and no work made from spare allowance
 
