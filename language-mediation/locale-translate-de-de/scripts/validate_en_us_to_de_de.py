@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import date
+import hashlib
 import json
 import re
 import sys
@@ -20,6 +21,8 @@ from typing import Any, Dict, List, Optional, Tuple
 SOURCE_LOCALE = "en-US"
 TARGET_LOCALE = "de-DE"
 URL_RE = re.compile(r"https?://[^\s)\]>\"']+", re.IGNORECASE)
+URL_TRAILING_PUNCTUATION = ".,;:!?\u2026\u201c\u201d\u2019\u00bb"
+LINE_BASED_SUFFIXES = {".json", ".yaml", ".yml"}
 PLACEHOLDER_RE = re.compile(
     r"\{\{[^{}]+\}\}|\$\{[^{}]+\}|%\([A-Za-z_][A-Za-z0-9_.-]*\)[a-z]|"
     r"\{[A-Za-z_][A-Za-z0-9_.-]*\}|(?<!\w):[A-Za-z][A-Za-z0-9_-]*"
@@ -234,13 +237,32 @@ def validate_manifest(project: Any, path: Path) -> List[str]:
 
 def tokens(text: str) -> Dict[str, List[Any]]:
     return {
-        "urls": URL_RE.findall(text),
+        "urls": [url.rstrip(URL_TRAILING_PUNCTUATION) for url in URL_RE.findall(text)],
         "placeholders": PLACEHOLDER_RE.findall(text),
         "inline_code": INLINE_CODE_RE.findall(text),
         "fenced_code": FENCE_RE.findall(text),
         "html_structure": [f"{slash}{name.lower()}" for slash, name in HTML_TAG_RE.findall(text)],
         "headings": [match.group(1).count("#") for match in HEADING_RE.finditer(text)],
     }
+
+
+def reorderable_tokens(path: Path, text: str) -> List[Dict[str, List[str]]]:
+    """Collect tokens that a translated sentence may put in another order.
+
+    Order is free inside one paragraph (one line in data files), so a token that
+    moves to another unit is still drift.
+    """
+    units = text.splitlines() if path.suffix.lower() in LINE_BASED_SUFFIXES else re.split(r"\n\s*\n", text.strip())
+    return [{key: sorted(tokens(unit)[key]) for key in ("urls", "placeholders", "inline_code")} for unit in units]
+
+
+def compare_review_hashes(record: Any, source_path: Path, target_path: Path) -> List[str]:
+    """An approval covers exact bytes, so both reviewed hashes must match the pair."""
+    errors: List[str] = []
+    for key, path in (("source_sha256", source_path), ("target_sha256", target_path)):
+        if isinstance(record, dict) and path.is_file() and record.get(key) != hashlib.sha256(path.read_bytes()).hexdigest():
+            add_error(errors, f"target.review_record.{key} does not match {path}; the approval does not cover this version")
+    return errors
 
 
 def compare_pair(source_path: Path, target_path: Path, preserve_urls: bool) -> Tuple[List[str], List[str]]:
@@ -263,11 +285,21 @@ def compare_pair(source_path: Path, target_path: Path, preserve_urls: bool) -> T
         return errors, warnings
     source_tokens = tokens(source)
     target_tokens = tokens(target)
-    for key in ("placeholders", "inline_code", "fenced_code", "html_structure", "headings"):
+    source_units = reorderable_tokens(source_path, source)
+    target_units = reorderable_tokens(target_path, target)
+    aligned = len(source_units) == len(target_units)
+    for key in ("placeholders", "inline_code", "urls"):
+        if key == "urls" and not preserve_urls:
+            continue
+        if aligned:
+            drift = any(a[key] != b[key] for a, b in zip(source_units, target_units))
+        else:
+            drift = sorted(source_tokens[key]) != sorted(target_tokens[key])
+        if drift:
+            add_error(errors, f"{'URL' if key == 'urls' else key} drift: source={source_tokens[key]!r} target={target_tokens[key]!r}")
+    for key in ("fenced_code", "html_structure", "headings"):
         if source_tokens[key] != target_tokens[key]:
             add_error(errors, f"{key} drift: source={source_tokens[key]!r} target={target_tokens[key]!r}")
-    if preserve_urls and source_tokens["urls"] != target_tokens["urls"]:
-        add_error(errors, f"URL drift: source={source_tokens['urls']!r} target={target_tokens['urls']!r}")
     if source == target:
         warnings.append("target is byte-identical to source; confirm that Germany German translation was performed")
     if not target.strip():
@@ -323,6 +355,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         rules = project.get("rules", {}) if isinstance(project, dict) else {}
         pair_errors, pair_warnings = compare_pair(pair[0], pair[1], rules.get("preserve_urls") is True)
         errors.extend(pair_errors)
+        target_config = project.get("target") if isinstance(project, dict) else None
+        if isinstance(target_config, dict) and target_config.get("status") == "approved":
+            errors.extend(compare_review_hashes(target_config.get("review_record"), pair[0], pair[1]))
         warnings.extend(pair_warnings)
     return report(errors, warnings, args.format, args.project, pair)
 

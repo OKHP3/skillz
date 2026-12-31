@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import sys
@@ -189,6 +190,52 @@ class EnUsToFrFrValidatorTests(unittest.TestCase):
             self.assertTrue(any("profile_id" in item for item in errors))
             self.assertTrue(any("traits must be a non-empty object" in item for item in errors))
             self.assertTrue(any("samples must be a non-empty array" in item for item in errors))
+
+    def compare_texts(self, source_text, target_text, suffix=".md", target_config=None):
+        with tempfile.TemporaryDirectory() as raw:
+            directory = Path(raw)
+            value = json.loads(json.dumps(PROJECT))
+            value["target"].update(target_config or {})
+            self.write_controls(directory)
+            source = directory / f"source{suffix}"
+            target = directory / f"target{suffix}"
+            source.write_bytes(source_text.encode("utf-8"))
+            target.write_bytes(target_text.encode("utf-8"))
+            result = self.run_validator(self.write_project(directory, value), source, target)
+            return json.loads(result.stdout)["errors"]
+
+    def test_tokens_may_change_order_within_a_paragraph(self):
+        self.assertEqual(self.compare_texts(
+            "Moved {count} files to {folder}. Run `a` before `b`. See https://example.test/a or https://example.test/b.",
+            "{folder}: {count}. `b`, `a`. https://example.test/b, https://example.test/a (x)",
+        ), [])
+        self.assertEqual(self.compare_texts('{"moved": "{count} to {folder}"}', '{"moved": "{folder}: {count}"}', ".json"), [])
+
+    def test_tokens_that_move_repeat_or_vanish_are_still_drift(self):
+        for source, target, suffix in (
+            ("Hi {name}.\n\nYou have {count}.", "Hi {count}.\n\nYou have {name}.", ".md"),
+            ('{\n"a": "{name}",\n"b": "{count}"\n}', '{\n"a": "{count}",\n"b": "{name}"\n}', ".json"),
+            ("{a} {b}", "{a} {a}", ".md"),
+            ("{a} {b}", "{b}\n\nextra", ".md"),
+        ):
+            with self.subTest(source=source, target=target):
+                self.assertTrue(any("placeholders drift" in item for item in self.compare_texts(source, target, suffix)))
+        self.assertTrue(any("URL drift" in item for item in self.compare_texts("https://example.test/a.", "https://example.test/b.")))
+
+    def test_approval_covers_only_the_reviewed_bytes(self):
+        def approved(source, target):
+            return {"status": "approved", "review_record": {
+                "target_locale": "fr-FR", "decision": "approved", "reviewer_role": "native reviewer",
+                "record_ref": "review-1", "reviewed_at": "2026-01-01", "unresolved_terms": [],
+                "source_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
+                "target_sha256": hashlib.sha256(target.encode("utf-8")).hexdigest(),
+            }}
+
+        self.assertEqual(self.compare_texts("one", "two", target_config=approved("one", "two")), [])
+        errors = self.compare_texts("one, edited", "two", target_config=approved("one", "two"))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("review_record.source_sha256 does not match", errors[0])
+        self.assertIn("target_sha256", self.compare_texts("one", "two, edited", target_config=approved("one", "two"))[0])
 
     def test_approved_output_requires_a_complete_review_record(self):
         with tempfile.TemporaryDirectory() as raw:

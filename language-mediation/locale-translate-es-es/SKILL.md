@@ -14,7 +14,7 @@ compatibility: >
   agent and does not require a paid API.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.2.1"
+  version: "1.2.2"
   category: language-mediation
   publisher: okhp3
   family: language-mediation
@@ -116,6 +116,7 @@ vague "Spanish" or "English" to proceed.
    units; never overwrite it blindly. An `approved` record must state the
    exact target locale, decision, reviewer role, review date, source and target
    SHA-256 values, record reference, and unresolved terms.
+   The validator rejects an approved pair whose files no longer match those hashes.
 8. Run `scripts/validate_en_us_to_es_es.py` for a manifest and optional source/
    target pair. Run `scripts/plan_en_us_to_es_es.py` to enumerate new or stale
    targets. Both helpers are read-only and cannot judge idiomatic Spanish.

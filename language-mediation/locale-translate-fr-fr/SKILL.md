@@ -15,7 +15,7 @@ compatibility: >
   agent and does not require a paid API.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.3.2
+  version: 1.3.3
   category: language-mediation
   publisher: okhp3
   family: language-mediation
@@ -130,6 +130,7 @@ Regression tests may create and remove only their own temporary fixtures.
    units; never overwrite it blindly. An `approved` record must state the
    exact target locale, decision, reviewer role, review date, source and target
    SHA-256 values, record reference, and unresolved terms.
+   The validator rejects an approved pair whose files no longer match those hashes.
 8. Run `scripts/validate_en_us_to_fr_fr.py` for a manifest and optional source/
    target pair. Run `scripts/plan_en_us_to_fr_fr.py` to inventory missing or
    existing targets and current hashes. Compare these hashes with the previous

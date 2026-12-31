@@ -46,6 +46,8 @@ has a declared fr-FR equivalent:
 - heading levels, paragraph/list/table order, and content boundaries remain
   aligned;
 - code fences, inline code, component tags, and placeholders survive exactly;
+  inline code, placeholders, and links may change order within a paragraph (or
+  within one line of a JSON or YAML file) when the target grammar needs it;
 - Markdown and HTML link targets remain unchanged unless the project contains
   an explicit fr-FR route mapping;
 - `alt`, `title`, `aria-label`, JSON-LD user-visible strings, and SEO metadata
