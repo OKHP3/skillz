@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-31 One text for the Mermaid skills that changed twice
+
+- `okhp3-mermaid-repair` 0.7.0 joins three changes listed below: the repeated node ID,
+  the steps drawn in the wrong subgraph with the `linkStyle` numbers, and the fixes
+  that came out of testing.
+- `okhp3-mermaid-update` 0.5.1 joins the rules for arrow styles and subgraphs with the
+  small corrections of 0.4.1.
+- `okhp3-mermaid-governance` 1.3.1 joins the corrections of 1.2.1 with 1.3.0. It says
+  how to compare a diagram that uses a look other than Classic.
+- The recorded results for these three are for 0.6.0, 0.4.0 and 1.3.0. The cases were
+  not run again, so the catalog counts them as historical.
+
 ## 2026-12-31 Bundled scripts that gave wrong or false results
 
 Each fix has a test that fails on the earlier version.
@@ -84,16 +96,6 @@ Each fix has a test that fails on the earlier version.
   access and privacy, then by cost. Unused allowance breaks a tie and never
   creates work.
 - No evaluations were run for these three changes.
-
-## 2026-12-31 One text for the Mermaid skills that changed twice
-
-- `okhp3-mermaid-repair` 0.7.0 joins three changes listed below: the repeated node ID,
-  the steps drawn in the wrong subgraph with the `linkStyle` numbers, and the fixes
-  that came out of testing. The recorded test results are for 0.6.0, before the
-  subgraph and `linkStyle` checks, so the catalog now counts them as historical.
-- `okhp3-mermaid-update` 0.5.0 also holds the small corrections of 0.4.1.
-- `okhp3-mermaid-governance` 1.3.0 also holds the corrections of 1.2.1. Its tests ran
-  before the last of these, a step for looks other than Classic.
 
 ## 2026-12-31 Mermaid skills tested with and without the skill
 
