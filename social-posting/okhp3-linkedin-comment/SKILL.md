@@ -11,7 +11,7 @@ license: MIT
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.2.1"
+  version: "1.4.0"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Drafting a context-aware LinkedIn comment or reply from a supplied target conversation."
@@ -56,11 +56,14 @@ part of that post: use the `First comment` section of `okhp3-linkedin-post`.
    view. Use a mention only when the user supplied the correct account and the
    mention is necessary to the response. Keep one primary link; preserve
    user-supplied secondary links only when their roles are explicit and useful.
-5. Apply `okhp3-linkedin-voice` as the final prose pass, then run the local
-   public-context gate in `references/public-context-gate.md`. Generalize or
-   block any employer-identifying, private, stale, or unsupported claim.
-6. Return one paste-ready comment and a compact evidence and gate report. Do
-   not submit it. Publication and rendered-text verification remain separate
+5. Apply `okhp3-linkedin-voice` as the final prose pass, with the author's notes
+   and evidence, and say who wrote the draft. Then run the local public-context
+   gate in `references/public-context-gate.md`. Generalize or
+   block any private, stale, or unsupported claim, and any employer-identifying
+   claim beyond work history the user has said may be public.
+6. Return one paste-ready comment and a compact evidence and gate report.
+   Include every first-person claim that the voice pass cut, rewrote, or left
+   unconfirmed. Do not submit it. Publication and rendered-text verification remain separate
    host actions after explicit user approval.
 
 ## Platform boundary

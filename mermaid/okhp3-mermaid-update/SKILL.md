@@ -12,7 +12,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.4.1"
+  version: "0.5.1"
   maturity: usable
   category: diagramming
   catalog_display_name: "Update"
@@ -83,6 +83,9 @@ Make only the changes required to satisfy the stated intent.
 - Do not reformat or reindent unchanged sections
 - Do not alter the `%%{init}%%` block
 - Do not alter existing `classDef` declarations unless the update explicitly targets them
+- Write an arrow between two steps of the same `subgraph` inside it. Write every other new arrow after the last `end`, including one to a step outside all subgraphs. An arrow written inside a `subgraph` can pull both of its steps into that box. Keep an `e1@{ ... }` line below the arrow that has that ID
+- Declare each new step, with its label, on a line inside its own `subgraph`. An arrow after the last `end` does not place it there
+- If the diagram has `linkStyle` lines, keep every existing style on its own arrow. The numbers count arrows in written order from 0, so adding, removing, or moving an arrow shifts every later number. Write new arrows above the `linkStyle` lines. If you remove a styled arrow, remove its number too, and remove the line if no number is left. Number the arrows again in the final source and correct the numbers, counting as `okhp3-mermaid-repair` describes
 
 The goal is a diff that is reviewable. A change that modifies 2 nodes should not produce a 30-line diff.
 
@@ -92,7 +95,7 @@ Per `okhp3-mermaid-core` — all gates apply to updates, not just to new diagram
 
 **Gate 1 – Syntax.** The updated `.mmd` must parse without error via `okhp3-mermaid-publish`'s render pipeline. If unavailable, flag manual Mermaid Live validation explicitly.
 
-**Gate 2 – Semantic.** The updated diagram correctly represents the post-change intent. Verify: are all new entities present, are all removed entities absent, are arrow directions correct, do gateway conditions still account for all stated paths?
+**Gate 2 – Semantic.** The updated diagram correctly represents the post-change intent. Verify: are all new entities present, are all removed entities absent, are arrow directions correct, do gateway conditions still account for all stated paths? Look at the rendered picture for two faults that parse: a step drawn in the wrong subgraph, and a `linkStyle` that moved to another arrow.
 
 **Gate 3 – Audience fit.** The update has not changed the diagram's audience fit. Adding 6 new nodes to an Executive-tier diagram fails this gate regardless of syntactic correctness.
 
@@ -114,12 +117,12 @@ If the diagram was previously published via Mermaid Chart MCP, note that a re-pu
 ## Resource routing
 
 - Read `okhp3-mermaid-core/references/naming-conventions.md` before naming new nodes or updating the registry.
-- Route to `okhp3-mermaid-repair` if the diagram fails to parse rather than needing a content change.
+- Route to `okhp3-mermaid-repair` if the diagram fails to parse, draws a step in the wrong subgraph, or styles the wrong arrow, rather than needing a content change.
 - Route to `okhp3-mermaid-publish` for re-publishing after an update to a previously published diagram.
 
 ## Evaluation and release
 
-The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill ran on version 0.4.0, one run per setup, so read it as a small sample, not as proof. Later versions add the rules for `linkStyle` numbers and for arrows that leave a subgraph, and the cases were not run again.
 
 ---
 
