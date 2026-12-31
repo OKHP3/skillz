@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 Process skill scripts the security scan can read
+
+- Sync eighteen process-capture packages from [BPMN for Mermaid at ac29c9d](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/ac29c9dcf6b2f67ac20e1abf408b1fe4774312e2).
+  Their scripts and tests are written so that both scanners behind the
+  package security check read every file to the end. Only scripts and tests
+  change. The instructions, package versions and results stay the same.
+
 ## 2026-12-30 Process maps and missing stakeholder details
 
 - Sync eight process-capture packages from [BPMN for Mermaid at f44731b](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/f44731bd3240f7ab0cb2ec3acd9c9873eac9ed4c).
