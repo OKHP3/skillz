@@ -47,7 +47,7 @@ export function findDiagrams(lines) {
       while (i + 1 < lines.length && !lines[i].text.includes("-->")) i++;
       continue;
     }
-    const open = OPENING.exec(text);
+    const open = text.match(OPENING);
     if (!open) continue;
     const [, prefix, fence, info] = open;
     const lead = prefix.replace(/[^>\t ]/g, " ");

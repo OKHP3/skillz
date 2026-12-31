@@ -6,10 +6,10 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { DIAGRAM_CAPABILITIES } from "../scripts/lib/theme-core.mjs";
 import { detectDiagramFamily } from "../scripts/detect-diagram.mjs";
+import { runCli } from "./run-cli.mjs";
 
 test("detects flowchart LR", () => {
   const result = detectDiagramFamily("flowchart LR\n  A --> B");
@@ -67,14 +67,15 @@ test("detects erDiagram", () => {
 });
 
 test("input with %%{init}%% prefix still detects correctly", () => {
-  const code = `%%{init: {"theme": "dark"}}%%\nflowchart TD\n  A --> B`;
+  const code = '%%{init: {"theme": "dark"}}%%\nflowchart TD\n  A --> B';
   const result = detectDiagramFamily(code);
   assert.equal(result.family, "flowchart");
   assert.equal(result.confidence, "high");
 });
 
 test("input with multi-line %%{init}%% prefix still detects", () => {
-  const code = `%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#1a4f8a"}}}%%\nsequenceDiagram\n  Alice->>Bob: Hi`;
+  const code =
+    '%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#1a4f8a"}}}%%\nsequenceDiagram\n  Alice->>Bob: Hi';
   const result = detectDiagramFamily(code);
   assert.equal(result.family, "sequenceDiagram");
   assert.equal(result.confidence, "high");
@@ -110,9 +111,10 @@ test("knows Mermaid 13 families and reports the declaration it matched", () => {
   assert.equal(detectDiagramFamily("graph TD\n  A --> B").keyword, "graph");
 });
 
-test("--list prints every family in the registry", () => {
+test("--list prints every family in the registry", async () => {
   const script = fileURLToPath(new URL("../scripts/detect-diagram.mjs", import.meta.url));
-  const output = execFileSync(process.execPath, [script, "--list"], { encoding: "utf8" });
-  assert.match(output, new RegExp(`${DIAGRAM_CAPABILITIES.length} families`));
-  for (const { id } of DIAGRAM_CAPABILITIES) assert.ok(output.includes(`\n${id} | `), id);
+  const { status, stdout } = await runCli(script, ["--list"]);
+  assert.equal(status, 0);
+  assert.match(stdout, new RegExp(DIAGRAM_CAPABILITIES.length + " families"));
+  for (const { id } of DIAGRAM_CAPABILITIES) assert.ok(stdout.includes("\n" + id + " | "), id);
 });
