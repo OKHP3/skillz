@@ -18,6 +18,7 @@ on:
       - '**/evals/**'
       - '**/benchmarks/**'
       - '**/tests/**'
+      - '**/reference/**'
       - '**/references/**'
       - '**/scripts/**'
       - 'skillz.manifest.json'

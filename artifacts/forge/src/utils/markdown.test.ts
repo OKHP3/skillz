@@ -44,9 +44,29 @@ describe('parseMarkdownSubset (Full Contract safe renderer)', () => {
     const { blocks } = parseMarkdownSubset('1. first line\n   wraps here\n2. second\n\n- bullet\n  wraps too\n');
     expect(blocks).toHaveLength(2);
     expect(blocks[0]).toMatchObject({ ordered: true, items: [
-      [{ kind: 'text', value: 'first line wraps here' }], [{ kind: 'text', value: 'second' }],
+      { children: [{ kind: 'text', value: 'first line wraps here' }], lists: [] },
+      { children: [{ kind: 'text', value: 'second' }], lists: [] },
     ] });
-    expect(blocks[1]).toMatchObject({ ordered: false, items: [[{ kind: 'text', value: 'bullet wraps too' }]] });
+    expect(blocks[1]).toMatchObject({ ordered: false, items: [{ children: [{ kind: 'text', value: 'bullet wraps too' }], lists: [] }] });
+  });
+
+  it('nests indented items so they never join the parent count', () => {
+    const { blocks } = parseMarkdownSubset('4. four\n   1. sub one\n      wraps\n   2. sub two\n      - deep\n5. five\n   - bullet\n6. six\n');
+    expect(blocks).toHaveLength(1);
+    const text = (value: string) => [{ kind: 'text', value }];
+    expect(blocks[0]).toEqual({ kind: 'list', ordered: true, start: 4, items: [
+      { children: text('four'), lists: [{ kind: 'list', ordered: true, items: [
+        { children: text('sub one wraps'), lists: [] },
+        { children: text('sub two'), lists: [{ kind: 'list', ordered: false, items: [{ children: text('deep'), lists: [] }] }] },
+      ] }] },
+      { children: text('five'), lists: [{ kind: 'list', ordered: false, items: [{ children: text('bullet'), lists: [] }] }] },
+      { children: text('six'), lists: [] },
+    ] });
+  });
+
+  it('ends an indented list at a shallower item instead of counting it', () => {
+    const { blocks } = parseMarkdownSubset('   2. sub two\n2. two\n');
+    expect(blocks).toMatchObject([{ kind: 'list', start: 2, items: [{}] }, { kind: 'list', start: 2, items: [{}] }]);
   });
 
   it('keeps the source number of an ordered list that resumes after another block', () => {

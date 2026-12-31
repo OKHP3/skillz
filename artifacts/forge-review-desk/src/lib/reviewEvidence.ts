@@ -104,7 +104,7 @@ export function buildEvidenceItems(skill: Skill, catalog: Catalog): EvidenceItem
       icon: Activity,
       summary: runtimeVerified
         ? 'Live runtime evidence is attached to the current package version.'
-        : `Evidence status is "${skill.evidence.status}" -- a live, supervised run against the current version is required before this contract can move from draftable to reviewable.`,
+        : `Evidence status is "${skill.evidence.status}" -- a graded live run against the current version is required before this contract can move from draftable to reviewable.`,
       detail:
         skill.evidence.blockers.length > 0
           ? skill.evidence.blockers.join(' ')

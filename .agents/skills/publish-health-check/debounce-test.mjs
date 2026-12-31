@@ -164,10 +164,11 @@ const method = args.includes("-X") ? args[args.indexOf("-X") + 1] : "GET";
 const path = args.find(arg => arg.startsWith("https://")).split("/repos/owner/repo")[1];
 require("node:fs").appendFileSync(process.env.CALLS_FILE, method + " " + path + "\\n");
 let status = method === "GET" ? 200 : method === "POST" ? 201 : 404;
+if (method === "PATCH" && process.env.OPEN_ISSUE) status = 200;
 if (method === "POST" && path === "/labels") status = 422;
 if (process.env.REFUSE === method + " " + path) status = 403;
 if (args.includes("-w")) process.stdout.write(String(status));
-else if (method === "GET" && status === 200) process.stdout.write("[]");
+else if (method === "GET" && status === 200) process.stdout.write(process.env.OPEN_ISSUE ? \`[{"number":\${process.env.OPEN_ISSUE}}]\` : "[]");
 else process.stdout.write("{}");
 if (status >= 400 && flags.includes("f")) process.exit(22);
 `,
@@ -203,6 +204,21 @@ const refusedIssue = runWorkflowStep(reflectStep, unhealthy, "POST /issues");
 assert.notEqual(refusedIssue.status, 0);
 assert.doesNotMatch(refusedIssue.output, /started=true/);
 assert.doesNotMatch(refusedIssue.stdout, /Opened a new tracking issue/);
+
+// Closing the issue is the recovery. A refused comment only warns, and a
+// refused close must never report a recovery.
+const healthy = { HEALTHY: "true", ALERT_UNHEALTHY: "false", OPEN_ISSUE: "7" };
+const closedIssue = runWorkflowStep(reflectStep, healthy);
+assert.equal(closedIssue.status, 0);
+assert.match(closedIssue.output, /recovered=true/);
+assert.doesNotMatch(closedIssue.stdout, /::warning::/);
+const refusedComment = runWorkflowStep(reflectStep, healthy, "POST /issues/7/comments");
+assert.equal(refusedComment.status, 0, "a refused comment must not fail a recorded recovery");
+assert.match(refusedComment.output.trim(), /recovered=true$/);
+assert.match(refusedComment.stdout, /::warning::/);
+const refusedClose = runWorkflowStep(reflectStep, healthy, "PATCH /issues/7");
+assert.notEqual(refusedClose.status, 0);
+assert.doesNotMatch(refusedClose.output, /recovered=true/);
 
 const webhookStep = "Record webhook delivery failure";
 const delivery = { STARTED: "true", RECOVERED: "false", FAILURE_FILE: "/nonexistent" };

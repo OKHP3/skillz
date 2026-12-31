@@ -2472,6 +2472,9 @@ input, select, textarea {
   padding-left: var(--space-6);
   margin-bottom: var(--space-4);
 }
+.full-contract-list .full-contract-list {
+  margin-bottom: 0;
+}
 .full-contract-table {
   overflow-x: auto;
   margin-bottom: var(--space-4);
@@ -2727,9 +2730,15 @@ input, select, textarea {
 .skill-contract-body .full-contract-body h1,
 .skill-contract-body .full-contract-body h2,
 .skill-contract-body .full-contract-body h3,
-.skill-contract-body .full-contract-body h4 { color: var(--review-ink); }
+.skill-contract-body .full-contract-body h4,
+.skill-contract-body .full-contract-body h5,
+.skill-contract-body .full-contract-body h6 { color: var(--review-ink); }
 .skill-contract-body .full-contract-body p,
-.skill-contract-body .full-contract-body li { color: #cabfb4; }
+.skill-contract-body .full-contract-body li,
+.skill-contract-body .full-contract-quote,
+.skill-contract-body .full-contract-link-domain { color: #cabfb4; }
+.skill-contract-body .full-contract-body a { color: var(--review-amber); }
+.skill-contract-body .full-contract-body a:hover { color: var(--review-ink); }
 .skill-review-page .detail-install,
 .skill-review-page .detail-maturity-box,
 .skill-review-page .detail-provenance,

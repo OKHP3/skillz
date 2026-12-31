@@ -83,7 +83,7 @@ if (!paths || paths.length === 0) {
 
   // The catalog counts these package files as evidence, so a change to one
   // must publish even when no SKILL.md changed with it.
-  const missingEvidenceGlobs = ['evals', 'benchmarks', 'tests', 'references', 'scripts']
+  const missingEvidenceGlobs = ['evals', 'benchmarks', 'tests', 'reference', 'references', 'scripts']
     .map(folder => `**/${folder}/**`)
     .filter(glob => !paths.includes(glob));
   if (missingEvidenceGlobs.length > 0) {

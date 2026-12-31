@@ -176,11 +176,14 @@ export default function SkillDetail() {
   // Checkpoints restate recorded catalog fields only. The page cannot run or
   // attach a check, so the count and the bar always come from these rows.
   const contractComplete = skill.maturity !== 'placeholder' && skill.maturity !== 'skeleton';
-  const supervisedRunRecorded = skill.evidence.status === 'live';
+  // A designed evaluation that never ran is a plan, not recorded evidence.
+  const evidenceRecorded = skill.evidence.status !== 'none' && skill.evidence.status !== 'not-run';
+  // `live` means a graded benchmark run exists. Nothing records supervision.
+  const gradedRunRecorded = skill.evidence.status === 'live';
   const checkpoints = [
     { label: 'Contract', value: contractComplete ? 'complete' : skill.maturity, passed: contractComplete },
-    { label: 'Evidence recorded', value: skill.evidence.status, passed: skill.evidence.status !== 'none' },
-    { label: 'Supervised run', value: supervisedRunRecorded ? 'recorded' : 'not recorded', passed: supervisedRunRecorded },
+    { label: 'Evidence recorded', value: skill.evidence.status, passed: evidenceRecorded },
+    { label: 'Graded live run', value: gradedRunRecorded ? 'recorded' : 'not recorded', passed: gradedRunRecorded },
   ];
   const checkpointsPassed = checkpoints.filter(checkpoint => checkpoint.passed).length;
   const releaseReady = checkpointsPassed === checkpoints.length && skill.evidence.blockers.length === 0;
@@ -659,8 +662,8 @@ export default function SkillDetail() {
             {activeContractTab === 'validation' && (
               <div id="contract-panel-validation" className="skill-validation-list" role="tabpanel" aria-labelledby="contract-tab-validation" tabIndex={0}>
                 <div className={contractState.status === 'ready' ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{contractState.status === 'ready' ? '✓' : contractState.status === 'error' ? '✗' : '◷'} Contract body loaded</span><strong>{contractState.status === 'ready' ? 'passed' : contractState.status === 'error' ? 'failed' : 'pending'}</strong></div>
-                <div className={skill.evidence.status !== 'none' ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{skill.evidence.status !== 'none' ? '✓' : '◷'} Evidence record</span><strong>{skill.evidence.status}</strong></div>
-                <div className={supervisedRunRecorded ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{supervisedRunRecorded ? '✓' : '◷'} Supervised run</span><strong>{supervisedRunRecorded ? 'recorded' : 'not recorded'}</strong></div>
+                <div className={evidenceRecorded ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{evidenceRecorded ? '✓' : '◷'} Evidence recorded</span><strong>{skill.evidence.status}</strong></div>
+                <div className={gradedRunRecorded ? 'skill-validation-row is-passed' : 'skill-validation-row is-blocked'}><span>{gradedRunRecorded ? '✓' : '◷'} Graded live run</span><strong>{gradedRunRecorded ? 'recorded' : 'not recorded'}</strong></div>
               </div>
             )}
           </div>

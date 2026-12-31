@@ -471,7 +471,7 @@ function ReviewDesk({ skill, catalog, migration }: { skill: Skill; catalog: Cata
                 <p className="mt-3 text-[12px] leading-5" style={{ color: '#b8c4bd' }}>{selected.detail}</p>
                 <div className="mt-5 border p-3" style={{ borderColor: selected.status === 'missing' ? '#724b3c' : '#4a5d4f', background: selected.status === 'missing' ? '#332724' : '#28332e' }}>
                   <div className="mb-2 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em]" style={{ color: selected.status === 'missing' ? '#dc946b' : colors.green }}><Terminal size={12} /> Next action</div>
-                  <p className="text-[11px] leading-4" style={{ color: '#c9d4ca' }}>{selected.status === 'missing' ? (selected.id === 'runtime' ? 'Record a supervised run of the current version in the skill package. This page only reads the published catalog.' : 'Address the missing fields before this checkpoint can pass.') : 'No action needed. Keep this evidence attached to the next release.'}</p>
+                  <p className="text-[11px] leading-4" style={{ color: '#c9d4ca' }}>{selected.status === 'missing' ? (selected.id === 'runtime' ? 'Record a graded live run of the current version in the skill package. This page only reads the published catalog.' : 'Address the missing fields before this checkpoint can pass.') : 'No action needed. Keep this evidence attached to the next release.'}</p>
                 </div>
                 <div className="mt-5 flex items-center gap-2 border-t pt-4 font-mono text-[9px] uppercase tracking-[0.11em]" style={{ borderColor: colors.border, color: colors.muted }}><Clock3 size={12} /> Last evidence · {formatDate(skill.evidence.lastEvidenceDate)}</div>
               </div>
