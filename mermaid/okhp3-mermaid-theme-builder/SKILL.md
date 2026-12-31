@@ -19,7 +19,7 @@ compatibility: >
   Mermaid text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.7.3"
+  version: "0.7.4"
   category: diagram-governance
   catalog_display_name: "Theme Builder"
   catalog_role: "tooling"
@@ -122,7 +122,7 @@ node scripts/check-drift.mjs --theme team.theme.json [--renderer github] [--fix]
 
 **Keep a team's repository consistent.** Run `check-drift.mjs --theme team.theme.json docs` and report it. Add `--fix` only if asked.
 
-## Output rules
+## Rules for the result
 
 1. **Never invent themeVariable names or hex values.** Take them from the scripts.
 2. Never claim a renderer supports what its profile does not.

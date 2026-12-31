@@ -76,7 +76,7 @@ function comparable(path, value) {
       .replace(/["']/g, "")
       .replace(/\s*,\s*/g, ",")
       .trim();
-  const hex = /^#([0-9a-f]{3,8})$/i.exec(value)?.[1].toLowerCase();
+  const hex = value.match(/^#([0-9a-f]{3,8})$/i)?.[1].toLowerCase();
   if (!hex) return text;
   return hex.length === 3 || hex.length === 4 ? [...hex].map((c) => c + c).join("") : hex;
 }
@@ -142,8 +142,8 @@ function processFile(path, theme, renderer, fix) {
 
   // Bottom up, so that a rewrite does not move the blocks still to be read.
   for (const block of blocks.reverse()) {
-    const text = (slice) => slice.map((line) => dedent(line.text, block.lead)).join("\n");
-    const code = text(lines.slice(block.start, block.end));
+    const codeOf = (slice) => slice.map((line) => dedent(line.text, block.lead)).join("\n");
+    const code = codeOf(lines.slice(block.start, block.end));
     if (!code.trim()) continue;
     const result = { line: block.line, ...checkDiagram(code, theme, renderer) };
     results.unshift(result);
@@ -158,7 +158,7 @@ function processFile(path, theme, renderer, fix) {
       const themed = themedCode(code, theme, result.family, { renderer });
       const replacement = rewrite(lines, block, themed, eol);
       // Never write something that would still fail the check, or that is no longer that diagram.
-      const verified = checkDiagram(text(replacement), theme, renderer);
+      const verified = checkDiagram(codeOf(replacement), theme, renderer);
       if (verified.status === "matches" && verified.family === result.family) {
         lines = [...lines.slice(0, block.start), ...replacement, ...lines.slice(block.end)];
         result.fixed = true;
