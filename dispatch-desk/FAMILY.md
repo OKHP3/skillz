@@ -3,13 +3,15 @@ family: dispatch-desk
 display_name: Dispatch Desk
 skill_count: 5
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-29T05:14:01Z
+generated_at: 2026-12-31T07:05:37Z
 ---
 
 # dispatch-desk
 
 **Status: draftable.** All five packages are early drafts. Their cases are synthetic
-and have not been run as a benchmark.
+and have not been run as a benchmark. On December 30, 2026, one supervised pilot
+carried a made-up task through Capture, Route, Claim and Handoff on a live Notion
+hub, from Claude to ChatGPT. The handoff worked, and its findings are in 0.1.3.
 
 ## How the skills fit together
 
@@ -27,7 +29,7 @@ or delete) wait for the owner's yes.
 
 Two pages hold the shared rules: [the hub contract](docs/hub-contract.md) (fields,
 statuses, roles and gates) and [the Dispatch card](docs/dispatch-card.md) (text
-formats for an assistant that can't reach the hub). Each skill carries an
+formats for an assistant that can't write to the hub). Each skill carries an
 identical copy, so it works when it's installed alone. After editing either page,
 run this from the repository root:
 
@@ -55,7 +57,8 @@ node scripts/sync-dispatch-contract.mjs --write
    dispatch-desk. For a host that reads skill folders, copy the five
    `dispatch-*` folders into its skills directory.
 2. Create one database with the fields marked "Must exist" in the hub contract,
-   and a routing rules page with your roster and one row per category.
+   and a routing rules page with your roster and one row per category. In the
+   roster, give each assistant the name you call it and where you open it.
 3. Connect the assistant to the hub, for example with a Notion connector. An
    assistant that can't connect works from a pasted Dispatch card.
 4. Try one small task end to end: capture it, route it, claim it, hand it to a
@@ -71,7 +74,7 @@ node scripts/sync-dispatch-contract.mjs --write
 | Claude app | Plugin marketplace | Not tested |
 | ChatGPT | Skill upload, or paste a skill's text into a project | Not tested |
 | Local agents | Skill folders on disk | Not tested |
-| Assistants with no skill support | None | Dispatch card. Not tested on a real product |
+| Assistants with no skill support | None | Dispatch card. One pilot in ChatGPT, which also read and edited the hub through its Notion connection |
 
 There's no portable Agent Plugins manifest (a plugin.json at the plugin's root).
 That format finds skills only inside a folder named skills, and this library keeps
@@ -95,13 +98,13 @@ hub: capture a task, route it, claim it, hand it off and review what's left unfi
 ## Skills (5)
 
 <!-- FAMILY_INVENTORY_START -->
-*5 skills &nbsp;·&nbsp; inventory last updated: **December 29, 2026 at 05:14 UTC***
+*5 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 07:05 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
-| [dispatch-capture](dispatch-capture/SKILL.md) | Capture a task, idea or unfinished thread into a personal task hub as one row with a goal, done-w... | 0.1.1 |
-| [dispatch-claim](dispatch-claim/SKILL.md) | Claim and work an assigned task from a personal task hub, then report progress, blockers and evid... | 0.1.2 |
-| [dispatch-handoff](dispatch-handoff/SKILL.md) | Hand a task off between AI platforms, local agents or people through a personal task hub: checkpo... | 0.1.2 |
-| [dispatch-review](dispatch-review/SKILL.md) | Review a personal task hub for unfinished, stale, waiting and ready-to-close work, check routing ... | 0.1.1 |
-| [dispatch-route](dispatch-route/SKILL.md) | Route a captured task to an executor by category, capability tier and access, local or free first... | 0.1.2 |
+| [dispatch-capture](dispatch-capture/SKILL.md) | Capture a task, idea or unfinished thread into a personal task hub as one row with a goal, done-w... | 0.1.2 |
+| [dispatch-claim](dispatch-claim/SKILL.md) | Claim and work an assigned task from a personal task hub, then report progress, blockers and evid... | 0.1.3 |
+| [dispatch-handoff](dispatch-handoff/SKILL.md) | Hand a task off between AI platforms, local agents or people through a personal task hub: checkpo... | 0.1.3 |
+| [dispatch-review](dispatch-review/SKILL.md) | Review a personal task hub for unfinished, stale, waiting and ready-to-close work, check routing ... | 0.1.2 |
+| [dispatch-route](dispatch-route/SKILL.md) | Route a captured task to an executor by category, capability tier and access, local or free first... | 0.1.3 |
 <!-- FAMILY_INVENTORY_END -->

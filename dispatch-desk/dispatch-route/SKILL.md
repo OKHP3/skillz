@@ -13,7 +13,7 @@ compatibility: >
   from pasted text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.2
+  version: 0.1.3
   maturity: draftable
   category: personal-operations
   publisher: okhp3
@@ -58,7 +58,8 @@ offer to record it.
 3. **Check the gate.** If the next action is itself a gated act, or needs the
    owner's presence, judgment or sign-in, propose the owner with tier Owner only
    and skip to step 6. If somebody could prepare it first, suggest that as the
-   Next action and route it on the owner's yes.
+   Next action and route it on the owner's yes. Split a step that mixes both, such
+   as "write the notice and post it". The Next action is then the writing.
 4. **Set Capability tier** with the ladder. Start at Local first and move up only
    for a reason you can name.
 5. **Choose the executor.** Local first beats a frontier default when a local
@@ -70,18 +71,24 @@ offer to record it.
    a tie.
 6. **Record it.** Write Capability tier, Proposed executor, Routing note (rule
    used, tier reason, allocation reading and its date, or unknown) and Status
-   Next. If the row still names another Current executor, clear that field so
-   the old one can't start it. A Waiting row keeps its status and Current executor
-   until step 7. If nothing can do the step, leave
-   the row where it is and say what's missing.
+   Next. Replace a Progress / blocker line that no longer holds. If the row still
+   names another Current executor, clear that field so the old one can't start it.
+   A Waiting row keeps its status and Current executor until step 7. If nothing
+   can do the step, leave the row where it is and say what's missing.
 7. **Promote to Now** only on the owner's yes in this conversation or a standing
    rule that covers the category. Look for another row in Now first. If there is
-   one, offer to park it, swap or wait. Then set Current executor, clear Proposed
-   executor, add this executor and date to Executor history, set Started on if
-   it's empty and Status Now, and read the row back to verify it.
+   one, offer to park it, swap, wait or, when it looks finished or stale, record
+   it as finished. The contract's One Now part says what to tell the owner with
+   them. Show the new row's Done when checks in the same message. Until the owner
+   picks, write "ready, waits for the Now slot" in Progress / blocker.
 
-When the owner parks or swaps a row out of Now, add a Progress log entry that
-starts with `paused`, so its claim ends.
+   Once the slot is free, set Current executor, clear Proposed executor, add this
+   executor and date to Executor history, set Started on if it's empty, Progress /
+   blocker to "assigned to <name>, <date>" and Status Now. Log the move and read
+   the row back to verify it.
+
+When the owner parks or swaps a row out of Now, log it with `paused` as the
+contract's One Now part says, before the next row goes to Now.
 
 If a default comes from a rule still marked Proposed, say so. It can inform a
 recommendation but never an automatic assignment.
@@ -92,8 +99,10 @@ Per row: proposed executor, tier, the rule or reason that decided it, and
 whether it's in Now. For a batch, one table sorted by Intent (Need to first),
 then Review by.
 
-For an executor without hub access, also fill in a
-[Dispatch card](references/dispatch-card.md) once the row is assigned.
+For an executor that can't write to the hub, also fill in a
+[Dispatch card](references/dispatch-card.md) once the row is assigned, and log the
+claim that goes with it. Name the executor to the owner by the name the owner
+uses.
 
 ## Limits
 
@@ -106,7 +115,7 @@ For an executor without hub access, also fill in a
 
 ## Validation
 
-Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.2 is
+Development cases are in [evals/evals.json](evals/evals.json). Version 0.1.3 is
 draftable. No benchmark or unseen holdout has been run.
 
 ## About
