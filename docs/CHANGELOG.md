@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 Mermaid skills use process-map
+
+- Sync `okhp3-mermaid-bpmn` and `okhp3-mermaid-core`, both now 0.4.2, from
+  [Theme Builder #185](https://github.com/OKHP3/mermaid-theme-builder/pull/185)
+  (`8cb524c`). The guides start a BPMN for Mermaid diagram with `process-map`.
+  The older `bpmn-beta` spelling is still recognized.
+
 ## 2026-12-30 Readable centered pie legends in older Mermaid
 
 - Update `okhp3-mermaid-theme-builder` to 0.7.3 from

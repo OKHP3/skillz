@@ -1,6 +1,6 @@
 # BPMN elements in a Mermaid flowchart
 
-GitHub, GitLab, Notion and most other hosts draw Mermaid but load no plugins. This table keeps the meaning of BPMN there. It is a reading aid, not BPMN: no BPMN tool can import the result. When the page can load a plugin, use `bpmn-beta` from [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn) and get the real symbols.
+GitHub, GitLab, Notion and most other hosts draw Mermaid but load no plugins. This table keeps the meaning of BPMN there. It is a reading aid, not BPMN: no BPMN tool can import the result. When the page can load a plugin, use `process-map` from [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn), 0.4.0 or later, and get the real symbols.
 
 Shapes written with brackets draw in Mermaid 10 and later. The `@{ shape: ... }` form needs 11.3.
 
