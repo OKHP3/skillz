@@ -28,7 +28,7 @@ metadata:
 
 **OverKill Hill P³** · [overkillhill.com](https://overkillhill.com) · [github.com/OKHP3](https://github.com/OKHP3)
 
-Fixes broken Mermaid syntax using minimum intervention. The diagram after repair is semantically identical to the diagram before repair. Only syntax changes.
+Fixes broken Mermaid syntax using minimum intervention. The diagram after repair is semantically identical to the diagram before repair. Only syntax changes. The one exception is a node ID used for two steps, where the repair restores the step that Mermaid dropped.
 
 ---
 
@@ -67,7 +67,7 @@ Fix: wrap the label in double quotes. Do not change the label text.
 **Semicolons.**
 Whether one is an error depends on the diagram type. Tested on Mermaid 10.9.8, 11.17.2, 12.4.1 and 13.0.0:
 - After a statement in a class, ER, Gantt, pie, journey, git, requirement or C4 diagram: usually an error. Fix: remove it.
-- After a line in a state diagram, timeline, mindmap, quadrant chart or block diagram: usually no error, but it shows up in the text or as a stray node. Fix: remove it.
+- After a line in a state diagram, timeline, mindmap, quadrant chart or block diagram: usually no error, but it can show up in the text or as a stray node. Fix: remove it.
 - After a statement in a flowchart or a sequence diagram: harmless. Leave it, because it is not the cause.
 - Inside sequence message text: it ends the message and breaks the line. Fix: write `#59;` in its place.
 - Inside a flowchart label: harmless. Leave it.
@@ -103,7 +103,7 @@ If the failure mode does not match any of these patterns, describe the error and
 
 ## 3. Apply the minimum fix
 
-Change only what is broken. Everything else in the diagram — node IDs, labels, edges, `classDef` declarations, the `%%{init}%%` block, swim lane structure, class assignments — is preserved exactly.
+Change only what is broken. Everything else in the diagram — node IDs, labels, edges, `classDef` declarations, the `%%{init}%%` block, swim lane structure, class assignments — is preserved exactly. For a node ID used for two steps, the second step's ID, links and class are what is broken, so change those and nothing else.
 
 If the minimum fix requires a judgment call (e.g., two possible interpretations of a malformed label), state both options and apply the one that preserves the most of the original intent. Note the judgment call in the output.
 
@@ -111,7 +111,7 @@ If the minimum fix requires a judgment call (e.g., two possible interpretations 
 
 The repaired `.mmd` must parse without error via `okhp3-mermaid-publish`'s render pipeline. If unavailable, flag manual Mermaid Live validation explicitly.
 
-Gate 1 is the only gate that applies to a pure syntax repair. Gate 2 (semantic) and Gate 3 (audience fit) do not apply because the content has not changed. If in doubt — if the repair changed anything beyond syntax — run all three gates.
+Gate 1 is the only gate that applies to a pure syntax repair. Gate 2 (semantic) and Gate 3 (audience fit) do not apply because the content has not changed. A diagram with a node ID used for two steps passes Gate 1 before the fix, so also render it, check that every label from the source appears, and run Gate 2. If in doubt — if the repair changed anything beyond syntax — run all three gates.
 
 ## 5. Document the repair
 
