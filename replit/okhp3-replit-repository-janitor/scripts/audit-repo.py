@@ -6,7 +6,8 @@ JSON. The script never deletes, renames, prunes, merges, or force-pushes.
 Network fetch is opt-in with --fetch and still never prunes. Its pre-delete
 check only emits deletion commands for an unprotected branch whose reviewed
 local and remote tips match their freshly read tips, and whose commits are
-already in the current checkout. Anything else is held for the owner.
+already in the remote-tracking base and in the current checkout. Anything else
+is held for the owner.
 
 The canonical .agents/skills copy and this shipped replit mirror intentionally
 share the complete deletion-safety and hosted-evidence implementation. Package
@@ -21,7 +22,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Iterable, Mapping
+from typing import Iterable, Mapping, NamedTuple
 
 
 ROOT_GOVERNANCE_FILES = {
@@ -78,27 +79,101 @@ def ensure_base(root: Path, base: str) -> None:
     run(["git", "rev-parse", "--verify", f"{base}^{{commit}}"], root)
 
 
-def base_branch_name(root: Path, base: str) -> str:
-    """Return the branch a base ref names, without its remote prefix."""
-    name = base.removeprefix("refs/heads/").removeprefix("refs/remotes/")
-    for remote in run(["git", "remote"], root).splitlines():
-        if name.startswith(f"{remote}/"):
-            return name[len(remote) + 1:]
-    return name
+def try_git(root: Path, *args: str) -> str:
+    """Return the output of a read-only Git query, or "" when it fails."""
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else ""
 
 
-def protection_reason(root: Path, branch: str, base: str) -> str | None:
-    """Explain why a branch may never be deleted, or return None."""
-    if branch == "main":
-        return "protected main branch"
-    if branch == base_branch_name(root, base):
-        return "branch is the base branch"
+class BaseRef(NamedTuple):
+    """The ref that merges are measured against, and the names it protects."""
+
+    ref: str | None  # None: no trustworthy base ref could be determined
+    remote: str | None
+    names: frozenset[str]
+
+
+def resolve_base(root: Path, base: str, remote: str | None = None) -> BaseRef:
+    """Resolve a base to its remote-tracking ref.
+
+    A local base branch stands for its upstream, or for the branch of the same
+    name on ``remote``, because work merged only into an unpushed local branch
+    is not safe yet. The local ref itself is used only when the repository has
+    no remote. A commit, tag, or expression such as ``main~0`` names no branch.
+    """
+    ensure_base(root, base)
+    remotes = run(["git", "remote"], root).splitlines()
+    ref = try_git(root, "rev-parse", "--symbolic-full-name", base)
+    names: set[str] = set()
+    if ref.startswith("refs/heads/"):
+        name = ref.removeprefix("refs/heads/")
+        names.add(name)
+        if not remotes:
+            return BaseRef(ref, None, frozenset(names))
+        if remote is None:
+            remote = "origin" if "origin" in remotes else remotes[0]
+        ref = (
+            try_git(root, "for-each-ref", "--format=%(upstream)", ref)
+            or f"refs/remotes/{remote}/{name}"
+        )
+    # The longest match wins, because a remote name may contain a slash.
+    for candidate in sorted(remotes, key=len, reverse=True):
+        prefix = f"refs/remotes/{candidate}/"
+        if ref.startswith(prefix) and ref != f"{prefix}HEAD":
+            names.add(ref.removeprefix(prefix))
+            if try_git(root, "rev-parse", "--verify", f"{ref}^{{commit}}"):
+                return BaseRef(ref, candidate, frozenset(names))
+    return BaseRef(None, None, frozenset(names))
+
+
+def remote_default_branch(root: Path, remote: str) -> str | None:
+    """Ask the remote for its default branch; None when it does not say."""
+    for line in try_git(root, "ls-remote", "--symref", remote, "HEAD").splitlines():
+        target, _, name = line.partition("\t")
+        if name == "HEAD" and target.startswith("ref: refs/heads/"):
+            return target.removeprefix("ref: refs/heads/")
+    return None
+
+
+def branches_in_progress(root: Path) -> set[str]:
+    """Return branches that a rebase or bisect holds in any worktree.
+
+    Such a worktree has a detached HEAD, so Git does not list the branch as
+    checked out, yet finishing the operation writes to it.
+    """
+    common = root / run(["git", "rev-parse", "--git-common-dir"], root)
+    held: set[str] = set()
+    for git_dir in [common, *common.glob("worktrees/*")]:
+        for name in (
+            "rebase-merge/head-name", "rebase-merge/update-refs",
+            "rebase-apply/head-name", "BISECT_START",
+        ):
+            state = git_dir / name
+            if state.is_file():
+                lines = state.read_text(encoding="utf-8", errors="replace").splitlines()
+                held.update(line.strip().removeprefix("refs/heads/") for line in lines)
+    return held
+
+
+def worktree_hold(root: Path, branch: str) -> str | None:
+    """Explain how a worktree is using a branch, or return None."""
     if run(
         ["git", "for-each-ref", "--format=%(worktreepath)", f"refs/heads/{branch}"],
         root,
     ):
         return "branch is checked out"
+    if branch in branches_in_progress(root):
+        return "branch is in a rebase or bisect"
     return None
+
+
+def protection_reason(root: Path, branch: str, base_names: Iterable[str]) -> str | None:
+    """Explain why a branch may never be deleted, or return None."""
+    if branch == "main":
+        return "protected main branch"
+    if branch in base_names:
+        return "branch is the base branch"
+    return worktree_hold(root, branch)
 
 
 def is_ancestor(root: Path, commit: str, target: str) -> bool:
@@ -107,6 +182,45 @@ def is_ancestor(root: Path, commit: str, target: str) -> bool:
     if result.returncode not in (0, 1):
         raise AuditError(f"`{' '.join(args)}` failed: {result.stderr.strip()}")
     return result.returncode == 0
+
+
+def unmerged_reason(
+    root: Path, branch: str, head: str, remote_head: str, remote: str, base: BaseRef,
+) -> str | None:
+    """Explain why a branch is not proven merged, or return None."""
+    if not base.ref:
+        return (
+            "the base is not a remote-tracking branch, so a merge into the "
+            "remote cannot be proven; pass one such as origin/main"
+        )
+    if not try_git(root, "symbolic-ref", "--quiet", "HEAD"):
+        return "HEAD is detached; identify the active work first"
+    if not is_ancestor(root, head, base.ref):
+        return (
+            f"branch commits are not in {base.ref}, for example after a squash "
+            "merge or an unpushed merge; the owner must decide"
+        )
+    if not try_git(root, "rev-parse", "--verify", f"{remote_head}^{{commit}}"):
+        return "remote branch tip is not available locally; fetch and review it"
+    if not is_ancestor(root, remote_head, base.ref):
+        return f"remote branch commits are not in {base.ref}; the owner must decide"
+    # `git branch -d` compares with the upstream while it exists, else with HEAD.
+    # Deleting the remote branch first also removes its own tracking ref.
+    upstream = try_git(
+        root, "for-each-ref", "--format=%(upstream)", f"refs/heads/{branch}"
+    )
+    targets = ["HEAD"]
+    if upstream != f"refs/remotes/{remote}/{branch}" and try_git(
+        root, "rev-parse", "--verify", f"{upstream}^{{commit}}"
+    ):
+        targets.append(upstream)
+    for target in targets:
+        if not is_ancestor(root, head, target):
+            return (
+                f"branch commits are not in {target}, so `git branch -d` would "
+                "refuse after the remote branch is gone; update it first"
+            )
+    return None
 
 
 def prepare_branch_deletion(
@@ -124,11 +238,13 @@ def prepare_branch_deletion(
     directly from the configured remote rather than from a possibly stale
     remote-tracking ref.  A changed local or remote tip produces a review hold
     with no deletion commands; a missing branch or other Git failure raises
-    visibly.  The main, base, and checked-out branches are always kept.  When
-    both tips match, the returned commands preserve the required remote-first
-    order.  A branch whose commits are not in the current checkout, such as one
-    merged by squash, is held for the owner: `git branch -d` would refuse it
-    after the remote branch is already gone.
+    visibly.  The main and base branches, the remote's default branch, and any
+    branch in use by a worktree are always kept.  Both tips must be in the
+    remote-tracking base, so a merge that exists only in a local branch does
+    not count, and a squash merge is held for the owner.  The local tip must
+    also be in the current checkout, or `git branch -d` would refuse it after
+    the remote branch is already gone.  The returned commands preserve the
+    required remote-first order.
     """
     if not branch:
         raise AuditError("branch is required for the pre-delete check")
@@ -137,6 +253,7 @@ def prepare_branch_deletion(
     if not remote:
         raise AuditError("remote is required for the pre-delete check")
     reviewed_remote_head = reviewed_remote_head or reviewed_head
+    resolved_base = resolve_base(root, base, remote)
 
     current_head = run(
         ["git", "rev-parse", "--verify", f"refs/heads/{branch}^{{commit}}"],
@@ -175,7 +292,10 @@ def prepare_branch_deletion(
             "deletion_commands": [],
         })
         return result
-    protected = protection_reason(root, branch, base)
+    protected = protection_reason(root, branch, resolved_base.names)
+    default_branch = remote_default_branch(root, remote)
+    if not protected and branch == default_branch:
+        protected = f"branch is the default branch of {remote}"
     if protected:
         result.update({
             "bucket": "keep",
@@ -183,20 +303,27 @@ def prepare_branch_deletion(
             "deletion_commands": [],
         })
         return result
-    if not is_ancestor(root, current_head, "HEAD"):
+    hold = (
+        unmerged_reason(
+            root, branch, current_head, current_remote_head, remote, resolved_base,
+        )
+        if default_branch
+        else f"could not determine the default branch of {remote}"
+    )
+    if hold:
         result.update({
             "bucket": "review",
-            "reason": (
-                "branch commits are not in the current checkout, for example "
-                "after a squash merge; the owner must decide"
-            ),
+            "reason": hold,
             "deletion_commands": [],
         })
         return result
 
     result.update({
         "bucket": "delete",
-        "reason": "local and remote branch tips match reviewed heads",
+        "reason": (
+            "local and remote branch tips match reviewed heads and are in "
+            f"{resolved_base.ref}"
+        ),
         "deletion_commands": [
             ["git", "push", remote, "--delete", branch],
             ["git", "branch", "-d", branch],
@@ -236,6 +363,8 @@ def classify_branch_for_cleanup(
     name = str(branch.get("branch", ""))
     if branch.get("is_current") or branch.get("is_base") or name == "main":
         return {"bucket": "keep", "reason": "current, base, or protected main branch"}
+    if branch.get("held_reason"):
+        return {"bucket": "keep", "reason": str(branch["held_reason"])}
 
     head_sha = str(branch.get("head_sha", ""))
     if not head_sha:
@@ -316,31 +445,36 @@ def audit_branches(
     """
     current = run(["git", "branch", "--show-current"], root)
     branches = run(
-        ["git", "for-each-ref", "--format=%(refname:short)", "refs/heads/"],
+        ["git", "for-each-ref", "--format=%(refname:lstrip=2)", "refs/heads/"],
         root,
     ).splitlines()
+    resolved_base = resolve_base(root, base)
     merged = set(
         run(
-            ["git", "branch", "--merged", base, "--format=%(refname:short)"],
+            [
+                "git", "for-each-ref", "--merged", resolved_base.ref,
+                "--format=%(refname:lstrip=2)", "refs/heads/",
+            ],
             root,
         ).splitlines()
-    )
-    base_name = base_branch_name(root, base)
+    ) if resolved_base.ref else set()
     ledger: list[dict[str, object]] = []
     for branch in branches:
         if not branch:
             continue
         last = run(
-            ["git", "log", "-1", "--format=%ci%x00%an%x00%s", branch],
+            ["git", "log", "-1", "--format=%ci%x00%an%x00%s", f"refs/heads/{branch}"],
             root,
         )
-        head_sha = run(["git", "rev-parse", branch], root)
+        head_sha = run(["git", "rev-parse", f"refs/heads/{branch}"], root)
         date, author, subject = (last.split("\0", 2) + ["", "", ""])[:3]
         item: dict[str, object] = {
             "branch": branch,
             "is_current": bool(current) and branch == current,
-            "is_base": branch == base_name,
-            "merged_into_base": branch in merged,
+            "is_base": branch in resolved_base.names,
+            # None means unknown: the base names no usable branch.
+            "merged_into_base": branch in merged if resolved_base.ref else None,
+            "held_reason": worktree_hold(root, branch),
             "head_sha": head_sha,
             "last_commit_date": date,
             "last_commit_author": author,
@@ -351,6 +485,11 @@ def audit_branches(
             hosted_pr = hosted_prs.get(branch)
             item["hosted_lookup"] = hosted_lookup_summary(hosted_pr)
             decision = classify_branch_for_cleanup(item, hosted_pr=hosted_pr)
+            if not current and decision["bucket"] == "delete":
+                decision = {
+                    "bucket": "review",
+                    "reason": "HEAD is detached; identify the active work first",
+                }
             item["bucket"] = decision["bucket"]
             item["reason"] = decision["reason"]
         ledger.append(item)
@@ -530,6 +669,7 @@ def main() -> int:
         report = {
             "root": str(root),
             "base": args.base,
+            "base_ref": resolve_base(root, args.base).ref,
             "fetch_performed": args.fetch,
             "current_branch": current or None,
             "detached_head": not bool(current),

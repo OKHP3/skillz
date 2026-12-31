@@ -13,6 +13,13 @@
  *   --token-key <name>     token key (default: gal_token)
  *   --expiry-key <name>    expiry key (default: gal_expiry)
  *
+ * The token storage check reads text, it does not parse or run the code. It
+ * follows names within one file: aliases of localStorage, constants that hold a
+ * key, and variables that hold a token. It does not see a token passed through
+ * a function parameter, a wrapper or storage library, a computed method name,
+ * or Object.assign, and an unquoted // in JSX text or a regular expression can
+ * hide the rest of its line. A pass means no such write was found, not that none exists.
+ *
  * No dependencies — uses Node.js built-in fs and path modules.
  * Exit 0 = all required elements found.  Exit 1 = gaps detected.
  */
@@ -151,31 +158,142 @@ if (foundHook) {
 
 // ── Check 4: sessionStorage (not localStorage) for token ────────────────────
 console.log('\n  ── Token storage safety ────────────────────────────');
-// A write to localStorage whose key is the token key, or names a token.
-const escapedKey = TOKEN_KEY.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const LOCAL_TOKEN_WRITE = new RegExp(
-  `localStorage\\s*\\.\\s*setItem\\(\\s*[^,)]*(?:${escapedKey}|token)` +
-  `|localStorage\\s*(?:\\.|\\[\\s*['"\`])\\s*${escapedKey}\\b['"\`\\s\\]]*=(?!=)`,
-  'i'
-);
+const NAME = '[A-Za-z_$][\\w$]*';
+const STORE = '(?:(?:window|globalThis|self)\\s*\\??\\.\\s*)?localStorage';
+
+// Comments are dropped and strings are kept, so 'https://x' survives.
+function stripComments(text) {
+  return text.replace(
+    /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+    (_, string) => string || ' ');
+}
+
+function wordsOf(name) {
+  return name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+// Words that say the entry is about a token, or is another kind of token.
+const ABOUT_A_TOKEN = new Set(['seen', 'shown', 'dismissed', 'enabled', 'has', 'is', 'needs',
+  'count', 'length', 'limit', 'budget', 'usage', 'max', 'expiry', 'expires', 'expired',
+  'expiration', 'exp', 'type']);
+const OTHER_TOKENS = new Set(['design', 'theme', 'color', 'colors', 'style', 'syntax', 'csrf', 'xsrf']);
+
+/** Does a key, variable, or property path name a sign-in token? */
+function namesToken(name) {
+  const words = wordsOf(name);
+  if (words.some(word => ABOUT_A_TOKEN.has(word)) || /token client/.test(words.join(' '))) return false;
+  if (/(?:access|id|refresh|bearer) ?tokens?\b/.test(words.join(' '))) return true;
+  return words.some(word => /^(?:auth|oauth)?tokens?$/.test(word)) &&
+    !words.some(word => OTHER_TOKENS.has(word));
+}
+
+/** Return the argument texts of the call whose opening bracket is at `open`. */
+function callArguments(text, open) {
+  const found = [];
+  let depth = 0, start = open + 1, quote = '';
+  for (let i = open; i < text.length; i++) {
+    const c = text[i];
+    if (quote) {
+      if (c === '\\') i++;
+      else if (c === quote) quote = '';
+    } else if ('"\'`'.includes(c)) quote = c;
+    else if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) {
+      if (--depth === 0) { found.push(text.slice(start, i).trim()); break; }
+    } else if (c === ',' && depth === 1) { found.push(text.slice(start, i).trim()); start = i + 1; }
+  }
+  return found;
+}
+
+/** Names that hold a string constant, as a variable or an object property. */
+function stringConstants(text) {
+  const constants = new Map();
+  for (const [, name, value] of text.matchAll(new RegExp(`(${NAME})\\s*(?::\\s*string\\s*)?[:=]\\s*['"\`]([^'"\`\\n]*)['"\`]`, 'g'))) {
+    constants.set(name, [...(constants.get(name) || []), value]);
+  }
+  return constants;
+}
+
+function isTokenKey(key, constants) {
+  const literal = value => value === TOKEN_KEY || value.endsWith(TOKEN_KEY) || namesToken(value);
+  const quoted = key.match(/^(['"`])([\s\S]*)\1$/);
+  if (quoted) return literal(quoted[2]);
+  const name = (key.match(new RegExp(`(${NAME})\\W*$`)) || [])[1] || '';
+  return (constants.get(name) || []).some(literal) || namesToken(key);
+}
+
+/** Does an expression carry a token, rather than a fact about one? */
+function carriesToken(value, tokenNames) {
+  const code = value
+    .replace(/'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"/g, ' ')
+    .replace(/\bBoolean\([^()]*\)|![\w$.?]+|[\w$.]+\s*\?(?![.?])/g, ' ');
+  const paths = code.match(new RegExp(`${NAME}(?:\\s*\\??\\.\\s*${NAME})*`, 'g')) || [];
+  return paths.some(name => namesToken(name) || tokenNames.has(name));
+}
+
+/** Variables that are assigned a token somewhere in the same file. */
+function tokenVariables(text, constants) {
+  const names = new Set();
+  // { access_token: t } both reads a token into t and wraps t as a token.
+  for (const [, name] of text.matchAll(new RegExp(`access_?token['"]?\\s*:\\s*(${NAME})\\s*[,}=]`, 'gi'))) names.add(name);
+  const assigned = new RegExp(`(?<![\\w$.])(${NAME})\\s*(?::[^=;(){}\\n]+)?=(?![=>])\\s*([^;\\n]+)`, 'g');
+  for (const [, name, value] of text.matchAll(assigned)) {
+    const read = value.match(/\bgetItem\s*\(\s*([^()]+)\)/);
+    // The result of another call is not assumed to be the token it was given.
+    const direct = /^(?:JSON\.stringify|String)\(|^[{`]/.test(value) || !value.includes('(');
+    if (read ? isTokenKey(read[1].trim(), constants) : direct && carriesToken(value, names)) names.add(name);
+  }
+  return names;
+}
+
+/** Find localStorage reads and writes that involve the token. */
+function localTokenUse(text) {
+  const constants = stringConstants(text);
+  const tokenNames = tokenVariables(text, constants);
+  const stores = [STORE];
+  const setters = [];
+  const aliases = [
+    [stores, `(${NAME})\\s*(?::[^=;\\n]+)?=\\s*${STORE}\\s*(?=[;,)\\n]|$)`],
+    [stores, `\\{[^{}]*\\blocalStorage\\s*:\\s*(${NAME})[^{}]*\\}\\s*=`],
+    [setters, `\\{[^{}]*\\bsetItem\\s*:\\s*(${NAME})[^{}]*\\}\\s*=\\s*${STORE}`],
+    [setters, `\\{[^{}:]*\\b(setItem)\\b[^{}]*\\}\\s*=\\s*${STORE}`],
+    [setters, `(${NAME})\\s*=\\s*${STORE}\\s*\\.\\s*setItem\\b(?!\\s*\\()`],
+  ];
+  for (const [list, pattern] of aliases) {
+    for (const [, name] of text.matchAll(new RegExp(pattern, 'g'))) list.push(name.replace(/\$/g, '\\$&'));
+  }
+  const store = `(?<![\\w$.])(?:${stores.join('|')})\\s*!?`;
+  const method = name => `${store}\\s*(?:\\??\\.\\s*${name}\\b|(?:\\?\\.)?\\s*\\[\\s*['"\`]${name}['"\`]\\s*\\])`;
+  const calls = pattern => [...text.matchAll(new RegExp(`(?:${pattern})\\s*(?:\\?\\.\\s*)?\\(`, 'g'))]
+    .map(match => callArguments(text, match.index + match[0].length - 1));
+  const setter = setters.length ? `|(?<![\\w$.])(?:${setters.join('|')})` : '';
+
+  const writes = calls(method('setItem') + setter).map(([key = '', value = '']) => [key, value]);
+  for (const [, dotted, bracketed, value] of text.matchAll(new RegExp(
+    `${store}\\s*(?:\\.\\s*(${NAME})|\\[\\s*([^\\]]+?)\\s*\\])\\s*=(?!=)\\s*([^;\\n]+)`, 'g'))) {
+    writes.push([dotted ? `'${dotted}'` : bracketed, value]);
+  }
+  return {
+    writes: writes.some(([key, value]) => isTokenKey(key, constants) || carriesToken(value, tokenNames)),
+    reads: calls(method('getItem')).some(([key = '']) => isTokenKey(key, constants)),
+  };
+}
+
 let usesSessionStorage = false;
 let writesTokenToLocalStorage = false;
-let usesLocalStorageForToken = false;
+let readsTokenFromLocalStorage = false;
 for (const f of allSrcFiles) {
-  const content = fs.readFileSync(f, 'utf8');
-  if (LOCAL_TOKEN_WRITE.test(content)) {
-    writesTokenToLocalStorage = true;
-  }
+  const content = stripComments(fs.readFileSync(f, 'utf8'));
+  const local = localTokenUse(content);
+  if (local.writes) writesTokenToLocalStorage = true;
+  if (local.reads) readsTokenFromLocalStorage = true;
   if (content.includes(TOKEN_KEY) && content.includes('sessionStorage')) {
     usesSessionStorage = true;
-  }
-  if (grepIn(content, ['localStorage']) && grepIn(content, [TOKEN_KEY, 'token', 'access_token'])) {
-    usesLocalStorageForToken = true;
   }
 }
 if (usesSessionStorage && !writesTokenToLocalStorage) {
   pass(`Token key ${TOKEN_KEY} found with sessionStorage (clears on tab close)`);
-} else if (writesTokenToLocalStorage || usesLocalStorageForToken) {
+} else if (writesTokenToLocalStorage || readsTokenFromLocalStorage) {
   fail(
     'Token may be stored in localStorage — use sessionStorage instead',
     'sessionStorage clears on tab close; localStorage persists and is higher risk'

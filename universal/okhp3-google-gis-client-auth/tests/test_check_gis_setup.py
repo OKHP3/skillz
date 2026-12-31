@@ -33,6 +33,55 @@ class TokenStorageTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn("Token may be stored in localStorage", result.stdout)
 
+    def test_rejects_indirect_token_writes_beside_session_storage(self):
+        for source in (
+            "localStorage?.setItem('gal_token', t);",
+            "window.localStorage!.setItem?.('gal_token', t);",
+            "localStorage['setItem']('gal_token', t);",
+            "localStorage.setItem('auth', JSON.stringify({ access_token: r.access_token }));",
+            "localStorage.setItem('google', tokenResponse.access_token);",
+            "localStorage.setItem(makeKey('a', 'b'), accessToken);",
+            "const KEYS = { auth: 'gal_token' }; localStorage.setItem(KEYS.auth, t);",
+            "const t = resp.access_token; localStorage.setItem(KEYS.auth, t);",
+            "function done({ access_token: t }) { localStorage.setItem(KEYS.auth, t); }",
+            "const saved = sessionStorage.getItem('gal_token'); localStorage.setItem('auth', saved);",
+            "const { localStorage: store } = window; store.setItem('gal_token', t);",
+            "const store = window.localStorage; store.setItem('gal_token', t);",
+            "const { setItem: save } = localStorage; save('gal_token', t);",
+            "const { setItem } = localStorage; setItem('gal_token', t);",
+            "localStorage.auth = resp.access_token;",
+            "const TOKEN_KEY = 'auth'; localStorage.setItem(TOKEN_KEY, t);",
+            "localStorage.setItem('auth', clientAccessToken);",
+            "localStorage[KEYS.auth] = accessToken;",
+            "const url = 'https://example.com'; localStorage.setItem('gal_token', t);",
+        ):
+            with self.subTest(source):
+                result = check("sessionStorage.setItem('gal_token', x);\n" + source)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("Token may be stored in localStorage", result.stdout)
+
+    def test_accepts_local_storage_that_holds_no_sign_in_token(self):
+        for source in (
+            "localStorage.setItem('design-tokens', JSON.stringify(designTokens));",
+            "localStorage.setItem('csrf_token_seen', '1');",
+            "localStorage.setItem('has_token', String(!!token));",
+            "localStorage.setItem('signed-in', token ? '1' : '0');",
+            "localStorage.setItem('tokenCount', String(tokens.length));",
+            "localStorage.setItem('gal_token_expiry', String(expiresAt));",
+            "const KEY = 'theme'; localStorage.setItem(KEY, 'dark'); useToken(token);",
+            "const prefs = loadPrefs(token); localStorage.setItem('prefs', JSON.stringify(prefs));",
+            "// localStorage.setItem('gal_token', t);",
+            "/* Never call localStorage.setItem('gal_token', t). */ localStorage.getItem('theme');",
+        ):
+            with self.subTest(source):
+                self.assertEqual(check(source).returncode, 0)
+                result = check("sessionStorage.setItem('gal_token', x);\n" + source)
+                self.assertEqual(result.returncode, 0, result.stdout)
+                self.assertIn("gal_token found with sessionStorage", result.stdout)
+
+    def test_reading_the_token_from_local_storage_fails_without_session_storage(self):
+        self.assertEqual(check("const saved = localStorage.getItem('gal_token');").returncode, 1)
+
     def test_does_not_call_unrelated_session_storage_token_storage(self):
         result = check("sessionStorage.setItem('tab', '1');")
         self.assertNotIn("found with sessionStorage", result.stdout)

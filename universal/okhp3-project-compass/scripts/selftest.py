@@ -379,11 +379,15 @@ def section_validate(c, root):
     for module in (scan_repo, validate_compass):
         ticket = dict(module.FIREWALL)["ticket-key"]
         standards = [t for t in ("SHA-256", "ISO-8601", "RFC-2119", "AES-128",
-                                 "CVE-2024-1234", "UTF-16") if ticket.search(t)]
+                                 "CVE-2024-1234", "UTF-16", "SHA-1", "UTF-8",
+                                 "ISO-27001:2022", "ISO-3166-1", "PEP-484")
+                     if ticket.search(t)]
         c.ok("%s-ticket-key-skips-standards" % module.__name__,
              not standards, json.dumps(standards))
         c.ok("%s-ticket-key-still-catches-tickets" % module.__name__,
-             all(ticket.search(t) for t in ("PROJ-4412", "SHAPE-256", "see AES-128, OPS-77")))
+             all(ticket.search(t) for t in ("PROJ-4412", "SHAPE-256", "see AES-128, OPS-77",
+                                            "ISO-42", "PEP-77", "SHA-2567", "CVE-42",
+                                            "RFC-0042", "AES-512")))
 
     with open(charter, "a") as fh:
         fh.write("\nAn em dash \u2014 sneaks in here.\n")

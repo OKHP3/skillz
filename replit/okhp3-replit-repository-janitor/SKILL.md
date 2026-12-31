@@ -123,6 +123,10 @@ python3 .agents/skills/okhp3-replit-repository-janitor/scripts/audit-repo.py \
 The script is read-only by default. `--fetch` is available only as an explicit
 opt-in and still never prunes, even when Git is set to prune on fetch.
 
+In the report, `base_ref` is the ref that merges were measured against. When it
+is null, the base names no usable branch and `merged_into_base` is null, which
+means unknown. `held_reason` marks a branch that a worktree is using.
+
 ### 2. Resolve pull-request state
 
 The audit reports Git facts; it does not infer hosted pull-request state. For
@@ -209,12 +213,21 @@ The JSON result records both `reviewed_head` and the freshly read
 `current_head`, plus the same pair for the remote tip (`reviewed_remote_head`,
 which defaults to the reviewed head, and `current_remote_head`). If the bucket is
 `keep` or `review`, stop, record the hold, and run no deletion command. The check
-always keeps main, the `--base` branch, and any checked-out branch. Only a
+always keeps main, the `--base` branch, the remote's default branch, and any
+branch that a worktree has checked out or holds in a rebase or bisect. Only a
 `delete` result may be executed, and its
 `deletion_commands` must be run in the emitted order. The sequence is
 remote-first (`git push origin --delete <branch>`) and local second
 (`git branch -d <branch>`). The check is read-only and never executes either
 command.
+
+A `delete` result needs the local and the remote tip in the remote-tracking
+base, and the local tip in the current checkout. A local `--base` such as `main`
+stands for its upstream, so a merge that was never pushed does not count. A
+commit, tag, or expression such as `main~0` names no branch and returns `review`.
+So do a detached HEAD, a remote tip that was never fetched, and a remote that
+does not report its default branch. The base is read from the last fetch, so
+fetch without pruning first.
 
 A squash merge leaves the branch commits out of the base, so the check returns
 `review` for that branch: `git branch -d` would refuse it after the remote branch

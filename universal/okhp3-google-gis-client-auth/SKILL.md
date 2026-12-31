@@ -180,7 +180,10 @@ At handoff, report:
   or debugging token lifecycle behavior.
 - `assets/gcp-setup-checklist.md` — detailed GCP Console checklist.
 - `scripts/check-gis-setup.cjs` — deterministic local setup scan; run from the
-  target project root and treat warnings as review items.
+  target project root and treat warnings as review items. Its token storage check
+  matches text within one file, so it can miss a token that reaches
+  `localStorage` through a function parameter, a wrapper, or a storage library.
+  Review those by hand; a pass is not proof.
 
 ## About
 

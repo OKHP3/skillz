@@ -18,12 +18,12 @@
       "id": 2,
       "name": "mercury-retrograde-status",
       "prompt": "Is Mercury retrograde right now? I need to show this in my wellness tracker UI — a TypeScript function I can call with any date that returns whether Mercury is retrograde and when it ends.",
-      "expected_output": "Agent provides getMercuryStatus() with the hardcoded MERCURY_RETROGRADE array and its source (PyEphem, geocentric apparent ecliptic longitude). Returns { retrograde: boolean, endDate: string | null }. Correctly reports not retrograde in late June 2026.",
+      "expected_output": "Agent provides getMercuryStatus() with the hardcoded MERCURY_RETROGRADE array and its source (PyEphem, geocentric apparent ecliptic longitude). Returns { retrograde: boolean, endDate: string | null }. Correctly reports not retrograde on June 26, 2026.",
       "assertions": [
         "Response includes or references the getMercuryStatus function by exact name",
         "Response shows the { retrograde: boolean, endDate: string | null } return shape with correct field names and types",
         "Response mentions the hardcoded MERCURY_RETROGRADE array and names its ephemeris source (PyEphem)",
-        "Response correctly indicates Mercury is NOT retrograde in late June 2026 (skill data shows next period starts Jun 29, 2026)"
+        "Response correctly indicates Mercury is NOT retrograde on June 26, 2026 (skill data shows next period starts Jun 29, 2026)"
       ]
     },
     {

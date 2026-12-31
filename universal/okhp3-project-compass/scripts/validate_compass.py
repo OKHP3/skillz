@@ -32,7 +32,7 @@ from compass_ids import BUCKETS, ID_FORMAT, verify as verify_ids  # noqa: E402
 from compass_state import block_digest, block_spans, excluded, inspect_history, parse_json, read_baseline, target
 from github_sync import SCHEMA as MIRROR_SCHEMA, check_index
 from detect_mode import valid_slug
-from scan_repo import excluded_name
+from scan_repo import TICKET_KEY, excluded_name
 
 VALID_STATUS = {"proposed", "active", "in_progress", "blocked", "done",
                 "abandoned", "superseded"}
@@ -47,10 +47,7 @@ CHARTER_SECTIONS = ["purpose", "vision", "mission", "goals", "non-goals",
 FIREWALL = [
     ("confidentiality-marker",
      re.compile(r"\b(confidential|internal use only|do not distribute)\b", re.I)),
-    # Names of public standards share the shape of a ticket key; skip them.
-    ("ticket-key", re.compile(
-     r"\b(?!(?:SHA|ISO|UTF|RFC|AES|RSA|BCP|CVE|PEP|ECMA|IEEE|WCAG)-)"
-     r"[A-Z]{2,6}-\d{2,6}\b")),
+    ("ticket-key", TICKET_KEY),
     ("corp-host", re.compile(r"\.(corp|internal|intranet)\b", re.I)),
     ("access-marker", re.compile(r"\b(?:sso|vpn|adfs|citrix|okta|pingfed)\b", re.I)),
     ("url-userinfo", re.compile(r"\b[a-z][a-z0-9+.-]*://[^/\s]+@", re.I)),

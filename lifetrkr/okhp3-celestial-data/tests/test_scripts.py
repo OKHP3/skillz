@@ -1,3 +1,4 @@
+import json
 import shutil
 import subprocess
 import tempfile
@@ -17,6 +18,13 @@ class ScriptTests(unittest.TestCase):
         self.assertRegex(run(PACKAGE, "check-date.cjs", "2026-03-10").stdout, "RETROGRADE . ends 2026-03-20")
         self.assertIn("Next: 2026-06-29", run(PACKAGE, "check-date.cjs", "2026-06-26").stdout)
         self.assertIn("Full Moon", run(PACKAGE, "check-date.cjs", "2026-08-28").stdout)
+
+    def test_records_do_not_contradict_the_june_2026_station(self):
+        evals = (PACKAGE / "evals" / "evals.json").read_text(encoding="utf-8")
+        self.assertNotIn("late June 2026", evals)
+        self.assertIn("June 26, 2026", evals)
+        benchmark = json.loads((PACKAGE / "benchmarks" / "benchmark.json").read_text(encoding="utf-8"))
+        self.assertIn("retrograde on June 29, 2026", benchmark["corrections"][0]["correction"])
 
     def test_check_date_rejects_impossible_dates(self):
         self.assertEqual(run(PACKAGE, "check-date.cjs", "2026-02-30").returncode, 1)

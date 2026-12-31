@@ -75,6 +75,15 @@ class I18nPageReleaseTests(unittest.TestCase):
                 self.assertEqual(self.check_french_robots("indexable", tags), 1)
         self.assertEqual(self.check_french_robots("indexable", '<meta name="robots" content="index"><meta name="googlebot" content="max-snippet:50">'), 0)
 
+    def test_a_preview_limit_of_none_does_not_block_indexing(self):
+        for content in ("max-image-preview: none", "max-image-preview:none", "index, max-image-preview : none, max-snippet: 0"):
+            with self.subTest(content=content):
+                self.assertEqual(self.check_french_robots("indexable", f'<meta name="robots" content="{content}">'), 0)
+                self.assertEqual(self.check_french_robots("draft-noindex", f'<meta name="robots" content="{content}">'), 1)
+        for content in ("max-image-preview: none, none", "max-snippet: 50 noindex", "max-image-preview:, noindex"):
+            with self.subTest(content=content):
+                self.assertEqual(self.check_french_robots("indexable", f'<meta name="robots" content="{content}">'), 1)
+
     def test_draft_must_block_every_crawler(self):
         self.assertEqual(self.check_french_robots("draft-noindex", '<meta name="robots" content="none">'), 0)
         self.assertEqual(self.check_french_robots("draft-noindex", '<meta name="googlebot" content="noindex">'), 1)

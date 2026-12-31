@@ -44,6 +44,13 @@ class AuditRepoTests(unittest.TestCase):
             "test_missing_remote_branch_fails_pre_delete_visibly",
             "test_pre_delete_matching_tip_keeps_remote_first_sequence",
             "test_pre_delete_never_offers_main_base_or_checked_out_branches",
+            "test_pre_delete_requires_merge_into_the_remote_tracking_base",
+            "test_pre_delete_requires_merge_into_the_current_checkout",
+            "test_pre_delete_checks_an_upstream_that_git_branch_would_check",
+            "test_pre_delete_requires_the_remote_tip_in_the_base",
+            "test_pre_delete_base_spellings",
+            "test_pre_delete_protects_the_remote_default_branch",
+            "test_branches_used_by_another_worktree_are_kept",
             "test_pre_delete_holds_squash_merged_branch_for_owner",
             "test_fetch_never_prunes_even_when_git_is_configured_to",
             "test_unsafe_cleanup_evidence_is_held_for_review",
@@ -56,6 +63,13 @@ class AuditRepoTests(unittest.TestCase):
             "test_missing_remote_branch_fails_pre_delete_visibly",
             "test_pre_delete_matching_tip_keeps_remote_first_sequence",
             "test_pre_delete_never_offers_main_base_or_checked_out_branches",
+            "test_pre_delete_requires_merge_into_the_remote_tracking_base",
+            "test_pre_delete_requires_merge_into_the_current_checkout",
+            "test_pre_delete_checks_an_upstream_that_git_branch_would_check",
+            "test_pre_delete_requires_the_remote_tip_in_the_base",
+            "test_pre_delete_base_spellings",
+            "test_pre_delete_protects_the_remote_default_branch",
+            "test_branches_used_by_another_worktree_are_kept",
             "test_pre_delete_holds_squash_merged_branch_for_owner",
             "test_fetch_never_prunes_even_when_git_is_configured_to",
             "test_cli_rejects_missing_deletion_approval_details",
@@ -283,6 +297,7 @@ class AuditRepoTests(unittest.TestCase):
             reviewed_head = self._git(root, "rev-parse", "HEAD").strip()
             self._git(root, "switch", "-q", "main")
             self._git(root, "merge", "-q", "--ff-only", "feature/cleanup")
+            self._git(root, "push", "-q", "origin", "main")
 
             check = audit_repo.prepare_branch_deletion(
                 root,
@@ -716,6 +731,215 @@ class AuditRepoTests(unittest.TestCase):
             with self.assertRaises(audit_repo.AuditError):
                 audit_repo.ensure_base(root, "origin/main")
 
+    def _merged_branch(
+        self, root: Path, name: str = "feature/done", *, push_main: bool = True,
+    ) -> str:
+        """Publish a branch, merge it into main, and return its tip."""
+        self._git(root, "switch", "-q", "-c", name)
+        self._git(root, "commit", "-q", "--allow-empty", "-m", f"work on {name}")
+        self._git(root, "push", "-qu", "origin", name)
+        head = self._git(root, "rev-parse", "HEAD").strip()
+        self._git(root, "switch", "-q", "main")
+        self._git(root, "merge", "-q", "--ff-only", name)
+        if push_main:
+            self._git(root, "push", "-q", "origin", "main")
+        return head
+
+    def _assert_held(self, check: dict, bucket: str, reason: str) -> None:
+        self.assertEqual(check["bucket"], bucket, check["reason"])
+        self.assertIn(reason, check["reason"])
+        self.assertEqual(check["deletion_commands"], [])
+
+    def test_pre_delete_requires_merge_into_the_remote_tracking_base(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            self._add_remote(root, root)
+            head = self._merged_branch(root, push_main=False)
+            for base in ("origin/main", "main"):
+                with self.subTest(base=base):
+                    self._assert_held(
+                        audit_repo.prepare_branch_deletion(
+                            root, "feature/done", head, base=base,
+                        ),
+                        "review", "not in refs/remotes/origin/main",
+                    )
+                    branches, _ = audit_repo.audit_branches(root, base)
+                    done = next(i for i in branches if i["branch"] == "feature/done")
+                    self.assertFalse(done["merged_into_base"])
+
+            self._git(root, "push", "-q", "origin", "main")
+            check = audit_repo.prepare_branch_deletion(root, "feature/done", head)
+            self.assertEqual(check["bucket"], "delete", check["reason"])
+
+    def test_pre_delete_requires_merge_into_the_current_checkout(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            self._add_remote(root, root)
+            self._git(root, "branch", "older")
+            head = self._merged_branch(root)
+            self._git(root, "switch", "-q", "older")
+            self._assert_held(
+                audit_repo.prepare_branch_deletion(root, "feature/done", head),
+                "review", "not in HEAD",
+            )
+            self._git(root, "switch", "-q", "--detach", "main")
+            self._assert_held(
+                audit_repo.prepare_branch_deletion(root, "feature/done", head),
+                "review", "HEAD is detached",
+            )
+            hosted = {"feature/done": {
+                "state": "closed", "merged": True, "head_sha": head,
+                "merge_commit_reachable": True,
+            }}
+            branches, _ = audit_repo.audit_branches(root, "origin/main", hosted_prs=hosted)
+            done = next(i for i in branches if i["branch"] == "feature/done")
+            self.assertEqual(done["bucket"], "review")
+
+    def test_pre_delete_checks_an_upstream_that_git_branch_would_check(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            self._add_remote(root, root)
+            self._git(root, "push", "-q", "origin", "main:refs/heads/older")
+            head = self._merged_branch(root)
+            self._git(root, "branch", "-q", "-u", "origin/older", "feature/done")
+            self._assert_held(
+                audit_repo.prepare_branch_deletion(root, "feature/done", head),
+                "review", "not in refs/remotes/origin/older",
+            )
+
+    def test_pre_delete_requires_the_remote_tip_in_the_base(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            remote = self._add_remote(root, root)
+            head = self._merged_branch(root)
+            tree = self._git(root, "rev-parse", "HEAD^{tree}").strip()
+
+            # The object exists only on the remote, then also locally.
+            self._git(remote, "config", "user.email", "test@example.com")
+            self._git(remote, "config", "user.name", "Remote Writer")
+            tip = self._git(
+                remote, "commit-tree", tree, "-p", head, "-m", "remote only",
+            ).strip()
+            self._git(remote, "update-ref", "refs/heads/feature/done", tip)
+            for reason in ("not available locally", "remote branch commits are not in"):
+                with self.subTest(reason=reason):
+                    self._assert_held(
+                        audit_repo.prepare_branch_deletion(
+                            root, "feature/done", head, reviewed_remote_head=tip,
+                        ),
+                        "review", reason,
+                    )
+                self._git(root, "fetch", "-q", "origin")
+
+    def test_pre_delete_base_spellings(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            remote = self._add_remote(root, root)
+            head = self._merged_branch(root)
+            self._git(root, "branch", "-q", "-m", "main", "master")
+            self._git(root, "push", "-qu", "origin", "master")
+            self._git(remote, "symbolic-ref", "HEAD", "refs/heads/master")
+            self._git(root, "remote", "set-head", "origin", "master")
+            self._git(root, "branch", "local-only")
+            master = self._git(root, "rev-parse", "master").strip()
+            # A second checkout frees master, so only the base rule protects it.
+            self._git(root, "switch", "-q", "-c", "elsewhere")
+
+            for base in (
+                "origin/HEAD", "origin", "remotes/origin/master",
+                "refs/remotes/origin/master", "heads/master", "master",
+                "master@{u}",
+            ):
+                with self.subTest(base=base):
+                    self._assert_held(
+                        audit_repo.prepare_branch_deletion(root, "master", master, base=base),
+                        "keep", "base branch",
+                    )
+                    check = audit_repo.prepare_branch_deletion(
+                        root, "feature/done", head, base=base,
+                    )
+                    self.assertEqual(check["bucket"], "delete", check["reason"])
+                    branches, _ = audit_repo.audit_branches(root, base)
+                    item = next(i for i in branches if i["branch"] == "master")
+                    self.assertTrue(item["is_base"])
+
+            for base in ("master~0", master, "local-only"):
+                with self.subTest(base=base):
+                    self._assert_held(
+                        audit_repo.prepare_branch_deletion(root, "master", master, base=base),
+                        "keep", "default branch",
+                    )
+                    self._assert_held(
+                        audit_repo.prepare_branch_deletion(
+                            root, "feature/done", head, base=base,
+                        ),
+                        "review", "not a remote-tracking branch",
+                    )
+                    branches, _ = audit_repo.audit_branches(root, base)
+                    self.assertEqual({i["merged_into_base"] for i in branches}, {None})
+
+            with self.assertRaises(audit_repo.AuditError):
+                audit_repo.prepare_branch_deletion(
+                    root, "feature/done", head, base="nonexistent",
+                )
+
+    def test_pre_delete_protects_the_remote_default_branch(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            remote = self._add_remote(root, root)
+            head = self._merged_branch(root, "trunk")
+            self._git(remote, "symbolic-ref", "HEAD", "refs/heads/trunk")
+            self._assert_held(
+                audit_repo.prepare_branch_deletion(root, "trunk", head),
+                "keep", "default branch of origin",
+            )
+            # A remote HEAD that names no existing branch reports no default.
+            self._git(remote, "symbolic-ref", "HEAD", "refs/heads/absent")
+            self._assert_held(
+                audit_repo.prepare_branch_deletion(root, "trunk", head),
+                "review", "could not determine the default branch",
+            )
+
+    def test_branches_used_by_another_worktree_are_kept(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._init_repo(root)
+            self._add_remote(root, root)
+            names = ["feature/open", "feature/rebase", "feature/bisect"]
+            heads = {name: self._merged_branch(root, name) for name in names}
+            for name in names:
+                linked = root / "linked" / name.rpartition("/")[2]
+                self._git(root, "worktree", "add", "-q", str(linked), name)
+                if name == "feature/rebase":
+                    # A failing step stops the rebase with a detached HEAD.
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        self._git(linked, "rebase", "--force-rebase", "--exec", "false", "HEAD~1")
+                if name == "feature/bisect":
+                    self._git(linked, "bisect", "start", "HEAD", "HEAD~2")
+
+            hosted = {name: {
+                "state": "closed", "merged": True, "head_sha": heads[name],
+                "merge_commit_reachable": True,
+            } for name in names}
+            branches, _ = audit_repo.audit_branches(root, "origin/main", hosted_prs=hosted)
+            ledger = {item["branch"]: item for item in branches}
+            for name, reason in zip(
+                names, ["checked out", "rebase or bisect", "rebase or bisect"],
+            ):
+                with self.subTest(name=name):
+                    self._assert_held(
+                        audit_repo.prepare_branch_deletion(root, name, heads[name]),
+                        "keep", reason,
+                    )
+                    self.assertEqual(ledger[name]["bucket"], "keep")
+                    self.assertIn(reason, ledger[name]["reason"])
+
     @staticmethod
     def _git(root: Path, *args: str) -> str:
         result = subprocess.run(
@@ -738,7 +962,7 @@ class AuditRepoTests(unittest.TestCase):
     def _add_remote(self, root: Path, directory: Path) -> Path:
         remote = directory / "remote.git"
         subprocess.run(
-            ["git", "init", "-q", "--bare", str(remote)],
+            ["git", "init", "-q", "--bare", "-b", "main", str(remote)],
             check=True,
             capture_output=True,
             text=True,

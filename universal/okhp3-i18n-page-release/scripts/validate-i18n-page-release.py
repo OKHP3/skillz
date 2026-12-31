@@ -17,9 +17,14 @@ VALID_STATES = {"indexable", "draft-noindex"}
 BCP47_SYNTAX_RE = re.compile(r"^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$")
 
 
+# Preview limits take a value, and `max-image-preview: none` does not block indexing.
+PREVIEW_LIMIT_RE = re.compile(r"\bmax-[a-z-]+\s*:\s*[^\s,]*")
+
+
 def blocks_indexing(contents: list[str]) -> bool:
     """Combine every tag, because crawlers apply the most restrictive directive."""
-    return not {"noindex", "none"}.isdisjoint(re.split(r"[,\s]+", " ".join(contents).lower()))
+    directives = PREVIEW_LIMIT_RE.sub(" ", ",".join(contents).lower())
+    return not {"noindex", "none"}.isdisjoint(re.split(r"[,\s]+", directives))
 
 
 @dataclass

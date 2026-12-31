@@ -106,6 +106,15 @@
     "delta": { "pass_rate": "+0.75", "time_seconds": "N/A", "tokens": "N/A" }
   },
 
+  "corrections": [
+    {
+      "date": "2026-12-31",
+      "applies_to": "Eval 2 (Mercury retrograde status), both configurations, and the matching entry in notes",
+      "correction": "The baseline was right and the grading key was wrong. Mercury turned retrograde on June 29, 2026, as the without_skill response said. The July 17 to August 11 window came from the skill's own table at that time, which had incorrect dates and has since been corrected. The words WRONG and safety-critical in the recorded evidence therefore describe an error in the skill, not in the baseline.",
+      "effect_on_results": "The recorded grades, evidence, and pass rates are left as they were recorded. Do not cite the eval 2 date expectation, or the +0.75 delta that includes it, as evidence that the skill gave better dates."
+    }
+  ],
+
   "notes": [
     "All 3 evals: LIVE delegation subagent runs",
     "Eval 2 without_skill: provided WRONG Mercury retrograde dates (June 29 vs ARE's July 17 start) -- safety-critical error for a wellness tracker",

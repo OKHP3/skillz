@@ -53,6 +53,36 @@ for (const style of ['>', '|', '>-', '|-', '>+', '|2-', '>- # note']) {
     }
   });
 }
+const long = 'word '.repeat(300).trim();
+for (const [name, write] of [
+  ['a tagged block', text => ("!!str >-\n  " + text)],
+  ['an anchored tagged block', text => ("&note !!str |\n  " + text)],
+  ['a multi-line plain value', text => ("Start\n  " + text)],
+  ['a plain value on the next line', text => ("\n  " + text)],
+  ['a multi-line double-quoted value', text => ('"Start\n  ' + text + '"')],
+  ['a multi-line single-quoted value', text => ("'Start: it''s\n\n  " + text + "'")],
+  ['a tagged quoted value', text => ('!!str "Start\n  ' + text + '"')],
+]) {
+  test(("measures the whole description in " + (name)), async () => {
+    const accepted = await versionFixture('  version: 1.2.3', '', write('Validate versions.'));
+    assert.equal(accepted.status, 0, accepted.stderr);
+    const rejected = await versionFixture('  version: 1.2.3', '', write(long));
+    assert.equal(rejected.status, 1);
+    assert.match(rejected.stderr, /description must be 1-1024 characters/);
+  });
+}
+test('measures a description at the exact limit after folding', async () => {
+  const half = 'x'.repeat(511);
+  for (const [text, status] of [
+    [("\"" + (half) + "\n  " + (half) + "\\\"\" # note"), 0],
+    [("\"" + (half) + "\n  " + (half) + "xx\""), 1],
+    [((half) + "\n  " + (half) + "x # note"), 0],
+    ['!!str # nothing', 1], ['""', 1],
+  ]) {
+    const result = await versionFixture('  version: 1.2.3', '', text);
+    assert.equal(result.status, status, result.stderr);
+  }
+});
 test('rejects absent and duplicate metadata versions', async () => {
   for (const versionLine of ['', '  version: 1.2.3\n  version: 1.2.3']) {
     assert.notEqual((await versionFixture(versionLine)).status, 0);

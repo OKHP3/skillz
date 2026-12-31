@@ -343,7 +343,8 @@ Use a unique run ID for each report. Compare recorded managed-block bytes before
 ## Scope firewall
 
 Review every proposed artifact before saving. Built-in pattern checks help identify confidentiality markers,
-ticket-key patterns (public standards such as SHA-256 are skipped), internal or corporate hostnames, SSO and VPN references,
+ticket-key patterns (known public standards such as SHA-256 and ISO-8601 are skipped
+by exact number, so ISO-42 is still a hit), internal or corporate hostnames, SSO and VPN references,
 credential shapes. Private terms belong in `.compass/deny-terms.local.txt`,
 which is gitignored and never published, because a hard-coded denylist would
 itself leak the affiliation. On a hit, report the path and line, keep the
