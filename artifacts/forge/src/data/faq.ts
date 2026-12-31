@@ -74,7 +74,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'skill-finished',
         question: 'How do I know whether a skill is finished?',
-        answer: 'Check both the maturity label and the evidence note on the skill\'s detail page. Published requires a fresh, version-matched benchmark with a measurable quality gap. Validated requires only that at least one recorded eval case or benchmark run exists — it can be historical or analytical rather than a current, live-graded run; check the evidence note for which. Usable means a workflow has been exercised with documented limits, but it is not a production-safety guarantee for every environment and does not require any recorded eval or benchmark artifact. Skeleton and Draftable mean the contract is functional but not yet benchmarked — an evidence note of "historical" means an older version was benchmarked, not the current one; "not-run" means the evaluation design exists but has not been executed; "none" means no indexed evidence record exists, which is not the same as unsafe. Placeholder means the directory is a reserved spot, nothing more.',
+        answer: 'Check both the maturity label and the evidence note on the skill\'s detail page. Published requires a fresh, version-matched benchmark with a measurable quality gap. Validated requires only that at least one recorded eval case or benchmark run exists — it can be historical or analytical rather than a current, live-graded run; check the evidence note for which. Usable means a workflow has been exercised with documented limits, but it is not a production-safety guarantee for every environment and does not require any recorded eval or benchmark artifact. Skeleton and Draftable mean the contract is functional but not yet benchmarked — an evidence note of "historical" means only an earlier run is on record, not a live run of the current version; "not-run" means the evaluation design exists but has not been executed; "none" means no indexed evidence record exists, which is not the same as unsafe. Placeholder means the directory is a reserved spot, nothing more.',
       },
     ],
   },
@@ -85,7 +85,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'where-content-from',
         question: 'Where does skill content come from?',
-        answer: 'All skills in this repository are authored by Jamie Hill (OverKill Hill P³) or community contributors through the standard GitHub pull request process. Each skill file is plain text, visible in full on GitHub. No skill content is generated automatically — every SKILL.md is written and reviewed by a human before merging.',
+        answer: 'Skills in this repository come from Jamie Hill (OverKill Hill P³) and community contributors. They may be drafted with AI help, and changes reach this site through GitHub pull requests. Each skill file is plain text, visible in full on GitHub.',
         links: [
           { label: 'View repository', href: 'https://github.com/OKHP3/skillz' },
         ],

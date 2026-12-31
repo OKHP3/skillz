@@ -2,8 +2,8 @@
 family: software-reclamation
 display_name: Software Reclamation
 skill_count: 15
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-10-25T13:53:09Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-31T15:16:51Z
 ---
 
 # software-reclamation
@@ -15,7 +15,7 @@ Family crest: The Reclamation Crest, Remastered
 ## Skills (15)
 
 <!-- FAMILY_INVENTORY_START -->
-*15 skills &nbsp;·&nbsp; inventory last updated: **October 25, 2026 at 13:53 UTC***
+*15 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:16 UTC***
 
 | Skill | Description | Version |
 |---|---|---|

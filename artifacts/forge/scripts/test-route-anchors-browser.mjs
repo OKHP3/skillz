@@ -10,11 +10,10 @@ function chromiumExecutable() {
   if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) {
     return process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
   }
-  try {
-    return execFileSync('which', ['chromium'], { encoding: 'utf8' }).trim();
-  } catch {
-    throw new Error('Chromium is required for the browser anchor regression check.');
+  for (const name of ['chromium', 'chromium-browser', 'google-chrome']) {
+    try { return execFileSync('which', [name], { encoding: 'utf8' }).trim(); } catch {}
   }
+  throw new Error('Chromium is required for the browser anchor regression check.');
 }
 
 async function waitForServer() {
@@ -46,6 +45,8 @@ async function expectFocusedFaqTarget(page) {
 }
 
 const server = spawn('pnpm', ['exec', 'vite', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
+  cwd: new URL('..', import.meta.url).pathname,
+  env: { ...process.env, PORT: String(port), BASE_PATH: '/' },
   stdio: 'ignore',
 });
 

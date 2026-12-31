@@ -2,8 +2,8 @@
 family: murderbird
 display_name: MurderBird
 skill_count: 3
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-12-23T04:06:16Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-31T15:16:51Z
 ---
 
 # murderbird
@@ -93,7 +93,7 @@ Editorial red-team and thesis-building skills for the MurderBird agent: find wha
 ## Skills (3)
 
 <!-- FAMILY_INVENTORY_START -->
-*3 skills &nbsp;·&nbsp; inventory last updated: **December 23, 2026 at 04:06 UTC***
+*3 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:16 UTC***
 
 | Skill | Description | Version |
 |---|---|---|

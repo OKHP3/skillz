@@ -2,7 +2,8 @@ import { useParams, Link } from 'react-router-dom';
 import { useState } from 'react';
 import { STACKS } from '../data/stacks';
 import { copyToClipboard, shareStack } from '../utils/clipboard';
-import { copyFeedback, shareFeedback } from '../utils/feedback';
+import { COMPOSER_MAX_ITEMS } from '../utils/composer';
+import { copyFeedback, shareFeedback, stackAddAllFeedback } from '../utils/feedback';
 import { useCatalog } from '../contexts/CatalogContext';
 import { useComposer } from '../contexts/ComposerContext';
 import { stackImproveIssueUrl } from '../utils/github';
@@ -42,12 +43,15 @@ export default function StackDetail() {
     announce(copyFeedback(`${allSkills.length} skill URLs for ${stack!.name}`, ok));
   }
 
-  const notInStackCount = allSkills.filter(s => !stackedItems.some(i => i.name === s!.name)).length;
+  const notInStack = allSkills.filter(s => !stackedItems.some(i => i.name === s!.name));
+  const notInStackCount = notInStack.length;
 
   function handleAddAllToStack() {
-    for (const skill of allSkills) {
+    const toAdd = notInStack.slice(0, Math.max(0, COMPOSER_MAX_ITEMS - stackedItems.length));
+    for (const skill of toAdd) {
       addItem(skill!.name);
     }
+    announce(stackAddAllFeedback(toAdd.length, notInStackCount));
   }
 
   return (

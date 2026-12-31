@@ -174,6 +174,38 @@ class I18nPageSyncTests(unittest.TestCase):
             self.assertEqual(len(payload["orphan"]), 1)
             self.assertEqual(run(root, "check").returncode, 0)
 
+    def test_in_scope_route_without_a_page_is_an_error_not_a_silent_pass(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            write(root / "about" / "index.html")
+            write(root / "assets" / "data" / "search-index.json", json.dumps(search_index([{"url": "/about/"}, {"url": "/gone/"}])))
+            # Missing trailing slash, unknown route, and indexed route with no file.
+            for route in ("/about", "/other/", "/gone/"):
+                with self.subTest(route=route):
+                    config(root, in_scope=["/about/", route])
+                    result = run(root, "check")
+                    self.assertEqual(result.returncode, 2, result.stdout)
+                    self.assertIn(route, result.stderr)
+
+    def test_retired_in_scope_route_stays_a_nonfatal_orphan(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            write(root / "about" / "index.html")
+            write(root / "fr" / "about" / "index.html")
+            write(root / "assets" / "data" / "search-index.json", json.dumps(search_index([{"url": "/about/"}])))
+            config(root, in_scope=["/about/"])
+            run(root, "adopt")
+            write(root / "assets" / "data" / "search-index.json", json.dumps(search_index([])))
+            result = run(root, "check")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(len(json.loads(result.stdout)["orphan"]), 1)
+
+    def test_documentation_names_only_flags_the_script_accepts(self):
+        package = SCRIPT.parents[1]
+        for path in (SCRIPT, package / "SKILL.md", package / "references" / "config-schema.md"):
+            with self.subTest(path=path.name):
+                self.assertNotRegex(path.read_text(encoding="utf-8"), r"--(report|check|adopt)\b")
+
     def test_missing_search_index_is_an_error_not_a_silent_pass(self):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)

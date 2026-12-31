@@ -2,8 +2,8 @@
 family: abrahamic
 display_name: Abrahamic
 skill_count: 4
-generated_by: okhp3-skill-cataloger v1.7.0
-generated_at: 2026-10-25T13:53:09Z
+generated_by: okhp3-skill-cataloger v1.7.2
+generated_at: 2026-12-31T15:16:51Z
 ---
 
 # abrahamic
@@ -15,12 +15,12 @@ A family of 4 skills. Find thematically parallel passages across Judaism, Christ
 ## Skills (4)
 
 <!-- FAMILY_INVENTORY_START -->
-*4 skills &nbsp;·&nbsp; inventory last updated: **October 25, 2026 at 13:53 UTC***
+*4 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:16 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [okhp3-cross-tradition-compare](okhp3-cross-tradition-compare/SKILL.md) | Compare shared themes across Judaism, Christianity, and Islam using 20 seeded passage sets, neutr... | 1.2.0 |
-| [okhp3-tradition-observance-calendar](okhp3-tradition-observance-calendar/SKILL.md) | Fetch, compute, and format religious observance calendars for the three in-scope Abrahamic tradit... | 1.2.0 |
+| [okhp3-tradition-observance-calendar](okhp3-tradition-observance-calendar/SKILL.md) | Fetch, compute, and format religious observance calendars for the three in-scope Abrahamic tradit... | 1.2.1 |
 | [okhp3-tradition-reference](okhp3-tradition-reference/SKILL.md) | Reference ARE scope, canon, denominations, translations, Pew US shares, and free API providers fo... | 1.2.0 |
 | [okhp3-verse-lookup](okhp3-verse-lookup/SKILL.md) | Fetch or integrate scripture passages from Judaism, Christianity, or Islam through the ARE free a... | 1.2.0 |
 <!-- FAMILY_INVENTORY_END -->

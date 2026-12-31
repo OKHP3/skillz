@@ -40,7 +40,7 @@ GET https://www.hebcal.com/hebcal?v=1&cfg=json&year={year}&maj=on&min=off&nx=off
   "items": [
     {
       "title": "Rosh Hashana 5787",
-      "date": "2026-09-20",
+      "date": "2026-09-12",
       "hdate": "1 Tishrei 5787",
       "category": "holiday",
       "subcat": "major",
@@ -124,10 +124,10 @@ days where that array is non-empty and contains an allowed holiday string.
 ```json
 {
   "gregorian": {
-    "date": "20-03-2026",
+    "date": "18-02-2026",
     "year": "2026",
-    "month": { "number": 3, "en": "March" },
-    "day": "20"
+    "month": { "number": 2, "en": "February" },
+    "day": "18"
   },
   "hijri": {
     "date": "01-09-1447",
@@ -155,6 +155,13 @@ for the full `ALADHAN_ALLOWED` set). All others are discarded.
 "Laylat al Qadr"      → "Laylat al-Qadr (Night of Power)"
 "Eid ul Fitr"         → "Eid al-Fitr"
 ```
+
+### Date convention
+
+Sample dates here are daytime civil dates. Jewish and Islamic days begin at
+sunset the evening before. Islamic samples use the calculated Umm al-Qura
+calendar: 1 Ramadan 1447 is February 18, 2026 and 1 Shawwal 1447 is
+March 20, 2026.
 
 ### Moon sighting notice
 

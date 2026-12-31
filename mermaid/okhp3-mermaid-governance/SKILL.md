@@ -3,7 +3,7 @@ name: okhp3-mermaid-governance
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.3.0"
+  version: "1.3.1"
   category: developer-tooling
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -246,7 +246,7 @@ Declare, check, and audit modes must return the profile path or proposed profile
 
 ## Evaluation and release
 
-The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill ran on version 1.3.0, one run per setup, so read it as a small sample, not as proof. Version 1.3.1 changes how a look other than Classic is compared, and the cases were not run again.
 
 ## About
 

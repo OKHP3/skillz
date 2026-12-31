@@ -95,6 +95,198 @@ async function expectKeyboardFocus(page, locator, label) {
   assert(focus.withinViewport, `${label} is clipped outside the viewport.`);
 }
 
+async function expectEvidenceRow(rows, label, passed, value, skill) {
+  const row = rows.filter({ hasText: label });
+  assert(await row.count() === 1, `${skill.name} must show one "${label}" row.`);
+  const shown = await row.locator('strong').innerText();
+  assert(shown === value && await row.evaluate(element => element.classList.contains('is-passed')) === passed,
+    `${skill.name} "${label}" row must restate the recorded evidence, got "${shown}".`);
+}
+
+// An evaluation that was designed but never run is not evidence, on the
+// checkpoints or on the Validation tab.
+async function expectNotRunStaysOpen(browser, skill) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(route(skill), { waitUntil: 'domcontentloaded' });
+  await expectReviewSurface(page, skill);
+  await page.getByRole('tab', { name: 'Validation' }).click();
+  const rows = page.locator('.skill-validation-list .skill-validation-row');
+  await rows.first().waitFor();
+  await expectEvidenceRow(rows, 'Evidence recorded', false, 'not-run', skill);
+  await expectEvidenceRow(rows, 'Graded live run', false, 'not recorded', skill);
+  await page.close();
+}
+
+// Rows, count, and bar must all restate the catalog record. Nothing in this
+// section may run a check or change what is recorded.
+async function expectRecordedCheckpoints(page, skill) {
+  const grid = page.getByRole('region', { name: 'Review checkpoints' });
+  assert(await grid.getByRole('button').count() === 0, `${skill.name} review checkpoints must not offer a simulated control.`);
+  const rows = grid.locator('.skill-validation-rows > div');
+  const total = await rows.count();
+  const passed = await grid.locator('.skill-validation-rows > .is-passed').count();
+  assert((await text(page, '.skill-validation-card .skill-panel-heading span:last-child')).toLowerCase() === `${passed} / ${total} ready`,
+    `${skill.name} checkpoint count must match its rows.`);
+  const width = await grid.locator('.skill-gate-progress span').evaluate(element => parseFloat(element.style.width));
+  assert(Math.abs(width - (passed / total) * 100) < 0.1, `${skill.name} progress bar must match its rows.`);
+  const status = skill.evidence.status;
+  await expectEvidenceRow(rows, 'Graded live run', status === 'live', status === 'live' ? 'recorded' : 'not recorded', skill);
+  await expectEvidenceRow(rows, 'Evidence recorded', !['none', 'not-run'].includes(status), status, skill);
+  assert(!/supervised run/i.test(await grid.innerText()), `${skill.name} must not claim a supervised run, which nothing records.`);
+  const contract = await rows.filter({ hasText: 'Contract' }).locator('strong').innerText();
+  assert((contract === 'complete') === !['placeholder', 'skeleton'].includes(skill.maturity),
+    `${skill.name} contract checkpoint must follow its maturity, got "${contract}".`);
+}
+
+// Every element that holds its own text, on the colors painted behind it.
+// Decoration hidden from assistive technology is left out.
+async function expectReadableText(page, label, { required = [] } = {}) {
+  const found = await page.locator('body').evaluate(root => {
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    const rgba = color => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+      return [r, g, b, a / 255];
+    };
+    const over = (top, under) => top.slice(0, 3).map((value, index) => value * top[3] + under[index] * (1 - top[3]));
+    const luminance = color => {
+      const [r, g, b] = color.map(value => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const background = element => {
+      if (!element) return [255, 255, 255];
+      const color = rgba(getComputedStyle(element).backgroundColor);
+      return color[3] === 1 ? color.slice(0, 3) : over(color, background(element.parentElement));
+    };
+    return [...root.querySelectorAll('*')]
+      .filter(element => [...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.data.trim())
+        && !element.closest('[aria-hidden="true"]') && element.checkVisibility())
+      .map(element => {
+        const behind = background(element);
+        const color = rgba(getComputedStyle(element).color);
+        for (let node = element; node; node = node.parentElement) color[3] *= Number(getComputedStyle(node).opacity);
+        const [light, dark] = [luminance(over(color, behind)), luminance(behind)].sort((x, y) => y - x);
+        const classes = [...element.classList].map(name => `.${name}`).join('');
+        const within = classes ? '' : `${element.parentElement.className.toString().split(' ')[0]} > `;
+        return { name: element.localName + classes, within, ratio: (light + 0.05) / (dark + 0.05) };
+      });
+  });
+  for (const name of required) {
+    assert(found.some(entry => entry.name === name), `${label} must include ${name} for the contrast check.`);
+  }
+  const unreadable = new Map(found.filter(entry => entry.ratio < 4.5).map(entry => [entry.within + entry.name, entry.ratio.toFixed(2)]));
+  assert(unreadable.size === 0,
+    `${label} has unreadable text (${[...unreadable].map(([name, ratio]) => `${name} ${ratio}`).join(', ')}).`);
+}
+
+// The whole skill page, in both themes, on skills that between them show
+// every kind of label, link, and status.
+async function expectReadablePages(browser, fixtures) {
+  for (const theme of ['dark', 'light']) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+    await page.addInitScript(value => localStorage.setItem('skillz-forge-theme', value), theme);
+    for (const { skill, required } of fixtures) {
+      await page.goto(route(skill));
+      await page.locator('.detail-header h1').filter({ hasText: skill.displayName || skill.name }).waitFor();
+      await page.getByRole('tab', { name: 'Raw markdown' }).click();
+      await page.locator('.full-contract-body').waitFor();
+      assert(await page.locator('html').getAttribute('data-theme') === theme, `The ${theme} theme must be active for the contrast check.`);
+      await expectReadableText(page, `${skill.name} (${theme})`, { required });
+      await page.getByRole('tab', { name: 'Validation' }).click();
+      await page.locator('.skill-validation-list').waitFor();
+      await expectReadableText(page, `${skill.name} Validation tab (${theme})`);
+    }
+    await page.close();
+  }
+}
+
+async function expectReadableContract(browser, skills) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const skill = skills.find(candidate => candidate.name === 'okhp3-mermaid-governance');
+  assert(skill, 'Catalog must include the contract table fixture.');
+  await page.goto(route(skill), { waitUntil: 'domcontentloaded' });
+  const table = page.locator('.full-contract-body table').first();
+  await table.waitFor();
+  assert(await table.locator('th[scope="col"]').count() > 1, 'Contract tables need column headers.');
+  assert(await table.locator('tbody tr').count() > 0, 'Contract tables need rows.');
+  assert(!/\|\s*-{3}/.test((await page.locator('.full-contract-body > p').allInnerTexts()).join('\n')), 'Contract shows a raw table delimiter row.');
+  await expectKeyboardFocus(page, page.locator('.full-contract-table').last(), 'Contract table');
+  await expectNoHorizontalOverflow(page, 'narrow contract with tables');
+  await page.close();
+}
+
+async function expectFamilyNarrative(browser, families) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const family = families.find(candidate => candidate.name === 'notion');
+  assert(family?.narrativeBody?.includes('|---|'), 'Catalog must include a family narrative with a table.');
+  await page.goto(`${baseUrl}/#/families/${family.name}`, { waitUntil: 'domcontentloaded' });
+  const narrative = page.locator('.family-narrative');
+  await narrative.locator('table').waitFor();
+  assert(!/`|\|---/.test(await narrative.innerText()), 'Family narrative shows raw markdown.');
+  assert(await page.getByRole('heading', { name: 'Purpose' }).count() === 0,
+    'Family page must not repeat its narrative as the purpose.');
+  await expectNoHorizontalOverflow(page, 'narrow family narrative');
+  await page.close();
+}
+
+async function expectHonestLimits(browser, skills) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const announcement = page.locator('.sr-only[role="status"]');
+  await page.goto(`${baseUrl}/#/stacks/governed-mermaid`, { waitUntil: 'domcontentloaded' });
+  const button = page.getByRole('button', { name: 'Add all to my stack' });
+  await button.waitFor();
+  const requested = Number((await page.getByRole('button', { name: /^Copy all \d+ skill URLs$/ }).innerText()).match(/\d+/)[0]);
+  const seeded = skills.slice(0, 6).map(({ name }) => ({ name, optional: false, note: '' }));
+  await page.evaluate(items => localStorage.setItem('skillz-forge-composer-v1', JSON.stringify({ version: 1, items })), seeded);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await button.click();
+  await page.waitForFunction(() => document.querySelector('.sr-only[role="status"]')?.textContent);
+  assert((await announcement.textContent()) === `Added 2 of ${requested} skills. Your stack holds 8 skills at most.`,
+    `Add all must report what it added, got "${await announcement.textContent()}".`);
+
+  const extra = skills[4];
+  await page.evaluate(names => sessionStorage.setItem('skillz-forge-compare', JSON.stringify(names)), skills.slice(0, 4).map(({ name }) => name));
+  await page.goto(route(extra));
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await page.getByRole('heading', { name: 'Compare Skills' }).waitFor();
+  assert((await announcement.textContent()) === `Compare holds 4 skills. Remove one to add ${extra.name}.`,
+    `A full comparison must be announced, got "${await announcement.textContent()}".`);
+  assert(await page.getByText('Compare holds 4 skills. Remove one to add another.').isVisible(),
+    'A full comparison must explain its limit on the page.');
+  await page.close();
+}
+
+async function expectShortcutAndDrawer(browser, skill) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(`${baseUrl}/#/`, { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-page="home"]').waitFor();
+  await page.evaluate(name => localStorage.setItem('skillz-forge-composer-v1',
+    JSON.stringify({ version: 1, items: [{ name, optional: false, note: '' }] })), skill.name);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  const search = page.locator('[data-page="home"] input[type="search"]').first();
+  await search.waitFor();
+  await page.keyboard.press('Control+/');
+  assert(!await search.evaluate(element => document.activeElement === element), 'Ctrl+/ must stay with the browser.');
+  await page.locator('.composer-toggle').click();
+  const note = page.locator('.composer-item').first().locator('textarea');
+  await note.focus();
+  await page.keyboard.type('a/b');
+  assert(await note.inputValue() === 'a/b', 'Typing a slash in a note must not jump to search.');
+  await page.locator('.composer-item-name').click();
+  await page.locator('[data-page="skill-detail"]').waitFor();
+  assert(await page.locator('.composer-backdrop').count() === 0, 'Following a drawer link must close the drawer.');
+  await page.goto(`${baseUrl}/#/`);
+  await search.waitFor();
+  await page.keyboard.press('/');
+  assert(await search.evaluate(element => document.activeElement === element), 'The slash shortcut must focus search.');
+  await page.close();
+}
+
 async function expectReviewSurface(page, skill) {
   await page.locator('[data-page="skill-detail"]').waitFor();
   await page.getByRole('heading', { name: 'Trust summary', exact: false }).waitFor();
@@ -105,10 +297,10 @@ async function expectReviewSurface(page, skill) {
   await page.getByRole('tab', { name: 'Validation' }).waitFor();
   await page.getByRole('link', { name: 'View raw SKILL.md' }).first().waitFor();
   await page.getByRole('link', { name: 'View in repository' }).waitFor();
-  assert((await text(page, '[data-page="skill-detail"] h1')).length > 0, `No title rendered for ${skill.name}.`);
+  assert((await text(page, '.detail-header h1')).length > 0, `No title rendered for ${skill.name}.`);
   assert((await text(page, '.skill-gate-panel h2')) === 'Blocked', `Expected blocked release gate for ${skill.name}.`);
-  assert(await page.getByRole('button', { name: /Request final review/ }).isDisabled(), 'Blocked gate must disable final review.');
-  assert(await page.getByRole('button', { name: 'Supervised run: attach evidence' }).isEnabled(), 'Blocked gate must leave supervised check available.');
+  await expectRecordedCheckpoints(page, skill);
+  assert(await page.getByText('Request final review').count() === 0, 'Blocked gate must not offer a final review.');
 }
 
 async function expectEvidenceSummaryAtLargeText(page, skill) {
@@ -307,7 +499,8 @@ async function main() {
     const stale = skills.find(s => s.evidence.status === 'historical' && s.version && s.evidence.evaluatedSkillVersion !== s.version);
     const blocked = skills.find(s => s.evidence.status === 'none' && s.evidence.blockers.length > 0 && s.companions.length > 0)
       || skills.find(s => s.evidence.status === 'none' && s.evidence.blockers.length > 0);
-    const unlocked = skills.find(s => s.evidence.status === 'live' && s.evidence.blockers.length === 0);
+    // Named, because a benchmark can hold runs without claiming a live outcome.
+    const unlocked = skills.find(s => s.name === 'okhp3-replit-canvas-board' && s.evidence.status === 'live' && s.evidence.blockers.length === 0);
     const predecessorNames = new Set(skills.flatMap(s => s.companions));
     const unresolvedFixture = skills.find(s => s.companions.length > 0 && !predecessorNames.has(s.name));
     const unresolvedName = 'okhp3-browser-regression-unresolved-companion';
@@ -316,7 +509,7 @@ async function main() {
       { skill: skills.find(s => s.companionDiagnostics?.projectLocal?.length), kind: 'project-local' },
     ].filter(({ skill }) => skill);
     assert(stale && blocked && unlocked && unresolvedFixture && approvedCompanions.length === 2,
-      'Catalog must contain historical, blocked, locally unlockable, unresolved, deferred, and project-local companion skills.');
+      'Catalog must contain historical, blocked, live-evidence, unresolved, deferred, and project-local companion skills.');
 
     browser = await chromium.launch({ headless: true, executablePath: chromiumExecutable() });
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
@@ -332,8 +525,10 @@ async function main() {
       'Resolved source links must retain external-link isolation.');
     const detailAsset = `**/data/skills/${blocked.family}/${blocked.name}.json`;
     const detailBody = await (await fetch(`${baseUrl}/data/skills/${blocked.family}/${blocked.name}.json`)).text();
+    let releaseContract;
+    const contractHeld = new Promise(resolve => { releaseContract = resolve; });
     const delayedContract = async request => {
-      await delay(1200);
+      await contractHeld;
       await request.fulfill({ status: 200, contentType: 'application/json', body: detailBody });
     };
     await desktop.route(detailAsset, delayedContract);
@@ -342,7 +537,11 @@ async function main() {
     await expectReviewSurface(desktop, blocked);
     await desktop.getByRole('tab', { name: 'Validation' }).click();
     await desktop.getByRole('tabpanel').waitFor();
-    assert((await text(desktop, '.skill-validation-list')).includes('Contract body loaded'), 'Validation tab did not render its checks.');
+    const contractRow = desktop.locator('.skill-validation-row').filter({ hasText: 'Contract body loaded' });
+    assert((await contractRow.innerText()).includes('pending') && await contractRow.evaluate(row => !row.classList.contains('is-passed')),
+      'Validation must not pass a contract that is still loading.');
+    releaseContract();
+    await contractRow.filter({ hasText: 'passed' }).waitFor();
     await expectNoHorizontalOverflow(desktop, 'desktop review surface');
 
     for (const { skill, kind } of approvedCompanions) {
@@ -473,6 +672,10 @@ async function main() {
     assert(await fallbackLink.evaluate(element => document.activeElement === element), 'Keyboard navigation does not reach the missing-contract fallback link.');
     await expectKeyboardFocus(missing, fallbackLink, 'Missing-contract fallback link');
     await expectNoHorizontalOverflow(missing, 'narrow missing-contract surface');
+    await missing.getByRole('tab', { name: 'Validation' }).click();
+    const failedRow = missing.locator('.skill-validation-row').filter({ hasText: 'Contract body loaded' });
+    assert((await failedRow.innerText()).includes('failed') && await failedRow.evaluate(row => !row.classList.contains('is-passed')),
+      'Validation must report a contract that failed to load.');
     await missing.close();
 
     await desktop.goto(route(stale), { waitUntil: 'domcontentloaded' });
@@ -524,14 +727,44 @@ async function main() {
     assert(await rawTab.getAttribute('aria-selected') === 'true',
       'At 200% text, keyboard activation does not return to Raw markdown.');
     assert(await rawPanel.isVisible(), 'Keyboard-selected Raw markdown panel is not visible at 200% text.');
-    const supervised = narrow.getByRole('button', { name: 'Supervised run: attached' });
-    const finalReview = narrow.getByRole('button', { name: 'Request final review: enabled' });
-    assert(await supervised.isVisible(), 'Locally unlocked supervised run is not visible.');
-    assert(await supervised.isDisabled(), 'Attached supervised run must expose its disabled state.');
-    assert(await finalReview.isEnabled(), 'Locally unlocked final review remains disabled.');
-    await expectKeyboardFocus(narrow, finalReview, 'Final review control');
+    await expectRecordedCheckpoints(narrow, unlocked);
+    assert((await text(narrow, '.skill-gate-panel h2')) === 'Reviewable', 'Recorded live evidence must read as reviewable.');
+    const finalReview = narrow.getByRole('link', { name: 'Request final review on GitHub' });
+    const reviewUrl = new URL(await finalReview.getAttribute('href'));
+    assert(reviewUrl.origin + reviewUrl.pathname === 'https://github.com/OKHP3/skillz/issues/new',
+      'Final review must open a prefilled GitHub issue.');
+    assert(reviewUrl.searchParams.get('title') === `Final review: ${unlocked.name}`
+      && reviewUrl.searchParams.get('body').includes(unlocked.path),
+      'Final review issue must name the skill and its file.');
+    await expectKeyboardFocus(narrow, finalReview, 'Final review link');
     await expectNoHorizontalOverflow(narrow, 'narrow review surface');
-    console.log(`✓ review surface covers loading, stale, blocked, validation, and locally unlocked states (${blocked.name}, ${stale.name}, ${unlocked.name})`);
+
+    await narrow.goto(route(blocked));
+    await narrow.locator('.detail-header h1').filter({ hasText: blocked.displayName || blocked.name }).waitFor();
+    await expectReviewSurface(narrow, blocked);
+    console.log(`✓ review surface covers loading, stale, blocked, validation, and recorded live states (${blocked.name}, ${stale.name}, ${unlocked.name})`);
+
+    const notRun = skills.find(s => s.evidence.status === 'not-run');
+    assert(notRun, 'Catalog must contain a skill whose evaluation has not run.');
+    await expectNotRunStaysOpen(browser, notRun);
+    const named = name => {
+      const found = skills.find(candidate => candidate.name === name);
+      assert(found, `Catalog must include the contrast fixture ${name}.`);
+      return found;
+    };
+    await expectReadablePages(browser, [
+      { skill: named('okhp3-tradition-observance-calendar'), required: ['blockquote.full-contract-quote', 'span.full-contract-link-domain'] },
+      { skill: named('breakdown-test'), required: ['h5'] },
+      { skill: named('okhp3-mermaid-governance'), required: ['td'] },
+      { skill: unlocked },
+      { skill: notRun, required: ['span.meta-pending'] },
+      ...approvedCompanions.map(({ skill }) => ({ skill, required: ['a.detail-companion-context-source'] })),
+    ]);
+    await expectReadableContract(browser, skills);
+    await expectFamilyNarrative(browser, catalog.families);
+    await expectHonestLimits(browser, skills);
+    await expectShortcutAndDrawer(browser, blocked);
+    console.log('✓ contract tables, family narratives, stack and compare limits, search shortcut, and drawer links behave as described');
   } finally {
     await browser?.close();
     server.kill('SIGTERM');

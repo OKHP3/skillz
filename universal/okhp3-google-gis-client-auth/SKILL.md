@@ -13,7 +13,7 @@ license: MIT
 compatibility: "React 18+ or TypeScript SPA, GIS CDN script, browser sessionStorage, network access, and a public VITE_GOOGLE_CLIENT_ID; static hosting is supported."
 metadata:
   author: "Jamie Hill (OverKill Hill P³)"
-  version: "1.2.0"
+  version: "1.2.1"
   category: "developer-tooling"
   origin: "okhp3/skillz"
   homepage: "https://overkillhill.com"
@@ -180,7 +180,10 @@ At handoff, report:
   or debugging token lifecycle behavior.
 - `assets/gcp-setup-checklist.md` — detailed GCP Console checklist.
 - `scripts/check-gis-setup.cjs` — deterministic local setup scan; run from the
-  target project root and treat warnings as review items.
+  target project root and treat warnings as review items. Its token storage check
+  matches text within one file, so it can miss a token that reaches
+  `localStorage` through a function parameter, a wrapper, or a storage library.
+  Review those by hand; a pass is not proof.
 
 ## About
 

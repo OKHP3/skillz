@@ -3,7 +3,7 @@
   "metadata": {
     "skill_name": "okhp3-mermaid-governance",
     "evaluated_skill_version": "1.3.0",
-    "evaluation_status": "live",
+    "evaluation_status": "historical",
     "timestamp": "2026-12-31T07:13:00Z",
     "runner": "Claude Code subagents: one executor per configuration, blind graders with shuffled labels",
     "model": "claude-opus-5-6",
@@ -223,6 +223,7 @@
     "rationale": "Set after the runs, so they describe the result and do not test a prediction."
   },
   "notes": [
+    "Run on 1.3.0. Version 1.3.1 changes how item 1 of the checklist compares a look other than Classic, so these results are historical, not a run of 1.3.1.",
     "The replies without the skill come from round 2, because round 2 gave the audit case fully themed fixtures. They were graded again with the replies of the reviewed skill.",
     "Round 3 followed a review that changed the text of this skill after round 2.",
     "5 expectations were reworded after a grader or reviewer found the wording unfair or wrong. The history entries use the wording of their round.",

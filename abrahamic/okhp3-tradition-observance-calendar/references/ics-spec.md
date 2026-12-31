@@ -32,13 +32,13 @@ All observances are all-day events. iCal all-day events use `VALUE=DATE`
 (YYYYMMDD format) for `DTSTART` and `DTEND`, not `VALUE=DATETIME`.
 
 ```
-DTSTART;VALUE=DATE:20260920
-DTEND;VALUE=DATE:20260922
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260914
 ```
 
 **DTEND rule (RFC 5545):** `DTEND` for all-day events is the day AFTER
-the last day of the event. A single-day event ending September 20 has
-`DTEND:20260921`. A two-day event ending September 21 has `DTEND:20260922`.
+the last day of the event. A single-day event ending September 12 has
+`DTEND:20260913`. A two-day event ending September 13 has `DTEND:20260914`.
 
 ---
 
