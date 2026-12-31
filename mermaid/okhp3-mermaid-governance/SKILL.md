@@ -3,7 +3,7 @@ name: okhp3-mermaid-governance
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.1.0"
+  version: "1.2.0"
   category: developer-tooling
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -80,12 +80,18 @@ For each diagram type in scope, define the class names and their semantic meanin
 
 | Class name | Semantic role |
 |---|---|
-| `process` | A work step — human or automated task |
-| `decision` | A gateway — branching or merging logic |
+| `step` | A discrete action or task that a person performs |
+| `system` | An automated action or background operation |
+| `decision` | A gateway, for branching or merging logic |
 | `external` | A system, actor, or entity outside the swim lane boundary |
-| `dataStore` | A persistent store — database, file, registry |
-| `event` | A trigger or terminal event (start, end, timer, message) |
-| `annotation` | Supplementary context that is not part of the process flow |
+| `data` | A data input, output, or persistent store |
+| `startend` | The start or end of a process |
+| `control` | A timer, signal, message, or interrupt |
+| `note` | Supplementary context outside the main flow |
+
+These names are roles of the [ReFolDec semantic class registry](https://github.com/OKHP3/refoldec/blob/main/semantic-class-registry/SEMANTIC-CLASSES.md), which has more for architecture diagrams. Mermaid refuses `note` as a class name in class diagrams, and `actor` and `note` in use case diagrams.
+
+A `GOVERNANCE.md` declared with other names, such as `process` or `dataStore`, stays valid. Check diagrams against the names in that file. Do not rename them unless the user asks.
 
 Confirm the class library with the user before proceeding. Unused classes in scope are fine — undefined classes assigned to nodes are a conformance violation.
 

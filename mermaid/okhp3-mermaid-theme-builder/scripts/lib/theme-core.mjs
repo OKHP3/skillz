@@ -4160,55 +4160,103 @@ function buildClassDefString(def, fontSizeRule, strokeWidthOverride) {
 	].filter(Boolean);
 	return `classDef ${def.name} ${parts.join(",")}`;
 }
-/**
-* Returns all 16 semantic class definitions for the given palette as structured objects.
-* Useful for building UI previews or custom renderers.
-*/
-function getClassDefs(palette) {
+function classColors(palette) {
 	const c = (key, fallback) => palette.colors.find((cl) => cl.key === key)?.value ?? fallback;
-	const primary = c("primaryColor", "#111827");
-	const primaryText = c("primaryTextColor", "#f0f0f0");
-	const primaryBorder = c("primaryBorderColor", "#888888");
-	const secondary = c("secondaryColor", "#1f2937");
-	const tertiary = c("tertiaryColor", "#374151");
-	const background = c("background", "#ffffff");
-	const mainBkg = c("mainBkg", "#1e2330");
-	const nodeBorder = c("nodeBorder", "#888888");
-	const clusterBkg = c("clusterBkg", "#111827");
-	const titleColor = c("titleColor", "#e0e0e0");
-	const lineColor = c("lineColor", "#888888");
+	return {
+		primary: c("primaryColor", "#111827"),
+		primaryText: c("primaryTextColor", "#f0f0f0"),
+		primaryBorder: c("primaryBorderColor", "#888888"),
+		secondary: c("secondaryColor", "#1f2937"),
+		tertiary: c("tertiaryColor", "#374151"),
+		background: c("background", "#ffffff"),
+		mainBkg: c("mainBkg", "#1e2330"),
+		nodeBorder: c("nodeBorder", "#888888"),
+		clusterBkg: c("clusterBkg", "#111827"),
+		titleColor: c("titleColor", "#e0e0e0"),
+		lineColor: c("lineColor", "#888888")
+	};
+}
+function withReadableInk(def, palette) {
+	const { primaryText, titleColor, background } = classColors(palette);
+	return {
+		...def,
+		color: readableInk(def.fill, [
+			def.color,
+			primaryText,
+			titleColor,
+			background
+		])
+	};
+}
+/** Role names that a diagram type keeps for itself. One such line stops the whole diagram. */
+var RESERVED_CLASS_NAMES = {
+	classDiagram: ["note"],
+	usecase: ["actor", "note"]
+};
+/**
+* Returns the semantic class definitions for the given palette as structured objects.
+* The names are the roles of the ReFolDec registry, copied in src/data/semantic-classes.json.
+* The colors are this app's own. With a family, leaves out the names it cannot take.
+*/
+function getClassDefs(palette, family) {
+	const { primary, primaryText, primaryBorder, secondary, tertiary, background, mainBkg, nodeBorder, clusterBkg, titleColor, lineColor } = classColors(palette);
+	const reserved = (family && RESERVED_CLASS_NAMES[family]) ?? [];
 	return [
 		{
-			name: "primary",
+			name: "actor",
 			fill: primary,
 			stroke: primaryBorder,
 			color: primaryText,
-			extra: "",
-			description: "Main action / entity"
+			extra: "font-weight:bold",
+			description: "Person or role"
 		},
 		{
-			name: "secondary",
-			fill: secondary,
-			stroke: primaryBorder,
-			color: primaryText,
-			extra: "",
-			description: "Supporting entity"
-		},
-		{
-			name: "tertiary",
-			fill: tertiary,
-			stroke: nodeBorder,
-			color: primaryText,
-			extra: "",
-			description: "Background / context"
-		},
-		{
-			name: "platform",
+			name: "channel",
 			fill: mainBkg,
 			stroke: lineColor,
 			color: primaryText,
 			extra: "",
-			description: "Infrastructure layer"
+			description: "Interface or path between parts"
+		},
+		{
+			name: "app",
+			fill: lineColor,
+			stroke: nodeBorder,
+			color: background,
+			extra: "",
+			description: "Application or service"
+		},
+		{
+			name: "ai",
+			fill: tertiary,
+			stroke: lineColor,
+			color: primaryText,
+			extra: "stroke-width:2px",
+			description: "AI model or agent"
+		},
+		{
+			name: "data",
+			fill: mainBkg,
+			stroke: nodeBorder,
+			color: primaryText,
+			extra: "",
+			description: "Data, record or store"
+		},
+		{
+			name: "external",
+			fill: background,
+			stroke: nodeBorder,
+			color: primaryText,
+			extra: "stroke-dasharray:8",
+			description: "Outside the scope"
+		},
+		{
+			name: "control",
+			fill: tertiary,
+			stroke: nodeBorder,
+			color: primaryText,
+			extra: "",
+			description: "Orchestration, timer or signal"
 		},
 		{
 			name: "boundary",
@@ -4217,30 +4265,6 @@ function getClassDefs(palette) {
 			color: titleColor,
 			extra: "stroke-dasharray:5",
 			description: "System limits"
-		},
-		{
-			name: "actor",
-			fill: primary,
-			stroke: primaryBorder,
-			color: primaryText,
-			extra: "font-weight:bold",
-			description: "Human roles"
-		},
-		{
-			name: "gate",
-			fill: primaryBorder,
-			stroke: nodeBorder,
-			color: background,
-			extra: "",
-			description: "Decision / gateway"
-		},
-		{
-			name: "control",
-			fill: tertiary,
-			stroke: nodeBorder,
-			color: primaryText,
-			extra: "",
-			description: "Management / orchestration"
 		},
 		{
 			name: "log",
@@ -4259,30 +4283,6 @@ function getClassDefs(palette) {
 			description: "Unknowns / TBD"
 		},
 		{
-			name: "accent",
-			fill: lineColor,
-			stroke: nodeBorder,
-			color: background,
-			extra: "",
-			description: "Highlighted results"
-		},
-		{
-			name: "deepBlue",
-			fill: primary,
-			stroke: nodeBorder,
-			color: primaryText,
-			extra: "stroke-width:2px",
-			description: "Emphasis variant"
-		},
-		{
-			name: "slate",
-			fill: background,
-			stroke: lineColor,
-			color: primary,
-			extra: "",
-			description: "Neutral / muted details"
-		},
-		{
 			name: "scope",
 			fill: clusterBkg,
 			stroke: primaryBorder,
@@ -4291,30 +4291,70 @@ function getClassDefs(palette) {
 			description: "Items in scope"
 		},
 		{
-			name: "outOfScope",
-			fill: background,
-			stroke: nodeBorder,
-			color: primaryText,
-			extra: "stroke-dasharray:8",
-			description: "Excluded items"
-		},
-		{
-			name: "redDash",
+			name: "alert",
 			fill: "#3b0e0e",
 			stroke: "#b91c1c",
 			color: "#fecaca",
 			extra: "stroke-dasharray:4",
 			description: "Warning / error"
+		},
+		{
+			name: "startend",
+			fill: primary,
+			stroke: primaryBorder,
+			color: primaryText,
+			extra: "stroke-width:2px",
+			description: "Start or end of a process"
+		},
+		{
+			name: "step",
+			fill: mainBkg,
+			stroke: primaryBorder,
+			color: primaryText,
+			extra: "",
+			description: "Action or task"
+		},
+		{
+			name: "system",
+			fill: lineColor,
+			stroke: primaryBorder,
+			color: background,
+			extra: "",
+			description: "Automated action"
+		},
+		{
+			name: "decision",
+			fill: primaryBorder,
+			stroke: nodeBorder,
+			color: background,
+			extra: "",
+			description: "Decision / gateway"
+		},
+		{
+			name: "approval",
+			fill: primary,
+			stroke: lineColor,
+			color: primaryText,
+			extra: "stroke-width:2px",
+			description: "Approval or sign-off"
+		},
+		{
+			name: "handoff",
+			fill: secondary,
+			stroke: primaryBorder,
+			color: primaryText,
+			extra: "",
+			description: "Work passes to someone else"
+		},
+		{
+			name: "note",
+			fill: background,
+			stroke: lineColor,
+			color: primary,
+			extra: "stroke-dasharray:2",
+			description: "Side remark"
 		}
-	].map((def) => ({
-		...def,
-		color: readableInk(def.fill, [
-			def.color,
-			primaryText,
-			titleColor,
-			background
-		])
-	}));
+	].filter(({ name }) => !reserved.includes(name)).map((def) => withReadableInk(def, palette));
 }
 // src/data/syntax-guides.ts
 var SYNTAX_GUIDES = {
@@ -4333,7 +4373,7 @@ var SYNTAX_GUIDES = {
 			"Put a label in double quotes when it holds brackets or other punctuation: `A[\"Order (new)\"]`.",
 			"Group nodes with `subgraph Name` and `end`. Do not name a node `end`."
 		],
-		classUse: "class A primary"
+		classUse: "class A step"
 	},
 	sequenceDiagram: {
 		sample: `sequenceDiagram
@@ -4365,7 +4405,7 @@ var SYNTAX_GUIDES = {
 			"Put cardinality in double quotes beside the arrow: `A \"1\" --> \"0..*\" B : has`.",
 			"Give a class its style where it is declared. A relation line does not take `:::`."
 		],
-		classUse: "class Cat:::primary"
+		classUse: "class Cat:::data"
 	},
 	stateDiagram: {
 		sample: `stateDiagram-v2
@@ -4381,7 +4421,7 @@ var SYNTAX_GUIDES = {
 			"Nest states in `state Name { }`. Separate parallel regions with `--`.",
 			"Give a state a longer name with `state \"Waiting for review\" as s1`."
 		],
-		classUse: "class Draft primary"
+		classUse: "class Draft step"
 	},
 	erDiagram: {
 		sample: `erDiagram
@@ -4395,7 +4435,7 @@ var SYNTAX_GUIDES = {
 			"Give every relation a name after the colon.",
 			"Write an attribute as `type name`, then an optional key (`PK`, `FK` or `UK`) and an optional comment in double quotes."
 		],
-		classUse: "class CUSTOMER primary"
+		classUse: "class CUSTOMER data"
 	},
 	gantt: {
 		sample: `gantt
@@ -4496,7 +4536,7 @@ var SYNTAX_GUIDES = {
 			"Relate two boxes with `app - satisfies -> login`. The others are `contains`, `copies`, `derives`, `verifies`, `refines` and `traces`.",
 			"Put a value in double quotes when it holds punctuation: `docref: \"/docs/api\"`."
 		],
-		classUse: "class login primary"
+		classUse: "class login scope"
 	},
 	c4Diagram: {
 		sample: `C4Context
@@ -4535,7 +4575,7 @@ var SYNTAX_GUIDES = {
 			"`space` leaves a cell empty. `id:2` makes a block two columns wide.",
 			"Declare the blocks before the links between them."
 		],
-		classUse: "class A primary"
+		classUse: "class A step"
 	},
 	sankey: {
 		sample: `sankey
@@ -4587,7 +4627,7 @@ Food,Dining out,7`,
   "Backup"
     "Weekly": 25`,
 		rules: ["Put names in double quotes. Indentation nests them.", "Give a number to leaves only: `\"Photos\": 40`."],
-		classUse: "  \"Notes\": 10:::primary"
+		classUse: "  \"Notes\": 10:::data"
 	},
 	venn: {
 		sample: `venn
@@ -4668,7 +4708,7 @@ Food,Dining out,7`,
   end
   A --> B`,
 		rules: ["Each `subgraph` at the top level is a lane.", "Nodes, links and labels follow flowchart syntax."],
-		classUse: "class A primary"
+		classUse: "class A step"
 	},
 	zenuml: {
 		sample: `zenuml
@@ -4705,7 +4745,7 @@ Food,Dining out,7`,
   User --> Buy
   Buy ..> : include Pay`,
 		rules: ["Write a use case as `Id(\"Label\")`. Put the ones of a system between `systemBoundary \"Name\"` and `end`.", "Relations: `User --> Buy`, `Buy ..> : include Pay` and `Pay ..> : extend Buy`."],
-		classUse: "class Buy primary"
+		classUse: "class Buy step"
 	},
 	agentflow: {
 		sample: `agentflow LR
@@ -4720,7 +4760,7 @@ Food,Dining out,7`,
 			"Write a step as `a[\"Text\"]@{ shape: task }` and a decision as `d{\"Question?\"}`.",
 			"Links and labels follow flowchart syntax."
 		],
-		classUse: "class read primary"
+		classUse: "class read step"
 	},
 	json: {
 		sample: `json
@@ -4730,9 +4770,33 @@ Food,Dining out,7`,
   "dark": true
 }`,
 		rules: ["Write `json` or `yaml` on the first line and valid data below it."],
-		classUse: "class colors primary"
+		classUse: "class colors data"
 	}
 };
+// src/lib/class-renames.ts
+/**
+* Class names from before the library took the role names of the ReFolDec
+* registry (src/data/semantic-classes.json). Saved diagrams may still use them.
+*/
+/** Old names whose meaning is exactly one role. */
+var RENAMED_CLASSES = {
+	gate: "decision",
+	outOfScope: "external",
+	redDash: "alert"
+};
+/** Old names that said how much an item stands out, not what it is. No role replaces them. */
+var RETIRED_CLASSES = [
+	"primary",
+	"secondary",
+	"tertiary",
+	"platform",
+	"accent",
+	"deepBlue",
+	"slate"
+];
+var LIST = String.raw`[\w-]+(?:[ \t]*,[ \t]*[\w-]+)*`;
+new RegExp(String.raw`((?:^|;)[ \t]*classDef[ \t]+)(${LIST})(?=[ \t])`, "gm");
+new RegExp(String.raw`((?:^|;)[ \t]*(?:class|cssClass)[ \t]+(?:"[^"]*"|[^\s";,]+(?:[ \t]*,[ \t]*[^\s";,]+)*)[ \t]+)(${LIST})(?=[ \t]*(?:;|$))`, "gm");
 // src/lib/prompt-scaffold.ts
 /**
 * The prompt scaffold: instructions that make an AI assistant write diagrams in a theme.
@@ -4792,11 +4856,11 @@ Do NOT use this theme for:
 	}[palette.id] ?? "";
 }
 /** The theme's classes as Mermaid lines. A font size is only written when it is not Mermaid's. */
-function buildClassDefLibrary(palette, typography, strokeWidth) {
+function buildClassDefLibrary(classDefs, typography, strokeWidth) {
 	const nodeFontSize = typography?.nodeLabel.fontSize ?? 16;
 	const fontSizeRule = nodeFontSize === 16 ? "" : `font-size:${nodeFontSize}px`;
 	const strokeWidthRule = strokeWidth === void 0 ? void 0 : `stroke-width:${strokeWidth}px`;
-	return getClassDefs(palette).map((def) => buildClassDefString(def, fontSizeRule, strokeWidthRule));
+	return classDefs.map((def) => buildClassDefString(def, fontSizeRule, strokeWidthRule));
 }
 function blend(under, over, opacity) {
 	const a = parseColor(under);
@@ -4921,7 +4985,10 @@ function generatePromptScaffoldWithFormat(palette, options, format) {
 		includeBadge: false
 	});
 	const classUse = renderer?.classDefSupport === "none" ? void 0 : guide.classUse;
-	const library = buildClassDefLibrary(palette, options.typography, options.strokeWidth).filter((line) => family !== "usecase" || !line.startsWith("classDef actor "));
+	const classDefs = getClassDefs(palette, family);
+	const library = buildClassDefLibrary(classDefs, options.typography, options.strokeWidth);
+	const codeList = (names) => names.map((name) => `\`${name}\``).join(", ");
+	const renames = Object.entries(RENAMED_CLASSES).map(([from, to]) => `\`${from}\` is now \`${to}\``).join(", ");
 	const classCaveat = renderer?.classDefSupport === "partial" ? `> **Partial support on ${renderer.shortName}:** classes may not show there. Check the diagram before you rely on them.\n\n` : "";
 	const classSection = classUse ? `## Class library
 
@@ -4933,7 +5000,9 @@ ${example([...library.map((line) => `  ${line}`), family === "treemap" ? classUs
 
 | Class | Use for |
 |-------|---------|
-${getClassDefs(palette).filter(({ name }) => library.some((line) => line.startsWith(`classDef ${name} `))).map(({ name, description }) => `| \`${name}\` | ${description} |`).join("\n")}
+${classDefs.map(({ name, description }) => `| \`${name}\` | ${description} |`).join("\n")}
+
+**Older diagrams:** ${renames}. If a diagram has its own \`classDef\` lines for ${codeList(RETIRED_CLASSES)}, keep them. If it uses one of these names without a \`classDef\` line, pick a class from the table by what the item is.
 
 ---
 
