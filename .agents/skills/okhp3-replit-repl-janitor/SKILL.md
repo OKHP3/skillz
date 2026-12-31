@@ -109,7 +109,7 @@ python3 .agents/skills/okhp3-replit-repl-janitor/scripts/audit-repo.py \
 ```
 
 The script is read-only by default. `--fetch` is available only as an explicit
-opt-in and still never prunes, even when Git is configured with `fetch.prune`.
+opt-in and still never prunes, even when Git is set to prune on fetch.
 
 ### 2. Resolve pull-request state
 
