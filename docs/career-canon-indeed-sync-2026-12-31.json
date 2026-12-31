@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "date": "2026-12-31",
   "canonical_repository": "OKHP3/askjamie-foundry",
-  "canonical_branch": "claude/indeed-alert-lessons",
-  "canonical_commit": "5bfaa8bbe41766e7ffeee04e9c4185c6cb121946",
+  "canonical_branch": "main",
+  "canonical_commit": "7eec429a1379df3e41235a1d51033eef01501d92",
   "canonical_pull_request": "https://github.com/OKHP3/askjamie-foundry/pull/298",
   "canonical_base": "543a07ceede0fb5d2205e4183570d7c61fac1d7f",
   "mirror_repository": "OKHP3/skillz",
   "mirror_base": "bd507014a320dfe9775653038fc3aaac5b24ac98",
   "scope": "Indeed Job Board 0.2.0 tests search operators on the live site, has the candidate decide the pay step, reads every saved alert back and names Indeed's alert terms in the approval.",
   "verification": "SHA-256 covers the committed package bytes. Compare the Git trees to check paths and modes as well.",
-  "evidence_limit": "The source reference identifies the reviewed draft PR revision at synchronization time. Structural validation and hash verification only. No live benchmark, unseen holdout or native-host acceptance.",
+  "evidence_limit": "The source reference is the squash-merge commit of the reviewed PR on main; its package tree matches the mirror. Structural validation and hash verification only. No live benchmark, unseen holdout or native-host acceptance.",
   "packages": {
     "okhp3-indeed-job-board": {
       "kind": "exact-mirror",

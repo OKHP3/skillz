@@ -4,7 +4,7 @@
 
 - Update `okhp3-indeed-job-board` to 0.2.0 as an exact mirror of its FoundRy
   source ([AskJamie FoundRy #298](https://github.com/OKHP3/askjamie-foundry/pull/298),
-  `5bfaa8b`). Each search family keeps a fallback of plain keywords, one title
+  merged as `7eec429`). Each search family keeps a fallback of plain keywords, one title
   per search, and is tested in the session that will save it, because Indeed's
   documented operators returned nothing or inverted an exclusion when observed.
 - The candidate decides the pay step, every saved alert is read back on the
