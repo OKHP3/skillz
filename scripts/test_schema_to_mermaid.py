@@ -1,10 +1,13 @@
-"""Run with: python3 -m unittest discover -s universal/okhp3-database-cartographer/tests"""
+"""Cardinality of the diagrams that okhp3-database-cartographer writes.
+
+Run with: python3 -m unittest scripts.test_schema_to_mermaid
+"""
 
 import pathlib
 import sys
 import unittest
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "universal/okhp3-database-cartographer/scripts"))
 
 from schema_to_mermaid import infer_cardinality, to_mermaid_erdiagram
 
