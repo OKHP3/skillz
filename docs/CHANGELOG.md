@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-31 The Forge shows only what is recorded
+
+- Skill pages no longer offer a supervised run that ran nothing. Checkpoints, their
+  count and the bar come from the catalog. "Request final review" is now a link to a
+  prefilled GitHub issue, shown when every checkpoint passes and nothing blocks release.
+- The Review Desk drops its simulated run, a command for a tool that doesn't exist and
+  a fixed "schema valid" label. It ignores and clears the run results it stored before.
+  A final review mark is a note in the reader's own browser.
+- Contracts show tables as tables, keep wrapped lines in their list item and keep
+  numbered steps in order. Family pages show formatted text once, not twice.
+- "When not to use" no longer repeats a skill's boundaries, and long bullets are no
+  longer cut at the first line.
+- Full stacks and comparisons say so. The slash shortcut leaves text fields and browser
+  shortcuts alone, and following a link in the stack panel closes it.
+- The FAQ says that skills may be drafted with AI help.
+- Changes to evals, benchmarks, tests, references or scripts now publish the site. The
+  publish health check no longer reports an issue that GitHub refused, and can create
+  its webhook label. Two browser checks now run in CI.
+
 ## 2026-12-31 Dispatch Desk fixes from its first pilot
 
 A supervised pilot on a live Notion hub handed a made-up task from Claude to ChatGPT.
