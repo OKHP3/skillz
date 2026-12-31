@@ -101,7 +101,8 @@ FIREWALL = [
      re.compile(r"\b(confidential|internal use only|proprietary and "
                 r"confidential|do not distribute|restricted distribution)\b", re.I)),
     ("ticket-key", TICKET_KEY),
-    ("corp-host", re.compile(r"\b[\w.-]+\.(corp|internal|intranet|local|lan)\b", re.I)),
+    # Bounded prefixes keep these linear on long unbroken lines.
+    ("corp-host", re.compile(r"\w[.-]{0,5}\.(corp|internal|intranet|local|lan)\b", re.I)),
     ("sso-vpn", re.compile(r"\b(okta|pingfed|adfs|sso\.|vpn\.|citrix|servicenow)\b", re.I)),
     ("secretish", re.compile(r"\b(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|"
                              r"xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*"
@@ -117,9 +118,9 @@ SENSITIVE_FILES = (".env", ".env.*", ".npmrc", ".pypirc", ".netrc", "*.pem",
 FIREWALL += [
     ("secretish", re.compile(r"\b(?:github_pat_|gh[oprsu]_|sk-)[A-Za-z0-9_-]{12,}")),
     ("credential-setting", re.compile(
-        r"\b(?:[\w-]*(?:token|password|passwd|secret|api[_-]?key)|authorization)"
+        r"(?:token|password|passwd|secret|api[_-]?key|\bauthorization)"
         r"""["']?\s*[:=]\s*\S""", re.I)),
-    ("url-userinfo", re.compile(r"\b[a-z][a-z0-9+.-]*://[^/\s]+@", re.I)),
+    ("url-userinfo", re.compile(r"\b[a-z][a-z0-9+.-]{0,30}://[^/\s]+@", re.I)),
 ]
 
 MAX_BYTES = 400_000

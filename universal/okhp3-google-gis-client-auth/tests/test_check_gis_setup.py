@@ -7,17 +7,17 @@ PACKAGE = Path(__file__).parents[1]
 SCRIPT = PACKAGE / "scripts" / "check-gis-setup.cjs"
 
 
-def check(source, *args):
+def check(source, *args, name="auth.ts", timeout=None):
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
         (root / "src").mkdir()
         (root / "index.html").write_text(
             '<script src="https://accounts.google.com/gsi/client" async defer></script>', encoding="utf-8")
-        (root / "src" / "auth.ts").write_text(
+        (root / "src" / name).write_text(
             "const id = GOOGLE_CLIENT_ID; initTokenClient(); const expiry = 'gal_expiry';\n" + source + "\n",
             encoding="utf-8")
         return subprocess.run(["node", str(SCRIPT), "--root", str(root), *args],
-                              capture_output=True, text=True, encoding="utf-8")
+                              capture_output=True, text=True, encoding="utf-8", timeout=timeout)
 
 
 class TokenStorageTests(unittest.TestCase):
@@ -52,10 +52,11 @@ class TokenStorageTests(unittest.TestCase):
             "localStorage.auth = resp.access_token;",
             "const TOKEN_KEY = 'auth'; localStorage.setItem(TOKEN_KEY, t);",
             "localStorage.setItem('auth', clientAccessToken);",
-            "localStorage[KEYS.auth] = accessToken;",
-            "const url = 'https://example.com'; localStorage.setItem('gal_token', t);",
+            "localStorage.setItem('auth', resp!.access_token);",
+            "localStorage.setItem('auth', t2 !== null ? accessToken : '');",
+            "localStorage.setItem('auth', JSON.stringify({ blob: '" + "x" * 6000 + "', accessToken }));",
         ):
-            with self.subTest(source):
+            with self.subTest(source[:80]):
                 result = check("sessionStorage.setItem('gal_token', x);\n" + source)
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn("Token may be stored in localStorage", result.stdout)
@@ -66,6 +67,9 @@ class TokenStorageTests(unittest.TestCase):
             "localStorage.setItem('csrf_token_seen', '1');",
             "localStorage.setItem('has_token', String(!!token));",
             "localStorage.setItem('signed-in', token ? '1' : '0');",
+            "localStorage.setItem('signed-in', String(token !== null));",
+            "localStorage.setItem('signed-in', String(undefined !== accessToken));",
+            "localStorage.setItem('usage', String(promptTokens));",
             "localStorage.setItem('tokenCount', String(tokens.length));",
             "localStorage.setItem('gal_token_expiry', String(expiresAt));",
             "const KEY = 'theme'; localStorage.setItem(KEY, 'dark'); useToken(token);",
@@ -78,6 +82,21 @@ class TokenStorageTests(unittest.TestCase):
                 result = check("sessionStorage.setItem('gal_token', x);\n" + source)
                 self.assertEqual(result.returncode, 0, result.stdout)
                 self.assertIn("gal_token found with sessionStorage", result.stdout)
+
+    def test_scans_every_javascript_module_extension(self):
+        for name in ("auth.jsx", "auth.mjs", "auth.cjs", "auth.tsx", "auth.js"):
+            with self.subTest(name):
+                self.assertEqual(check("sessionStorage.setItem('gal_token', t);", name=name).returncode, 0)
+                self.assertEqual(check("localStorage.setItem('gal_token', t);", name=name).returncode, 1)
+
+    def test_long_and_minified_input_stays_fast(self):
+        size = 200_000
+        for unit in ("0a", "a.", "a:1,", "a-", " ", "\\`", "/*", "'\"", "localStorage[",
+                     "localStorage.setItem(", "{localStorage:a ", "a?", "x='y',"):
+            text = unit * (size // len(unit))
+            for source in ("const blob = '" + text + "';", text, "localStorage.setItem('k', " + text):
+                with self.subTest(unit=unit, start=source[:12]):
+                    check(source, timeout=5)
 
     def test_reading_the_token_from_local_storage_fails_without_session_storage(self):
         self.assertEqual(check("const saved = localStorage.getItem('gal_token');").returncode, 1)

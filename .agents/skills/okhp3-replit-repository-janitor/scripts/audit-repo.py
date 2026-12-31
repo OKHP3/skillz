@@ -135,6 +135,60 @@ def remote_default_branch(root: Path, remote: str) -> str | None:
     return None
 
 
+def tracked_default_branches(root: Path) -> dict[str, str]:
+    """Map each remote to the default branch recorded locally, or to ""."""
+    defaults = {}
+    for remote in run(["git", "remote"], root).splitlines():
+        ref = try_git(root, "symbolic-ref", "--quiet", f"refs/remotes/{remote}/HEAD")
+        defaults[remote] = ref.removeprefix(f"refs/remotes/{remote}/")
+    return defaults
+
+
+def read_remote_branch(root: Path, remote: str, branch: str) -> tuple[str, bool]:
+    """Read a branch from the remote itself: its SHA, and whether it is a symref.
+
+    The SHA is "" when the remote has no such branch.
+    """
+    ref = f"refs/heads/{branch}"
+    sha, symref = "", False
+    for line in run(["git", "ls-remote", "--symref", remote, ref], root).splitlines():
+        value, _, name = line.partition("\t")
+        if name == ref and value.startswith("ref: "):
+            symref = True
+        elif name == ref:
+            sha = value
+    return sha, symref
+
+
+def live_base_hold(root: Path, base: BaseRef) -> str | None:
+    """Explain why the tracking ref cannot stand for the base, or return None.
+
+    The tracking ref only records the last fetch. The remote may since have
+    deleted or rewound the base, and the branch may hold the last copy.
+    """
+    if not base.ref or not base.remote:
+        return None  # unmerged_reason holds a base with no remote-tracking ref.
+    name = base.ref.removeprefix(f"refs/remotes/{base.remote}/")
+    sha, symref = read_remote_branch(root, base.remote, name)
+    if not sha:
+        return f"base branch {name} no longer exists on {base.remote}"
+    if symref:
+        return f"base branch {name} is a symbolic ref on {base.remote}"
+    if sha != run(["git", "rev-parse", "--verify", f"{base.ref}^{{commit}}"], root):
+        return f"base branch {name} moved on {base.remote}; fetch without pruning and check again"
+    return None
+
+
+def push_target_hold(root: Path, remote: str) -> str | None:
+    """Explain why a push would not go to the repository that was read."""
+    fetch = try_git(root, "remote", "get-url", "--all", remote).splitlines()
+    push = try_git(root, "remote", "get-url", "--push", "--all", remote).splitlines()
+    # Git reads from the first URL only, but pushes to every push URL.
+    if not fetch or push != fetch[:1]:
+        return f"{remote} pushes to a different URL than it reads from"
+    return None
+
+
 def branches_in_progress(root: Path) -> set[str]:
     """Return branches that a rebase or bisect holds in any worktree.
 
@@ -188,7 +242,7 @@ def unmerged_reason(
     root: Path, branch: str, head: str, remote_head: str, remote: str, base: BaseRef,
 ) -> str | None:
     """Explain why a branch is not proven merged, or return None."""
-    if not base.ref:
+    if not base.ref or not base.remote:
         return (
             "the base is not a remote-tracking branch, so a merge into the "
             "remote cannot be proven; pass one such as origin/main"
@@ -241,7 +295,10 @@ def prepare_branch_deletion(
     visibly.  The main and base branches, the remote's default branch, and any
     branch in use by a worktree are always kept.  Both tips must be in the
     remote-tracking base, so a merge that exists only in a local branch does
-    not count, and a squash merge is held for the owner.  The local tip must
+    not count, and a squash merge is held for the owner.  The base is read from
+    its remote too, and a base that was deleted or moved since the last fetch
+    holds the branch.  So does a remote branch that is a symbolic ref, or a
+    remote whose push URLs differ from the URL it reads.  The local tip must
     also be in the current checkout, or `git branch -d` would refuse it after
     the remote branch is already gone.  The returned commands preserve the
     required remote-first order.
@@ -259,17 +316,12 @@ def prepare_branch_deletion(
         ["git", "rev-parse", "--verify", f"refs/heads/{branch}^{{commit}}"],
         root,
     )
-    remote_output = run(
-        ["git", "ls-remote", "--exit-code", remote, f"refs/heads/{branch}"],
-        root,
-    )
-    remote_lines = remote_output.splitlines()
-    remote_fields = remote_lines[0].split() if remote_lines else []
-    if len(remote_fields) != 2 or remote_fields[1] != f"refs/heads/{branch}":
+    current_remote_head, remote_symref = read_remote_branch(root, remote, branch)
+    if not current_remote_head:
         raise AuditError(
-            f"could not read the exact remote branch tip for {remote}/{branch}"
+            "git ls-remote could not read the exact remote branch tip for "
+            f"{remote}/{branch}"
         )
-    current_remote_head = remote_fields[0]
     result: dict[str, object] = {
         "branch": branch,
         "reviewed_head": reviewed_head,
@@ -303,13 +355,19 @@ def prepare_branch_deletion(
             "deletion_commands": [],
         })
         return result
-    hold = (
-        unmerged_reason(
-            root, branch, current_head, current_remote_head, remote, resolved_base,
+    if not default_branch:
+        hold = f"could not determine the default branch of {remote}"
+    elif remote_symref:
+        # A push that deletes a symbolic ref deletes the branch it points to.
+        hold = f"branch is a symbolic ref on {remote}"
+    else:
+        hold = (
+            push_target_hold(root, remote)
+            or live_base_hold(root, resolved_base)
+            or unmerged_reason(
+                root, branch, current_head, current_remote_head, remote, resolved_base,
+            )
         )
-        if default_branch
-        else f"could not determine the default branch of {remote}"
-    )
     if hold:
         result.update({
             "bucket": "review",
@@ -325,8 +383,9 @@ def prepare_branch_deletion(
             f"{resolved_base.ref}"
         ),
         "deletion_commands": [
-            ["git", "push", remote, "--delete", branch],
-            ["git", "branch", "-d", branch],
+            # A tag may share the short name.
+            ["git", "push", remote, "--delete", f"refs/heads/{branch}"],
+            ["git", "branch", "-d", "--", branch],
         ],
     })
     return result
@@ -359,10 +418,16 @@ def classify_branch_for_cleanup(
     evidence.  Each holds the branch for review rather than inferring that it
     can be deleted.  Omitting ``hosted_pr`` retains local-only classification
     for callers that have not requested a hosted lookup.
+
+    ``delete`` always needs ``merged_into_base``, because a squash merge leaves
+    the branch commits out of the base, and an explicit false
+    ``is_remote_default``; a missing value is unknown and holds the branch.
     """
     name = str(branch.get("branch", ""))
     if branch.get("is_current") or branch.get("is_base") or name == "main":
         return {"bucket": "keep", "reason": "current, base, or protected main branch"}
+    if branch.get("is_remote_default"):
+        return {"bucket": "keep", "reason": "default branch of a remote"}
     if branch.get("held_reason"):
         return {"bucket": "keep", "reason": str(branch["held_reason"])}
 
@@ -411,10 +476,24 @@ def classify_branch_for_cleanup(
                 "bucket": "review",
                 "reason": "hosted pull-request state is unknown; hosted evidence is missing",
             }
-        if merged:
-            return {"bucket": "delete", "reason": "merged pull request and reachable merge commit"}
+        if merged and not branch.get("merged_into_base"):
+            return {
+                "bucket": "review",
+                "reason": (
+                    "merged pull request, but the branch commits are not in the base, "
+                    "for example after a squash merge; the owner must decide"
+                ),
+            }
 
     if branch.get("merged_into_base"):
+        if branch.get("is_remote_default") is not False:
+            return {
+                "bucket": "review",
+                "reason": (
+                    "the remote default branch is unknown; "
+                    "run `git remote set-head <remote> --auto`"
+                ),
+            }
         return {"bucket": "delete", "reason": "branch tip is reachable from the base"}
     return {"bucket": "review", "reason": "branch has not been proven disposable"}
 
@@ -458,6 +537,7 @@ def audit_branches(
             root,
         ).splitlines()
     ) if resolved_base.ref else set()
+    defaults = tracked_default_branches(root)
     ledger: list[dict[str, object]] = []
     for branch in branches:
         if not branch:
@@ -474,6 +554,10 @@ def audit_branches(
             "is_base": branch in resolved_base.names,
             # None means unknown: the base names no usable branch.
             "merged_into_base": branch in merged if resolved_base.ref else None,
+            # None means that at least one remote records no default branch.
+            "is_remote_default": branch in defaults.values() or (
+                False if all(defaults.values()) else None
+            ),
             "held_reason": worktree_hold(root, branch),
             "head_sha": head_sha,
             "last_commit_date": date,

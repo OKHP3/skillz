@@ -50,7 +50,7 @@ FIREWALL = [
     ("ticket-key", TICKET_KEY),
     ("corp-host", re.compile(r"\.(corp|internal|intranet)\b", re.I)),
     ("access-marker", re.compile(r"\b(?:sso|vpn|adfs|citrix|okta|pingfed)\b", re.I)),
-    ("url-userinfo", re.compile(r"\b[a-z][a-z0-9+.-]*://[^/\s]+@", re.I)),
+    ("url-userinfo", re.compile(r"\b[a-z][a-z0-9+.-]{0,30}://[^/\s]+@", re.I)),
     ("credential-setting", re.compile(
         r"""\b(?:password|passwd|api[_-]?key|access[_-]?token|client[_-]?secret)["']?\s*[:=]\s*\S""", re.I)),
     ("secretish", re.compile(r"(?:\bAKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"

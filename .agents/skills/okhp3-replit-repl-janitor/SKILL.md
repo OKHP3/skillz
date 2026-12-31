@@ -114,6 +114,11 @@ opt-in and still never prunes, even when Git is set to prune on fetch.
 In the report, `base_ref` is the ref that merges were measured against. When it
 is null, the base names no usable branch and `merged_into_base` is null, which
 means unknown. `held_reason` marks a branch that a worktree is using.
+`is_remote_default` comes from the local record of each remote's default branch.
+When it is null, no branch is reported as `delete`; run
+`git remote set-head origin --auto` to record it. With hosted evidence, a merged
+pull request whose commits are not in the base, such as a squash merge, stays in
+`review` for the owner.
 
 ### 2. Resolve pull-request state
 
@@ -210,8 +215,8 @@ always keeps main, the `--base` branch, the remote's default branch, and any
 branch that a worktree has checked out or holds in a rebase or bisect. Only a
 `delete` result may be executed, and its
 `deletion_commands` must be run in the emitted order. The sequence is
-remote-first (`git push origin --delete <branch>`) and local second
-(`git branch -d <branch>`). The check is read-only and never executes either
+remote-first (`git push origin --delete refs/heads/<branch>`) and local second
+(`git branch -d -- <branch>`). The check is read-only and never executes either
 command.
 
 A `delete` result needs the local and the remote tip in the remote-tracking
@@ -219,8 +224,10 @@ base, and the local tip in the current checkout. A local `--base` such as `main`
 stands for its upstream, so a merge that was never pushed does not count. A
 commit, tag, or expression such as `main~0` names no branch and returns `review`.
 So do a detached HEAD, a remote tip that was never fetched, and a remote that
-does not report its default branch. The base is read from the last fetch, so
-fetch without pruning first.
+does not report its default branch. The check also reads the base from its
+remote: a base that was deleted or moved since the last fetch returns `review`,
+so fetch without pruning first. A remote branch that is a symbolic ref, or a
+remote whose push URLs differ from the URL it reads, returns `review` too.
 
 A squash merge leaves the branch commits out of the base, so the check returns
 `review` for that branch: `git branch -d` would refuse it after the remote branch

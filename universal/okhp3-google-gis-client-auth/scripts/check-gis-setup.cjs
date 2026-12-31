@@ -18,7 +18,8 @@
  * key, and variables that hold a token. It does not see a token passed through
  * a function parameter, a wrapper or storage library, a computed method name,
  * or Object.assign, and an unquoted // in JSX text or a regular expression can
- * hide the rest of its line. A pass means no such write was found, not that none exists.
+ * hide the rest of its line. An object of design values in a variable named only
+ * tokens is a false alarm; name it designTokens. A pass means no such write was found, not that none exists.
  *
  * No dependencies — uses Node.js built-in fs and path modules.
  * Exit 0 = all required elements found.  Exit 1 = gaps detected.
@@ -114,10 +115,8 @@ if (!indexHtml) {
 
 // ── Check 2: GOOGLE_CLIENT_ID defined somewhere ─────────────────────────────
 console.log('\n  ── Client ID configuration ─────────────────────────');
-const allTsFiles  = findFiles(path.join(ROOT, 'src'), '.ts');
-const allTsxFiles = findFiles(path.join(ROOT, 'src'), '.tsx');
-const allJsFiles  = findFiles(path.join(ROOT, 'src'), '.js');
-const allSrcFiles = [...allTsFiles, ...allTsxFiles, ...allJsFiles];
+const allSrcFiles = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']
+  .flatMap(ext => findFiles(path.join(ROOT, 'src'), ext));
 
 let foundClientId = false;
 for (const f of allSrcFiles) {
@@ -158,14 +157,20 @@ if (foundHook) {
 
 // ── Check 4: sessionStorage (not localStorage) for token ────────────────────
 console.log('\n  ── Token storage safety ────────────────────────────');
+// Every pattern below starts at a fixed word or at a name boundary, and open-ended
+// parts are bounded, so that minified files and long strings stay fast to scan.
 const NAME = '[A-Za-z_$][\\w$]*';
+const START = '(?<![\\w$.])';
+let callBudget = 10e6; // characters to read in all calls together
 const STORE = '(?:(?:window|globalThis|self)\\s*\\??\\.\\s*)?localStorage';
 
 // Comments are dropped and strings are kept, so 'https://x' survives.
+// An unclosed string or comment ends with its line or the file.
 function stripComments(text) {
   return text.replace(
-    /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
-    (_, string) => string || ' ');
+    /("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|`(?:\\[\s\S]|[^`\\])*`?)|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g,
+    (_, string) => string || ' ')
+    .replace(/\s+/g, space => (space.includes('\n') ? '\n' : ' '));
 }
 
 function wordsOf(name) {
@@ -176,7 +181,8 @@ function wordsOf(name) {
 const ABOUT_A_TOKEN = new Set(['seen', 'shown', 'dismissed', 'enabled', 'has', 'is', 'needs',
   'count', 'length', 'limit', 'budget', 'usage', 'max', 'expiry', 'expires', 'expired',
   'expiration', 'exp', 'type']);
-const OTHER_TOKENS = new Set(['design', 'theme', 'color', 'colors', 'style', 'syntax', 'csrf', 'xsrf']);
+const OTHER_TOKENS = new Set(['design', 'theme', 'color', 'colors', 'style', 'syntax', 'csrf', 'xsrf',
+  'prompt', 'completion', 'input', 'output', 'total']);
 
 /** Does a key, variable, or property path name a sign-in token? */
 function namesToken(name) {
@@ -191,7 +197,8 @@ function namesToken(name) {
 function callArguments(text, open) {
   const found = [];
   let depth = 0, start = open + 1, quote = '';
-  for (let i = open; i < text.length; i++) {
+  const end = Math.min(text.length, open + callBudget);
+  for (let i = open; i < end; i++) {
     const c = text[i];
     if (quote) {
       if (c === '\\') i++;
@@ -199,17 +206,21 @@ function callArguments(text, open) {
     } else if ('"\'`'.includes(c)) quote = c;
     else if ('([{'.includes(c)) depth++;
     else if (')]}'.includes(c)) {
-      if (--depth === 0) { found.push(text.slice(start, i).trim()); break; }
+      if (--depth === 0) { found.push(text.slice(start, i).trim()); callBudget -= i - open; return found; }
     } else if (c === ',' && depth === 1) { found.push(text.slice(start, i).trim()); start = i + 1; }
   }
+  // Unclosed: judge the part that was read.
+  callBudget -= end - open;
+  found.push(text.slice(start, end).trim());
   return found;
 }
 
 /** Names that hold a string constant, as a variable or an object property. */
 function stringConstants(text) {
   const constants = new Map();
-  for (const [, name, value] of text.matchAll(new RegExp(`(${NAME})\\s*(?::\\s*string\\s*)?[:=]\\s*['"\`]([^'"\`\\n]*)['"\`]`, 'g'))) {
-    constants.set(name, [...(constants.get(name) || []), value]);
+  for (const [, name, value] of text.matchAll(new RegExp(`(?<![\\w$])(${NAME})\\s*(?::\\s*string\\s*)?[:=]\\s*['"\`]([^'"\`\\n]*)['"\`]`, 'g'))) {
+    if (!constants.has(name)) constants.set(name, []);
+    constants.get(name).push(value);
   }
   return constants;
 }
@@ -218,15 +229,17 @@ function isTokenKey(key, constants) {
   const literal = value => value === TOKEN_KEY || value.endsWith(TOKEN_KEY) || namesToken(value);
   const quoted = key.match(/^(['"`])([\s\S]*)\1$/);
   if (quoted) return literal(quoted[2]);
-  const name = (key.match(new RegExp(`(${NAME})\\W*$`)) || [])[1] || '';
+  const name = (key.match(new RegExp(`(?<![\\w$])(${NAME})[^\\w$]*$`)) || [])[1] || '';
   return (constants.get(name) || []).some(literal) || namesToken(key);
 }
 
 /** Does an expression carry a token, rather than a fact about one? */
 function carriesToken(value, tokenNames) {
   const code = value
-    .replace(/'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"/g, ' ')
-    .replace(/\bBoolean\([^()]*\)|![\w$.?]+|[\w$.]+\s*\?(?![.?])/g, ' ');
+    .replace(/'(?:\\.|[^'\\\n])*'?|"(?:\\.|[^"\\\n])*"?/g, ' ')
+    // Comparisons, negations, and conditions yield a fact, not the token.
+    .replace(/(?<![\w$.?])[\w$.?]+\s*[!=]==?\s*(?:[\w$.?]+)?/g, ' ')
+    .replace(/\bBoolean\([^()]*\)|(?<![\w$)\]])!+\s*[\w$.?]+|(?<![\w$.])[\w$.]+\s*\?(?![.?])/g, ' ');
   const paths = code.match(new RegExp(`${NAME}(?:\\s*\\??\\.\\s*${NAME})*`, 'g')) || [];
   return paths.some(name => namesToken(name) || tokenNames.has(name));
 }
@@ -236,7 +249,7 @@ function tokenVariables(text, constants) {
   const names = new Set();
   // { access_token: t } both reads a token into t and wraps t as a token.
   for (const [, name] of text.matchAll(new RegExp(`access_?token['"]?\\s*:\\s*(${NAME})\\s*[,}=]`, 'gi'))) names.add(name);
-  const assigned = new RegExp(`(?<![\\w$.])(${NAME})\\s*(?::[^=;(){}\\n]+)?=(?![=>])\\s*([^;\\n]+)`, 'g');
+  const assigned = new RegExp(`${START}(${NAME})\\s*(?::[^=;(){}\\n]{1,200})?=(?![=>])\\s*([^;\\n]+)`, 'g');
   for (const [, name, value] of text.matchAll(assigned)) {
     const read = value.match(/\bgetItem\s*\(\s*([^()]+)\)/);
     // The result of another call is not assumed to be the token it was given.
@@ -250,27 +263,27 @@ function tokenVariables(text, constants) {
 function localTokenUse(text) {
   const constants = stringConstants(text);
   const tokenNames = tokenVariables(text, constants);
-  const stores = [STORE];
-  const setters = [];
+  const stores = new Set([STORE]);
+  const setters = new Set();
   const aliases = [
-    [stores, `(${NAME})\\s*(?::[^=;\\n]+)?=\\s*${STORE}\\s*(?=[;,)\\n]|$)`],
-    [stores, `\\{[^{}]*\\blocalStorage\\s*:\\s*(${NAME})[^{}]*\\}\\s*=`],
-    [setters, `\\{[^{}]*\\bsetItem\\s*:\\s*(${NAME})[^{}]*\\}\\s*=\\s*${STORE}`],
-    [setters, `\\{[^{}:]*\\b(setItem)\\b[^{}]*\\}\\s*=\\s*${STORE}`],
-    [setters, `(${NAME})\\s*=\\s*${STORE}\\s*\\.\\s*setItem\\b(?!\\s*\\()`],
+    [stores, `${START}(${NAME})\\s*(?::[^=;\\n]{1,200})?=\\s*${STORE}\\s*(?=[;,)\\n]|$)`],
+    [stores, `\\{[^{}]{0,500}\\blocalStorage\\s*:\\s*(${NAME})[^{}]{0,500}\\}\\s*=`],
+    [setters, `\\{[^{}]{0,500}\\bsetItem\\s*:\\s*(${NAME})[^{}]{0,500}\\}\\s*=\\s*${STORE}`],
+    [setters, `\\{[^{}:]{0,500}\\b(setItem)\\b[^{}]{0,500}\\}\\s*=\\s*${STORE}`],
+    [setters, `${START}(${NAME})\\s*=\\s*${STORE}\\s*\\.\\s*setItem\\b(?!\\s*\\()`],
   ];
   for (const [list, pattern] of aliases) {
-    for (const [, name] of text.matchAll(new RegExp(pattern, 'g'))) list.push(name.replace(/\$/g, '\\$&'));
+    for (const [, name] of text.matchAll(new RegExp(pattern, 'g'))) list.add(name.replace(/\$/g, '\\$&'));
   }
-  const store = `(?<![\\w$.])(?:${stores.join('|')})\\s*!?`;
+  const store = `${START}(?:${[...stores].join('|')})\\s*!?`;
   const method = name => `${store}\\s*(?:\\??\\.\\s*${name}\\b|(?:\\?\\.)?\\s*\\[\\s*['"\`]${name}['"\`]\\s*\\])`;
   const calls = pattern => [...text.matchAll(new RegExp(`(?:${pattern})\\s*(?:\\?\\.\\s*)?\\(`, 'g'))]
     .map(match => callArguments(text, match.index + match[0].length - 1));
-  const setter = setters.length ? `|(?<![\\w$.])(?:${setters.join('|')})` : '';
+  const setter = setters.size ? `|${START}(?:${[...setters].join('|')})` : '';
 
   const writes = calls(method('setItem') + setter).map(([key = '', value = '']) => [key, value]);
   for (const [, dotted, bracketed, value] of text.matchAll(new RegExp(
-    `${store}\\s*(?:\\.\\s*(${NAME})|\\[\\s*([^\\]]+?)\\s*\\])\\s*=(?!=)\\s*([^;\\n]+)`, 'g'))) {
+    `${store}\\s*(?:\\.\\s*(${NAME})|\\[\\s*([^\\]]{1,200}?)\\s*\\])\\s*=(?!=)\\s*([^;\\n]+)`, 'g'))) {
     writes.push([dotted ? `'${dotted}'` : bracketed, value]);
   }
   return {
