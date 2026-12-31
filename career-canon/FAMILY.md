@@ -2,8 +2,8 @@
 family: career-canon
 display_name: Career Canon
 skill_count: 56
-generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-26T02:42:27Z
+generated_by: okhp3-skill-cataloger v1.8.0
+generated_at: 2026-12-31T15:20:45Z
 ---
 
 # career-canon
@@ -108,7 +108,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 ## Skills (56)
 
 <!-- FAMILY_INVENTORY_START -->
-*56 skills &nbsp;·&nbsp; inventory last updated: **December 26, 2026 at 02:42 UTC***
+*56 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:20 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -131,7 +131,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-caricature-brief](okhp3-caricature-brief/SKILL.md) | Write a privacy-safe image brief for a friendly professional caricature, such as a LinkedIn profi... | 0.1.0 |
 | [okhp3-coaching-engagement](okhp3-coaching-engagement/SKILL.md) | Set up or refresh a private career-coaching engagement brief from provider correspondence, intake... | 0.2.0 |
 | [okhp3-credential-opportunity-scout](okhp3-credential-opportunity-scout/SKILL.md) | Find and evaluate learning, badges, certification exams, and free or discounted exam offers again... | 0.6.0 |
-| [okhp3-indeed-job-board](okhp3-indeed-job-board/SKILL.md) | Run a candidate's job search on Indeed (profile and preferences, résumé file, saved searches and ... | 0.1.1 |
+| [okhp3-indeed-job-board](okhp3-indeed-job-board/SKILL.md) | Run a candidate's job search on Indeed (profile and preferences, résumé file, saved searches and ... | 0.2.0 |
 | [okhp3-interview-cue-cards](okhp3-interview-cue-cards/SKILL.md) | Coach interview answers and turn a candidate's real experience, assessment responses, and role re... | 0.1.1 |
 | [okhp3-interview-evidence-map](okhp3-interview-evidence-map/SKILL.md) | Map a specific interview role to a person's supplied career evidence and choose defensible storie... | 1.0.1 |
 | [okhp3-interview-follow-up-draft](okhp3-interview-follow-up-draft/SKILL.md) | Draft an interview thank-you connecting a takeaway, evidence of past work and value to the team. ... | 1.2.0 |
