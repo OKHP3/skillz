@@ -1,15 +1,15 @@
 {
   "skill_name": "dispatch-claim",
-  "skill_version": "0.1.2",
+  "skill_version": "0.1.3",
   "decision": "approve-with-limits",
   "evidence_status": "analytical",
-  "review_date": "2026-12-29",
+  "review_date": "2026-12-31",
   "decision_question": "Is this candidate suitable for source distribution as a draftable skill?",
   "artifact_sha256": {
-    "SKILL.md": "cc1f78d3564818a73764e18ffb0847124c5560214ab2bfcb8620e300a6d8c389",
-    "evals/evals.json": "edd8b7a4aa242f0cf184eb4b641f2685827143266269fd7a4d038ecbaef33403",
-    "references/dispatch-card.md": "a35df456c540915bab5ebf5b5394c82890a19867c4af52bbcfa39a2a548706d9",
-    "references/hub-contract.md": "048728035c2282293bff9ed2f56fa1d5564be577a66061fb1707af4d20051db7"
+    "SKILL.md": "36514d967ea44f100f911782950851b627fc0479a7bad0aff81cd9d0e45e60b4",
+    "evals/evals.json": "77e2571f2db75aa03c57f9cc788fa538345409c6812dfab2faef88586c93c200",
+    "references/dispatch-card.md": "1ee1d69f9fcce180d0eee1102a770debd256e9bdd31debfd8ffb6199c7f7ffd0",
+    "references/hub-contract.md": "8caf87555b0a37df3103981d054fa6c096664d1aff631fb3909fdeeb653a1faf"
   },
   "claim_ledger": [
     {
@@ -36,9 +36,11 @@
       "id": "C3",
       "claim": "Works against a live hub.",
       "type": "hypothesis",
-      "evidence": [],
+      "evidence": [
+        "One supervised pilot on a live Notion hub, 2026-12-30: a made-up task, one handoff between two vendors, one run. Not enough to support the claim."
+      ],
       "status": "blocked",
-      "next_test": "Carry one real task through all five skills on two hosts."
+      "next_test": "Carry one real task through all five skills on two hosts, without the author supervising."
     }
   ],
   "reviewers": [
@@ -46,13 +48,19 @@
       "role": "author",
       "execution": "same session that wrote the package",
       "status": "analytical",
-      "finding": "Read every simulated answer against the expectations. All were met."
+      "finding": "Read every simulated answer of the 0.1.3 rounds against the expectations. All critical ones were met in the final round."
     },
     {
       "role": "simulation",
       "execution": "separate agent contexts, same model family, without the expectations",
       "status": "analytical",
-      "finding": "Three rounds of simulated answers, plus two end-to-end runs on a synthetic hub file. The third round ran the 29 cases of plugin 0.1.1 and met their expectations. Rule gaps it turned up were fixed in plugin 0.1.2, and the Route and Review cases then met their expectations. Three small wording fixes after that were not simulated."
+      "finding": "Plugin 0.1.2 and earlier: three rounds of simulated answers and two end-to-end runs on a synthetic hub file. Plugin 0.1.3: four rounds of simulated answers and one consistency review by a separate agent. One answer in the third round completed a handoff too early (HND-05), so the rule that allowed it was taken out. The fourth round ran all 44 cases. Nine cases were run again after small wording fixes. Two one-line fixes after that were not simulated. The expectations of RTE-04 and REV-06 were reworded because the rules they describe changed."
+    },
+    {
+      "role": "pilot",
+      "execution": "author session and an assistant from another vendor, supervised by the owner, 2026-12-30",
+      "status": "analytical",
+      "finding": "One supervised pilot of plugin 0.1.2 on a live Notion hub carried a made-up task through Capture, Route, Claim and Handoff to an assistant from another vendor. The read-back matched and the result met its checks. It also showed gaps: a finished row that blocked the Now slot, no link back to the chat that did the work, a receiver known to the owner by another name, a hub edit that nobody logged, and paste-in blocks with no plain explanation. Fixed in plugin 0.1.3."
     },
     {
       "role": "external",
@@ -61,7 +69,7 @@
       "finding": "The pasted card asked for approval only for listed or unknown gates. Fixed in 0.1.1."
     }
   ],
-  "independence_limits": "All reviewers share one model family. One agent played every role in the end-to-end runs. No real hub, second assistant or outside act was involved.",
+  "independence_limits": "All simulation reviewers share one model family. The pilot had one run, a made-up task and the author's supervision, and it used version 0.1.2, not the text reviewed here. No outside act was involved.",
   "holdout": "external-required",
   "holdout_seen": true,
   "live_matched_benchmark": "not-run",

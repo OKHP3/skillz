@@ -419,11 +419,11 @@ pnpm --filter @workspace/forge run dev
 
 | Skill | Description | Version |
 |---|---|---|
-| [dispatch-capture](dispatch-desk/dispatch-capture/SKILL.md) | Capture a task, idea or unfinished thread into a personal task hub as one row with a goal, done-w... | 0.1.1 |
-| [dispatch-claim](dispatch-desk/dispatch-claim/SKILL.md) | Claim and work an assigned task from a personal task hub, then report progress, blockers and evid... | 0.1.2 |
-| [dispatch-handoff](dispatch-desk/dispatch-handoff/SKILL.md) | Hand a task off between AI platforms, local agents or people through a personal task hub: checkpo... | 0.1.2 |
-| [dispatch-review](dispatch-desk/dispatch-review/SKILL.md) | Review a personal task hub for unfinished, stale, waiting and ready-to-close work, check routing ... | 0.1.1 |
-| [dispatch-route](dispatch-desk/dispatch-route/SKILL.md) | Route a captured task to an executor by category, capability tier and access, local or free first... | 0.1.2 |
+| [dispatch-capture](dispatch-desk/dispatch-capture/SKILL.md) | Capture a task, idea or unfinished thread into a personal task hub as one row with a goal, done-w... | 0.1.2 |
+| [dispatch-claim](dispatch-desk/dispatch-claim/SKILL.md) | Claim and work an assigned task from a personal task hub, then report progress, blockers and evid... | 0.1.3 |
+| [dispatch-handoff](dispatch-desk/dispatch-handoff/SKILL.md) | Hand a task off between AI platforms, local agents or people through a personal task hub: checkpo... | 0.1.3 |
+| [dispatch-review](dispatch-desk/dispatch-review/SKILL.md) | Review a personal task hub for unfinished, stale, waiting and ready-to-close work, check routing ... | 0.1.2 |
+| [dispatch-route](dispatch-desk/dispatch-route/SKILL.md) | Route a captured task to an executor by category, capability tier and access, local or free first... | 0.1.3 |
 
 ### glee-fully (7 skills)
 
