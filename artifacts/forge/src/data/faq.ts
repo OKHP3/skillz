@@ -85,7 +85,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'where-content-from',
         question: 'Where does skill content come from?',
-        answer: 'All skills in this repository are authored by Jamie Hill (OverKill Hill P³) or community contributors through the standard GitHub pull request process. Each skill file is plain text, visible in full on GitHub. No skill content is generated automatically — every SKILL.md is written and reviewed by a human before merging.',
+        answer: 'Skills in this repository come from Jamie Hill (OverKill Hill P³) and community contributors. They may be drafted with AI help, and changes reach this site through GitHub pull requests. Each skill file is plain text, visible in full on GitHub.',
         links: [
           { label: 'View repository', href: 'https://github.com/OKHP3/skillz' },
         ],

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from 'react';
 import { loadComposerState, saveComposerState, COMPOSER_MAX_ITEMS, type ComposerItem } from '../utils/composer';
+import { stackAddFeedback } from '../utils/feedback';
 
 interface ComposerContextValue {
   items: ComposerItem[];
@@ -55,8 +56,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       saveComposerState(next);
       return next;
     });
-    setAnnouncement(context ? `${name} and its guidance are in your stack.` : `${name} added to stack.`);
-  }, []);
+    setAnnouncement(stackAddFeedback(items.map(item => item.name), name, Boolean(context)));
+  }, [items]);
 
   const removeItem = useCallback((name: string) => {
     setItems(prev => {

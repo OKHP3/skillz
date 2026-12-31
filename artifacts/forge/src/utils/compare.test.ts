@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addToCompareSelection,
+  compareLimitFeedback,
   comparePath,
   normalizeCompareSelection,
   parseCompareSelection,
@@ -27,6 +28,13 @@ describe('compare selection', () => {
       'three',
       'four',
     ]);
+  });
+
+  it('explains a full comparison instead of dropping the skill silently', () => {
+    const full = ['one', 'two', 'three', 'four'];
+    expect(compareLimitFeedback(full, 'five')).toBe('Compare holds 4 skills. Remove one to add five.');
+    expect(compareLimitFeedback(full, 'two')).toBeNull();
+    expect(compareLimitFeedback(['one'], 'five')).toBeNull();
   });
 
   it('builds a shareable encoded comparison route', () => {
