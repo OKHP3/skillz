@@ -95,8 +95,8 @@ The validator reports these as errors:
   block elements;
 - in an ICU message, a changed argument, type, or selector, or a placeholder lost
   from a branch. The branch text is free. Selectors follow the target locale:
-  the categories must match the source. The number may be written out in the `one` and
-  `=1` branches; and
+  the categories must match the source. The number may be written out in the `one`,
+  `=0`, and `=1` branches; and
 - a link that was added or dropped, while `preserve_urls` is true.
 
 It warns when source and target have a different number of blocks, when a split or

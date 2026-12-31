@@ -418,8 +418,8 @@ def icu_signature(text: str, choice: Dict[str, Any], urls: bool, depth: int, cou
     for selector, start, end in choice["branches"]:
         inherited = counted
         if plural:
-            # "one item" may become "# item" or back; elsewhere the number must stay.
-            keep = selector in optional or not (selector == "one" or selector.startswith("="))
+            # "one item" may become "# item" or back, and "0 items" "no items"; elsewhere the number must stay.
+            keep = selector in optional or not (selector in {"one", "=0", "=1"})
             inherited = (choice["argument"], keep)
         found = tokens(text[start:end], urls, depth + 1, inherited)
         branches[selector] = sorted(
@@ -735,7 +735,7 @@ def compare_pair(source_path: Path, target_path: Path, preserve_urls: bool) -> T
     suffix = target_path.suffix.lower()
     groups = paired_blocks(source, target, suffix, errors, warnings)
     compared = [
-        (label, [tokens(block) for block in source_blocks], [tokens(block) for block in target_blocks])
+        (label, [tokens(block, preserve_urls) for block in source_blocks], [tokens(block, preserve_urls) for block in target_blocks])
         for label, source_blocks, target_blocks in groups
     ]
 
