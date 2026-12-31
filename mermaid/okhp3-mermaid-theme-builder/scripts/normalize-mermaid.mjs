@@ -17,7 +17,7 @@ const DECLARATION_TAIL =
 function startsDiagram(line) {
   if (/^%%/.test(line)) return true;
   return DIAGRAM_CAPABILITIES.some((cap) => {
-    const match = cap.declarations.exec(line);
+    const match = line.match(cap.declarations);
     if (!match || match.index !== 0) return false;
     const tail = line.slice(match[0].length);
     return !tail.startsWith(":") && DECLARATION_TAIL.test(tail);
@@ -41,7 +41,7 @@ export function normalizeMermaid(input) {
       .join("\n")
       .trim();
   }
-  const unlabelled = UNLABELLED_FENCE.exec(code);
+  const unlabelled = code.match(UNLABELLED_FENCE);
   if (unlabelled) return unlabelled[2].trim();
 
   const trimmed = code.split("\n").map((line) => line.trim());

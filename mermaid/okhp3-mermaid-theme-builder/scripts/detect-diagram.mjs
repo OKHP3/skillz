@@ -24,7 +24,8 @@ export function detectDiagramFamily(code) {
     return { family: "unknown", keyword: "", confidence: "low", warnings: ["No code provided"] };
   }
   const { family, capability, warnings } = detectDiagram(code);
-  const keyword = capability?.declarations.exec(code.replace(/\r\n?/g, "\n"))?.[0].trim() ?? "";
+  const declaration = capability && code.replace(/\r\n?/g, "\n").match(capability.declarations);
+  const keyword = declaration?.[0].trim() ?? "";
   return { family, keyword, confidence: capability ? "high" : "low", warnings };
 }
 
