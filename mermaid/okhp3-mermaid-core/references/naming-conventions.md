@@ -14,7 +14,7 @@ Examples:
 - **domain**: the subject area (procurement, onboarding, shoal, etc.)
 - **process**: the specific process or system being diagrammed
 - **view**: what slice this is (overview, detail, context, sequence, etc.)
-- **audience**: exec / analyst / tech - must match the declared audience from core Step 1. Use `all` only for a `bpmn-beta` text that folds for each audience (see `audience-profiles.md`)
+- **audience**: exec / analyst / tech - must match the declared audience from core Step 1. Use `all` only for a `process-map` text that folds for each audience (see `audience-profiles.md`)
 - **version**: increments when the underlying process changes, not when the diagram is re-rendered
 
 ## Diagram registry - `DIAGRAMS.md`

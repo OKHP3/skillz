@@ -9,7 +9,7 @@
 
 The ID in brackets is the row in `DIAGRAMS.md`. A reader has to be able to find the other diagram without a link, because a link in a diagram does not work everywhere: not in an exported picture or on paper. Where the diagram is read on GitHub, add one as well, with `click p1 href "https://..."`. GitHub makes the box a link (checked in December 2026).
 
-These patterns are for flowcharts, where a sub-process is either closed or open. In a `bpmn-beta` diagram, drawn by the BPMN for Mermaid plugin, one text can be both: fold it with `check@{ view: collapsed }`. Use `okhp3-visual-process-modeling` for that.
+These patterns are for flowcharts, where a sub-process is either closed or open. In a `process-map` diagram, drawn by the BPMN for Mermaid plugin, one text can be both: fold it with `check@{ view: collapsed }`. Use `okhp3-visual-process-modeling` for that.
 
 BPMN: sub-processes in clause 10.3.5, call activities in clause 10.3.6.
 

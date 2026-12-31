@@ -16,7 +16,7 @@ compatibility: >
   manual Mermaid Live validation and say so explicitly.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.4.1"
+  version: "0.4.2"
   maturity: usable
   category: diagramming
   catalog_display_name: "Mermaid Core"

@@ -36,7 +36,7 @@ No single picture serves all three audiences. What to do about it depends on wha
 
 | Diagram | Do this |
 |---|---|
-| A business process, where the BPMN for Mermaid plugin is available (0.3.0 or later) | Write one `bpmn-beta` text and fold it for each audience. An executive sees the stages, an analyst opens one of them. The views stay in step, because they share one text. Use `okhp3-visual-process-modeling` |
+| A business process, where the BPMN for Mermaid plugin is available (0.4.0 or later) | Write one `process-map` text and fold it for each audience. An executive sees the stages, an analyst opens one of them. The views stay in step, because they share one text. Use `okhp3-visual-process-modeling` |
 | Anything else, including a process drawn as a flowchart | Make a separate diagram for each audience, named by the `[view]-[audience]` slots. Give each its own row in `DIAGRAMS.md` with cross-references |
 
 Each view still has to meet the limits of its own audience. A folded text has one row in `DIAGRAMS.md`: put `all` in the audience slot of the filename, and list the audiences it serves in the Audience column.
