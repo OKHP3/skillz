@@ -151,20 +151,31 @@ if (foundHook) {
 
 // ── Check 4: sessionStorage (not localStorage) for token ────────────────────
 console.log('\n  ── Token storage safety ────────────────────────────');
+// A write to localStorage whose key is the token key, or names a token.
+const escapedKey = TOKEN_KEY.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const LOCAL_TOKEN_WRITE = new RegExp(
+  `localStorage\\s*\\.\\s*setItem\\(\\s*[^,)]*(?:${escapedKey}|token)` +
+  `|localStorage\\s*(?:\\.|\\[\\s*['"\`])\\s*${escapedKey}\\b['"\`\\s\\]]*=(?!=)`,
+  'i'
+);
 let usesSessionStorage = false;
+let writesTokenToLocalStorage = false;
 let usesLocalStorageForToken = false;
 for (const f of allSrcFiles) {
   const content = fs.readFileSync(f, 'utf8');
-  if (grepIn(content, [TOKEN_KEY, 'sessionStorage'])) {
+  if (LOCAL_TOKEN_WRITE.test(content)) {
+    writesTokenToLocalStorage = true;
+  }
+  if (content.includes(TOKEN_KEY) && content.includes('sessionStorage')) {
     usesSessionStorage = true;
   }
   if (grepIn(content, ['localStorage']) && grepIn(content, [TOKEN_KEY, 'token', 'access_token'])) {
     usesLocalStorageForToken = true;
   }
 }
-if (usesSessionStorage) {
+if (usesSessionStorage && !writesTokenToLocalStorage) {
   pass(`Token key ${TOKEN_KEY} found with sessionStorage (clears on tab close)`);
-} else if (usesLocalStorageForToken) {
+} else if (writesTokenToLocalStorage || usesLocalStorageForToken) {
   fail(
     'Token may be stored in localStorage — use sessionStorage instead',
     'sessionStorage clears on tab close; localStorage persists and is higher risk'

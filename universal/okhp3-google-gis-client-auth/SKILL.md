@@ -13,7 +13,7 @@ license: MIT
 compatibility: "React 18+ or TypeScript SPA, GIS CDN script, browser sessionStorage, network access, and a public VITE_GOOGLE_CLIENT_ID; static hosting is supported."
 metadata:
   author: "Jamie Hill (OverKill Hill P³)"
-  version: "1.2.0"
+  version: "1.2.1"
   category: "developer-tooling"
   origin: "okhp3/skillz"
   homepage: "https://overkillhill.com"
