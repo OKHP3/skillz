@@ -102,7 +102,7 @@ session.
    first executor, if it's missing), put the reason in Routing note and the note
    it replaces in the Progress log, set Capability tier to fit the receiver (leave
    it alone when the owner takes the row), set Progress / blocker to "handed over
-   from <name>, <date>" and Status Now, and put the date in the Handoff log's
+   from `<name>`, `<date>`" and Status Now, and put the date in the Handoff log's
    pending row.
 5. Read the row back to verify the transfer before you say the handoff is done.
 
@@ -112,7 +112,7 @@ withdraw.
 
 If the owner withdraws the handoff, put the row back in the status it had, check
 the one Now rule first, clear Proposed executor, set Progress / blocker to
-"handoff withdrawn, <date>", mark the pending Handoff log row "withdrawn" and log
+"handoff withdrawn, `<date>`", mark the pending Handoff log row "withdrawn" and log
 it.
 
 ## Receiver that can't write to the hub

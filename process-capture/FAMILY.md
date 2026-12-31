@@ -14,6 +14,10 @@ This is the operationalized version of "write it down the third time you do some
 
 This skill is also the reason this repo's AGENTS.md index needs to stay current — part of producing a new skeleton is adding its trigger row to the index.
 
+## BPMN files from other tools
+
+To start from a `.bpmn` file that Camunda, Signavio, Bizagi or a similar tool saved, load [okhp3-visual-process-modeling](okhp3-visual-process-modeling/SKILL.md). It opens the file as diagram text and reports what it changed or left out. It also saves a diagram as a `.bpmn` file for those tools. To turn the opened diagram into a written process, continue with [okhp3-bpmn-to-process-narrative](okhp3-bpmn-to-process-narrative/SKILL.md).
+
 ## Lineage
 
 The process-capture pattern has earlier ancestry in PathScrib-R and Flowpilot Scribbler — informal process-capture agents that executed fold operations (recurring task → structured artifact) before the SKILL.md format existed. They are provenance, not active components.

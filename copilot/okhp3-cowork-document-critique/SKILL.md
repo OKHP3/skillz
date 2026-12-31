@@ -90,7 +90,7 @@ claim a legal, compliance, or publication approval.
 
 | Severity | Location | Finding | Why it matters for the audience | Proposed revision |
 | --- | --- | --- | --- | --- |
-| Blocker | Section 2 | <finding> | <reason> | <targeted change> |
+| Blocker | Section 2 | `<finding>` | `<reason>` | `<targeted change>` |
 
 End with `Strengths to preserve`, `Unresolved questions`, and `Review limits`.
 
