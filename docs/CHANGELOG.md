@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 Recurring-task template passes the BPMN validator
+
+- Copy `okhp3-recurring-task-capture` 1.1.1 from BPMN for Mermaid at `27bf89f`. Its
+  example skeleton now carries `bp_skill_version`, and its conventions say when a new
+  skill needs that field. Without it, a skill built from the example failed that
+  repository's validator.
+
 ## 2026-12-31 Cleared work history, and no work made from spare allowance
 
 - Update `okhp3-linkedin-post` to 2.7.0 and `okhp3-linkedin-comment` to 1.4.0.
