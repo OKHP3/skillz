@@ -4,7 +4,7 @@ description: Decide whether an active exploratory effort is ready to become form
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.2.0
+  version: 0.2.1
   maturity: draftable
   category: knowledge-operations
   origin: okhp3/skillz
@@ -54,7 +54,8 @@ Apply the rules in this order so every score vector has exactly one verdict:
 If evidence is missing, score the criterion from what is known and state the
 unknown. Do not award points for confident prose. A GO does not authorize a
 repository, publication, push, external move, or message. The owner decides
-graduation and destination.
+graduation and destination. Whether a GO becomes a folder or its own repository is
+a separate question: use `repo-route-idea` when it is available.
 
 ## Scope and portability
 

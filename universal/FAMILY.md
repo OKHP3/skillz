@@ -1,9 +1,9 @@
 ---
 family: universal
 display_name: Universal
-skill_count: 30
+skill_count: 31
 generated_by: okhp3-skill-cataloger v1.8.0
-generated_at: 2026-12-31T12:53:00Z
+generated_at: 2026-12-31T13:36:00Z
 ---
 
 # universal
@@ -12,10 +12,10 @@ generated_at: 2026-12-31T12:53:00Z
 Cross-project skills for repository maintenance, evidence-led review, integrations, and reusable agent workflows.
 <!-- FAMILY_SUMMARY_END -->
 
-## Skills (30)
+## Skills (31)
 
 <!-- FAMILY_INVENTORY_START -->
-*30 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 12:53 UTC***
+*31 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:36 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
@@ -36,7 +36,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-overkill-hill-brand](okhp3-overkill-hill-brand/SKILL.md) | OverKill Hill P³ OverKill Hill SPA styling. Use when a user wants an OverKill Hill application, d... | 1.1.0 |
 | [okhp3-project-compass](okhp3-project-compass/SKILL.md) | Discover what a project folder is for, set up its charter and backlog, or reassess progress again... | 1.3.0 |
 | [okhp3-project-doc-audit](okhp3-project-doc-audit/SKILL.md) | Audit a code repository for a clear stated purpose, then seed or patch root AGENTS.md and CLAUDE.... | 0.1.0 |
-| [okhp3-repository-creator](okhp3-repository-creator/SKILL.md) | Create governed FoundRy child repositories from Custom GPTs, Gemini Gems, Copilot agents, prompt ... | 1.2.0 |
+| [okhp3-repository-creator](okhp3-repository-creator/SKILL.md) | Create governed FoundRy child repositories from Custom GPTs, Gemini Gems, Copilot agents, prompt ... | 1.2.1 |
 | [okhp3-repository-janitor](okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.3.0 |
 | [okhp3-repository-organizer](okhp3-repository-organizer/SKILL.md) | OverKill Hill P³ repository organizer for content-first Git repositories. Use when a local Git re... | 1.2.1 |
 | [okhp3-repository-settings](okhp3-repository-settings/SKILL.md) | Audit and configure GitHub repository settings for one owner working with AI agents. Use for bran... | 2.0.0 |
@@ -49,4 +49,5 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [okhp3-token-aware-routing](okhp3-token-aware-routing/SKILL.md) | Plan which AI tool does which step of a build so that cheap or expiring token capacity reduces am... | 0.1.0 |
 | [okhp3-vite-github-pages](okhp3-vite-github-pages/SKILL.md) | OverKill Hill P³ Vite-to-GitHub-Pages deployment runbook. Use when deploying or troubleshooting t... | 1.1.0 |
 | [record-author-decision](record-author-decision/SKILL.md) | Turn a question, option set, or discussion into a decision memo with options, trade-offs, one cle... | 0.1.0 |
+| [repo-route-idea](repo-route-idea/SKILL.md) | Decide whether an idea belongs in a folder of an existing repository or in a repository of its ow... | 0.1.0 |
 <!-- FAMILY_INVENTORY_END -->

@@ -4,7 +4,7 @@ description: Create governed FoundRy child repositories from Custom GPTs, Gemini
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.2.0"
+  version: "1.2.1"
   category: universal
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -58,6 +58,9 @@ archive/
 ```
 
 ## Process
+
+Unless the owner has already approved a separate repository, run `repo-route-idea`
+first when it is available. If its verdict is a folder, report that and stop.
 
 1. Identify the parent FoundRy.
 2. Select the correct naming pattern.
