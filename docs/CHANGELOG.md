@@ -164,6 +164,9 @@ The handoff worked. These are the gaps it showed.
 
 - `okhp3-visual-process-modeling` can now open BPMN 2.0 files as text and save
   diagrams as BPMN 2.0 files. Its report names what was changed or left out.
+  Since 2026-12-31 the routing index, the family page and the Forge process
+  stack say so too, and Forge search lists skills that hold the typed words
+  before near-spellings, so a search for Signavio or Bizagi finds this one.
 - Three packages now carry evaluation cases that have not been run, so the
   catalog counts them as `not-run` and no longer as `local-checks`.
 - Inventory unchanged: 430 distribution skills in 24 active families.
