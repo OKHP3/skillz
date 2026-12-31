@@ -19,12 +19,12 @@ const flowchart = readFileSync(join(fixturesDir, "flowchart-basic.mmd"), "utf-8"
 test("apply overkill-hill to flowchart fixture - init on line 1", () => {
   const result = applyTheme(flowchart, "overkill-hill");
   const firstLine = result.split("\n")[0];
-  assert.ok(firstLine.startsWith("%%{init:"), `First line should be init block, got: ${firstLine}`);
+  assert.ok(firstLine.startsWith("%%{init:"), "First line should be init block, got: " + firstLine);
 });
 
 test("apply overkill-hill to flowchart fixture - theme is base", () => {
   const result = applyTheme(flowchart, "overkill-hill");
-  assert.ok(result.includes('"theme": "base"'), `Result should contain "theme": "base"`);
+  assert.ok(result.includes('"theme": "base"'), 'Result should contain "theme": "base"');
 });
 
 test("apply overkill-hill to flowchart fixture - all required vars present", () => {
@@ -39,7 +39,7 @@ test("apply overkill-hill to flowchart fixture - all required vars present", () 
     "lineColor",
   ];
   for (const v of required) {
-    assert.ok(result.includes(`"${v}"`), `Result should contain variable "${v}"`);
+    assert.ok(result.includes('"' + v + '"'), 'Result should contain variable "' + v + '"');
   }
 });
 
@@ -47,17 +47,17 @@ test("apply ocean-depth - init block contains correct primaryColor", () => {
   const result = applyTheme(flowchart, "ocean-depth");
   assert.ok(
     result.includes('"primaryColor": "#1a4f8a"'),
-    `Expected ocean-depth primaryColor #1a4f8a`
+    "Expected ocean-depth primaryColor #1a4f8a"
   );
 });
 
 test("apply askjamie - init block contains correct lineColor", () => {
   const result = applyTheme(flowchart, "askjamie");
-  assert.ok(result.includes('"lineColor": "#2d6f7e"'), `Expected askjamie lineColor #2d6f7e`);
+  assert.ok(result.includes('"lineColor": "#2d6f7e"'), "Expected askjamie lineColor #2d6f7e");
 });
 
 test("diagram already has init - old block is replaced, not doubled", () => {
-  const codeWithInit = `%%{init: {"theme": "dark"}}%%\nflowchart LR\n  A --> B`;
+  const codeWithInit = '%%{init: {"theme": "dark"}}%%\nflowchart LR\n  A --> B';
   const result = applyTheme(codeWithInit, "forest-sage");
   const initMatches = result.match(/%%\{init:/g) || [];
   assert.equal(initMatches.length, 1, "Should have exactly one %%{init: block");
@@ -66,7 +66,8 @@ test("diagram already has init - old block is replaced, not doubled", () => {
 });
 
 test("diagram with complex init block - replaced cleanly", () => {
-  const codeWithInit = `%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ff0000"}}}%%\nsequenceDiagram\n  Alice->>Bob: Hi`;
+  const codeWithInit =
+    '%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ff0000"}}}%%\nsequenceDiagram\n  Alice->>Bob: Hi';
   const result = applyTheme(codeWithInit, "violet-mist");
   const initMatches = result.match(/%%\{init:/g) || [];
   assert.equal(initMatches.length, 1, "Should have exactly one %%{init: block");
@@ -86,7 +87,7 @@ test("palette missing required variable - throws error with variable name", () =
     (err) => {
       assert.ok(
         err.message.includes("primaryTextColor"),
-        `Error should mention missing variable name, got: ${err.message}`
+        "Error should mention missing variable name, got: " + err.message
       );
       return true;
     }
@@ -99,7 +100,7 @@ test("invalid palette ID - throws error", () => {
 
 test("apply glee-fully - contains correct fontFamily", () => {
   const result = applyTheme(flowchart, "glee-fully");
-  assert.ok(result.includes("Open Sans"), `Expected glee-fully fontFamily to contain Open Sans`);
+  assert.ok(result.includes("Open Sans"), "Expected glee-fully fontFamily to contain Open Sans");
 });
 
 test("apply theme preserves diagram code content", () => {
@@ -125,12 +126,13 @@ test("apply all 7 palettes without errors", () => {
     "askjamie",
   ];
   for (const id of ids) {
-    assert.doesNotThrow(() => applyTheme(flowchart, id), `Should not throw for palette: ${id}`);
+    assert.doesNotThrow(() => applyTheme(flowchart, id), "Should not throw for palette: " + id);
   }
 });
 
 test("keeps the author's title, layout and settings", () => {
-  const source = `---\ntitle: Release flow\nconfig:\n  theme: forest\n  layout: elk\n---\n%%{init: {"flowchart": {"curve": "linear"}, "theme": "dark"}}%%\nflowchart TD\n  A --> B`;
+  const source =
+    '---\ntitle: Release flow\nconfig:\n  theme: forest\n  layout: elk\n---\n%%{init: {"flowchart": {"curve": "linear"}, "theme": "dark"}}%%\nflowchart TD\n  A --> B';
   const result = applyTheme(source, "ocean-depth");
   assert.match(result, /^---\ntitle: Release flow\nconfig:\n  theme: base\n/);
   assert.match(result, /\n  layout: elk\n/);
@@ -145,7 +147,7 @@ test("applying twice gives the same result", () => {
 
 test("refuses to drop settings it cannot read", () => {
   assert.throws(
-    () => applyTheme(`%%{init: {"layout": "elk" "a": 1}}%%\n${flowchart}`, "askjamie"),
+    () => applyTheme('%%{init: {"layout": "elk" "a": 1}}%%\n' + flowchart, "askjamie"),
     /cannot be read/
   );
 });

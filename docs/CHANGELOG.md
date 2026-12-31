@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-31 Theme builder scripts the security scan can read
+
+- Update `okhp3-mermaid-theme-builder` to 0.7.4 from
+  [Mermaid Theme Builder #188](https://github.com/OKHP3/mermaid-theme-builder/pull/188)
+  (`27f38a6`). Its scripts and tests are written so that both scanners behind
+  the package security check read every file to the end. Themed diagrams do not
+  change. Import errors for palette files name fields in single quotes.
+- The same copy uses the class names from the ReFolDec registry, such as `step`
+  and `decision`, from
+  [Theme Builder #182](https://github.com/OKHP3/mermaid-theme-builder/pull/182).
+
 ## 2026-12-30 Mermaid skills use process-map
 
 - Sync `okhp3-mermaid-bpmn` and `okhp3-mermaid-core`, both now 0.4.2, from

@@ -23,9 +23,9 @@ function parseSkillFrontmatter(content) {
 
 function extractYamlField(frontmatter, key) {
   const patterns = [
-    new RegExp(`^${key}:\\s*"([^"]+)"`, "m"),
-    new RegExp(`^${key}:\\s*'([^']+)'`, "m"),
-    new RegExp(`^${key}:\\s*(.+)$`, "m"),
+    new RegExp("^" + key + ':\\s*"([^"]+)"', "m"),
+    new RegExp("^" + key + ":\\s*'([^']+)'", "m"),
+    new RegExp("^" + key + ":\\s*(.+)$", "m"),
   ];
   for (const re of patterns) {
     const m = frontmatter.match(re);
@@ -59,7 +59,7 @@ test("frontmatter contains license field", () => {
 
 test("frontmatter contains portable metadata block", () => {
   assert.ok(
-    frontmatter.includes("metadata:") && frontmatter.includes('version: "0.7.3"'),
+    frontmatter.includes("metadata:") && frontmatter.includes('version: "0.7.4"'),
     "Frontmatter must contain portable metadata with the current version"
   );
 });
@@ -75,7 +75,7 @@ test("frontmatter does not contain unsupported top-level fields", () => {
   ]);
   for (const line of frontmatter.split("\n")) {
     const match = line.match(/^([A-Za-z0-9_-]+):/);
-    if (match) assert.ok(allowed.has(match[1]), `Unsupported top-level field: ${match[1]}`);
+    if (match) assert.ok(allowed.has(match[1]), "Unsupported top-level field: " + match[1]);
   }
 });
 
@@ -90,10 +90,10 @@ test("skill version is not stale 0.3.0", () => {
   );
 });
 
-test("skill version is 0.7.3", () => {
+test("skill version is 0.7.4", () => {
   assert.ok(
-    skillContent.includes('"0.7.3"') || skillContent.includes("version: 0.7.3"),
-    "Expected version '0.7.3' in SKILL.md frontmatter"
+    skillContent.includes('"0.7.4"') || skillContent.includes("version: 0.7.4"),
+    "Expected version '0.7.4' in SKILL.md frontmatter"
   );
 });
 
@@ -114,7 +114,7 @@ test("SKILL.md contains workflow, output mode, security and example sections", (
     "## Security and privacy",
     "## Worked examples",
   ]) {
-    assert.ok(skillContent.includes(heading), `Missing '${heading}'`);
+    assert.ok(skillContent.includes(heading), "Missing '" + heading + "'");
   }
 });
 
@@ -172,7 +172,7 @@ test("SKILL.md documents handDrawn look value", () => {
 test("SKILL.md includes a look validation rule", () => {
   assert.ok(
     skillContent.includes("look parameter is requested") || skillContent.includes("look.*renderer"),
-    "Output Rules must include look parameter renderer validation rule"
+    "The rules must include look parameter renderer validation rule"
   );
 });
 
@@ -272,7 +272,7 @@ test("assets/palettes.json contains all 7 canonical palette IDs", () => {
     "violet-mist",
   ];
   for (const id of expected) {
-    assert.ok(paletteIds.includes(id), `Palette '${id}' missing from assets/palettes.json`);
+    assert.ok(paletteIds.includes(id), "Palette '" + id + "' missing from assets/palettes.json");
   }
 });
 
@@ -289,7 +289,7 @@ test("assets/renderer-profiles.json every renderer has lookSupport field", () =>
   for (const profile of list) {
     assert.ok(
       Array.isArray(profile.lookSupport),
-      `Renderer '${profile.id}' is missing lookSupport array in renderer-profiles.json`
+      "Renderer '" + profile.id + "' is missing lookSupport array in renderer-profiles.json"
     );
   }
 });
@@ -310,23 +310,23 @@ test("assets/renderer-profiles.json contains all 8 renderer IDs", () => {
     "m365-loop",
   ];
   for (const id of expected) {
-    assert.ok(ids.includes(id), `Renderer '${id}' missing from assets/renderer-profiles.json`);
+    assert.ok(ids.includes(id), "Renderer '" + id + "' missing from assets/renderer-profiles.json");
   }
 });
 
-// ── Output rules completeness ─────────────────────────────────────────────
+// ── Rules for the result ─────────────────────────────────────────────
 
-test("SKILL.md Output Rules includes theme:base rule", () => {
+test("SKILL.md rules include theme:base rule", () => {
   assert.ok(
     skillContent.includes('"theme": "base"') || skillContent.includes("theme.*base.*required"),
-    "Output Rules must enforce theme:base"
+    "The rules must enforce theme:base"
   );
 });
 
-test("SKILL.md Output Rules forbids hallucinated themeVariable names", () => {
+test("SKILL.md rules forbid hallucinated themeVariable names", () => {
   assert.ok(
     skillContent.includes("Never invent themeVariable") || skillContent.includes("hallucinated"),
-    "Output Rules must forbid hallucinated themeVariable names"
+    "The rules must forbid hallucinated themeVariable names"
   );
 });
 
