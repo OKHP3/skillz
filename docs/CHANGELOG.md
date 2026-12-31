@@ -112,6 +112,13 @@ Each fix has a test that fails on the earlier version.
 - Inventory: 433 distribution skills in 24 active families. The new skill is
   draftable, with no recorded benchmark.
 
+## 2026-12-31 Recurring-task template passes the BPMN validator
+
+- Copy `okhp3-recurring-task-capture` 1.1.1 from BPMN for Mermaid at `27bf89f`. Its
+  example skeleton now carries `bp_skill_version`, and its conventions say when a new
+  skill needs that field. Without it, a skill built from the example failed that
+  repository's validator.
+
 ## 2026-12-31 Skill text that disappeared when rendered
 
 - Put code marks around 31 placeholders in eleven distribution skills and one support
