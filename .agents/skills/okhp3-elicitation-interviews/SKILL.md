@@ -2,8 +2,6 @@
 name: okhp3-elicitation-interviews
 description: Plan and facilitate structured elicitation sessions using BABOK v3 interview and workshop techniques. Use this skill when you need to gather process knowledge from subject matter experts; when the user wants a question plan before an interview or workshop; when elicitation is incomplete and gaps need targeted follow-up; when they say "help me interview the process owner", "prepare questions for the workshop", or "what should I ask to fill in the missing steps". Produces a question plan and elicitation notes template.
 license: MIT
-homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/elicitation-and-interview-facilitation
-repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
   bp_skill_version: 0.3.0
   status: core
@@ -19,7 +17,8 @@ metadata:
     - "BPM CBOK v4 §4.3 (Process Discovery Techniques)"
   produces: "question-plan.yaml, elicitation-notes.md"
   consumes: "pir.yaml, scope-statement.md"
-  depends_on: ["process-intake-and-scope"]
+  depends_on:
+    - "process-intake-and-scope"
   tags: elicitation, interview-facilitation, question-plan, BABOK, workshop, subject-matter-expert, process-discovery
   triggers:
     - prepare interview questions
@@ -32,6 +31,7 @@ metadata:
     - workshop facilitation
   origin: okhp3/skillz
   homepage: https://overkillhill.com
+  repository: https://github.com/OKHP3/mermaid-diagram-bpmn
   author-github: https://github.com/OKHP3
   in_scope: "The named stage of the governed business-process documentation lifecycle and its stated input-output handoff."
   out_of_scope: "Inventing process facts, bypassing required upstream artifacts, or publishing without authorization."

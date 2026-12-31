@@ -142,13 +142,13 @@ export function generateQuestionPlan(pir) {
 
 // ─── CLI entrypoint ──────────────────────────────────────────────────────────
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
-  const { readFileSync } = await import('node:fs');
+  const fs = await import('node:fs');
   const filePath = process.argv[2];
   if (!filePath) {
     console.error('Usage: node generate-question-plan.mjs <pir.yaml>');
     process.exit(1);
   }
-  const raw = readFileSync(filePath, 'utf8');
+  const raw = fs.readFileSync(filePath, 'utf8');
   const pir = { process_id: raw.match(/process_id:\s*(\S+)/)?.[1] || '' };
   const result = generateQuestionPlan(pir);
   if (!result.valid) {

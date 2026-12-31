@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { basename, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
@@ -29,7 +29,7 @@ function parseFrontmatter(content) {
 
 test('SKILL.md exists', () => assert.ok(exists('SKILL.md')));
 test('name matches directory', () => {
-  assert.equal(parseFrontmatter(read('SKILL.md')).name, 'decision-model-authoring');
+  assert.equal(parseFrontmatter(read('SKILL.md')).name, basename(SKILL_ROOT));
 });
 test('bp_skill_version present', () => assert.ok(parseFrontmatter(read('SKILL.md')).bp_skill_version));
 test('standards_refs non-empty', () => assert.ok(read('SKILL.md').includes('DMN') || read('SKILL.md').includes('OMG')));
@@ -43,7 +43,7 @@ const FILES = [
   'scripts/validate-decision-model.mjs',
   'assets/fixtures/decision-model-example.yaml',
 ];
-for (const f of FILES) test(`exists: ${f}`, () => assert.ok(exists(f)));
+for (const f of FILES) test('exists: ' + f, () => assert.ok(exists(f)));
 
 test('validateDecisionModel exports named function', async () => {
   const mod = await import(join(SKILL_ROOT, 'scripts/validate-decision-model.mjs'));
@@ -69,7 +69,7 @@ test('validateDecisionModel returns invalid for empty decisions', async () => {
 test('dmn-modeling-rules.md documents all 6 hit policies', () => {
   const content = read('references/dmn-modeling-rules.md');
   for (const p of ['Unique', 'First', 'Any', 'Collect', 'Rule Order', 'Output Order']) {
-    assert.ok(content.includes(p), `must document hit policy: ${p}`);
+    assert.ok(content.includes(p), 'must document hit policy: ' + p);
   }
 });
 

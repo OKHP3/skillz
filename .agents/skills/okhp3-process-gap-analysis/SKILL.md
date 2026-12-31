@@ -2,8 +2,6 @@
 name: okhp3-process-gap-analysis
 description: Identify deviations, gaps, and exception paths between an as-is process capture and its intended design. Use this skill when the user wants to find where a process breaks down, where steps are missing or inconsistent, where exception handling is undefined, or where current execution differs from documented procedure. Use when they say "what's wrong with the current process", "find the gaps", "where does this break", or "analyze exceptions". Produces a gap analysis report and exception catalog.
 license: MIT
-homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/process-gap-and-exception-analysis
-repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
   bp_skill_version: 0.3.0
   status: core
@@ -18,7 +16,8 @@ metadata:
     - "Six Sigma DMAIC — Analyse phase"
   produces: "gap-analysis.yaml, exception-catalog.yaml"
   consumes: as-is-process.yaml
-  depends_on: ["as-is-process-capture"]
+  depends_on:
+    - "as-is-process-capture"
   tags: gap-analysis, exception-analysis, process-improvement, root-cause, nonconformity, BPM-CBOK, six-sigma
   triggers:
     - find the gaps in this process
@@ -31,6 +30,7 @@ metadata:
     - process improvement
   origin: okhp3/skillz
   homepage: https://overkillhill.com
+  repository: https://github.com/OKHP3/mermaid-diagram-bpmn
   author-github: https://github.com/OKHP3
   in_scope: "The named stage of the governed business-process documentation lifecycle and its stated input-output handoff."
   out_of_scope: "Inventing process facts, bypassing required upstream artifacts, or publishing without authorization."

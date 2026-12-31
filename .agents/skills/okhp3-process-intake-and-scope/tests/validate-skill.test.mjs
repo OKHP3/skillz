@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { basename, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
@@ -37,7 +37,7 @@ test('SKILL.md has valid frontmatter', () => {
 
 test('name matches directory', () => {
   const fm = parseFrontmatter(read('SKILL.md'));
-  assert.equal(fm.name, 'process-intake-and-scope');
+  assert.equal(fm.name, basename(SKILL_ROOT));
 });
 
 test('bp_skill_version is present', () => {
@@ -66,7 +66,7 @@ const REQUIRED_FILES = [
 ];
 
 for (const f of REQUIRED_FILES) {
-  test(`file exists: ${f}`, () => assert.ok(exists(f), `${f} must exist`));
+  test('file exists: ' + f, () => assert.ok(exists(f), f + ' must exist'));
 }
 
 test('scripts have no React/DOM imports', () => {
@@ -74,7 +74,7 @@ test('scripts have no React/DOM imports', () => {
   for (const f of ['scripts/generate-pir.mjs']) {
     if (!exists(f)) continue;
     const src = read(f);
-    for (const fb of FORBIDDEN) assert.ok(!src.includes(fb), `${f} must not use "${fb}"`);
+    for (const fb of FORBIDDEN) assert.ok(!src.includes(fb), f + ' must not use "' + fb + '"');
   }
 });
 

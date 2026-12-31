@@ -2,8 +2,6 @@
 name: okhp3-process-intake-and-scope
 description: Conduct structured process intake and scope definition using BABOK v3 elicitation techniques. Use this skill when the user wants to document a business process from scratch; when they describe a workflow, procedure, or set of steps and need it structured; when they ask to scope a process, define process boundaries, or capture business rules; when they say "help me document this process", "let's scope out this workflow", or "what are the inputs and outputs"; when you need a Process Intake Record (PIR) as input for downstream narrative, modeling, or SOP skills.
 license: MIT
-homepage: https://github.com/overkillhill/mermaid-diagram-bpmn/tree/main/skills/process-intake-and-scope
-repository: https://github.com/overkillhill/mermaid-diagram-bpmn
 metadata:
   bp_skill_version: 0.3.0
   status: core
@@ -19,7 +17,6 @@ metadata:
     - "ISO 9001:2015 §4.4 (Quality Management System and its processes)"
   consumes: "request-brief.md, organization-profile.md, process-taxonomy.md (optional)"
   produces: "pir.yaml, scope-statement.md"
-  depends_on: []
   tags: process-intake, scope-definition, elicitation, BABOK, PIR, business-analysis, intake, process-boundary
   triggers:
     - document this process
@@ -33,6 +30,7 @@ metadata:
     - elicit requirements
   origin: okhp3/skillz
   homepage: https://overkillhill.com
+  repository: https://github.com/OKHP3/mermaid-diagram-bpmn
   author-github: https://github.com/OKHP3
   in_scope: "The named stage of the governed business-process documentation lifecycle and its stated input-output handoff."
   out_of_scope: "Inventing process facts, bypassing required upstream artifacts, or publishing without authorization."
