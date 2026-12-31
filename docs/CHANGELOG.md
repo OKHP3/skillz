@@ -107,6 +107,17 @@
 - Add `prompt` to the noun registry in the naming standard. No existing noun
   covers prompt text: `gpt` names a configured agent and `spec` names a
   software specification.
+- Inventory: 433 distribution skills in 24 active families. The new skill is
+  draftable, with no recorded benchmark.
+
+## 2026-12-31 Folder first, repository when it's earned
+
+- Add `repo-route-idea` 0.1.0 to `universal`. It decides whether an idea belongs in
+  a folder of an existing repository or in its own. A repository needs a reason
+  that is true today: access, address, or system. It also says when to move work
+  out of a folder or back into one, and lists the steps for each move.
+- Point to it from `okhp3-repository-creator` 1.2.1, `okhp3-graduation-gate` 0.2.1,
+  and `okhp3-project-promotion` 0.2.1, where a new repository gets suggested.
 - Inventory: 432 distribution skills in 24 active families. The new skill is
   draftable, with no recorded benchmark.
 

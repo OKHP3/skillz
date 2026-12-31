@@ -606,7 +606,8 @@
         "okhp3-task-resumption",
         "okhp3-token-aware-routing",
         "okhp3-vite-github-pages",
-        "record-author-decision"
+        "record-author-decision",
+        "repo-route-idea"
       ]
     }
   ],

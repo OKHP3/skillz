@@ -152,7 +152,7 @@ pnpm --filter @workspace/forge run dev
 | [`scripts/`](scripts/) | — placeholder | A family of 0 skills. No skills cataloged yet. |
 | [`social-posting/`](social-posting/FAMILY.md) | 42 | Platform-specific drafts for LinkedIn, Facebook, X/Twitter, Discord, YouTube, Ko-fi, In... |
 | [`software-reclamation/`](software-reclamation/FAMILY.md) | 15 | Family crest: The Reclamation Crest, Remastered |
-| [`universal/`](universal/FAMILY.md) | 30 | Cross-project skills for repository maintenance, evidence-led review, integrations, and... |
+| [`universal/`](universal/FAMILY.md) | 31 | Cross-project skills for repository maintenance, evidence-led review, integrations, and... |
 <!-- FAMILIES_TABLE_END -->
 
 <!-- SKILLS_CATALOG_START -->
@@ -448,9 +448,9 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-client-firewall](knowledge-operations/okhp3-client-firewall/SKILL.md) | Keep one party's material (an employer, a client, a partner) out of a personal knowledge canon, a... | 0.1.1 |
 | [okhp3-critical-review-mode](knowledge-operations/okhp3-critical-review-mode/SKILL.md) | Stress-test one artifact as a skeptical reviewer before it is promoted, published, or reused. Use... | 0.1.0 |
 | [okhp3-evidence-standard](knowledge-operations/okhp3-evidence-standard/SKILL.md) | Classify consequential claims as confirmed, inferred, proposal, or unknown and keep those tiers v... | 0.2.0 |
-| [okhp3-graduation-gate](knowledge-operations/okhp3-graduation-gate/SKILL.md) | Decide whether an active exploratory effort is ready to become formal, should remain active, shou... | 0.2.0 |
+| [okhp3-graduation-gate](knowledge-operations/okhp3-graduation-gate/SKILL.md) | Decide whether an active exploratory effort is ready to become formal, should remain active, shou... | 0.2.1 |
 | [okhp3-idea-label](knowledge-operations/okhp3-idea-label/SKILL.md) | Turn one raw idea into a short recoverable label without developing it. Use for "park this idea",... | 0.1.0 |
-| [okhp3-project-promotion](knowledge-operations/okhp3-project-promotion/SKILL.md) | Prepare an exploratory effort that cleared the graduation gate for owner-approved formalization. ... | 0.2.0 |
+| [okhp3-project-promotion](knowledge-operations/okhp3-project-promotion/SKILL.md) | Prepare an exploratory effort that cleared the graduation gate for owner-approved formalization. ... | 0.2.1 |
 | [okhp3-record-location-reconciliation](knowledge-operations/okhp3-record-location-reconciliation/SKILL.md) | Reconcile misplaced record folders, file versions, and references across a local library, synced ... | 0.1.0 |
 | [okhp3-research-file-renewal](knowledge-operations/okhp3-research-file-renewal/SKILL.md) | Revise or renew a sourced long-form research and retrieval knowledge file while preserving its or... | 1.0.0 |
 | [okhp3-source-backed-research](knowledge-operations/okhp3-source-backed-research/SKILL.md) | Produce research notes, comparisons, or recommendations with traceable sources, retrieval dates, ... | 0.2.0 |
@@ -678,7 +678,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-reclamation-transaction-flow](software-reclamation/okhp3-reclamation-transaction-flow/SKILL.md) | Model vendor, customer, purchase-order, invoice, quotation, document, status, notification, and p... | 0.1.0 |
 | [okhp3-reclamation-validation-handoff](software-reclamation/okhp3-reclamation-validation-handoff/SKILL.md) | Validate and hand off the reclaimed understanding, documentation, tests, risks, and next actions ... | 0.1.0 |
 
-### universal (30 skills)
+### universal (31 skills)
 
 | Skill | Description | Version |
 |---|---|---|
@@ -699,7 +699,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-overkill-hill-brand](universal/okhp3-overkill-hill-brand/SKILL.md) | OverKill Hill P³ OverKill Hill SPA styling. Use when a user wants an OverKill Hill application, d... | 1.1.0 |
 | [okhp3-project-compass](universal/okhp3-project-compass/SKILL.md) | Discover what a project folder is for, set up its charter and backlog, or reassess progress again... | 1.3.0 |
 | [okhp3-project-doc-audit](universal/okhp3-project-doc-audit/SKILL.md) | Audit a code repository for a clear stated purpose, then seed or patch root AGENTS.md and CLAUDE.... | 0.1.0 |
-| [okhp3-repository-creator](universal/okhp3-repository-creator/SKILL.md) | Create governed FoundRy child repositories from Custom GPTs, Gemini Gems, Copilot agents, prompt ... | 1.2.0 |
+| [okhp3-repository-creator](universal/okhp3-repository-creator/SKILL.md) | Create governed FoundRy child repositories from Custom GPTs, Gemini Gems, Copilot agents, prompt ... | 1.2.1 |
 | [okhp3-repository-janitor](universal/okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.3.0 |
 | [okhp3-repository-organizer](universal/okhp3-repository-organizer/SKILL.md) | OverKill Hill P³ repository organizer for content-first Git repositories. Use when a local Git re... | 1.2.1 |
 | [okhp3-repository-settings](universal/okhp3-repository-settings/SKILL.md) | Audit and configure GitHub repository settings for one owner working with AI agents. Use for bran... | 2.0.0 |
@@ -712,5 +712,6 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-token-aware-routing](universal/okhp3-token-aware-routing/SKILL.md) | Plan which AI tool does which step of a build so that cheap or expiring token capacity reduces am... | 0.1.0 |
 | [okhp3-vite-github-pages](universal/okhp3-vite-github-pages/SKILL.md) | OverKill Hill P³ Vite-to-GitHub-Pages deployment runbook. Use when deploying or troubleshooting t... | 1.1.0 |
 | [record-author-decision](universal/record-author-decision/SKILL.md) | Turn a question, option set, or discussion into a decision memo with options, trade-offs, one cle... | 0.1.0 |
+| [repo-route-idea](universal/repo-route-idea/SKILL.md) | Decide whether an idea belongs in a folder of an existing repository or in a repository of its ow... | 0.1.0 |
 
 <!-- SKILLS_CATALOG_END -->
