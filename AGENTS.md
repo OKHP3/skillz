@@ -510,6 +510,9 @@ node .agents/skills/catalog-integrity/run.mjs
 # Validate one skill with the bundled strict validator
 node .agents/skills/okhp3-skill-foundry/scripts/validate-skill-suite.cjs --root path/to/skill
 
+# Find placeholders and table cells that vanish when a SKILL.md is rendered
+python3 scripts/check_skill_text.py
+
 # Run one process-capture package's tests
 (cd process-capture/okhp3-process-intake-and-scope && node --test tests/*.test.mjs)
 

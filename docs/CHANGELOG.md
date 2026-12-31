@@ -3,9 +3,9 @@
 ## 2026-12-31 Skill text that disappeared when rendered
 
 - Put code marks around 31 placeholders in eleven distribution skills and one support
-  copy. GitHub, and apps that import skills, took `<date>` or `<role/name where
-  permitted>` for an HTML tag and dropped it, so five Copilot Cowork output templates
-  showed empty cells.
+  copy. GitHub took names such as `<date>` or `<explicit promise>` for HTML tags and
+  dropped them, so five Copilot Cowork output templates showed empty cells. Three with a
+  slash, such as `<date/unknown>`, did show on GitHub and are marked to match.
 - `okhp3-notion-row-write`: the checkbox row of the property table lost everything after
   the bar in `true|false`. It now lists the two payloads separately.
 - `okhp3-cloudflare-worker-api-proxy`: the Scope section split the opening sentence in
@@ -14,7 +14,7 @@
   copies as one string.
 - Add `scripts/check_skill_text.py`, which finds bare placeholders and cut table cells, and
   run it on pull requests. Imported community skills stay as their authors wrote them.
-- Only the wording's markup changes, so package versions stay the same. The review records
+- No instruction changes meaning, so package versions stay the same. The review records
   of `dispatch-handoff` and `dispatch-route` carry the new file hashes.
 
 ## 2026-12-31 Dispatch Desk fixes from its first pilot

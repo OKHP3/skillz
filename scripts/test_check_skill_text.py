@@ -26,6 +26,10 @@ class CheckSkillText(unittest.TestCase):
     def test_every_placeholder_is_reported(self):
         self.assertEqual(lines("ok\nfrom <name>, <date>"), [2, 2])
 
+    def test_placeholder_that_wraps_is_reported_where_it_starts(self):
+        self.assertEqual(lines("ok\nmark it as <owner or\nunassigned> now"), [2])
+        self.assertEqual(lines("a < b\n\nc > d"), [])
+
     def test_code_marks_pass(self):
         for text in ("as of `<date>`", "``a ` <date>``", "wrapped `Bearer\n<token>` code", "\\<date>", "&lt;date&gt;"):
             with self.subTest(text):
@@ -33,6 +37,15 @@ class CheckSkillText(unittest.TestCase):
 
     def test_code_marks_do_not_reach_across_a_blank_line(self):
         self.assertEqual(lines("a stray ` here\n\n<date> and ` there"), [3])
+        self.assertEqual(lines("| a ` |\n| <date> ` |"), [2])
+        self.assertEqual(lines("- a `\n- <date> `"), [2])
+        self.assertEqual(lines("\\`<date>\\`"), [1])
+
+    def test_comment_marks_inside_code_are_code(self):
+        self.assertEqual(lines("use `<!--` then <date> and `-->`"), [1])
+
+    def test_unclosed_fence_is_reported(self):
+        self.assertEqual(lines("ok\n```\n<date>"), [2])
 
     def test_fenced_code_passes(self):
         for text in ("```\n<date>\n```", "- ```text\n  <date>\n  ```", "~~~\n```\n<date>\n~~~", "````\n```\n<date>\n````"):
@@ -42,12 +55,17 @@ class CheckSkillText(unittest.TestCase):
 
     def test_html_links_and_comments_pass(self):
         for text in ("a<br>b<br />", '<a href="x">y</a>', "<!-- <date>\n<name> -->", "<https://example.com>",
-                     "<a@example.com>", "1 < 2 and 3 > 2", '<img src="x" alt="y">'):
+                     "<a@example.com>", "<jane.doe@example.com>", "<details open>", "1 < 2 and 3 > 2", '<img src="x" alt="y">'):
             with self.subTest(text):
                 self.assertEqual(lines(text), [])
 
     def test_html_names_used_as_placeholders_fail(self):
-        self.assertEqual(lines("<source label>"), [1])
+        for text in ("<source label>", "from <source>", "the <code>"):
+            with self.subTest(text):
+                self.assertEqual(lines(text), [1])
+
+    def test_header_may_end_with_a_space(self):
+        self.assertEqual(cst.check_text("---\nname: <a>\n--- \nbody\n"), [])
 
     def test_bar_inside_table_code_fails(self):
         self.assertEqual(lines("| `a` | `true|false` |"), [1])

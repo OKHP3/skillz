@@ -2,9 +2,10 @@
 """Find skill text that disappears when a host renders SKILL.md as Markdown.
 
 Two mistakes read fine in the raw file and lose words once it is rendered, on GitHub and in
-apps that import skills:
+some apps that import skills:
 
-* a bare placeholder such as <date> outside code marks is taken for an HTML tag and dropped;
+* a bare placeholder such as <date> outside code marks is taken for an HTML tag and dropped
+  (one like <date/unknown> survives on GitHub, but not everywhere, so it is reported too);
 * a vertical bar inside code in a table row ends the cell, so the rest of the row is cut.
 
 Put code marks around a placeholder. In a table, write the alternatives as separate pieces of
@@ -27,48 +28,63 @@ HTML = frozenset(
     "a abbr b blockquote br code dd del details div dl dt em h1 h2 h3 h4 h5 h6 hr i img ins kbd li mark ol p "
     "picture pre q s samp small source span strong sub summary sup table tbody td th thead tr u ul var video".split()
 )
+NEEDS_ATTRIBUTE = frozenset("a code img picture source table video".split())  # likely placeholder names too
 FENCE = re.compile(r"[ \t]*(?:>[ \t]*)*(?:(?:[-*+]|\d+[.)])[ \t]+)?(`{3,}|~{3,})(.*)")
-CODE = re.compile(r"(?<!`)(`+)(?!`)((?:(?!\n[ \t]*\n).)+?)(?<!`)\1(?!`)", re.S)
-TAG = re.compile(r"(?<!\\)</?([A-Za-z][\w-]*)([^<>\n]*)>")
+# Inline code may wrap, but not past a blank line or into the next row, heading or list item.
+STOP = r"\n[ \t]*(?:\n|\||#|[-*+][ \t]|\d+[.)][ \t])"
+CODE = re.compile(r"(?<![`\\])(`+)(?!`)((?:(?!" + STOP + r").)+?)(?<!`)\1(?!`)", re.S)
+HIDDEN = re.compile(r"<!--.*?-->|" + CODE.pattern, re.S)
+TAG = re.compile(r"(?<!\\)<(/?)([A-Za-z][\w-]*)((?:(?!\n[ \t]*\n)[^<>])*)>")
 
 
 def blank(match: re.Match) -> str:
     return re.sub(r"[^\n]", " ", match[0])
 
 
-def prose(text: str) -> list[str]:
-    """Lines of the body with the header, comments and fenced code blanked out, numbering kept."""
+def prose(text: str) -> tuple[list[str], int]:
+    """Body lines with the header and fenced code blanked out, and the line of an unclosed fence or 0."""
     text = text.replace("\r\n", "\n")
-    text = re.sub(r"\A\ufeff?---\n.*?\n---(?=\n|\Z)", blank, text, flags=re.S)
-    lines, fence = [], ""
-    for line in text.split("\n"):
+    text = re.sub(r"\A\ufeff?---[ \t]*\n.*?\n---[ \t]*(?=\n|\Z)", blank, text, flags=re.S)
+    lines, fence, opened = [], "", 0
+    for number, line in enumerate(text.split("\n"), 1):
         mark = FENCE.match(line)
         if fence:
             if mark and mark[1][0] == fence[0] and len(mark[1]) >= len(fence) and not mark[2].strip():
                 fence = ""
             line = ""
         elif mark and not (mark[1][0] == "`" and "`" in mark[2]):
-            fence, line = mark[1], ""
+            fence, line, opened = mark[1], "", number
         lines.append(line)
-    return re.sub(r"<!--.*?-->", blank, "\n".join(lines), flags=re.S).split("\n")
+    return lines, opened if fence else 0
+
+
+def is_html(close: str, name: str, rest: str) -> bool:
+    """Real HTML, an autolink or an address, as opposed to a placeholder."""
+    if rest.startswith(":") or "@" in rest:
+        return True
+    if name.lower() not in HTML:
+        return False
+    if close:
+        return not rest.strip()
+    if "=" in rest:
+        return True
+    return name.lower() not in NEEDS_ATTRIBUTE and rest.strip() in ("", "/", "open")
 
 
 def check_text(text: str) -> list[tuple[int, str]]:
     """Findings of one SKILL.md as (line number, message)."""
-    lines = prose(text)
-    found = []
+    lines, unclosed = prose(text)
+    found = [(unclosed, "code fence never closes, so the rest of the file is code")] if unclosed else []
     for number, line in enumerate(lines, 1):
         if line.lstrip(" \t>").startswith("|"):
             for code in CODE.finditer(line):
                 if re.search(r"(?<!\\)\|", code[2]):
                     found.append((number, f"a bar inside code cuts this table cell: {code[0]}"))
-    for number, line in enumerate(CODE.sub(blank, "\n".join(lines)).split("\n"), 1):
-        for tag in TAG.finditer(line):
-            if tag[2].startswith((":", "@")):  # <https://...> and <name@host> are links
-                continue
-            if tag[1].lower() in HTML and (not tag[2].strip(" /") or "=" in tag[2]):
-                continue
-            found.append((number, f"placeholder needs code marks: {tag[0]}"))
+    body = HIDDEN.sub(blank, "\n".join(lines))
+    for tag in TAG.finditer(body):
+        if not is_html(tag[1], tag[2], tag[3]):
+            shown = " ".join(tag[0].split())
+            found.append((body.count("\n", 0, tag.start()) + 1, f"placeholder needs code marks: {shown}"))
     return sorted(found)
 
 
