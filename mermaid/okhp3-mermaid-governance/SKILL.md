@@ -91,7 +91,7 @@ For each diagram type in scope, define the class names and their semantic meanin
 
 These names are roles of the [ReFolDec semantic class registry](https://github.com/OKHP3/refoldec/blob/main/semantic-class-registry/SEMANTIC-CLASSES.md), which has more for architecture diagrams. Mermaid refuses `note` as a class name in class diagrams, and `actor` and `note` in use case diagrams.
 
-A `GOVERNANCE.md` declared with other names, such as `process` or `dataStore`, stays valid. Check diagrams against the names in that file. Do not rename them unless the user asks.
+A GOVERNANCE.md declared with other names, such as `process` or `dataStore`, stays valid. Check diagrams against the names in that file. Do not rename them unless the user asks.
 
 Confirm the class library with the user before proceeding. Unused classes in scope are fine — undefined classes assigned to nodes are a conformance violation.
 

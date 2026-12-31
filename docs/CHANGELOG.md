@@ -7,12 +7,6 @@
   `process` becomes `step`, `dataStore` becomes `data`, `event` becomes `startend` or
   `control`, and `annotation` becomes `note`. `system` is new. A project that
   already declared other names keeps them.
-- Sync `okhp3-mermaid-theme-builder` from
-  [Theme Builder #182](https://github.com/OKHP3/mermaid-theme-builder/pull/182)
-  (`9ac00bc`). Its themes now write the registry's 19 names. The seven names that only
-  said how much an item stands out (`primary`, `secondary`, `tertiary`,
-  `platform`, `accent`, `deepBlue` and `slate`) are no longer written. The
-  package version remains 0.7.3, as in the source.
 
 ## 2026-12-30 Mermaid skills use process-map
 
