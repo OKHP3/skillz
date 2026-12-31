@@ -52,7 +52,7 @@ The full Notion property-type system (formula semantics, rollup aggregation, eve
 | `status` | `{"status": {"name": "<exact existing option name>"}}` |
 | `multi_select` | `{"multi_select": [{"name": "..."}, ...]}`, max 100 options per write |
 | `date` | `{"date": {"start": "YYYY-MM-DD", "end": null}}` |
-| `checkbox` | `{"checkbox": true\|false}` |
+| `checkbox` | `{"checkbox": true}` or `{"checkbox": false}` |
 | `number` | `{"number": <value>}` |
 | `url` / `email` / `phone_number` | `{"url": "..."}` etc., each subject to its own length cap (2000 / 200 / 200 chars) |
 | `people` | `{"people": [{"id": "<user-id>"}, ...]}`, max 100 per write |

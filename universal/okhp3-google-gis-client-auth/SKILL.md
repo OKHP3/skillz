@@ -119,8 +119,8 @@ return shape only when the host application already has a stable contract.
 ## GIS model and API facts
 
 The flow is: popup opens → user consents → GIS returns an access token directly to
-the JavaScript callback → the browser calls Google APIs with `Authorization:
-Bearer <token>`. There is no redirect callback, server exchange, Client Secret,
+the JavaScript callback → the browser calls Google APIs with
+`Authorization: Bearer <token>`. There is no redirect callback, server exchange, Client Secret,
 or refresh token.
 
 Use the Calendar read endpoint
