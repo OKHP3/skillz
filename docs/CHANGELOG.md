@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-31 Governance checks that match the theme builder
+
+- `okhp3-mermaid-governance` 1.2.1 corrects its conformance checks. Colors are
+  compared with what `okhp3-mermaid-theme-builder` writes for the declared
+  renderer, because it changes some text colors for GitHub, Notion and
+  Confluence. The grading table now treats palette and provenance as the
+  critical items, as the text below it already did.
+- The template says where `classDef` lines come from: the prompt scaffold, not
+  re-theming a diagram. The class name note covers state diagrams, and the
+  link to the family guide works.
+
 ## 2026-12-31 Theme builder scripts the security scan can read
 
 - Update `okhp3-mermaid-theme-builder` to 0.7.4 from

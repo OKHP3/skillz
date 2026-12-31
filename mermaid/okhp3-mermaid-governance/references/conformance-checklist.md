@@ -10,10 +10,10 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 
 **How to check:**
 1. Extract the `%%{init}%%` block (or YAML frontmatter) from the diagram.
-2. Compare the `primaryColor` hex value against the declared palette ID in `okhp3-mermaid-theme-builder/assets/palettes.json`.
+2. Apply the declared palette to a copy of the diagram with `okhp3-mermaid-theme-builder` (Format E), for the declared primary renderer, and compare the hex values. Do not compare with `palettes.json` alone: for GitHub, Notion and Confluence the theme builder changes some text and title colors so they stay readable.
 3. Check that `"theme": "base"` is present.
 
-**Pass:** All themeVariable hex values match the declared palette. `theme: base` is present.
+**Pass:** All themeVariable hex values match the theme builder's output. `theme: base` is present.
 
 **Partial:** `theme: base` is present and most hex values match, but 1–3 non-critical variables differ (e.g., `edgeLabelBackground` or `fontFamily` only).
 
@@ -62,7 +62,7 @@ Used by `okhp3-mermaid-governance` in Check and Audit modes. Run each item again
 
 **Fail:** One or more class names are not in the declared library, or primary color values (`fill`, `color`) in classDef blocks do not match the palette.
 
-**Remediation:** Route to `okhp3-mermaid-theme-builder` for classDef color correction; route to `okhp3-mermaid-update` to rename undeclared class names to declared ones.
+**Remediation:** Take the correct `classDef` lines from the class library in `okhp3-mermaid-theme-builder` Format C (re-theming a diagram does not write them); route to `okhp3-mermaid-update` to rename undeclared class names to declared ones.
 
 ---
 
@@ -171,7 +171,7 @@ After running all 8 items, aggregate the results:
 | Grade | Condition |
 |---|---|
 | **Compliant** | All 8 items Pass |
-| **Partially compliant** | 1–2 Fail/Partial items, none in items 1 or 6 |
+| **Partially compliant** | 1–2 Fail/Partial items, with no Fail in items 1 or 7 |
 | **Non-compliant** | 3+ Fail/Partial items, OR item 1 (palette) fails, OR item 7 (provenance) fails |
 
 Items 1 (palette match) and 7 (provenance safety) are always critical — a single Fail on either makes the diagram Non-compliant regardless of other scores.
