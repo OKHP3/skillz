@@ -41,8 +41,8 @@ ICU_DATE_STYLES = {"short", "medium", "long", "full"}
 # CLDR plural categories that may differ from en-US. Spanish adds many (1,000,000 de), and uses only other for ordinals.
 OPTIONAL_CATEGORIES = {"plural": {"many"}, "selectordinal": {"one", "two", "few"}}
 HTML_TAG_RE = re.compile(r"<(/?)([A-Za-z][A-Za-z0-9:-]*)\b[^<>]*>")
-FENCE_OPEN_RE = re.compile(r"[ \t>]*(?:(?:[-*+]|\d{1,9}[.)])[ \t]+)*(`{3,}(?=[^`]*$)|~{3,})")
-FENCE_CLOSE_RE = re.compile(r"[ \t>]*(`{3,}|~{3,})[ \t]*$")
+FENCE_OPEN_RE = re.compile(r"[ \t>]*(?:(?:[-*+]|\d{1,9}[.)])[ \t]+)*(\x60{3,}(?=[^\x60]*$)|~{3,})")
+FENCE_CLOSE_RE = re.compile(r"[ \t>]*(\x60{3,}|~{3,})[ \t]*$")
 HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+.+$", re.MULTILINE)
 BLOCK_TAGS = set(
     "address article aside blockquote body caption col colgroup dd details dialog div dl dt fieldset figcaption figure "
@@ -55,7 +55,7 @@ FRONT_MATTER_KEY_RE = re.compile(r"\s*[\w.-]+:(?:\s|$)")
 QUOTE_RE = re.compile(r"(?:\s{0,3}>\s?)+")
 LIST_ITEM_RE = re.compile(r"(\s*)(?:[-*+]|(\d{1,9})[.)])(?:\s+(?=\S)|\s*$)")
 RULE_RE = re.compile(r"\s{0,3}(?:=+|-{2,}|(?:[-*_][ \t]*){3,})$")
-STANDALONE_LINE_RE = re.compile(r"\s{0,3}#{1,6}(?:\s|$)|\s*(?:`{3,}|~{3,})")
+STANDALONE_LINE_RE = re.compile(r"\s{0,3}#{1,6}(?:\s|$)|\s*(?:\x60{3,}|~{3,})")
 REFERENCE_RE = re.compile(r"\s{0,3}\[[^\]]+\]:\s")
 TABLE_DELIMITER_RE = re.compile(r"\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?$")
 CELL_RE = re.compile(r"(?<!\\)\|")
@@ -74,7 +74,7 @@ def add_error(errors: List[str], message: str) -> None:
 
 
 def review_records(target: Any) -> List[Tuple[str, Any]]:
-    """Label each approval: one `review_record`, a `review_records` list, or both."""
+    """Label each approval: one review_record, a review_records list, or both."""
     if not isinstance(target, dict):
         return []
     many = target.get("review_records")
@@ -297,7 +297,7 @@ def mask(text: str, ranges: List[Tuple[int, int]], fill: str = "x") -> str:
 
 
 def fences(text: str) -> Tuple[List[Tuple[int, int, str]], bool]:
-    """Return (start, end, code) for each closed ``` or ~~~ fence, and whether one is never closed."""
+    """Return (start, end, code) for each closed backtick or tilde fence, and whether one is never closed."""
     lines = text.split("\n")
     starts = [0]
     for line in lines:
@@ -324,7 +324,7 @@ def fences(text: str) -> Tuple[List[Tuple[int, int, str]], bool]:
 
 def code_spans(text: str) -> List[Tuple[int, int, str]]:
     """Return (start, end, code) for inline code. A span may wrap, so white space in it is collapsed."""
-    runs = [match.span() for match in re.finditer(r"`+", text)]
+    runs = [match.span() for match in re.finditer(r"\x60+", text)]
     closing: List[Optional[int]] = [None] * len(runs)
     latest: Dict[int, int] = {}
     for index in range(len(runs) - 1, -1, -1):
@@ -392,7 +392,7 @@ def icu_ranges(text: str) -> List[Tuple[int, int]]:
 
 
 def number_printf(found: List[Tuple[Optional[str], str]], numbered: bool = True) -> List[str]:
-    """Number `%s %d` as `%1$s %2$d`: unnumbered arguments are read in order, so a swap is drift."""
+    """Number printf arguments by position: unnumbered arguments are read in order, so a swap is drift."""
     result = []
     position = 0
     for index, conversion in found:
@@ -416,7 +416,7 @@ def icu_signature(text: str, choice: Dict[str, Any], urls: bool, depth: int, cou
         found = tokens(text[start:end], urls, depth + 1, inherited)
         branches[selector] = sorted(
             found["placeholders"] + number_printf(found["printf"]) + found["urls"]
-            + [f"`{code}`" for code in found["inline_code"]] + [f"<{tag}>" for tag in found["inline_html"] + found["html_structure"]]
+            + ["\x60" + code + "\x60" for code in found["inline_code"]] + [f"<{tag}>" for tag in found["inline_html"] + found["html_structure"]]
         )
     if plural and "other" in branches:
         def essential(content: List[str]) -> List[str]:
@@ -437,7 +437,7 @@ def icu_format(match: Any) -> str:
 
 
 def tokens(text: str, urls: bool = True, depth: int = 0, counted: Optional[Tuple[str, bool]] = None) -> Dict[str, List[Any]]:
-    """Collect the protected tokens of one block. `counted` is the plural argument that `#` stands for."""
+    """Collect the protected tokens of one block, given the plural argument that a number sign stands for."""
     result: Dict[str, List[Any]] = {key: [] for key in (
         "urls", "links", "placeholders", "printf", "unclear_printf", "inline_code", "inline_html", "fenced_code", "html_structure", "headings",
     )}
@@ -702,7 +702,7 @@ def compare_review_hashes(target_config: Any, source_path: Path, target_path: Pa
     # With several records, only one that matches half of the pair is certainly about these files.
     related = mismatches if len(records) == 1 else [item for item in mismatches if len(item[1]) == 1]
     if not related:
-        return [f"no target.review_records entry matches {source_path} and {target_path}; no approval covers this version"]
+        return [f"no target.review_records entry matches {source_path} and {target_path}; this version is not reviewed"]
     return [f"{label}.{key} does not match {paths[key]}; the approval does not cover this version" for label, keys in related for key in keys]
 
 
