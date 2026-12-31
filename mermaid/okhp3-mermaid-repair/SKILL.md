@@ -155,7 +155,7 @@ If a step has no way out, report it. Do not add an arrow. That is a content chan
 
 If you cannot render, say that the picture was not checked. A clean parse is not evidence for any of these.
 
-Gate 1 and the picture check are enough for a syntax repair, for a step drawn in the wrong phase, or for a `linkStyle` number. Gate 2 (semantic) and Gate 3 (audience fit) do not apply because the content has not changed. After you split a node ID that was used for two steps, run Gate 2 as well. If in doubt — if the repair changed anything else — run all three gates.
+Gate 1 and the picture check are enough for a syntax repair, for a step drawn in the wrong phase, or for a `linkStyle` number. Gate 2 (semantic) and Gate 3 (audience fit) do not apply because the content has not changed. After you split a node ID that was used for two steps, or if the repair changed anything else, run all three gates.
 
 ## 5. Document the repair
 
