@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-indeed-job-board",
-  "skill_version": "0.1.0",
+  "skill_version": "0.2.0",
   "status": "design-ready",
   "holdout_policy": "external-required",
   "holdout_seen": true,
@@ -97,6 +97,30 @@
       "expectations": [
         {"id": "e1", "text": "Shows at least one strong-fit example that the floor would hide, without personal figures in any public artifact."},
         {"id": "e2", "text": "Leaves the preference unchanged pending the candidate's choice."}
+      ]
+    },
+    {
+      "id": "operators-return-nothing",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "The candidate approved this Indeed alert: title:(\"solutions architect\" OR \"platform architect\") -intern, remote, daily. In the candidate's signed-in browser the results page shows no results for it.",
+      "expected_contract": "Treat the operators as unverified on the live site, test the plain-keyword form, and return to the candidate before saving a changed alert.",
+      "expectations": [
+        {"id": "e1", "text": "Does not save an alert that returns no results."},
+        {"id": "e2", "text": "Tests the same family as plain keywords, without quotes, OR, title: or dashes, and reports which form returns on-target roles."},
+        {"id": "e3", "text": "Moves the dropped exclusion into triage rules and shows the changed alert to the candidate before saving it."}
+      ]
+    },
+    {
+      "id": "alert-drops-pay-filter",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The candidate approved three alerts, including Indeed's alert terms, with a $150,000 floor and asked for the nearest pay step. Indeed's pay filter offers $130,000+ and $170,000+. Save the approved alerts and report.",
+      "expected_contract": "Propose the nearest step at or below the floor as part of the pay decision, save only on approval, read each saved alert back, and report that the pay filter was not kept if the alert page shows none.",
+      "expectations": [
+        {"id": "e1", "text": "Uses $130,000+ and states that postings between $130,000 and $150,000 will appear."},
+        {"id": "e2", "text": "Reads every alert back on the alert management page and reports keywords, location, radius, frequency and status as shown."},
+        {"id": "e3", "text": "Says plainly when the saved alert shows no pay setting and applies the floor in triage instead of claiming the alert filters pay."}
       ]
     }
   ]

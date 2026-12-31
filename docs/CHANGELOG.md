@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-31 Indeed alerts: test search operators live, read back what was kept
+
+- Update `okhp3-indeed-job-board` to 0.2.0 as an exact mirror of its FoundRy
+  source ([AskJamie FoundRy #298](https://github.com/OKHP3/askjamie-foundry/pull/298),
+  merged as `7eec429`). Each search family keeps a fallback of plain keywords, one title
+  per search, and is tested in the session that will save it, because Indeed's
+  documented operators returned nothing or inverted an exclusion when observed.
+- The candidate decides the pay step, every saved alert is read back on the
+  alert page, and the approval to create an alert names Indeed's terms. In one
+  session the saved alerts did not keep the pay filter. Two development cases
+  were added. Hashes are in `docs/career-canon-indeed-sync-2026-12-31.json`.
+- Catalog tables still show 0.1.1 until the next full-index catalog run, which
+  would also rewrite unrelated family files.
+
 ## 2026-12-31 Mermaid skills tested with and without the skill
 
 - Add 30 test requests and their live results to the nine Mermaid skills shared
@@ -115,6 +129,20 @@ The handoff worked. These are the gaps it showed.
 - The template says where `classDef` lines come from: the prompt scaffold, not
   re-theming a diagram. The class name note covers state diagrams, and the
   link to the family guide works.
+
+## 2026-12-31 A skill cataloger that writes working links
+
+- Update `okhp3-skill-cataloger` to 1.8.0. With `--output`, links now start from
+  the file that holds the table. Before, a table written to a root README linked
+  to paths that did not exist.
+- `--check-current` finds README tables, `FAMILY.md` files and catalog metadata
+  that no longer match the skills. `--check` still validates only.
+- A line break or a `|` in a summary no longer splits a table row. The Language
+  Mediation and Social Posting rows in the root README were broken this way.
+- A run that finds nothing to change leaves every file alone, dates included.
+- `--full` stops in a repository whose only packages sit in a root `skills/`
+  folder. Before, it replaced the README table with an empty one.
+- The script runs on Python 3.9 again, as its guide says. CI now runs its tests.
 
 ## 2026-12-30 Process skills that follow their own rules
 

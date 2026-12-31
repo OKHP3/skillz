@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.1
+  version: 0.2.0
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -64,7 +64,9 @@ applying. Drafting is never permission.
 3. **Candidate-only steps stay with the candidate.** Assessments, attestations,
    e-signatures, demographic and self-identification answers, terms, new
    accounts, and sign-in all belong to the candidate. Hand them back with the
-   exact page and step.
+   exact page and step. One narrow exception: where creating an alert accepts
+   Indeed's terms with no box to tick, the agent may press it only on a yes
+   that names those terms.
 4. **One submitting actor.** Before Submit, confirm the exact requisition and
    the exact résumé file, check My Jobs and the tracker for an earlier attempt,
    then attempt once and verify with `okhp3-application-submission-proof`.
@@ -141,17 +143,30 @@ exists yet; use the method in [search and alerts](references/search-and-alerts.m
 1. Derive role families from the candidate's targets and recent applications,
    then write hard constraints (location, work setting, travel, pay, role type)
    before keywords.
-2. Express each family in Indeed syntax: quoted phrases, `title:` to target
-   titles, and at most two excluded terms per search. Indeed's help does not
-   document `OR`, so test any `OR` query and keep a fallback of one search per
-   title.
+2. Draft each family in Indeed's documented syntax: quoted phrases, `title:` to
+   target titles, and at most two excluded terms per search. Then run it on
+   Indeed in the session that will save the alert. The documented operators
+   have returned nothing, or turned an exclusion into a requirement, so keep a
+   fallback of plain keywords, one title per search, for every family. Present
+   the form that returns on-target roles, and move any dropped exclusions into
+   triage.
 3. Use Indeed's own filters (work setting for remote, date posted, job type,
-   pay) instead of putting them in the keyword string.
+   pay) instead of putting them in the keyword string. The pay filter offers
+   fixed steps: propose the nearest step at or below the floor, or no pay
+   filter if none exists, as part of the pay decision in step 5.
 4. Test each family before saving. Spot-check the top results with the decoder,
    drop families that return mostly off-target roles, and record why.
-5. Present the drafted alerts with frequency (daily or weekly) and the pay
-   decision. Save them only after approval, in the candidate's signed-in
-   session, then confirm they appear in alert management.
+5. Present the drafted alerts with frequency (daily or weekly), the pay decision
+   and what the saved alert may not keep (see step 6). Creating an alert
+   accepts Indeed's terms, so the approval must name that. Save nothing before
+   the candidate's yes.
+6. Save each alert from its results page in the candidate's signed-in session,
+   then read every alert back on the alert management page: keywords, location,
+   radius, frequency and status. Report what the page shows, not what was
+   intended. In one December 2026 session the saved alerts kept keywords,
+   location and radius but dropped the pay filter. If the read-back shows no
+   pay setting, apply the floor in triage. Leave alerts that were already there
+   unchanged and name them.
 
 ### Lane D: applying
 

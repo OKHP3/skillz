@@ -499,6 +499,9 @@ Run from the repository root.
 # Check the full distribution catalog without writing generated files
 python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full --check
 
+# Fail if a generated README table, FAMILY.md or catalog metadata is out of date
+python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full --check-current
+
 # Lint distribution skill names against docs/naming-standard.md (warn mode during migration)
 python3 scripts/lint_skill_names.py
 python3 -m unittest scripts.test_lint_skill_names

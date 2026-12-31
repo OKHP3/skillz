@@ -6,6 +6,8 @@ Covers:
   - display_name absent from existing FAMILY.md produces no spurious line.
 """
 
+from __future__ import annotations
+
 import importlib.util
 import sys
 import tempfile
