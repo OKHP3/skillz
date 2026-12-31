@@ -86,12 +86,28 @@ Structural parity is not character-count parity. Germany German may expand or
 contract, and compound nouns can lengthen a short English label considerably.
 Do not force unnatural German to match English length.
 
-The validator reports a token that leaves its block as an error. It warns when
-source and target have a different number of blocks, when a split or merged
-paragraph makes a move uncertain, and when link targets change order. After a
-link warning, check that each label still opens its own target. It cannot see
-two placeholders swapped within one block or two values swapped within one YAML
-line.
+The validator reports these as errors:
+
+- a placeholder, inline code span, inline HTML tag, or URL that is lost, changed,
+  or moved to another block. Placeholders include `{name}`, `{0}`, `{}`, `%s`,
+  and `%1$s`. Unnumbered `%s` and `%d` are read in order, so number them
+  (`%2$d`, `%1$s`) when the target needs another order;
+- a changed code fence (backticks or tildes), heading level, or order of HTML
+  block elements;
+- in an ICU message, a changed argument, type, or selector, or a placeholder lost
+  from a branch. The branch text is free. Selectors follow the target locale:
+  ordinal messages may keep only `other`. The number may be written out in the `one` and
+  `=1` branches; and
+- a link that was added or dropped, while `preserve_urls` is true.
+
+It warns when source and target have a different number of blocks, when a split or
+merged paragraph makes a move uncertain, when a relative link target changed, and
+when link targets change order. After a link warning, check that each label still
+opens its own target.
+
+It cannot see two placeholders swapped within one block, two values swapped within
+one YAML line, or a relative link changed inside an ICU branch. A `%s` or `%d`
+directly after a number, as in "50 %d", may be prose and only warns.
 
 ## Protected regions
 

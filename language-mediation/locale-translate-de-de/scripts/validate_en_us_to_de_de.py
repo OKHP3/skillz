@@ -3,7 +3,7 @@
 
 This helper is deterministic and dependency-free. It never translates, fetches,
 publishes, or edits files. It checks one declared language pair, structure, and
-protected tokens; it cannot certify idiomatic French or native review.
+protected tokens; it cannot certify idiomatic German or native review.
 """
 
 from __future__ import annotations
@@ -21,16 +21,28 @@ from typing import Any, Dict, List, Optional, Tuple
 SOURCE_LOCALE = "en-US"
 TARGET_LOCALE = "de-DE"
 URL_RE = re.compile(r"https?://[^\s)\]>\"']+", re.IGNORECASE)
-URL_TRAILING_PUNCTUATION = ".,;:!?\u2026\u201c\u201d\u2019\u00bb"
+URL_TRAILING_PUNCTUATION = ".,;:!?\u2026\u201c\u201d\u2019\u00bb\u00ab\u201e\u2039\u203a"
 LINE_BASED_SUFFIXES = {".yaml", ".yml"}
 MARKUP_SUFFIXES = {".html", ".htm"}
 PLACEHOLDER_RE = re.compile(
     r"\{\{[^{}]+\}\}|\$\{[^{}]+\}|%\([A-Za-z_][A-Za-z0-9_.-]*\)[a-z]|"
-    r"\{[A-Za-z_][A-Za-z0-9_.-]*\}|(?<!\w):[A-Za-z][A-Za-z0-9_-]*"
+    r"\{(?:[A-Za-z0-9_][A-Za-z0-9_.-]*(?:![rsa])?(?::[^{}\s]*)?)?\}|(?<!\w):[A-Za-z][A-Za-z0-9_-]*"
 )
-HTML_TAG_RE = re.compile(r"<(/?)([A-Za-z][A-Za-z0-9:-]*)\b[^>]*>")
-FENCE_RE = re.compile(r"```[^\n]*\n(.*?)```", re.DOTALL)
-INLINE_CODE_RE = re.compile(r"(?<!`)`([^`\n]+)`(?!`)")
+# No space flag, so "100 % sure" is prose. A unit may follow directly, as in "%ds".
+PRINTF_RE = re.compile(
+    r"(?<!%)%(?:(\d+)\$)?([-+0#]*(?:[1-9]\d*)?(?:\.\d+)?(?:hh?|ll?|[zjL])?[sdiufFeEgGxXoc@])(?=(?:s|ms|min|h|m|x|px|th|k|kB|KB|MB|GB)?(?!\w))"
+)
+AFTER_NUMBER_RE = re.compile(r"\d[ \u00a0\u202f]?$")
+ICU_FORMAT_RE = re.compile(r"\{\s*([\w.-]+)\s*,\s*(number|date|time|spellout|ordinal|duration)\s*(?:,([^{}]*))?\}")
+ICU_CHOICE_RE = re.compile(r"\{\s*([\w.-]+)\s*,\s*(plural|selectordinal|select)\s*,(?:\s*offset:\s*(\d+))?")
+ICU_SELECTOR_RE = re.compile(r"\s*(=\d+|[^\s{}=,]+)\s*(?=\{)")
+MAX_ICU_DEPTH = 20
+ICU_DATE_STYLES = {"short", "medium", "long", "full"}
+# CLDR plural categories that may differ from en-US. German uses one and other, and only other for ordinals.
+OPTIONAL_CATEGORIES = {"plural": set(), "selectordinal": {"one", "two", "few"}}
+HTML_TAG_RE = re.compile(r"<(/?)([A-Za-z][A-Za-z0-9:-]*)\b[^<>]*>")
+FENCE_OPEN_RE = re.compile(r"[ \t>]*(?:(?:[-*+]|\d{1,9}[.)])[ \t]+)*(`{3,}(?=[^`]*$)|~{3,})")
+FENCE_CLOSE_RE = re.compile(r"[ \t>]*(`{3,}|~{3,})[ \t]*$")
 HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+.+$", re.MULTILINE)
 BLOCK_TAGS = set(
     "address article aside blockquote body caption col colgroup dd details dialog div dl dt fieldset figcaption figure "
@@ -41,15 +53,14 @@ VOID_BLOCK_TAGS = {"col", "hr", "link", "meta"}
 FRONT_MATTER_RE = re.compile(r"\A---[ \t]*\n.*?^---[ \t]*$", re.DOTALL | re.MULTILINE)
 FRONT_MATTER_KEY_RE = re.compile(r"\s*[\w.-]+:(?:\s|$)")
 QUOTE_RE = re.compile(r"(?:\s{0,3}>\s?)+")
-LIST_ITEM_RE = re.compile(r"(\s*)(?:[-*+]|(\d{1,9})[.)])\s+(?=\S)")
-RULE_RE = re.compile(r"\s{0,3}(?:=+|-{2,}|(?:[-*_][ \t]*){3,})\s*$")
+LIST_ITEM_RE = re.compile(r"(\s*)(?:[-*+]|(\d{1,9})[.)])(?:\s+(?=\S)|\s*$)")
+RULE_RE = re.compile(r"\s{0,3}(?:=+|-{2,}|(?:[-*_][ \t]*){3,})$")
 STANDALONE_LINE_RE = re.compile(r"\s{0,3}#{1,6}(?:\s|$)|\s*(?:`{3,}|~{3,})")
 REFERENCE_RE = re.compile(r"\s{0,3}\[[^\]]+\]:\s")
-TABLE_DELIMITER_RE = re.compile(r"\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$")
-TABLE_ROW_RE = re.compile(r"\s*\|.*\|\s*$")
+TABLE_DELIMITER_RE = re.compile(r"\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?$")
 CELL_RE = re.compile(r"(?<!\\)\|")
 LINK_TARGET_RE = re.compile(
-    r"\]\(\s*<?([^)\s>]+)|\b(?:href|src)\s*=\s*[\"'{]*([^\"'\s>}]+)|^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)|"
+    r"\]\(\s*<?([^)\s>]+)|\b(?:href|src)\s*=\s*[\"'{]*([^\"'\s>}]+)|^\s{0,3}\[[^\]\n]+\]:\s*<?([^\s>]+)|"
     r"(https?://[^\s)\]>\"']+)",
     re.IGNORECASE | re.MULTILINE,
 )
@@ -271,71 +282,265 @@ def validate_manifest(project: Any, path: Path) -> List[str]:
     return errors
 
 
-def tokens(text: str) -> Dict[str, List[Any]]:
-    return {
-        "urls": [url.rstrip(URL_TRAILING_PUNCTUATION) for url in URL_RE.findall(text)],
-        "placeholders": PLACEHOLDER_RE.findall(text),
-        "inline_code": INLINE_CODE_RE.findall(text),
-        "fenced_code": FENCE_RE.findall(text),
-        "html_structure": [f"{slash}{name.lower()}" for slash, name in HTML_TAG_RE.findall(text)],
-        "headings": [match.group(1).count("#") for match in HEADING_RE.finditer(text)],
-    }
+def cover(match: Any) -> str:
+    return "x" * len(match.group(0))
+
+
+def mask(text: str, ranges: List[Tuple[int, int]], fill: str = "x") -> str:
+    """Blank out ordered ranges without changing any offset."""
+    parts = []
+    position = 0
+    for start, end in ranges:
+        parts.append(text[position:start] + fill * (end - start))
+        position = end
+    return "".join(parts) + text[position:]
+
+
+def fences(text: str) -> Tuple[List[Tuple[int, int, str]], bool]:
+    """Return (start, end, code) for each closed ``` or ~~~ fence, and whether one is never closed."""
+    lines = text.split("\n")
+    starts = [0]
+    for line in lines:
+        starts.append(starts[-1] + len(line) + 1)
+    found = []
+    unclosed: Dict[str, int] = {}
+    index = 0
+    while index < len(lines):
+        opening = FENCE_OPEN_RE.match(lines[index])
+        marker = opening.group(1) if opening else ""
+        # Where one fence found no closing line, a later one of the same length cannot either.
+        if marker and len(marker) < unclosed.get(marker[0], len(marker) + 1):
+            for last in range(index + 1, len(lines)):
+                closing = FENCE_CLOSE_RE.match(lines[last])
+                if closing and closing.group(1).startswith(marker):
+                    found.append((starts[index], min(starts[last + 1], len(text)), "\n".join(lines[index + 1:last])))
+                    index = last
+                    break
+            else:
+                unclosed[marker[0]] = len(marker)
+        index += 1
+    return found, bool(unclosed)
+
+
+def code_spans(text: str) -> List[Tuple[int, int, str]]:
+    """Return (start, end, code) for inline code. A span may wrap, so white space in it is collapsed."""
+    runs = [match.span() for match in re.finditer(r"`+", text)]
+    closing: List[Optional[int]] = [None] * len(runs)
+    latest: Dict[int, int] = {}
+    for index in range(len(runs) - 1, -1, -1):
+        size = runs[index][1] - runs[index][0]
+        closing[index] = latest.get(size)
+        latest[size] = index
+    spans = []
+    index = 0
+    while index < len(runs):
+        start, end = runs[index]
+        last = closing[index]
+        escaped = text[max(start - 1, 0):start] == "\\" and text[max(start - 2, 0):start] != "\\\\"
+        if last is None or escaped:
+            index += 1
+            continue
+        spans.append((start, runs[last][1], " ".join(text[end:runs[last][0]].split())))
+        index = last + 1
+    return spans
+
+
+def icu_choices(text: str, nested: bool = False) -> List[Dict[str, Any]]:
+    """Find outermost ICU plural, selectordinal, and select messages with their branches."""
+    partner: Dict[int, int] = {}
+    stack: List[Tuple[int, Any]] = []
+    depth = 1 if nested else 0
+    position = 0
+    for brace in re.finditer(r"'(?=[{}])|[{}]", text):
+        if brace.start() < position:
+            continue
+        if brace.group(0) == "'":
+            # Inside a message, '{...}' is literal text.
+            end = text.find("'", brace.end()) if depth else -1
+            position = max(position, end + 1)
+        elif brace.group(0) == "{":
+            opening = ICU_CHOICE_RE.match(text, brace.start())
+            stack.append((brace.start(), opening))
+            depth += 1 if opening else 0
+        elif stack:
+            start, opening = stack.pop()
+            partner[start] = brace.start()
+            depth -= 1 if opening else 0
+    choices: List[Dict[str, Any]] = []
+    for opening in ICU_CHOICE_RE.finditer(text):
+        close = partner.get(opening.start())
+        if close is None or (choices and opening.start() < choices[-1]["end"]):
+            continue
+        branches = []
+        position = opening.end()
+        selector = ICU_SELECTOR_RE.match(text, position)
+        while selector and partner.get(selector.end(), close) < close:
+            position = partner[selector.end()] + 1
+            branches.append((selector.group(1), selector.end() + 1, position - 1))
+            selector = ICU_SELECTOR_RE.match(text, position)
+        if branches and not text[position:close].strip():
+            choices.append({
+                "start": opening.start(), "end": close + 1, "argument": opening.group(1),
+                "type": opening.group(2), "offset": opening.group(3), "branches": branches,
+            })
+    return choices
+
+
+def icu_ranges(text: str) -> List[Tuple[int, int]]:
+    return [(choice["start"], choice["end"]) for choice in icu_choices(text)]
+
+
+def number_printf(found: List[Tuple[Optional[str], str]], numbered: bool = True) -> List[str]:
+    """Number `%s %d` as `%1$s %2$d`: unnumbered arguments are read in order, so a swap is drift."""
+    result = []
+    position = 0
+    for index, conversion in found:
+        if index is None:
+            position += 1
+        result.append(f"%{index or position}${conversion}" if numbered else f"%{conversion}")
+    return result
+
+
+def icu_signature(text: str, choice: Dict[str, Any], urls: bool, depth: int, counted: Optional[Tuple[str, bool]]) -> str:
+    """Reduce a message to what must survive: argument, type, selectors, and each branch's tokens."""
+    plural = choice["type"] != "select"
+    optional = OPTIONAL_CATEGORIES.get(choice["type"], set())
+    branches = {}
+    for selector, start, end in choice["branches"]:
+        inherited = counted
+        if plural:
+            # "one item" may become "# item" or back; elsewhere the number must stay.
+            keep = selector in optional or not (selector == "one" or selector.startswith("="))
+            inherited = (choice["argument"], keep)
+        found = tokens(text[start:end], urls, depth + 1, inherited)
+        branches[selector] = sorted(
+            found["placeholders"] + number_printf(found["printf"]) + found["urls"]
+            + [f"`{code}`" for code in found["inline_code"]] + [f"<{tag}>" for tag in found["inline_html"] + found["html_structure"]]
+        )
+    if plural and "other" in branches:
+        def essential(content: List[str]) -> List[str]:
+            return [item for item in content if item != "#"] if choice["type"] == "selectordinal" else content
+
+        other = essential(branches["other"])
+        branches = {key: value for key, value in branches.items() if key not in optional or essential(value) != other}
+    offset = f" offset:{choice['offset']}" if choice["offset"] else ""
+    body = " ".join(f"{key} [{', '.join(value)}]" for key, value in sorted(branches.items()))
+    return f"{{{choice['argument']}, {choice['type']},{offset} {body}}}"
+
+
+def icu_format(match: Any) -> str:
+    style = " ".join((match.group(3) or "").split())
+    if match.group(2) in {"date", "time"} and style and style not in ICU_DATE_STYLES and not style.startswith("::"):
+        style = "pattern"  # A written-out pattern such as MM/dd/yyyy follows the locale.
+    return f"{{{match.group(1)}, {match.group(2)}{', ' + style if style else ''}}}"
+
+
+def tokens(text: str, urls: bool = True, depth: int = 0, counted: Optional[Tuple[str, bool]] = None) -> Dict[str, List[Any]]:
+    """Collect the protected tokens of one block. `counted` is the plural argument that `#` stands for."""
+    result: Dict[str, List[Any]] = {key: [] for key in (
+        "urls", "links", "placeholders", "printf", "unclear_printf", "inline_code", "inline_html", "fenced_code", "html_structure", "headings",
+    )}
+    fenced = fences(text)[0]
+    if fenced and fenced[0][:2] == (0, len(text)):
+        result["fenced_code"] = [fenced[0][2]]
+        return result
+    spans = code_spans(text)
+    covered = mask(text, [(start, end) for start, end, _ in spans])
+    choices = icu_choices(covered, depth > 0) if depth < MAX_ICU_DEPTH else []
+    ranges = [(choice["start"], choice["end"]) for choice in choices]
+    # A message is one token, so an added plural branch does not add tokens.
+    plain = mask(text, ranges, " ")
+    prose = mask(covered, ranges, " ")
+    result["inline_code"] = [code for start, _, code in spans if prose[start] == "x"]
+    if urls:
+        result["urls"] = [url.rstrip(URL_TRAILING_PUNCTUATION) for url in URL_RE.findall(plain)]
+    result["links"] = link_targets(prose)
+    result["placeholders"] = [" ".join(item.split()) for item in PLACEHOLDER_RE.findall(plain)]
+    result["placeholders"] += [icu_format(match) for match in ICU_FORMAT_RE.finditer(plain)]
+    if counted:
+        argument, keep = counted
+        count = result["placeholders"].count(f"{{{argument}}}") + len(re.findall(r"(?<![&\w/])#", prose))
+        result["placeholders"] = [item for item in result["placeholders"] if item != f"{{{argument}}}"] + ["#"] * (count if keep else 0)
+    result["placeholders"] += [icu_signature(text, choice, urls, depth, counted) for choice in choices]
+    without_links = LINK_TARGET_RE.sub(cover, plain)
+    for match in PRINTF_RE.finditer(without_links):
+        after_number = AFTER_NUMBER_RE.search(without_links[max(match.start() - 2, 0):match.start()])
+        result["unclear_printf" if after_number else "printf"].append(match.group(0) if after_number else match.groups())
+    for match in HTML_TAG_RE.finditer(prose):
+        result["html_structure" if is_block_tag(match) else "inline_html"].append(f"{match.group(1)}{match.group(2).lower()}")
+    result["headings"] = [match.group(1).count("#") for match in HEADING_RE.finditer(prose)]
+    return result
+
+
+def is_block_tag(match: Any) -> bool:
+    # <Link> in MDX is an inline component, not the HTML <link> element.
+    return match.group(2).lower() in BLOCK_TAGS and match.group(2) != "Link"
 
 
 def text_blocks(text: str, suffix: str) -> List[str]:
     """Split text into the blocks a token must not leave.
 
     A block is a paragraph, heading, list item, table cell, front matter value,
-    or HTML block element. Wrapped lines stay in their block. YAML has no
-    dependency-free parser, so there each line is a block.
+    HTML block element, or code fence. Wrapped lines stay in their block. YAML has
+    no dependency-free parser, so there each line outside an ICU message is a block.
     """
-    if suffix in LINE_BASED_SUFFIXES:
-        return [line for line in text.splitlines() if line.strip()]
     text = text.replace("\r\n", "\n")
-    cuts = {0, len(text)}
+    blocks: List[str] = []
+    position = 0
+    for start, end, _ in fences(text)[0]:
+        blocks += prose_blocks(text[position:start], suffix, position == 0) + [text[start:end]]
+        position = end
+    return blocks + prose_blocks(text[position:], suffix, position == 0)
 
-    def cover(match: Any) -> str:
-        return "x" * len(match.group(0))
 
-    def cover_tag(match: Any) -> str:
-        name = match.group(2).lower()
-        if name in BLOCK_TAGS:
-            if not match.group(1):
-                cuts.add(match.start())
-            if match.group(1) or name in VOID_BLOCK_TAGS:
-                cuts.add(match.end())
-        return match.group(0) if re.search(r"\n\s*\n", match.group(0)) else cover(match)
-
-    # Same length as text, so that markers inside code, placeholders, and tags are not seen as block starts.
-    masked = HTML_TAG_RE.sub(cover_tag, PLACEHOLDER_RE.sub(cover, INLINE_CODE_RE.sub(cover, text)))
-    front_matter = FRONT_MATTER_RE.match(masked)
-    front_matter_end = front_matter.end() if front_matter else 0
+def prose_blocks(source: str, suffix: str, first: bool) -> List[str]:
+    """Split text between code fences. Block markers count before inline code, as in Markdown."""
+    # Same length as the text, so that markers inside code, placeholders, and tags are not seen as block starts.
+    hidden = "\n".join(mask(line, [(start, end) for start, end, _ in code_spans(line)]) for line in source.split("\n"))
+    hidden = PLACEHOLDER_RE.sub(cover, mask(hidden, icu_ranges(hidden)))
+    if suffix in LINE_BASED_SUFFIXES:
+        blocks = []
+        start = 0
+        for raw in hidden.split("\n"):
+            blocks.append(source[start:start + len(raw)])
+            start += len(raw) + 1
+        return [block for block in blocks if block.strip()]
+    hidden = HTML_TAG_RE.sub(lambda match: match.group(0) if re.search(r"\n\s*\n", match.group(0)) else cover(match), hidden)
     markup = suffix in MARKUP_SUFFIXES
 
+    # Drop quote markers, so that a wrapped quote reads like any other paragraph.
     lines = []
-    start = 0
-    for raw in masked.split("\n"):
+    parts = []
+    start = length = 0
+    for raw in hidden.split("\n"):
         quote = None if markup else QUOTE_RE.match(raw)
         prefix = quote.group(0) if quote else ""
-        lines.append((start, start + len(raw) + 1, prefix.count(">"), start + len(prefix), raw[len(prefix):]))
+        part = source[start + len(prefix):start + len(raw) + 1]
+        lines.append((length, length + len(part), prefix.count(">"), raw[len(prefix):]))
+        parts.append(part)
         start += len(raw) + 1
+        length += len(part)
+    text = "".join(parts)
+    front_matter = FRONT_MATTER_RE.match("\n".join(line for _, _, _, line in lines)) if first else None
+    front_matter_end = front_matter.end() if front_matter else 0
+    cuts = {0, len(text)}
 
     table_lines = set()
-    for index, (_, _, _, _, line) in enumerate(lines):
-        if TABLE_ROW_RE.match(line):
+    for index, (_, _, _, line) in enumerate(lines):
+        row = line.strip()
+        if len(row) > 1 and row[0] == row[-1] == "|":
             table_lines.add(index)
-        if index and "|" in line and TABLE_DELIMITER_RE.match(line) and "|" in lines[index - 1][4]:
-            table_lines.add(index - 1)
-            while index < len(lines) and "|" in lines[index][4]:
-                table_lines.add(index)
-                index += 1
+        if "|" in row and (
+            index - 1 in table_lines or index and "|" in lines[index - 1][3] and TABLE_DELIMITER_RE.match(row)
+        ):
+            table_lines.update((index - 1, index))
 
     in_paragraph = False
     item_indent = 0
     depth = 0
-    for index, (start, end, quotes, offset, line) in enumerate(lines):
+    for index, (start, end, quotes, line) in enumerate(lines):
         if not line.strip():
-            cuts.add(min(end, len(text)))
+            cuts.add(end)
             in_paragraph, item_indent, depth = False, 0, quotes
             continue
         if markup:
@@ -345,20 +550,24 @@ def text_blocks(text: str, suffix: str) -> List[str]:
             in_paragraph = False
         depth = max(depth, quotes)
         if index in table_lines:
+            first_cell, last_cell = len(line) - len(line.lstrip()), len(line.rstrip()) - 1
             cells = [match.start() for match in CELL_RE.finditer(line)]
-            cuts.update(offset + cell for cell in cells if line[:cell].strip() and line[cell + 1:].strip())
-            cuts.update((start, min(end, len(text))))
+            cuts.update(start + cell for cell in cells if first_cell < cell < last_cell)
+            cuts.update((start, end))
             in_paragraph = False
             continue
-        if RULE_RE.match(line) or STANDALONE_LINE_RE.match(line):
-            if not RULE_RE.match(line):
+        rule = RULE_RE.match(line.rstrip())
+        if rule or STANDALONE_LINE_RE.match(line):
+            if not rule:
                 cuts.add(start)
-            cuts.add(min(end, len(text)))
+            cuts.add(end)
             in_paragraph = False
             continue
         item = LIST_ITEM_RE.match(line)
-        # As in Markdown, a wrapped line that happens to start with "2024. " does not open a list.
-        if item and in_paragraph and item.group(2) and int(item.group(2)) != 1 and len(item.group(1)) >= item_indent:
+        # As in Markdown, a wrapped line that starts with "2024. ", or holds only "-", does not open a list.
+        if item and in_paragraph and len(item.group(1)) >= item_indent and (
+            item.end() == len(line) or item.group(2) and int(item.group(2)) != 1
+        ):
             item = None
         if item:
             item_indent = item.end()
@@ -367,7 +576,22 @@ def text_blocks(text: str, suffix: str) -> List[str]:
         in_paragraph = True
 
     bounds = sorted(cuts)
-    return [text[a:b] for a, b in zip(bounds, bounds[1:]) if text[a:b].strip()]
+    blocks = [part for a, b in zip(bounds, bounds[1:]) for part in split_at_block_tags(text[a:b])]
+    return [block for block in blocks if block.strip()]
+
+
+def split_at_block_tags(text: str) -> List[str]:
+    covered = mask(text, [(start, end) for start, end, _ in code_spans(text)])
+    covered = mask(covered, icu_ranges(covered))
+    cuts = {0, len(text)}
+    for match in HTML_TAG_RE.finditer(covered):
+        if is_block_tag(match):
+            if not match.group(1):
+                cuts.add(match.start())
+            if match.group(1) or match.group(2).lower() in VOID_BLOCK_TAGS:
+                cuts.add(match.end())
+    bounds = sorted(cuts)
+    return [text[a:b] for a, b in zip(bounds, bounds[1:])]
 
 
 class JsonObject(list):
@@ -499,20 +723,31 @@ def compare_pair(source_path: Path, target_path: Path, preserve_urls: bool) -> T
     except UnicodeDecodeError as exc:
         add_error(errors, f"source and target must be UTF-8 text: {exc}")
         return errors, warnings
-    source_tokens = tokens(source)
-    target_tokens = tokens(target)
     suffix = target_path.suffix.lower()
     groups = paired_blocks(source, target, suffix, errors, warnings)
     compared = [
         (label, [tokens(block) for block in source_blocks], [tokens(block) for block in target_blocks])
         for label, source_blocks, target_blocks in groups
     ]
+
+    def everything(key: str) -> Tuple[List[Any], List[Any]]:
+        return (
+            [token for _, side, _ in compared for block in side for token in block[key]],
+            [token for _, _, side in compared for block in side for token in block[key]],
+        )
+
+    for _, source_side, target_side in compared:
+        # Numbers are per block, so they only compare when the blocks line up.
+        numbered = len(source_side) == len(target_side)
+        for block in source_side + target_side:
+            block["placeholders"] = block["placeholders"] + number_printf(block["printf"], numbered)
     url_error = False
-    for key in ("placeholders", "inline_code", "urls"):
+    for key in ("placeholders", "inline_code", "inline_html", "urls"):
         if key == "urls" and not preserve_urls:
             continue
         name = "URL" if key == "urls" else key
-        found = {}
+        source_tokens, target_tokens = everything(key)
+        found: Dict[str, List[str]] = {}
         for label, source_side, target_side in compared:
             drift = block_drift([block[key] for block in source_side], [block[key] for block in target_side])
             if drift:
@@ -522,23 +757,39 @@ def compare_pair(source_path: Path, target_path: Path, preserve_urls: bool) -> T
         if "changed" in found or "moved" in found:
             url_error = url_error or key == "urls"
             reason = "" if "changed" in found else " (a token moved to another block, such as a list item, table cell, or paragraph)"
-            add_error(errors, f"{name} drift{where}: source={source_tokens[key]!r} target={target_tokens[key]!r}{reason}")
+            add_error(errors, f"{name} drift{where}: source={source_tokens!r} target={target_tokens!r}{reason}")
         elif "uncertain" in found:
             warnings.append(
                 f"{name} may have moved between paragraphs, because source and target split their text differently; "
-                f"compare them by hand: source={source_tokens[key]!r} target={target_tokens[key]!r}"
+                f"compare them by hand: source={source_tokens!r} target={target_tokens!r}"
             )
+    unclear = everything("unclear_printf")
+    if sorted(unclear[0]) != sorted(unclear[1]):
+        warnings.append(f"possible placeholders after a number differ: source={unclear[0]!r} target={unclear[1]!r}")
     if not url_error:
-        links = [([link_targets(block) for block in a], [link_targets(block) for block in b]) for _, a, b in groups]
-        whole = ([link for a, _ in links for block in a for link in block], [link for _, b in links for block in b for link in block])
-        if any(links_reordered(a, b) for a, b in links) or links_reordered([whole[0]], [whole[1]]):
-            warnings.append(f"link targets changed order; confirm that each label still opens its own target: source={whole[0]!r} target={whole[1]!r}")
+        links = everything("links")
+        detail = f"source={links[0]!r} target={links[1]!r}"
+        if len(links[0]) != len(links[1]):
+            message = f"link target drift, a link was added or dropped: {detail}"
+            if preserve_urls:
+                add_error(errors, message)
+            else:
+                warnings.append(message)
+        elif sorted(links[0]) != sorted(links[1]) and preserve_urls:
+            warnings.append(f"link targets changed; confirm that the project maps each one to its de-DE route: {detail}")
+        if links_reordered([links[0]], [links[1]]) or any(
+            links_reordered([block["links"] for block in a], [block["links"] for block in b]) for _, a, b in compared
+        ):
+            warnings.append(f"link targets changed order; confirm that each label still opens its own target: {detail}")
     counts = [(len(a), len(b)) for _, a, b in groups if len(a) != len(b)]
     if suffix != ".json" and counts:
         warnings.append(f"source has {counts[0][0]} text blocks and target has {counts[0][1]}; confirm that no paragraph, list item, or table cell was added, dropped, split, or merged")
     for key in ("fenced_code", "html_structure", "headings"):
-        if source_tokens[key] != target_tokens[key]:
-            add_error(errors, f"{key} drift: source={source_tokens[key]!r} target={target_tokens[key]!r}")
+        if any([token for block in a for token in block[key]] != [token for block in b for token in block[key]] for _, a, b in compared):
+            source_tokens, target_tokens = everything(key)
+            add_error(errors, f"{key} drift: source={source_tokens!r} target={target_tokens!r}")
+    if suffix != ".json" and fences(source)[1]:
+        warnings.append("source has a code fence that is never closed; its content was compared as text, not as code")
     if source == target:
         warnings.append("target is byte-identical to source; confirm that Germany German translation was performed")
     if not target.strip():
