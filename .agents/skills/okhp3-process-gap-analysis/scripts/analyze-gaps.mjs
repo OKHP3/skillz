@@ -141,13 +141,13 @@ export function analyzeGaps(asIs) {
 
 // ─── CLI entrypoint ──────────────────────────────────────────────────────────
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
-  const { readFileSync } = await import('node:fs');
+  const fs = await import('node:fs');
   const filePath = process.argv[2];
   if (!filePath) {
     console.error('Usage: node analyze-gaps.mjs <as-is-process.yaml>');
     process.exit(1);
   }
-  const raw = readFileSync(filePath, 'utf8');
+  const raw = fs.readFileSync(filePath, 'utf8');
   const asIs = { process_id: raw.match(/process_id:\s*(\S+)/)?.[1] || '', steps: [] };
   const result = analyzeGaps(asIs);
   if (!result.valid) {
