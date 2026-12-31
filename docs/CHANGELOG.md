@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-31 Cleared work history, and no work made from spare allowance
+
+- Update `okhp3-linkedin-post` to 2.7.0 and `okhp3-linkedin-comment` to 1.4.0.
+  Work history the author has said may be public now passes the public-context
+  gate. It covers the employer, role and dates only. A figure needs its own
+  clearance, and internal material is still removed.
+- Update `okhp3-token-aware-routing` to 0.2.0. It picks a tool by capability,
+  access and privacy, then by cost. Unused allowance breaks a tie and never
+  creates work.
+- No evaluations were run for these three changes.
+
 ## 2026-12-31 Invented first-person facts and faults that parse
 
 - Update `okhp3-linkedin-voice` to 2.4.0. A new hard rule removes numbers,
