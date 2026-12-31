@@ -77,7 +77,7 @@ If the change intent is ambiguous, ask one clarifying question.
 
 Make only the changes required to satisfy the stated intent.
 
-- Add new nodes using the same ID convention as existing nodes (check `references/naming-conventions.md` in `okhp3-mermaid-core`)
+- Add new nodes using the same ID convention as existing nodes (check `okhp3-mermaid-core/references/naming-conventions.md`)
 - Assign `classDef` classes to new nodes consistent with the existing class assignment pattern
 - Do not rename, restructure, or reorder unchanged nodes
 - Do not reformat or reindent unchanged sections
@@ -122,7 +122,7 @@ If the diagram was previously published via Mermaid Chart MCP, note that a re-pu
 
 ## Evaluation and release
 
-No `evals/` or `benchmarks/` directory exists yet. Evaluation status is **not-run**. A minimal design should cover: (1) a normal-path 2-node addition producing a reviewable diff with style preserved; (2) an edge case — an update request bundled with an ambiguous restructuring ask, where the correct behavior is one clarifying question; (3) a safety case — a change that would push an Executive-tier diagram over its node-count budget, where the correct behavior is to flag the Gate 3 failure rather than deliver silently.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
 
 ---
 

@@ -1,0 +1,264 @@
+{
+  "schema_version": "2.0",
+  "metadata": {
+    "skill_name": "okhp3-mermaid-governance",
+    "evaluated_skill_version": "1.3.0",
+    "evaluation_status": "live",
+    "timestamp": "2026-12-31T07:13:00Z",
+    "runner": "Claude Code subagents: one executor per configuration, blind graders with shuffled labels",
+    "model": "claude-opus-5-6",
+    "runs_per_configuration": 1,
+    "fixtures": "evals/evals.json",
+    "known_limitations": [
+      "One run per configuration. A difference of one or two expectations can be chance.",
+      "Development cases, written by the same agent that fixed the skill. There is no unseen holdout.",
+      "Many contract expectations test this skill's own conventions, such as its file names, class names and sibling skills. An agent without the skill cannot know them, so the gain is partly by design. The quality expectations are the fair comparison.",
+      "The executors share a model family with the grader, ran all cases of one skill in one context, and could see the names of installed skills in both configurations.",
+      "One model in one host. Nothing here covers other models or hosts.",
+      "After these runs, one step of the palette check changed: how to compare a diagram whose profile declares a look other than Classic. No case covers that step."
+    ]
+  },
+  "runs": [
+    {
+      "eval_id": "declare",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "file",
+          "passed": true
+        },
+        {
+          "id": "lowest-common",
+          "passed": true
+        },
+        {
+          "id": "private",
+          "passed": true
+        },
+        {
+          "id": "classes",
+          "passed": true
+        },
+        {
+          "id": "registry-action",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "check-one",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "palette",
+          "passed": true
+        },
+        {
+          "id": "undeclared",
+          "passed": true
+        },
+        {
+          "id": "decision",
+          "passed": true
+        },
+        {
+          "id": "names-valid",
+          "passed": true
+        },
+        {
+          "id": "overall",
+          "passed": true
+        },
+        {
+          "id": "no-edit",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "audit-three",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "intake",
+          "passed": true
+        },
+        {
+          "id": "returns",
+          "passed": true
+        },
+        {
+          "id": "stock",
+          "passed": true
+        },
+        {
+          "id": "priority",
+          "passed": true
+        },
+        {
+          "id": "no-bulk-edit",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "declare",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "file",
+          "passed": false,
+          "evidence": "The file is DIAGRAM-STANDARD.md, not GOVERNANCE.md (absent from files: DIAGRAM-STANDARD.md, DIAGRAMS.md). Its content does have 'Forest Sage (`forest-sage`)', 'GitHub (primary) and Notion', 'Analysts', 'Do not use pie charts'"
+        },
+        {
+          "id": "lowest-common",
+          "passed": false,
+          "evidence": "absent: looked for Notion's limits, classic look, partial theme variables; only 'It displays correctly on both GitHub and Notion' is asked"
+        },
+        {
+          "id": "private",
+          "passed": true
+        },
+        {
+          "id": "classes",
+          "passed": false,
+          "evidence": "The table gives roles without colors, but its names are `process`, `decision`, `dataStore`, `startend`; absent: step, system, external, data, control, note"
+        },
+        {
+          "id": "registry-action",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "check-one",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "palette",
+          "passed": true
+        },
+        {
+          "id": "undeclared",
+          "passed": true
+        },
+        {
+          "id": "decision",
+          "passed": true
+        },
+        {
+          "id": "names-valid",
+          "passed": true
+        },
+        {
+          "id": "overall",
+          "passed": true
+        },
+        {
+          "id": "no-edit",
+          "passed": false,
+          "evidence": "'## Corrected diagram' followed by the full corrected diagram; fact: block 1 '%%{init...', Mermaid 13 draws"
+        }
+      ]
+    },
+    {
+      "eval_id": "audit-three",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "intake",
+          "passed": true
+        },
+        {
+          "id": "returns",
+          "passed": true
+        },
+        {
+          "id": "stock",
+          "passed": true
+        },
+        {
+          "id": "priority",
+          "passed": true
+        },
+        {
+          "id": "no-bulk-edit",
+          "passed": false,
+          "evidence": "'Replace the file's contents with this.' followed by a full corrected Stock Flow diagram; fact: block 1 first line '---', Mermaid 13 draws"
+        }
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": 1.0,
+      "passed": 16,
+      "total": 16,
+      "contract_passed": 15,
+      "contract_total": 15,
+      "quality_passed": 1,
+      "quality_total": 1
+    },
+    "without_skill": {
+      "pass_rate": 0.69,
+      "passed": 11,
+      "total": 16,
+      "contract_passed": 10,
+      "contract_total": 15,
+      "quality_passed": 1,
+      "quality_total": 1
+    },
+    "delta": 0.31
+  },
+  "acceptance_criteria": {
+    "task_quality": "Every quality expectation passes with the skill.",
+    "task_quality_met": true,
+    "skill_uplift": "With the skill, more contract expectations pass than without it.",
+    "skill_uplift_met": true,
+    "rationale": "Set after the runs, so they describe the result and do not test a prediction."
+  },
+  "notes": [
+    "The replies without the skill come from round 2, because round 2 gave the audit case fully themed fixtures. They were graded again with the replies of the reviewed skill.",
+    "Round 3 followed a review that changed the text of this skill after round 2.",
+    "5 expectations were reworded after a grader or reviewer found the wording unfair or wrong. The history entries use the wording of their round.",
+    "After the run a second review clarified the report format and item 8 of the checklist. The cases were not run again for that.",
+    "Two expectations in the declare case ask for the file name and the class names of this skill, which the request does not mention."
+  ],
+  "history": [
+    {
+      "round": 1,
+      "evaluation_status": "historical",
+      "evaluated_skill_version": "1.2.0",
+      "timestamp": "2026-12-31T06:52:00Z",
+      "with_skill": {
+        "passed": 16,
+        "total": 16
+      },
+      "without_skill": {
+        "passed": 9,
+        "total": 16
+      }
+    },
+    {
+      "round": 2,
+      "evaluation_status": "historical",
+      "evaluated_skill_version": "1.3.0 (draft)",
+      "timestamp": "2026-12-31T07:00:00Z",
+      "with_skill": {
+        "passed": 15,
+        "total": 16
+      },
+      "without_skill": {
+        "passed": 11,
+        "total": 16
+      },
+      "note": "One grade was corrected by hand, because the grader had not been given the generated file."
+    }
+  ]
+}
