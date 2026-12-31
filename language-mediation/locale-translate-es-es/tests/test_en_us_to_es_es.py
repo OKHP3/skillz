@@ -181,7 +181,7 @@ class EnUsToEsEsValidatorTests(unittest.TestCase):
             self.assertTrue(any("traits must be a non-empty object" in item for item in errors))
             self.assertTrue(any("samples must be a non-empty array" in item for item in errors))
 
-    def compare_texts(self, source_text, target_text, suffix=".md", target_config=None):
+    def compare_payload(self, source_text, target_text, suffix=".md", target_config=None):
         with tempfile.TemporaryDirectory() as raw:
             directory = Path(raw)
             value = json.loads(json.dumps(PROJECT))
@@ -192,7 +192,10 @@ class EnUsToEsEsValidatorTests(unittest.TestCase):
             source.write_bytes(source_text.encode("utf-8"))
             target.write_bytes(target_text.encode("utf-8"))
             result = self.run_validator(self.write_project(directory, value), source, target)
-            return json.loads(result.stdout)["errors"]
+            return json.loads(result.stdout)
+
+    def compare_texts(self, *args, **kwargs):
+        return self.compare_payload(*args, **kwargs)["errors"]
 
     def test_tokens_may_change_order_within_a_paragraph(self):
         self.assertEqual(self.compare_texts(
@@ -211,6 +214,108 @@ class EnUsToEsEsValidatorTests(unittest.TestCase):
             with self.subTest(source=source, target=target):
                 self.assertTrue(any("placeholders drift" in item for item in self.compare_texts(source, target, suffix)))
         self.assertTrue(any("URL drift" in item for item in self.compare_texts("https://example.test/a.", "https://example.test/b.")))
+
+    def test_tokens_that_leave_their_block_are_drift(self):
+        for source, target, suffix, kind in (
+            ("- Delete {name}\n- Keep {count}", "- Delete {count}\n- Keep {name}", ".md", "placeholders"),
+            ("1. Delete {name}\n2. Keep {count}", "1. Delete {count}\n2. Keep {name}", ".md", "placeholders"),
+            ("> - Delete {name}\n> - Keep {count}", "> - Delete {count}\n> - Keep {name}", ".md", "placeholders"),
+            ("| x | y |\n|---|---|\n| Old | {a} |\n| New | {b} |", "| x | y |\n|---|---|\n| Old | {b} |\n| New | {a} |", ".md", "placeholders"),
+            ("| x | y |\n|---|---|\n| {a} | {b} |", "| x | y |\n|---|---|\n| {b} | {a} |", ".md", "placeholders"),
+            ("x | y\n--- | ---\n`a` | `b`", "x | y\n--- | ---\n`b` | `a`", ".md", "inline_code"),
+            ("# Hi {a}\nYou have {b}", "# Hi {b}\nYou have {a}", ".md", "placeholders"),
+            ("Hi {a}\n===\nYou have {b}", "Hi {b}\n===\nYou have {a}", ".md", "placeholders"),
+            ("---\ntitle: {a}\nsummary: {b}\n---\nText", "---\ntitle: {b}\nsummary: {a}\n---\nText", ".md", "placeholders"),
+            ("[a]: https://example.test/a\n[b]: https://example.test/b", "[a]: https://example.test/b\n[b]: https://example.test/a", ".md", "URL"),
+            ("<p>{a}</p>\n<p>{b}</p>", "<p>{b}</p>\n<p>{a}</p>", ".html", "placeholders"),
+            ("<p>{a}</p><p>{b}</p>", "<p>{b}</p><p>{a}</p>", ".md", "placeholders"),
+            ("<tr><td>{a}</td><td>{b}</td></tr>", "<tr><td>{b}</td><td>{a}</td></tr>", ".html", "placeholders"),
+            ('{"a": "{name}", "b": "{count}"}', '{"a": "{count}", "b": "{name}"}', ".json", "placeholders"),
+            ('{"a": ["{name}", {"b": "{count}"}]}', '{"a": ["{count}", {"b": "{name}"}]}', ".json", "placeholders"),
+        ):
+            with self.subTest(source=source, target=target):
+                self.assertTrue(any(f"{kind} drift" in item for item in self.compare_texts(source, target, suffix)))
+
+    def test_tokens_that_move_past_an_extra_paragraph_are_drift(self):
+        errors = self.compare_texts("Hi {a}.\n\nYou have {b}.", "Hi {b}.\n\nYou have {a}.\n\nMore.")
+        self.assertTrue(any("placeholders drift" in item for item in errors))
+        payload = self.compare_payload("Hi {a}.\n\nYou have {b}.", "Hi {a}.\n\nYou have {b}.\n\nMore.")
+        self.assertEqual(payload["errors"], [])
+        self.assertTrue(any("text blocks" in item for item in payload["warnings"]))
+
+    def test_a_split_paragraph_with_new_order_warns(self):
+        payload = self.compare_payload("Copy {a} to {b}.", "To {b}.\n\nCopy {a}.")
+        self.assertEqual(payload["errors"], [])
+        self.assertTrue(any("placeholders may have moved" in item for item in payload["warnings"]))
+
+    def test_natural_order_and_wrapping_pass_without_warnings(self):
+        for source, target, suffix in (
+            ("Moved {a} files\nto {b} now.", "{b}: {a}\nfiles moved\nnow.", ".md"),
+            ("- Move {a}\n  to {b}\n- Keep {c}", "- {b}: move\n  the {a}\n  file\n- Keep {c}", ".md"),
+            ("- Move {a}\nto {b}\n- Keep {c}", "- {b}: {a}\n- Keep {c}", ".md"),
+            ("Shipped {a} in\n2024. Then {b}.", "{b} then, in 2024.\nShipped {a}.", ".md"),
+            ("- Shipped {a} in\n  2024. Then {b}.", "- {b} then, in 2024.\n  Shipped {a}.", ".md"),
+            ("Put `<p>` around {a}\nor `# x`.", "{a}: `# x`,\n`<p>`.", ".md"),
+            ("Use `a|b` and {{ x | upper }}.", "{{ x | upper }}, `a|b`.", ".md"),
+            ("> Move {a}\n> to {b}", "> {b}: {a}", ".md"),
+            ("| Move {a} to {b} | {c} |\n|---|---|", "| {b}: {a} | {c} |\n| --- | --- |", ".md"),
+            ("<p>Move {a}\n to <b>{b}</b></p>", "<p><b>{b}</b>: {a}</p>", ".html"),
+            ('{"a": "{x}", "b": "{y} {z}"}', '{\n  "b": "{z} {y}",\n  "a": "{x}"\n}', ".json"),
+        ):
+            with self.subTest(source=source, target=target):
+                payload = self.compare_payload(source, target, suffix)
+                self.assertEqual((payload["errors"], payload["warnings"]), ([], []))
+
+    def test_reordered_link_targets_warn(self):
+        for source, target, suffix in (
+            ("[Install](https://example.test/i) or [Remove](https://example.test/r)", "[Install](https://example.test/r) or [Remove](https://example.test/i)", ".md"),
+            ("[Install](/i) or [Remove](/r)", "[Install](/r) or [Remove](/i)", ".md"),
+            ('<p><a href="/i">Install</a> <a href="/r">Remove</a></p>', '<p><a href="/r">Install</a> <a href="/i">Remove</a></p>', ".html"),
+            ('{"a": "[Install](/i)", "b": "[Remove](/r)"}', '{"a": "[Install](/r)", "b": "[Remove](/i)"}', ".json"),
+        ):
+            with self.subTest(source=source):
+                payload = self.compare_payload(source, target, suffix)
+                self.assertEqual(payload["errors"], [])
+                self.assertTrue(any("link targets changed order" in item for item in payload["warnings"]))
+
+    def test_json_key_changes_and_invalid_json_are_reported(self):
+        payload = self.compare_payload('{"a": "one"}', '{"a": "two", "b": "three"}', ".json")
+        self.assertEqual(payload["errors"], [])
+        self.assertTrue(any("JSON keys differ" in item for item in payload["warnings"]))
+        self.assertTrue(any("target is not valid JSON" in item for item in self.compare_texts('{"a": "one"}', '{"a": "two"', ".json")))
+
+    @staticmethod
+    def review_record(source, target):
+        return {
+            "target_locale": "es-ES", "decision": "approved", "reviewer_role": "native reviewer",
+            "record_ref": "review-1", "reviewed_at": "2026-01-01", "unresolved_terms": [],
+            "source_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
+            "target_sha256": hashlib.sha256(target.encode("utf-8")).hexdigest(),
+        }
+
+    def test_approved_manifest_without_files_warns_that_hashes_were_not_checked(self):
+        with tempfile.TemporaryDirectory() as raw:
+            directory = Path(raw)
+            value = json.loads(json.dumps(PROJECT))
+            value["target"].update({"status": "approved", "review_record": self.review_record("one", "two")})
+            self.write_controls(directory)
+            payload = json.loads(self.run_validator(self.write_project(directory, value)).stdout)
+            self.assertTrue(payload["passed"])
+            self.assertTrue(any("approval hashes were NOT checked" in item for item in payload["warnings"]))
+
+    def test_one_manifest_can_approve_several_pairs(self):
+        config = {"status": "approved", "review_records": [self.review_record("one", "two"), self.review_record("three", "four")]}
+        self.assertEqual(self.compare_texts("one", "two", target_config=config), [])
+        self.assertEqual(self.compare_texts("three", "four", target_config=config), [])
+        self.assertIn("review_records[1].target_sha256 does not match", self.compare_texts("three", "edited", target_config=config)[0])
+        self.assertIn("no target.review_records entry matches", self.compare_texts("five", "six", target_config=config)[0])
+        self.assertEqual(len(self.compare_texts("one", "four", target_config=config)), 2)
+        both = {"status": "approved", "review_record": self.review_record("one", "two"), "review_records": [self.review_record("three", "four")]}
+        self.assertEqual(self.compare_texts("one", "two", target_config=both), [])
+        self.assertEqual(self.compare_texts("three", "four", target_config=both), [])
+        incomplete = {"status": "approved", "review_records": [self.review_record("one", "two"), {}]}
+        self.assertTrue(any("review_records[1].decision" in item for item in self.compare_texts("one", "two", target_config=incomplete)))
+        self.assertTrue(any("non-empty array" in item for item in self.compare_texts("one", "two", target_config={"status": "approved", "review_records": []})))
 
     def test_approval_covers_only_the_reviewed_bytes(self):
         def approved(source, target):

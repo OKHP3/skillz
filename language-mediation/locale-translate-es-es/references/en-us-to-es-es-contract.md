@@ -37,6 +37,33 @@ en-US. It is required when the source originated in a specialist register and
 must identify the completed upstream stage. The locale translation stage does
 not reinterpret the original specialist source.
 
+## Approval records
+
+An `approved` manifest holds one approval in `target.review_record`, or one per
+file pair in the `target.review_records` list. Both forms use the same fields,
+and a manifest may contain both:
+
+```json
+{
+  "status": "approved",
+  "review_records": [
+    {
+      "target_locale": "es-ES",
+      "decision": "approved",
+      "reviewer_role": "native reviewer",
+      "reviewed_at": "2026-01-01",
+      "source_sha256": "<SHA-256 of the reviewed source>",
+      "target_sha256": "<SHA-256 of the reviewed target>",
+      "record_ref": "records/about-review.md",
+      "unresolved_terms": []
+    }
+  ]
+}
+```
+
+One record must match both files of the pair. A run without `--source-file` and
+`--target-file` checks no hashes, so a pass then says nothing about the files.
+
 ## Structural parity
 
 Preserve the en-US source information architecture unless the consuming project
@@ -46,8 +73,9 @@ has a declared es-ES equivalent:
 - heading levels, paragraph/list/table order, and content boundaries remain
   aligned;
 - code fences, inline code, component tags, and placeholders survive exactly;
-  inline code, placeholders, and links may change order within a paragraph (or
-  within one line of a JSON or YAML file) when the target grammar needs it;
+  inline code, placeholders, and links may change order within one block when the
+  target grammar needs it. A block is a paragraph, heading, list item, table
+  cell, front matter value, HTML block element, JSON value, or YAML line;
 - Markdown and HTML link targets remain unchanged unless the project contains
   an explicit es-ES route mapping;
 - `alt`, `title`, `aria-label`, JSON-LD user-visible strings, and SEO metadata
@@ -56,6 +84,13 @@ has a declared es-ES equivalent:
 
 Structural parity is not character-count parity. Spain Spanish may expand or
 contract. Do not force unnatural Spanish to match English length.
+
+The validator reports a token that leaves its block as an error. It warns when
+source and target have a different number of blocks, when a split or merged
+paragraph makes a move uncertain, and when link targets change order. After a
+link warning, check that each label still opens its own target. It cannot see
+two placeholders swapped within one block or two values swapped within one YAML
+line.
 
 ## Protected regions
 
