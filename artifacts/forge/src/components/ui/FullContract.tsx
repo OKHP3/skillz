@@ -1,5 +1,5 @@
 import { Fragment, createElement } from 'react';
-import { parseMarkdownSubset, sanitizeHref, type InlineNode, type BlockNode } from '../../utils/markdown';
+import { flattenText, parseMarkdownSubset, sanitizeHref, type InlineNode, type BlockNode } from '../../utils/markdown';
 import { focusAndScrollToId, getRouteAnchorId } from '../../utils/routeAnchors';
 
 function renderInline(nodes: InlineNode[], keyPrefix: string, sourceUrl?: string) {
@@ -55,11 +55,32 @@ function renderBlock(block: BlockNode, key: string, sourceUrl?: string) {
     case 'list': {
       const ListTag = block.ordered ? 'ol' : 'ul';
       return (
-        <ListTag key={key} className="full-contract-list">
+        <ListTag key={key} className="full-contract-list" {...(block.start !== undefined ? { start: block.start } : {})}>
           {block.items.map((item, i) => <li key={i}>{renderInline(item, `${key}-${i}`, sourceUrl)}</li>)}
         </ListTag>
       );
     }
+    case 'table':
+      return (
+        <div
+          key={key}
+          className="full-contract-table"
+          role="region"
+          aria-label={`Table: ${block.header.map(flattenText).filter(Boolean).join(', ')}`}
+          tabIndex={0}
+        >
+          <table>
+            <thead>
+              <tr>{block.header.map((cell, i) => <th key={i} scope="col">{renderInline(cell, `${key}-h${i}`, sourceUrl)}</th>)}</tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, r) => (
+                <tr key={r}>{row.map((cell, i) => <td key={i}>{renderInline(cell, `${key}-${r}-${i}`, sourceUrl)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case 'code':
       return (
         <pre key={key} className="full-contract-code">
@@ -73,6 +94,11 @@ function renderBlock(block: BlockNode, key: string, sourceUrl?: string) {
     default:
       return null;
   }
+}
+
+/** Renders Markdown-subset blocks without the contract frame or contents list. */
+export function MarkdownBlocks({ source, sourceUrl }: { source: string; sourceUrl?: string }) {
+  return <>{parseMarkdownSubset(source).blocks.map((block, i) => renderBlock(block, `b${i}`, sourceUrl))}</>;
 }
 
 interface FullContractProps {

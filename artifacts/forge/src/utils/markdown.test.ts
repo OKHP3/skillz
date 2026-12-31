@@ -40,6 +40,39 @@ describe('parseMarkdownSubset (Full Contract safe renderer)', () => {
     expect(blocks[1]).toMatchObject({ kind: 'list', ordered: true });
   });
 
+  it('keeps wrapped lines inside their list item', () => {
+    const { blocks } = parseMarkdownSubset('1. first line\n   wraps here\n2. second\n\n- bullet\n  wraps too\n');
+    expect(blocks).toHaveLength(2);
+    expect(blocks[0]).toMatchObject({ ordered: true, items: [
+      [{ kind: 'text', value: 'first line wraps here' }], [{ kind: 'text', value: 'second' }],
+    ] });
+    expect(blocks[1]).toMatchObject({ ordered: false, items: [[{ kind: 'text', value: 'bullet wraps too' }]] });
+  });
+
+  it('keeps the source number of an ordered list that resumes after another block', () => {
+    const { blocks } = parseMarkdownSubset('1. one\n\n   ```sh\n   run --me\n   ```\n\n2. two\n3. three\n');
+    expect(blocks.map(b => b.kind)).toEqual(['list', 'code', 'list']);
+    expect(blocks[1]).toMatchObject({ lang: 'sh', value: 'run --me' });
+    expect(blocks[2]).toMatchObject({ ordered: true, start: 2 });
+  });
+
+  it('parses a pipe table into header cells and rows', () => {
+    const { blocks } = parseMarkdownSubset('Intro\n| Name | Use |\n|---|:--|\n| `a` | x \\| y |\n| b |\n\nAfter');
+    expect(blocks.map(b => b.kind)).toEqual(['paragraph', 'table', 'paragraph']);
+    expect(blocks[1]).toEqual({
+      kind: 'table',
+      header: [[{ kind: 'text', value: 'Name' }], [{ kind: 'text', value: 'Use' }]],
+      rows: [
+        [[{ kind: 'code', value: 'a' }], [{ kind: 'text', value: 'x | y' }]],
+        [[{ kind: 'text', value: 'b' }], []],
+      ],
+    });
+  });
+
+  it('leaves text with a pipe but no delimiter row as a paragraph', () => {
+    expect(parseMarkdownSubset('a | b\nc | d').blocks.map(b => b.kind)).toEqual(['paragraph']);
+  });
+
   it('parses bold, italic, and inline code without dropping surrounding text', () => {
     const nodes = parseInline('a **bold** b *italic* c `code` d');
     const kinds = nodes.map(n => n.kind);

@@ -2472,6 +2472,27 @@ input, select, textarea {
   padding-left: var(--space-6);
   margin-bottom: var(--space-4);
 }
+.full-contract-table {
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+}
+.full-contract-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.full-contract-table th,
+.full-contract-table td {
+  min-width: 7rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-dark);
+  text-align: left;
+  vertical-align: top;
+}
+.full-contract-table:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
 .full-contract-code {
   background: var(--color-surface);
   border: 1px solid var(--color-border-dark);
@@ -2689,8 +2710,6 @@ input, select, textarea {
 .skill-validation-rows > div + div { margin-top: 8px; }
 .skill-validation-rows strong,
 .skill-validation-row strong { font-weight: 400; }
-.skill-validation-rows button { padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; }
-.skill-validation-rows button:disabled { cursor: default; }
 .skill-gate-panel h2 { margin: var(--space-4) var(--space-4) 0; color: #f3e8dc; font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; }
 .skill-gate-panel > p { margin: var(--space-3) var(--space-4); color: #d5b8a6; font-size: var(--text-sm); }
 .skill-gate-progress { height: 6px; margin: 16px; background: #52372d; }
@@ -3072,6 +3091,12 @@ input, select, textarea {
   color: var(--color-text-muted-dark);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+}
+.compare-selection > p {
+  margin: 0;
+  padding: var(--space-3) var(--space-4) 0;
+  color: var(--color-text-muted-dark);
+  font-size: var(--text-sm);
 }
 .compare-selection ul {
   display: flex;

@@ -1,7 +1,7 @@
 // Safe Markdown-subset parser for the "Full Contract" section on skill
 // detail pages. Deliberately NOT a general Markdown engine and NEVER
 // produces raw HTML: it parses the fixed subset SKILL.md files actually
-// use (headings, paragraphs, lists, fenced code, blockquotes, horizontal
+// use (headings, paragraphs, lists, tables, fenced code, blockquotes, horizontal
 // rules, and inline bold/italic/code/links) into a plain data tree that
 // FullContract.tsx renders as real React elements. Anything that looks like
 // raw HTML in the source (`<script>`, `<img onerror=...>`, etc.) is treated
@@ -21,11 +21,12 @@ export type InlineNode = InlineText | InlineBold | InlineItalic | InlineCode | I
 
 export interface HeadingBlock { kind: 'heading'; depth: number; id: string; text: string; children: InlineNode[] }
 export interface ParagraphBlock { kind: 'paragraph'; children: InlineNode[] }
-export interface ListBlock { kind: 'list'; ordered: boolean; items: InlineNode[][] }
+export interface ListBlock { kind: 'list'; ordered: boolean; start?: number; items: InlineNode[][] }
+export interface TableBlock { kind: 'table'; header: InlineNode[][]; rows: InlineNode[][][] }
 export interface CodeBlock { kind: 'code'; lang: string | null; value: string }
 export interface QuoteBlock { kind: 'quote'; children: InlineNode[] }
 export interface RuleBlock { kind: 'rule' }
-export type BlockNode = HeadingBlock | ParagraphBlock | ListBlock | CodeBlock | QuoteBlock | RuleBlock;
+export type BlockNode = HeadingBlock | ParagraphBlock | ListBlock | TableBlock | CodeBlock | QuoteBlock | RuleBlock;
 
 export interface TocEntry { id: string; text: string; depth: number }
 
@@ -122,6 +123,23 @@ function flattenText(children: InlineNode[]): string {
   }).join('');
 }
 
+const LIST_ITEM = /^\s*([-*+]|\d+\.)\s+(.*)$/;
+const FENCE_START = /^\s*(```|~~~)/;
+
+function isTableStart(lines: string[], i: number): boolean {
+  return lines[i].includes('|')
+    && i + 1 < lines.length
+    && lines[i + 1].includes('|')
+    && /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(lines[i + 1]);
+}
+
+/** Splits one table row into inline-parsed cells. `\\|` is a literal pipe. */
+function parseTableRow(line: string): InlineNode[][] {
+  return line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '')
+    .split(/(?<!\\)\|/)
+    .map(cell => parseInline(cell.trim().replace(/\\\|/g, '|')));
+}
+
 /** Parses a SKILL.md body (post-frontmatter) into a safe block tree plus a
  *  table of contents built from H1-H3 headings (deeper headings still
  *  render, they're just left out of the nav to keep it scannable). */
@@ -138,14 +156,14 @@ export function parseMarkdownSubset(source: string): ParsedContract {
     if (line.trim() === '') { i++; continue; }
 
     // Fenced code block — contents kept verbatim, never inline-parsed.
-    const fenceMatch = line.match(/^(```|~~~)\s*(\S*)\s*$/);
+    const fenceMatch = line.match(/^(\s*)(```|~~~)\s*(\S*)\s*$/);
     if (fenceMatch) {
-      const fence = fenceMatch[1];
-      const lang = fenceMatch[2] || null;
+      const [, indent, fence] = fenceMatch;
+      const lang = fenceMatch[3] || null;
       const codeLines: string[] = [];
       i++;
-      while (i < lines.length && !lines[i].startsWith(fence)) {
-        codeLines.push(lines[i]);
+      while (i < lines.length && !(indent ? lines[i].trimStart() : lines[i]).startsWith(fence)) {
+        codeLines.push(lines[i].startsWith(indent) ? lines[i].slice(indent.length) : lines[i].trimStart());
         i++;
       }
       i++; // skip closing fence
@@ -183,19 +201,43 @@ export function parseMarkdownSubset(source: string): ParsedContract {
       continue;
     }
 
-    // List — consecutive bullet or numbered lines.
-    const listItemMatch = line.match(/^\s*([-*+]|\d+\.)\s+(.*)$/);
-    if (listItemMatch) {
-      const ordered = /\d+\./.test(listItemMatch[1]);
-      const items: InlineNode[][] = [];
-      while (i < lines.length) {
-        const m = lines[i].match(/^\s*([-*+]|\d+\.)\s+(.*)$/);
-        if (!m) break;
-        if (/\d+\./.test(m[1]) !== ordered) break;
-        items.push(parseInline(m[2]));
+    // Table: a header row, a delimiter row, then rows until a line has no pipe.
+    if (isTableStart(lines, i)) {
+      const header = parseTableRow(line);
+      const rows: InlineNode[][][] = [];
+      i += 2;
+      while (i < lines.length && lines[i].includes('|')) {
+        const cells = parseTableRow(lines[i]);
+        rows.push(header.map((_, column) => cells[column] ?? []));
         i++;
       }
-      blocks.push({ kind: 'list', ordered, items });
+      blocks.push({ kind: 'table', header, rows });
+      continue;
+    }
+
+    // List: consecutive bullet or numbered lines, plus the indented lines
+    // that wrap an item. An ordered list keeps the number it starts with.
+    const listItemMatch = line.match(LIST_ITEM);
+    if (listItemMatch) {
+      const ordered = /\d+\./.test(listItemMatch[1]);
+      const start = ordered ? parseInt(listItemMatch[1], 10) : 1;
+      const items: InlineNode[][] = [];
+      while (i < lines.length) {
+        const m = lines[i].match(LIST_ITEM);
+        if (!m) break;
+        if (/\d+\./.test(m[1]) !== ordered) break;
+        const itemLines = [m[2]];
+        i++;
+        while (
+          i < lines.length && /^\s+\S/.test(lines[i])
+          && !LIST_ITEM.test(lines[i]) && !FENCE_START.test(lines[i]) && !isTableStart(lines, i)
+        ) {
+          itemLines.push(lines[i].trim());
+          i++;
+        }
+        items.push(parseInline(itemLines.join(' ')));
+      }
+      blocks.push({ kind: 'list', ordered, ...(start !== 1 ? { start } : {}), items });
       continue;
     }
 
@@ -204,7 +246,8 @@ export function parseMarkdownSubset(source: string): ParsedContract {
     while (
       i < lines.length &&
       lines[i].trim() !== '' &&
-      !/^(```|~~~)/.test(lines[i]) &&
+      !FENCE_START.test(lines[i]) &&
+      !isTableStart(lines, i) &&
       !/^#{1,6}\s+/.test(lines[i]) &&
       !/^>\s?/.test(lines[i]) &&
       !/^\s*([-*+]|\d+\.)\s+/.test(lines[i]) &&
