@@ -3,7 +3,7 @@ family: mermaid
 display_name: Mermaid
 skill_count: 10
 generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-30T19:46:17Z
+generated_at: 2026-12-31T01:26:52Z
 ---
 
 # mermaid
@@ -156,13 +156,13 @@ Ten skills. One foundation, four domain skills, one publish layer, one update sk
 ## Skills (10)
 
 <!-- FAMILY_INVENTORY_START -->
-*10 skills &nbsp;·&nbsp; inventory last updated: **December 30, 2026 at 19:46 UTC***
+*10 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 01:26 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [okhp3-mermaid-architecture](okhp3-mermaid-architecture/SKILL.md) | System and solution architecture diagrams in Mermaid for technical audiences - C4 model (Context/... | 0.4.0 |
-| [okhp3-mermaid-bpmn](okhp3-mermaid-bpmn/SKILL.md) | BPMN-informed business process modeling in Mermaid. Use whenever the user wants to diagram a busi... | 0.4.1 |
-| [okhp3-mermaid-core](okhp3-mermaid-core/SKILL.md) | Foundation skill for ALL Mermaid diagram work. Load this first for any task involving Mermaid syn... | 0.4.1 |
+| [okhp3-mermaid-bpmn](okhp3-mermaid-bpmn/SKILL.md) | BPMN-informed business process modeling in Mermaid. Use whenever the user wants to diagram a busi... | 0.4.2 |
+| [okhp3-mermaid-core](okhp3-mermaid-core/SKILL.md) | Foundation skill for ALL Mermaid diagram work. Load this first for any task involving Mermaid syn... | 0.4.2 |
 | [okhp3-mermaid-data](okhp3-mermaid-data/SKILL.md) | Data model and relationship diagrams in Mermaid - entity-relationship (ER) diagrams, class diagra... | 0.4.0 |
 | [okhp3-mermaid-governance](okhp3-mermaid-governance/SKILL.md) | OverKill Hill P³ Mermaid governance profile manager. Use when establishing a visual and behaviora... | 1.1.0 |
 | [okhp3-mermaid-publish](okhp3-mermaid-publish/SKILL.md) | Rendering, exporting, and publishing finished Mermaid diagrams. Use after a diagram has passed ok... | 0.4.0 |

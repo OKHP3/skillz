@@ -47,7 +47,7 @@ A pool is one organization. If two organizations take part:
 
 - Draw the other one as a single box, unless its steps are known and matter.
 - Use dotted message arrows between them, never solid ones.
-- If both sides need their steps, make two diagrams, or use `bpmn-beta`, which has pools.
+- If both sides need their steps, make two diagrams, or use `process-map`, which has pools.
 
 ## When to split
 

@@ -9,6 +9,14 @@
   table and responsibility matrix examples. The catalog still lists
   430 distribution skills in 24 active families.
 
+## 2026-12-30 Mermaid skills use process-map
+
+- Sync `okhp3-mermaid-bpmn` and `okhp3-mermaid-core`, both now 0.4.2, and the
+  theme core of `okhp3-mermaid-theme-builder` from
+  [Theme Builder at 8cb524c](https://github.com/OKHP3/mermaid-theme-builder/commit/8cb524c6eae6cce20578decee4632ee494516ace).
+  The guides start a BPMN for Mermaid diagram with `process-map`. The older
+  `bpmn-beta` spelling is still recognized.
+
 ## 2026-12-30 BPMN reference ownership
 
 - Clarify which guide files belong to Mermaid Core and which registry belongs
