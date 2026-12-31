@@ -19,6 +19,23 @@
   child side and draw every parent as required. The child side starts at zero, because
   no foreign key makes a parent have a child. The converter has its first tests.
 
+## 2026-12-30 Mermaid skills use process-map
+
+- Sync `okhp3-mermaid-bpmn` and `okhp3-mermaid-core`, both now 0.4.2, from
+  [Theme Builder #185](https://github.com/OKHP3/mermaid-theme-builder/pull/185)
+  (`8cb524c`). The guides start a BPMN for Mermaid diagram with `process-map`.
+  The older `bpmn-beta` spelling is still recognized.
+
+## 2026-12-30 Readable centered pie legends in older Mermaid
+
+- Update `okhp3-mermaid-theme-builder` to 0.7.3 from
+  [Mermaid Theme Builder #180](https://github.com/OKHP3/mermaid-theme-builder/pull/180)
+  (`fdb37a2`). Version 0.7.2 could make a centered pie legend hard to read in
+  Mermaid before 11.16, which draws that legend beside the pie. The theme now
+  picks colors that suit the Mermaid version it writes for.
+- The same copy recognizes `process-map`, the current first word of a BPMN for
+  Mermaid diagram, as well as the older `bpmn-beta`.
+
 ## 2026-12-30 Process skill scripts the security scan can read
 
 - Sync eighteen process-capture packages from [BPMN for Mermaid at ac29c9d](https://github.com/OKHP3/mermaid-diagram-bpmn/commit/ac29c9dcf6b2f67ac20e1abf408b1fe4774312e2).
