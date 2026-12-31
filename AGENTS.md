@@ -541,6 +541,7 @@ For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.ag
 - Keep employer references excluded by default. Every public-posting draft requires a public-context check; the LinkedIn post skill retains its explicit final scrub gate.
 - Do not add em dashes to generated content. Preserve a deliberate punchy standalone line, but do not stack them; `okhp3-linkedin-voice` defines the rhythm profiles. AutoCAD version references, when relevant, use locked R10 wording.
 - In `SKILL.md` prose, put a relative file path in code format only when that file ships in the package. Write a file the skill reads from or creates in the user's project as plain text (`pir.yaml` becomes pir.yaml) or as a name under a code-formatted folder (deploy-pages.yml under `.github/workflows/`). NVIDIA SkillSpector treats every code-formatted or slash-separated file name as a bundle reference and reports any it cannot find as incomplete analysis. Commands in fenced blocks keep their real paths; those gaps go to a signed review record.
+- In `SKILL.md`, put code marks around a placeholder such as `<date>` when it stands outside a code block, and never put a bare vertical bar inside code in a table row. Rendered Markdown drops the first and cuts the row at the second. `python3 scripts/check_skill_text.py` finds both.
 - A rendered diagram is disposable output unless explicitly requested for retention. Never delete source or rendered output as part of repair.
 
 ## Support documents
