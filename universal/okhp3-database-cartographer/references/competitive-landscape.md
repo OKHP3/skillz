@@ -22,11 +22,11 @@ The official Anthropic/community skills registries (`anthropics/skills`, `agents
 
 ## The one concrete capability gap: automatic cardinality inference
 
-Every Agent-Skill-category competitor found either doesn't diagram at all, or hands the cardinality question to the user. mermerd was the standout: it derives Mermaid's `||--o{` / `||--|o` / etc. operators directly from FK column metadata (nullable + unique) instead of making the caller specify them by hand.
+Every Agent-Skill-category competitor found either doesn't diagram at all, or hands the cardinality question to the user. mermerd was the standout: it derives Mermaid's `||--o{` / `||--o|` / etc. operators directly from FK column metadata (nullable + unique) instead of making the caller specify them by hand.
 
 That's a real, portable idea -- and it maps directly onto data SQLAlchemy's `inspect()` already returns for free. `get_columns()` gives `nullable` per column; `get_unique_constraints()` gives the unique-constraint membership. No additional query is needed beyond what the interrogation step already collects.
 
-**Ported in as of v1.1.0**: `scripts/schema_to_mermaid.py` now exports `infer_cardinality(fk_nullable, fk_unique)`, and `to_mermaid_erdiagram()` falls back to it automatically whenever a relationship dict omits an explicit `"cardinality"` key. Explicit cardinality still wins when supplied -- inference is a convenience, not a requirement. See `references/mermaid-handoff.md` for the updated schema-inventory contract and `references/engine-adapters.md` for where the FK metadata comes from per engine.
+**Ported in as of v1.1.0**: `scripts/schema_to_mermaid.py` now exports `infer_cardinality(fk_nullable, fk_unique)`, and `to_mermaid_erdiagram()` falls back to it automatically whenever a relationship dict omits an explicit `"cardinality"` key. Explicit cardinality still wins when supplied -- inference is a convenience, not a requirement. v1.2.0 corrected which side a nullable key makes optional: the parent, not the child. It also added the optional `identifying` argument for the line style. See `references/mermaid-handoff.md` for the updated schema-inventory contract and `references/engine-adapters.md` for where the FK metadata comes from per engine.
 
 A second, smaller defect surfaced during the regression test that validated this port: the original converter joined multiple column constraints with a space (`"FK UK"`), which Mermaid's `erDiagram` grammar rejects outright (confirmed via a live parse failure). Fixed in the same pass by comma-joining (`"FK, UK"`), which Mermaid does accept. Not a marketplace-sourced fix -- just a bug the testing discipline this comparison required happened to catch.
 

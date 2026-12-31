@@ -31,8 +31,8 @@ Each entry in `actors[]`:
 | `role_name` | string | yes | Human-readable role name |
 | `department` | string | no | Defaults to `"Unspecified"` |
 | `type` | enum | yes | `initiator \| performer \| approver \| reviewer \| notified \| system` |
-| `interest` | string | no | Defaults to `"outcome quality"` |
-| `influence` | enum | no | `high \| medium \| low` — defaults to `"medium"` |
+| `interest` | string | no | What the role wants from the process. Leave it out when nobody said; the register then says `not recorded` |
+| `influence` | enum | no | `high \| medium \| low`. Leave it out when nobody said; the register then says `not recorded` |
 
 **Minimum:** at least one `initiator` and one `performer` or `approver`.
 
@@ -57,7 +57,7 @@ Each entry in `business_rules[]`:
 |---|---|---|---|
 | `id` | string | yes | Stable rule identifier (e.g. `rule-001`) |
 | `description` | string | yes | Rule statement |
-| `source` | enum | yes | `policy \| regulation \| contract \| practice` |
+| `source` | enum | recommended | `policy \| regulation \| contract \| practice` |
 
 ## Exception Fields
 
@@ -67,8 +67,38 @@ Each entry in `exceptions[]`:
 |---|---|---|---|
 | `id` | string | yes | Stable exception identifier (e.g. `exc-001`) |
 | `description` | string | yes | Exception description |
-| `trigger` | string | yes | What causes this exception |
-| `handling` | string | yes | Recovery procedure |
+| `trigger` | string | recommended | What causes this exception |
+| `handling` | string | recommended | Recovery procedure |
+
+## Input and Output Fields
+
+Each entry in `inputs[]` and `outputs[]`. At least one of each is required.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | yes | Stable identifier (e.g. `inp-001`, `out-001`) |
+| `name` | string | yes | What is received or produced |
+| `source` / `consumer` | string | recommended | Who sends an input, who receives an output |
+
+## System Fields
+
+Each entry in `systems[]`:
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `name` | string | yes | System or tool name |
+| `role` | enum | no | `source \| destination \| processor \| notification` |
+| `integration_type` | enum | no | `manual \| api \| batch \| ui` |
+
+## Control Fields
+
+Each entry in `controls[]`:
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | yes | Stable identifier (e.g. `ctrl-001`) |
+| `type` | enum | yes | `approval \| audit \| segregation \| validation` |
+| `description` | string | yes | What is checked and by whom |
 
 ## Validation Section
 
@@ -82,6 +112,6 @@ validation:
 
 ## Handoff Readiness Threshold
 
-Score ≥ 70 → `ready_for_narrative: true` → proceed to `stakeholder-and-role-mapping` and `process-narrative-authoring`.
+The scorer sets `ready_for_narrative: true` when the PIR passes validation and scores at least 70. Pass the record to `okhp3-stakeholder-and-role-mapping` and then `okhp3-process-narrative-authoring`.
 
-Score < 70 → record which sections are missing and ask targeted follow-up questions.
+If validation fails or the score is below 70, address the errors, record missing information and ask targeted follow-up questions. Run the scorer again before handoff.
