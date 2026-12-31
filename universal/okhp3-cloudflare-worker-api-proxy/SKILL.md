@@ -31,13 +31,13 @@ compatibility: >
 
 A Cloudflare Worker is a serverless function that runs at Cloudflare's edge.
 It handles the API call server-side, holds the API key in secrets, and returns
+the result to your browser. The key never appears in your JavaScript bundle.
 
 ## Scope
 
 | In scope | Out of scope |
 |---|---|
 | A narrow static-frontend-to-keyed-API proxy, CORS policy, secret binding, request validation, and client fetch example | Hiding a public endpoint, replacing authentication or authorization, rate-abuse prevention by assumption, or promising current plan limits without verification |
-the result to your browser. The key never appears in your JavaScript bundle.
 
 ## When to use this
 

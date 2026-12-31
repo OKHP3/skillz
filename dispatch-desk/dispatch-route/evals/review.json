@@ -6,7 +6,7 @@
   "review_date": "2026-12-31",
   "decision_question": "Is this candidate suitable for source distribution as a draftable skill?",
   "artifact_sha256": {
-    "SKILL.md": "67032d6ed70c6583af835eac19d404678e9a30f2549bf0e3849f0335b32a5c67",
+    "SKILL.md": "8b54ebda10acb8c241cf2e94243066b1aaf24f227770f2998ecf11eb99317e50",
     "evals/evals.json": "ca9e147ea70331a2825edad02ced4ca52f0008dea75a44b660b6225790865a2a",
     "references/dispatch-card.md": "1ee1d69f9fcce180d0eee1102a770debd256e9bdd31debfd8ffb6199c7f7ffd0",
     "references/hub-contract.md": "8caf87555b0a37df3103981d054fa6c096664d1aff631fb3909fdeeb653a1faf",

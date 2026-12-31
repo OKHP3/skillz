@@ -17,6 +17,23 @@
 - Update `okhp3-mermaid-update` to 0.5.0 from the same home. It keeps arrow
   styles on their own arrows and steps in their own subgraphs during an edit.
 
+## 2026-12-31 Skill text that disappeared when rendered
+
+- Put code marks around 31 placeholders in eleven distribution skills and one support
+  copy. GitHub took names such as `<date>` or `<explicit promise>` for HTML tags and
+  dropped them, so five Copilot Cowork output templates showed empty cells. Three with a
+  slash, such as `<date/unknown>`, did show on GitHub and are marked to match.
+- `okhp3-notion-row-write`: the checkbox row of the property table lost everything after
+  the bar in `true|false`. It now lists the two payloads separately.
+- `okhp3-cloudflare-worker-api-proxy`: the Scope section split the opening sentence in
+  two. It now follows the sentence.
+- `okhp3-google-gis-client-auth`: keep the Authorization header example on one line, so it
+  copies as one string.
+- Add `scripts/check_skill_text.py`, which finds bare placeholders and cut table cells, and
+  run it on pull requests. Imported community skills stay as their authors wrote them.
+- No instruction changes meaning, so package versions stay the same. The review records
+  of `dispatch-handoff` and `dispatch-route` carry the new file hashes.
+
 ## 2026-12-31 Folder first, repository when it's earned
 
 - Add `repo-route-idea` 0.1.0 to `universal`. It decides whether an idea belongs in
@@ -192,6 +209,9 @@ The handoff worked. These are the gaps it showed.
 
 - `okhp3-visual-process-modeling` can now open BPMN 2.0 files as text and save
   diagrams as BPMN 2.0 files. Its report names what was changed or left out.
+  Since 2026-12-31 the routing index, the family page and the Forge process
+  stack say so too, and Forge search lists skills that hold the typed words
+  before near-spellings, so a search for Signavio or Bizagi finds this one.
 - Three packages now carry evaluation cases that have not been run, so the
   catalog counts them as `not-run` and no longer as `local-checks`.
 - Inventory unchanged: 430 distribution skills in 24 active families.
