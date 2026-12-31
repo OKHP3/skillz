@@ -14,7 +14,7 @@
 
 'use strict';
 
-// ── Julian Date conversion ──────────────────────────────────────────────────
+// ── Julian Date of 12:00 UT on the calendar day ─────────────────────────────
 function toJulianDate(date) {
   const y = date.getFullYear();
   const m = date.getMonth() + 1;
@@ -22,7 +22,7 @@ function toJulianDate(date) {
   return 367 * y
     - Math.floor(7 * (y + Math.floor((m + 9) / 12)) / 4)
     + Math.floor(275 * m / 9)
-    + d + 1721013.5;
+    + d + 1721014;
 }
 
 // ── Moon Phase ──────────────────────────────────────────────────────────────
@@ -30,23 +30,24 @@ const KNOWN_NEW_MOON = 2451550.1;
 const SYNODIC_MONTH  = 29.53058867;
 
 const MOON_PHASES = [
-  { name: 'New Moon',        emoji: '🌑', min: 0,      max: 0.0625 },
-  { name: 'Waxing Crescent', emoji: '🌒', min: 0.0625, max: 0.25   },
-  { name: 'First Quarter',   emoji: '🌓', min: 0.25,   max: 0.375  },
-  { name: 'Waxing Gibbous',  emoji: '🌔', min: 0.375,  max: 0.5    },
-  { name: 'Full Moon',       emoji: '🌕', min: 0.5,    max: 0.625  },
-  { name: 'Waning Gibbous',  emoji: '🌖', min: 0.625,  max: 0.75   },
-  { name: 'Last Quarter',    emoji: '🌗', min: 0.75,   max: 0.875  },
-  { name: 'Waning Crescent', emoji: '🌘', min: 0.875,  max: 1.0    },
+  { name: 'New Moon',        emoji: '🌑' },
+  { name: 'Waxing Crescent', emoji: '🌒' },
+  { name: 'First Quarter',   emoji: '🌓' },
+  { name: 'Waxing Gibbous',  emoji: '🌔' },
+  { name: 'Full Moon',       emoji: '🌕' },
+  { name: 'Waning Gibbous',  emoji: '🌖' },
+  { name: 'Last Quarter',    emoji: '🌗' },
+  { name: 'Waning Crescent', emoji: '🌘' },
 ];
 
 function getMoonPhase(date) {
   const jd    = toJulianDate(date);
   const raw   = ((jd - KNOWN_NEW_MOON) % SYNODIC_MONTH) / SYNODIC_MONTH;
   const phase = ((raw % 1) + 1) % 1;
-  const cur   = MOON_PHASES.find(p => phase >= p.min && phase < p.max) || MOON_PHASES[0];
-  const illumination   = phase <= 0.5 ? phase * 2 : (1 - phase) * 2;
-  const daysUntilNext  = Math.ceil((cur.max - phase) * SYNODIC_MONTH);
+  const eighth = Math.floor(phase * 8 + 0.5); // phases are centered on their moment
+  const cur    = MOON_PHASES[eighth % 8];
+  const illumination   = (1 - Math.cos(2 * Math.PI * phase)) / 2;
+  const daysUntilNext  = Math.ceil(((eighth + 0.5) / 8 - phase) * SYNODIC_MONTH);
   return { name: cur.name, emoji: cur.emoji, illumination, daysUntilNext };
 }
 
@@ -75,16 +76,17 @@ function getAstroSeason(date) {
 }
 
 // ── Mercury Retrograde ──────────────────────────────────────────────────────
+// Same rows as references/celestial.ts, which states the convention and source.
 const MERCURY_RETROGRADE = [
-  { start: '2026-03-15', end: '2026-04-07' },
-  { start: '2026-07-17', end: '2026-08-11' },
-  { start: '2026-11-11', end: '2026-12-01' },
-  { start: '2027-03-03', end: '2027-03-25' },
-  { start: '2027-07-03', end: '2027-07-28' },
-  { start: '2027-10-27', end: '2027-11-16' },
-  { start: '2028-02-15', end: '2028-03-09' },
-  { start: '2028-06-16', end: '2028-07-11' },
-  { start: '2028-10-09', end: '2028-10-30' },
+  { start: '2026-02-26', end: '2026-03-20' },
+  { start: '2026-06-29', end: '2026-07-23' },
+  { start: '2026-10-24', end: '2026-11-13' },
+  { start: '2027-02-09', end: '2027-03-03' },
+  { start: '2027-06-10', end: '2027-07-04' },
+  { start: '2027-10-07', end: '2027-10-28' },
+  { start: '2028-01-24', end: '2028-02-14' },
+  { start: '2028-05-21', end: '2028-06-14' },
+  { start: '2028-09-19', end: '2028-10-11' },
   { start: '2029-01-07', end: '2029-01-27' },
   { start: '2029-05-01', end: '2029-05-25' },
   { start: '2029-09-02', end: '2029-09-25' },
@@ -95,6 +97,9 @@ const MERCURY_RETROGRADE = [
   { start: '2031-03-26', end: '2031-04-18' },
   { start: '2031-07-29', end: '2031-08-22' },
   { start: '2031-11-19', end: '2031-12-09' },
+  { start: '2032-03-07', end: '2032-03-30' },
+  { start: '2032-07-10', end: '2032-08-03' },
+  { start: '2032-11-02', end: '2032-11-22' },
 ];
 
 function getMercuryStatus(date) {
@@ -114,7 +119,8 @@ let   date;
 
 if (arg) {
   const parsed = new Date(arg + 'T12:00:00Z');
-  if (isNaN(parsed.getTime())) {
+  // Date rolls 2026-02-30 over to March, so the parsed date must match the input.
+  if (isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== arg) {
     console.error(`✗ Invalid date: "${arg}"\n  Expected format: YYYY-MM-DD (e.g. 2026-07-20)`);
     process.exit(1);
   }

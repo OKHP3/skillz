@@ -18,7 +18,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.2.0"
+  version: "1.2.1"
   category: interfaith-reference
   origin: okhp3/abrahamic-reference-engine
   homepage: https://overkillhill.com
@@ -186,7 +186,7 @@ async function fetchJewishHolidays(year: number): Promise<ObservanceEvent[]> {
 ```json
 {
   "title": "Rosh Hashana 5787",
-  "date": "2026-09-20",
+  "date": "2026-09-12",
   "hdate": "1 Tishrei 5787",
   "category": "holiday",
   "subcat": "major",
@@ -264,10 +264,10 @@ async function fetchIslamicHolidays(year: number): Promise<ObservanceEvent[]> {
 ```json
 {
   "gregorian": {
-    "date": "20-03-2026",
+    "date": "18-02-2026",
     "year": "2026",
-    "month": { "en": "March" },
-    "day": "20"
+    "month": { "en": "February" },
+    "day": "18"
   },
   "hijri": {
     "date": "01-09-1447",
@@ -457,8 +457,10 @@ Always include the following when presenting output from this skill:
 | Pentecost | 2026 | May 24 |
 | Orthodox Christmas | any | January 7 |
 | Theophany | any | January 19 |
-| Rosh Hashanah | 2026 | September 20–21 |
-| Yom Kippur | 2026 | September 29 |
+| Rosh Hashanah | 2026 | September 12–13 |
+| Yom Kippur | 2026 | September 21 |
+
+Jewish dates are the daytime date; the observance begins the evening before.
 
 ---
 
@@ -511,6 +513,8 @@ node .agents/skills/okhp3-tradition-observance-calendar/scripts/validate-easter.
 ```
 
 Validates Western and Orthodox Easter computation against 11 known-correct dates each (US Naval Observatory / Ecumenical Patriarchate). Exit 0 = clean. Run after any change to the Computus algorithm.
+
+Run `python3 -m unittest discover -s tests` from the package directory after changing a sample date.
 
 ---
 

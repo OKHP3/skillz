@@ -4,8 +4,7 @@
  * Usage: node scripts/validate-theme.mjs <file>
  */
 
-import { readFileSync } from "node:fs";
-import { isMain } from "./lib/cli.mjs";
+import { isMain, readText, runScript } from "./lib/cli.mjs";
 import {
   BUILTIN_PALETTES,
   DIAGRAM_CAPABILITIES,
@@ -26,17 +25,20 @@ function emittedVariables() {
   if (emitted) return emitted;
   emitted = new Set([...KNOWN_COLOR_KEYS, "fontSize"]);
   for (const { id } of DIAGRAM_CAPABILITIES) {
-    for (const configTarget of ["any-version", "legacy"]) {
-      const code = generateThemedCode("flowchart TD", {
-        palette: BUILTIN_PALETTES[0],
-        diagramFamily: id,
-        configTarget,
-        includeMetaComments: false,
-        includeBadge: false,
-      });
-      for (const path of readThemeSettings(code).values.keys()) {
-        const [root, name] = path.split(".");
-        if (root === "themeVariables") emitted.add(name);
+    for (const configTarget of ["any-version", "legacy", "mermaid-13"]) {
+      for (const look of ["classic", "neo", "handDrawn"]) {
+        const code = generateThemedCode("flowchart TD", {
+          palette: BUILTIN_PALETTES[0],
+          diagramFamily: id,
+          configTarget,
+          look,
+          includeMetaComments: false,
+          includeBadge: false,
+        });
+        for (const path of readThemeSettings(code).values.keys()) {
+          const [root, name] = path.split(".");
+          if (root === "themeVariables") emitted.add(name);
+        }
       }
     }
   }
@@ -44,15 +46,16 @@ function emittedVariables() {
 }
 
 /**
- * @param {string} code - Themed Mermaid code
+ * @param {string} input - Themed Mermaid code
  * @returns {{ valid: boolean, errors: string[], warnings: string[] }}
  */
-export function validateTheme(code) {
+export function validateTheme(input) {
   const errors = [];
   const warnings = [];
-  if (!code || typeof code !== "string") {
+  if (!input || typeof input !== "string") {
     return { valid: false, errors: ["No code provided"], warnings };
   }
+  const code = input.replace(/\r\n?/g, "\n");
 
   const { values, unreadable } = readThemeSettings(code);
   if (unreadable) errors.push("Front matter or %%{init}%% settings cannot be read");
@@ -103,7 +106,9 @@ if (isMain(import.meta.url)) {
     console.error("Usage: node validate-theme.mjs <file>");
     process.exit(2);
   }
-  const result = validateTheme(readFileSync(file, "utf8"));
-  console.log(JSON.stringify(result, null, 2));
-  process.exitCode = result.valid ? 0 : 1;
+  runScript(() => {
+    const result = validateTheme(readText(file));
+    console.log(JSON.stringify(result, null, 2));
+    process.exitCode = result.valid ? 0 : 1;
+  });
 }

@@ -2,6 +2,8 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useCatalog } from '../contexts/CatalogContext';
 import Nav from '../components/layout/Nav';
+import { MarkdownBlocks } from '../components/ui/FullContract';
+import { skillGitHubUrl } from '../utils/github';
 import AddToStackButton from '../components/ui/AddToStackButton';
 
 /** C1: renders the FAMILY.md narrative body as a real page, rather than
@@ -37,7 +39,10 @@ export default function FamilyDetail() {
   }
 
   const skills = catalog.skills.filter(s => s.family === family.name);
-  const paragraphs = (family.narrativeBody || '').split(/\n\n+/).filter(Boolean);
+  const familyFileUrl = skillGitHubUrl(`${family.name}/FAMILY.md`);
+  const purpose = family.orientation.purpose;
+  // The narrative above already states a purpose taken from it whole.
+  const showPurpose = !purpose.value || purpose.value !== family.narrativeBody;
 
   return (
     <div data-page="family-detail">
@@ -50,27 +55,29 @@ export default function FamilyDetail() {
         </div>
 
         <div className="detail-article family-narrative">
-          {paragraphs.length > 0 ? (
-            paragraphs.map((p, i) => <p key={i}>{p}</p>)
+          {family.narrativeBody ? (
+            <MarkdownBlocks source={family.narrativeBody} sourceUrl={familyFileUrl} />
           ) : (
             <p className="meta-pending">This family has no hand-written narrative yet — only an auto-generated summary is available on Explore.</p>
           )}
         </div>
 
         <div className="family-orientation" aria-label="Family orientation">
-          <div className="family-orientation-field">
-            <h2>
-              Purpose
-              {family.orientation.purpose.source === 'generated' && (
-                <span className="orientation-generated-tag" title="Derived from this family's own skills and FAMILY.md metadata, not hand-written">generated</span>
+          {showPurpose && (
+            <div className="family-orientation-field">
+              <h2>
+                Purpose
+                {purpose.source === 'generated' && (
+                  <span className="orientation-generated-tag" title="Derived from this family's own skills and FAMILY.md metadata, not hand-written">generated</span>
+                )}
+              </h2>
+              {purpose.value ? (
+                <MarkdownBlocks source={purpose.value} sourceUrl={familyFileUrl} />
+              ) : (
+                <p className="meta-pending">No purpose statement available for this family yet.</p>
               )}
-            </h2>
-            {family.orientation.purpose.value ? (
-              <p>{family.orientation.purpose.value}</p>
-            ) : (
-              <p className="meta-pending">No purpose statement available for this family yet.</p>
-            )}
-          </div>
+            </div>
+          )}
 
           <div className="family-orientation-field">
             <h2>

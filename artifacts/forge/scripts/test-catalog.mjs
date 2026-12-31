@@ -20,6 +20,9 @@ import { execFileSync, execSync, spawnSync } from 'child_process';
 import {
   attributionLinksOmitted,
   applyEvidencePolicy,
+  extractAvoid,
+  extractListItems,
+  familyPurpose,
   formatApprovedCompanionRegistryReport,
   getApprovedCompanionRegistryReport,
   getStaleApprovedCompanionReferences,
@@ -36,6 +39,7 @@ import { CAPABILITIES, computeCapabilities } from './capabilities.mjs';
 import './test-attribution-policy.mjs';
 import './test-catalog-discovery.mjs';
 import './test-manifest-inventory.mjs';
+import './test-evidence-status.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 // Distribution families and the manifest live at the workspace root. Keep
@@ -889,6 +893,24 @@ test('every family declares an explicit display_name in FAMILY.md (no generated-
 // 12. C1: every family with a non-null narrativeBody actually has prose
 // content (not just whitespace or the generated summary marker leaking
 // through), so /families/:family never renders an empty page silently.
+test('avoid guidance never repeats a Boundaries section', () => {
+  assert(extractAvoid('## Boundaries\n\n- Never publish.\n').length === 0, 'Boundaries leaked into avoid');
+  assert(extractAvoid('## When Not to Use\n\n- Drafting.\n').join() === 'Drafting.', 'When Not to Use was not read');
+});
+
+test('extracted bullets keep their wrapped lines and skip nested ones', () => {
+  const items = extractListItems('- first line\n  wraps here\n  - nested\n    more\n- second\n\n  loose text');
+  assert(JSON.stringify(items) === JSON.stringify(['first line wraps here', 'second']), `got ${JSON.stringify(items)}`);
+});
+
+test('a purpose taken from hand-written FAMILY.md prose is labeled authored', () => {
+  const same = (actual, value, source) => assert(actual.value === value && actual.source === source,
+    `got ${JSON.stringify(actual)}, expected ${value} (${source})`);
+  same(familyPurpose(undefined, 'Written narrative.'), 'Written narrative.', 'authored');
+  same(familyPurpose('Written purpose.', 'Written narrative.'), 'Written purpose.', 'authored');
+  same(familyPurpose(undefined, null), null, 'generated');
+});
+
 test('families with a narrativeBody have real, non-trivial prose', () => {
   for (const f of catalog.families) {
     if (f.narrativeBody !== null) {
@@ -1079,7 +1101,7 @@ test('search-index.json exists with one entry per catalog skill, each carrying n
 test('every skill has a per-skill detail JSON file with its raw (unstripped) markdown body', () => {
   const sample = catalog.skills.slice(0, 8);
   for (const s of sample) {
-    const detailPath = join(__dirname, '..', 'public', 'data', 'skills', s.family, `${s.name}.json`);
+    const detailPath = join(GENERATED_PUBLIC_DIR, 'data', 'skills', s.family, `${s.name}.json`);
     assert(existsSync(detailPath), `missing detail file for "${s.name}" at ${detailPath}`);
     const detail = JSON.parse(readFileSync(detailPath, 'utf-8'));
     assert(detail.name === s.name, `detail file for "${s.name}" has mismatched name "${detail.name}"`);

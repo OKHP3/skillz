@@ -409,7 +409,7 @@
   bottom: var(--space-5);
   z-index: 900;
   background: var(--color-amber);
-  color: var(--color-bg);
+  color: #1e1916;
   border: none;
   font-family: var(--font-sans);
   font-weight: 700;
@@ -422,7 +422,7 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 .composer-toggle-count {
-  background: var(--color-bg);
+  background: #1e1916;
   color: var(--color-amber);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -1438,7 +1438,7 @@ body {
   left: var(--space-4);
   z-index: 1000;
   background: var(--color-amber);
-  color: var(--color-bg);
+  color: #1e1916;
   padding: var(--space-2) var(--space-4);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -1497,6 +1497,7 @@ input, select, textarea {
 
 /* Footer — global, rendered once in App.tsx below the routed page content */
 .site-footer {
+  --color-text-muted-dark: #a0947f;
   border-top: 2px solid var(--color-copper);
   background: var(--color-bg-secondary);
   margin-top: var(--space-8);
@@ -1526,6 +1527,9 @@ input, select, textarea {
   color: #FF3C00;
   text-decoration: none;
   font-weight: 600;
+}
+[data-theme="light"] .site-footer-replit-link {
+  color: #b52a00;
 }
 .site-footer-replit-link:hover {
   text-decoration: underline;
@@ -1572,6 +1576,7 @@ input, select, textarea {
 
 /* Nav */
 .nav-wrapper {
+  --color-text-muted-dark: #a0947f;
   border-bottom: 2px solid var(--color-copper);
   background: var(--color-bg-secondary);
   position: sticky;
@@ -1580,6 +1585,7 @@ input, select, textarea {
   box-shadow: 0 2px 20px rgba(0,0,0,0.2);
 }
 [data-theme="light"] .nav-wrapper {
+  --color-text-muted-dark: #5a5248;
   background: var(--color-bg);
   box-shadow: 0 2px 12px rgba(0,0,0,0.08);
 }
@@ -1631,7 +1637,6 @@ input, select, textarea {
 .nav-link-brand {
   color: var(--color-text-muted-dark);
   font-size: var(--text-xs);
-  opacity: 0.7;
   /* Cardinal rule: "OverKill Hill P³™" must never break across a line —
      see the brand-name-integrity rule in the okhp3-brand-style-registry
      skill. The &nbsp;-joined string in Nav.tsx already prevents mid-name
@@ -1640,7 +1645,6 @@ input, select, textarea {
   white-space: nowrap;
 }
 .nav-link-brand:hover {
-  opacity: 1;
   color: var(--color-amber);
 }
 .nav-link-external {
@@ -2472,6 +2476,30 @@ input, select, textarea {
   padding-left: var(--space-6);
   margin-bottom: var(--space-4);
 }
+.full-contract-list .full-contract-list {
+  margin-bottom: 0;
+}
+.full-contract-table {
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+}
+.full-contract-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.full-contract-table th,
+.full-contract-table td {
+  min-width: 7rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-dark);
+  text-align: left;
+  vertical-align: top;
+}
+.full-contract-table:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
 .full-contract-code {
   background: var(--color-surface);
   border: 1px solid var(--color-border-dark);
@@ -2492,9 +2520,11 @@ input, select, textarea {
 }
 @media (max-width: 640px) {
   .full-contract {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .full-contract-toc {
+    min-width: 0;
+    overflow-wrap: anywhere;
     position: static;
     border-right: none;
     border-bottom: 1px solid var(--color-border-dark);
@@ -2522,13 +2552,36 @@ input, select, textarea {
   --review-panel: #241f1c;
   --review-line: #453a34;
   --review-ink: #ede7de;
-  --review-muted: #9b8e80;
-  --review-orange: #c87336;
+  --review-muted: #b3a597;
+  --review-orange: #dd8a4c;
   --review-amber: #e2a158;
   --review-green: #9ab59b;
   background: var(--color-bg);
 }
 .skill-review-article {
+  /* The article is a dark panel in both themes, so every shared color token
+     gets its dark-panel value here. Each text token reads at 4.5:1 or more. */
+  --color-bg: #211c19;
+  --color-bg-secondary: #2b2521;
+  --color-surface: #2b2521;
+  --color-surface-hover: #352920;
+  --color-border: var(--review-line);
+  --color-border-dark: var(--review-line);
+  --color-border-light: var(--review-line);
+  --color-text-dark: var(--review-ink);
+  --color-text-light: var(--review-ink);
+  --color-text-muted-dark: var(--review-muted);
+  --color-text-muted-light: var(--review-muted);
+  --color-copper: var(--review-orange);
+  --color-copper-light: var(--review-amber);
+  --color-copper-dark: var(--review-amber);
+  --color-steel: #8fb3c4;
+  --color-steel-light: #8fb3c4;
+  --color-ember: #e8907c;
+  --color-maturity-draftable: #a3b486;
+  --color-maturity-usable: #7fbf9c;
+  --color-maturity-validated: #85b3d1;
+  --color-maturity-published: #b79bd6;
   max-width: 1180px;
   padding: var(--space-8) var(--space-8) var(--space-12);
   border-top: 0;
@@ -2562,7 +2615,7 @@ input, select, textarea {
 }
 .skill-review-article .detail-meta { color: var(--review-muted); }
 .skill-review-article .detail-meta-family { color: var(--review-amber); }
-.skill-review-article .detail-path { color: #74685d; }
+.skill-review-article .detail-path { color: var(--review-muted); }
 .skill-review-article .detail-actions {
   flex-wrap: wrap;
   gap: 8px;
@@ -2599,7 +2652,7 @@ input, select, textarea {
   gap: 10px;
 }
 .skill-trust-heading h2 { margin: 0; color: var(--review-amber); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .12em; text-transform: uppercase; }
-.skill-trust-heading h2 span { color: #7e5940; }
+.skill-trust-heading h2 span { color: var(--review-muted); }
 .skill-trust-icon {
   display: grid;
   width: 28px;
@@ -2641,7 +2694,7 @@ input, select, textarea {
 .skill-stat em { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .skill-stat small { color: var(--review-muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .skill-stat strong { color: var(--review-amber); font-size: var(--text-sm); font-weight: 500; text-transform: lowercase; }
-.skill-stat em { color: #74685d; font-family: var(--font-mono); font-size: 10px; font-style: normal; }
+.skill-stat em { color: var(--review-muted); font-family: var(--font-mono); font-size: 10px; font-style: normal; }
 .skill-stat--ready strong,
 .skill-validation-row.is-passed { color: var(--review-green); }
 .skill-stat--blocked strong,
@@ -2689,8 +2742,6 @@ input, select, textarea {
 .skill-validation-rows > div + div { margin-top: 8px; }
 .skill-validation-rows strong,
 .skill-validation-row strong { font-weight: 400; }
-.skill-validation-rows button { padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; }
-.skill-validation-rows button:disabled { cursor: default; }
 .skill-gate-panel h2 { margin: var(--space-4) var(--space-4) 0; color: #f3e8dc; font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; }
 .skill-gate-panel > p { margin: var(--space-3) var(--space-4); color: #d5b8a6; font-size: var(--text-sm); }
 .skill-gate-progress { height: 6px; margin: 16px; background: #52372d; }
@@ -2708,9 +2759,15 @@ input, select, textarea {
 .skill-contract-body .full-contract-body h1,
 .skill-contract-body .full-contract-body h2,
 .skill-contract-body .full-contract-body h3,
-.skill-contract-body .full-contract-body h4 { color: var(--review-ink); }
+.skill-contract-body .full-contract-body h4,
+.skill-contract-body .full-contract-body h5,
+.skill-contract-body .full-contract-body h6 { color: var(--review-ink); }
 .skill-contract-body .full-contract-body p,
-.skill-contract-body .full-contract-body li { color: #cabfb4; }
+.skill-contract-body .full-contract-body li,
+.skill-contract-body .full-contract-quote,
+.skill-contract-body .full-contract-link-domain { color: #cabfb4; }
+.skill-contract-body .full-contract-body a { color: var(--review-amber); }
+.skill-contract-body .full-contract-body a:hover { color: var(--review-ink); }
 .skill-review-page .detail-install,
 .skill-review-page .detail-maturity-box,
 .skill-review-page .detail-provenance,
@@ -2948,7 +3005,10 @@ input, select, textarea {
   gap: var(--space-2);
 }
 .breadcrumb a {
-  color: var(--color-copper);
+  color: var(--color-amber);
+}
+[data-theme="light"] .breadcrumb a {
+  color: #8a4719;
 }
 
 /* Utilities */
@@ -3072,6 +3132,12 @@ input, select, textarea {
   color: var(--color-text-muted-dark);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+}
+.compare-selection > p {
+  margin: 0;
+  padding: var(--space-3) var(--space-4) 0;
+  color: var(--color-text-muted-dark);
+  font-size: var(--text-sm);
 }
 .compare-selection ul {
   display: flex;

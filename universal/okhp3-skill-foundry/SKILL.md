@@ -16,7 +16,7 @@ compatibility: >
   when using this package's bundled validator.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 3.1.2
+  version: 3.1.3
   category: meta-tooling
   origin: okhp3/skillz
   homepage: https://overkillhill.com

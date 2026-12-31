@@ -37,6 +37,33 @@ en-US. It is required when the source originated in a specialist register and
 must identify the completed upstream stage. The locale translation stage does
 not reinterpret the original specialist source.
 
+## Approval records
+
+An `approved` manifest holds one approval in `target.review_record`, or one per
+file pair in the `target.review_records` list. Both forms use the same fields,
+and a manifest may contain both:
+
+```json
+{
+  "status": "approved",
+  "review_records": [
+    {
+      "target_locale": "es-MX",
+      "decision": "approved",
+      "reviewer_role": "native reviewer",
+      "reviewed_at": "2026-01-01",
+      "source_sha256": "<SHA-256 of the reviewed source>",
+      "target_sha256": "<SHA-256 of the reviewed target>",
+      "record_ref": "records/about-review.md",
+      "unresolved_terms": []
+    }
+  ]
+}
+```
+
+One record must match both files of the pair. A run without `--source-file` and
+`--target-file` checks no hashes, so a pass then says nothing about the files.
+
 ## Structural parity
 
 Preserve the en-US source information architecture unless the consuming project
@@ -46,6 +73,9 @@ has a declared es-MX equivalent:
 - heading levels, paragraph/list/table order, and content boundaries remain
   aligned;
 - code fences, inline code, component tags, and placeholders survive exactly;
+  inline code, placeholders, and links may change order within one block when the
+  target grammar needs it. A block is a paragraph, heading, list item, table
+  cell, front matter value, HTML block element, JSON value, or YAML line;
 - Markdown and HTML link targets remain unchanged unless the project contains
   an explicit es-MX route mapping;
 - `alt`, `title`, `aria-label`, JSON-LD user-visible strings, and SEO metadata
@@ -54,6 +84,29 @@ has a declared es-MX equivalent:
 
 Structural parity is not character-count parity. Mexican Spanish may expand or
 contract. Do not force unnatural Mexican Spanish to match English length.
+
+The validator reports these as errors:
+
+- a placeholder, inline code span, inline HTML tag, or URL that is lost, changed,
+  or moved to another block. Placeholders include `{name}`, `{0}`, `{}`, `%s`,
+  and `%1$s`. Unnumbered `%s` and `%d` are read in order, so number them
+  (`%2$d`, `%1$s`) when the target needs another order;
+- a changed code fence (backticks or tildes), heading level, or order of HTML
+  block elements;
+- in an ICU message, a changed argument, type, or selector, or a placeholder lost
+  from a branch. The branch text is free. Selectors follow the target locale:
+  a plural may add `many`, and ordinal messages may keep only `other`. The number may be written out in the `one`,
+  `=0`, and `=1` branches; and
+- a link that was added or dropped, while `preserve_urls` is true.
+
+It warns when source and target have a different number of blocks, when a split or
+merged paragraph makes a move uncertain, when a relative link target changed, and
+when link targets change order. After a link warning, check that each label still
+opens its own target.
+
+It cannot see two placeholders swapped within one block, two values swapped within
+one YAML line, or a relative link changed inside an ICU branch. A `%s` or `%d`
+directly after a number, as in "50 %d", may be prose and only warns.
 
 ## Protected regions
 
