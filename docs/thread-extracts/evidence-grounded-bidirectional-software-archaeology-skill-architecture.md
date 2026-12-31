@@ -59,7 +59,7 @@ Security is deliberately separated from active exploitation. Static archaeology 
 
 The inventory block groups the needed capabilities into orchestration and governance, reconnaissance, stack-specific archaeology, architecture recovery, data and integration recovery, business and functional recovery, identity and security, runtime and infrastructure, dependency and lifecycle assessment, verification and characterization, documentation synthesis, normalization, specification recovery, target modernization, forward engineering, and replacement testing. It ultimately recommends approximately fifteen deployable primary skills: application-transformation-orchestrator, application-stack-reconnaissance, codebase-discovery, stack-specific-analysis, architecture-recovery, data-integration-recovery, business-capability-recovery, identity-security-analysis, runtime-infrastructure-recovery, dependency-provenance-analysis, evidence-grounded-analysis, software-analysis-verifier, capability-normalization, system-specification-generator, and legacy-system-modernization.
 
-The source treats trading-partner and EDI semantics as a possible domain overlay for the BFS case, not as a universal assumption. It also recommends reusing forward-engineering skills for modern .NET, frontend, database, identity, DevOps, and testing only after the recovered neutral specification and target architecture exist. The durable architectural conclusion is that the novel value lies in bidirectional orchestration, methodology inversion, evidence governance, and the legacy-to-neutral-IR-to-modern traceability chain, rather than in duplicating every existing creation skill.
+The source treats trading-partner and EDI semantics as a possible domain overlay for a specific case, not as a universal assumption. It also recommends reusing forward-engineering skills for modern .NET, frontend, database, identity, DevOps, and testing only after the recovered neutral specification and target architecture exist. The durable architectural conclusion is that the novel value lies in bidirectional orchestration, methodology inversion, evidence governance, and the legacy-to-neutral-IR-to-modern traceability chain, rather than in duplicating every existing creation skill.
 
 ## Turn ledger
 
@@ -125,7 +125,7 @@ The source treats trading-partner and EDI semantics as a possible domain overlay
 | Define the shared evidence contract and neutral IR schema | user / agent | proposed | Owner agreement on fields and epistemic classes | Schema records claim, classification, confidence, evidence, contradiction, validation, and relationships. |
 | Select the first primary package boundary, likely reconnaissance plus orchestration or evidence grounding | user | proposed | Candidate matrix and repeatability evidence | Explicit approval before authoring a new package. |
 | Analyze a real application repository read-only | agent | blocked | Safe repository path and scope authorization | Inventory and findings cite exact paths; no production testing or unrelated writes. |
-| Add a BFS trading-partner/EDI overlay only if application evidence warrants it | user / agent | proposed | Confirmed domain scope and public-safe references | Overlay is optional and never treated as proof that the application uses EDI. |
+| Add a trading-partner/EDI overlay only if application evidence warrants it | user / agent | proposed | Confirmed domain scope and public-safe references | Overlay is optional and never treated as proof that the application uses EDI. |
 | Design matched development and protected holdout evaluations for any new skill | agent | proposed | Draft package and evidence contract | Frozen prompts, fixtures, expectations, version, runner, and holdout status are recorded. |
 
 ## Reusable methods and assets
@@ -200,7 +200,7 @@ Lower-level candidates named in the source include database and schema recovery,
 - What is the canonical name and placement for the proposed family in the Skillz repository?
 - Is the first deliverable an orchestrator, a reconnaissance skill, an evidence contract, or a full architecture packet?
 - Which application repository, database artifacts, deployment artifacts, and authorized runtime observations will provide actual evidence?
-- Are BFS trading-partner and EDI semantics in scope for the general package or only an optional domain overlay?
+- Are trading-partner and EDI semantics in scope for the general package or only an optional domain overlay?
 - No benchmark, live task comparison, protected holdout, or production-readiness result is supplied. Any prior skill claims must be re-evaluated for the exact future version.
 
 ## Rehydration test

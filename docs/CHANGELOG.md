@@ -14,6 +14,20 @@
 - Catalog tables still show 0.1.1 until the next full-index catalog run, which
   would also rewrite unrelated family files.
 
+## 2026-12-31 Save and restore prompts
+
+- Add `prompt-capture-spec` 1.0.0 to `agent-foundry`. It saves a prompt or
+  prompt chain as an exact copy with a spec and a SHA-256 hash, rebuilds it,
+  compares versions for drift, and writes a stricter version on request. It
+  rebuilds the retired TellEPrompt-R GPT and takes in the drift checks from
+  ToneStrik-R, both archived in
+  [OverKill Hill FoundRy](https://github.com/OKHP3/OverKill-Hill-FoundRy/tree/main/capabilities/telleprompt-ry).
+- Add `prompt` to the noun registry in the naming standard. No existing noun
+  covers prompt text: `gpt` names a configured agent and `spec` names a
+  software specification.
+- Inventory: 433 distribution skills in 24 active families. The new skill is
+  draftable, with no recorded benchmark.
+
 ## 2026-12-31 Skill text that disappeared when rendered
 
 - Put code marks around 31 placeholders in eleven distribution skills and one support
@@ -41,6 +55,15 @@
   and `okhp3-project-promotion` 0.2.1, where a new repository gets suggested.
 - Inventory: 432 distribution skills in 24 active families. The new skill is
   draftable, with no recorded benchmark.
+
+## 2026-12-31 Repair skill finds a repeated node ID
+
+- Update `okhp3-mermaid-repair` to 0.5.0 from
+  [Mermaid Theme Builder #195](https://github.com/OKHP3/mermaid-theme-builder/pull/195).
+  It finds a flowchart node ID that has two labels. Mermaid draws that without an
+  error and loses the first label.
+- Its advice on semicolons now depends on the diagram type. They break or show up in
+  most types. In flowcharts and between sequence statements they are harmless and stay.
 
 ## 2026-12-31 Dispatch Desk fixes from its first pilot
 
@@ -78,6 +101,17 @@ The handoff worked. These are the gaps it showed.
 - The same copy uses the class names from the ReFolDec registry, such as `step`
   and `decision`, from
   [Theme Builder #182](https://github.com/OKHP3/mermaid-theme-builder/pull/182).
+
+## 2026-12-31 Governance checks that match the theme builder
+
+- `okhp3-mermaid-governance` 1.2.1 corrects its conformance checks. Colors are
+  compared with what `okhp3-mermaid-theme-builder` writes for the declared
+  renderer, because it changes some text colors for every host except
+  mermaid.live. The grading table now treats palette and provenance as the
+  critical items, as the text below it already did.
+- The template says where `classDef` lines come from: the prompt scaffold, not
+  re-theming a diagram. The class name note covers state diagrams, and the
+  link to the family guide works.
 
 ## 2026-12-30 Process skills that follow their own rules
 
