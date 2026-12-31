@@ -5,7 +5,7 @@ license: MIT
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "2.5.0"
+  version: "2.7.0"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "The named LinkedIn content ideation, drafting, or voice-filtering workflow."
@@ -46,9 +46,9 @@ comments, or create content for another platform.
    visual only where it adds a fact, a picture, or a sequence the text cannot.
 4. **Draft.** Write the post. Lead with the angle's core insight. Do not use throat-clearing or a generic hook such as “Ever wondered...”. Keep a pending contest, award, or launch outcome pending; never write hope, preparation, or audience voting as a win.
 5. **CTA and links.** Choose one primary destination. If the user supplied multiple public surfaces, include secondary links only when each has a distinct named role and the post remains scannable. Do not replace supplied URLs, invent destinations, or turn a comment-shaped request into a standalone campaign post.
-6. **Voice pass.** Hand the draft to `okhp3-linkedin-voice` for the brand-rule pass (em dashes, paragraph consolidation, ROY density, link routing, uncertainty, and requested hashtag count).
+6. **Voice pass.** Hand the draft, the author's notes, and the evidence to `okhp3-linkedin-voice`, and say who wrote the draft, for the brand-rule pass (em dashes, paragraph consolidation, ROY density, link routing, uncertainty, invented first-person facts, and requested hashtag count).
 7. **Public-context scrub - final gate, hard, non-negotiable.** Run `references/public-context-scrub-checklist.md` against the voice-polished draft. This runs LAST, after voice, because voice polish can itself introduce specifics. No draft leaves this skill without passing this gate, regardless of how confident earlier steps were.
-8. **Output.** Return the finished draft, evidence note, primary CTA, secondary-link roles, and gate report. If anything was caught and removed at step 7, note only its category. State that publication remains a separate, explicitly authorized host action.
+8. **Output.** Return the finished draft, evidence note, primary CTA, secondary-link roles, and gate report. Include every first-person claim that the voice pass cut, rewrote, or left unconfirmed. If anything was caught and removed at step 7, note only its category. State that publication remains a separate, explicitly authorized host action.
 
 ## Author first comment (optional)
 
@@ -61,7 +61,7 @@ post.
 1. Decide its job with the user: carry the primary link, add one piece of
    context the post left out, or voice a **counterpoint**. Default to one job.
 2. **Counterpoint variant.** The author voices the opposing view openly, for
-   example "Devil's advocate, from the <ROLE> side of the desk." Name a role,
+   example "Devil's advocate, from the `<ROLE>` side of the desk." Name a role,
    never a real person, and never invent a quote or imply someone else wrote
    it. Steelman the view in its own paragraph, concede what it gets right,
    answer it, then close with one question that invites both sides. It must
@@ -94,14 +94,14 @@ relative dates ("just", "last week") against the posting day.
 
 ## Output contract
 
-Return one paste-ready LinkedIn draft followed by a compact evidence and gate report. When requested, add a `First comment` section with its job, hashtag and link placement, and go-live timing. The draft must contain no employer-identifying material, no unsupported factual claims presented as facts, no settled language for an undecided outcome, and no unresolved public-context findings. Preserve any user-specified hashtag count exactly. If the requested claim cannot survive the scrub, return a generalized version or stop with the specific category of blocker.
+Return one paste-ready LinkedIn draft followed by a compact evidence and gate report. When requested, add a `First comment` section with its job, hashtag and link placement, and go-live timing. The draft must contain no employer-identifying material beyond work history the user has said may be public, no unsupported factual claims presented as facts, no settled language for an undecided outcome, and no unresolved public-context findings. Preserve any user-specified hashtag count exactly. If the requested claim cannot survive the scrub, return a generalized version or stop with the specific category of blocker.
 
 ## Validation
 
 Before return, verify the order was draft, CTA/link check, voice, then public-context
 scrub; confirm the report names the evidence window and any category corrected;
 and do not return a claim whose evidence remains unsupported, stale,
-employer-specific, or dependent on an undecided outcome.
+employer-specific beyond cleared work history, or dependent on an undecided outcome.
 
 ## References
 

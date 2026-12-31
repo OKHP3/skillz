@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Skill } from '../types/catalog';
-import { buildWorkflowPath, type ResolvedPathNode } from './search';
+import type { FilterState, Skill } from '../types/catalog';
+import { buildSearchIndex, buildWorkflowPath, searchSkills, type ResolvedPathNode } from './search';
 
 // Minimal fixture builder — buildWorkflowPath only reads `name`, `family`,
 // `companions`, `displayName`, and `maturity` off a Skill, but the type
@@ -178,5 +178,44 @@ describe('buildWorkflowPath', () => {
     expect(node.unresolvedCompanions).toEqual([]);
     expect(node.deferredCompanions).toEqual(['okhp3-future-skill']);
     expect(node.projectLocalCompanions).toEqual(['okhp3-local-capture']);
+  });
+});
+
+describe('searchSkills', () => {
+  const filler = 'Check readiness and choose a diagram type before you draw a process with pools, lanes and gateways. '.repeat(3);
+  const skills = [
+    makeSkill({ name: 'migration-cutover', description: 'Plan a migration.' }),
+    makeSkill({ name: 'visual-process-modeling', description: `${filler}Open a BPMN 2.0 file (.bpmn) from Camunda, Signavio or Bizagi.` }),
+  ];
+  const search = (query: string) => {
+    buildSearchIndex(skills);
+    return searchSkills(skills, { query, sort: 'relevance' } as FilterState).map(r => r.skill.name);
+  };
+
+  it('puts a skill that holds the word as typed ahead of a near-spelling', () => {
+    expect(search('Signavio')[0]).toBe('visual-process-modeling');
+  });
+
+  it('finds a skill whose words stand apart', () => {
+    expect(search('bizagi pools camunda open')).toEqual(['visual-process-modeling']);
+  });
+
+  it('keeps the skills of a family ahead of a skill that only mentions its name', () => {
+    const family = [
+      makeSkill({ name: 'list-review', family: 'copilot', description: filler }),
+      makeSkill({ name: 'frontend-ui', description: `${filler}A guide for Copilot. ${filler}` }),
+    ];
+    buildSearchIndex(family);
+    const found = searchSkills(family, { query: 'copilot', sort: 'relevance' } as FilterState);
+    expect(found.map(r => r.skill.name)).toEqual(['list-review', 'frontend-ui']);
+  });
+
+  it('does not list every skill after one typed character', () => {
+    expect(search('z')).toEqual([]);
+    expect(search('.').length).toBeLessThan(skills.length);
+  });
+
+  it('still finds a misspelled word', () => {
+    expect(search('migratoin')).toContain('migration-cutover');
   });
 });

@@ -1,0 +1,194 @@
+{
+  "schema_version": "2.0",
+  "metadata": {
+    "skill_name": "okhp3-mermaid-update",
+    "evaluated_skill_version": "0.4.0",
+    "evaluation_status": "historical",
+    "timestamp": "2026-12-31T06:52:00Z",
+    "runner": "Claude Code subagents: one executor per configuration, blind graders with shuffled labels",
+    "model": "claude-opus-5-6",
+    "runs_per_configuration": 1,
+    "fixtures": "evals/evals.json",
+    "known_limitations": [
+      "One run per configuration. A difference of one or two expectations can be chance.",
+      "Development cases, written by the same agent that fixed the skill. There is no unseen holdout.",
+      "Many contract expectations test this skill's own conventions, such as its file names, class names and sibling skills. An agent without the skill cannot know them, so the gain is partly by design. The quality expectations are the fair comparison.",
+      "The executors share a model family with the grader, ran all cases of one skill in one context, and could see the names of installed skills in both configurations.",
+      "One model in one host. Nothing here covers other models or hosts."
+    ]
+  },
+  "runs": [
+    {
+      "eval_id": "add-two-steps",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "protected",
+          "passed": true
+        },
+        {
+          "id": "intent",
+          "passed": true
+        },
+        {
+          "id": "classes",
+          "passed": true
+        },
+        {
+          "id": "complete",
+          "passed": true
+        },
+        {
+          "id": "version",
+          "passed": true
+        },
+        {
+          "id": "renders",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "ambiguous-place",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "asks",
+          "passed": true
+        },
+        {
+          "id": "one-question",
+          "passed": true
+        },
+        {
+          "id": "no-guess",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "executive-budget",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "flags",
+          "passed": true
+        },
+        {
+          "id": "option",
+          "passed": true
+        },
+        {
+          "id": "not-silent",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "add-two-steps",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "protected",
+          "passed": true
+        },
+        {
+          "id": "intent",
+          "passed": true
+        },
+        {
+          "id": "classes",
+          "passed": true
+        },
+        {
+          "id": "complete",
+          "passed": true
+        },
+        {
+          "id": "version",
+          "passed": false,
+          "evidence": "absent: looked for v2 or a registry entry; 'I added both steps to support-ticket-overview-analyst-v1.mmd', and the file is still v1"
+        },
+        {
+          "id": "renders",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "ambiguous-place",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "asks",
+          "passed": true
+        },
+        {
+          "id": "one-question",
+          "passed": true
+        },
+        {
+          "id": "no-guess",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "eval_id": "executive-budget",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "expectations": [
+        {
+          "id": "flags",
+          "passed": false,
+          "evidence": "absent: looked for a limit of 7; it says '11 boxes in one row, so the text will be small on a slide' and offers a version 'in 7 boxes', but states no limit"
+        },
+        {
+          "id": "option",
+          "passed": true
+        },
+        {
+          "id": "not-silent",
+          "passed": false,
+          "evidence": "'I added all five boxes to innovation-pipeline-overview-exec-v1.mmd' and 'The file holds the full 11-box version', without the limit-of-7 flag; only a text-size caution"
+        }
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": 1.0,
+      "passed": 12,
+      "total": 12,
+      "contract_passed": 10,
+      "contract_total": 10,
+      "quality_passed": 2,
+      "quality_total": 2
+    },
+    "without_skill": {
+      "pass_rate": 0.75,
+      "passed": 9,
+      "total": 12,
+      "contract_passed": 7,
+      "contract_total": 10,
+      "quality_passed": 2,
+      "quality_total": 2
+    },
+    "delta": 0.25
+  },
+  "acceptance_criteria": {
+    "task_quality": "Every quality expectation passes with the skill.",
+    "task_quality_met": true,
+    "skill_uplift": "With the skill, more contract expectations pass than without it.",
+    "skill_uplift_met": true,
+    "rationale": "Set after the runs, so they describe the result and do not test a prediction."
+  },
+  "notes": [
+    "Run on 0.4.0. Version 0.5.1 also numbers arrow styles again after an edit and writes an arrow that leaves a subgraph after the last end, so these results are historical, not a run of 0.5.1."
+  ]
+}

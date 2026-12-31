@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 432 distribution skills in 24 active families (catalog audit, 2026-12-31). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 433 distribution skills in 24 active families (catalog audit, 2026-12-31). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/skillz-forge/`
 
 ### Mission: confirmed
@@ -146,8 +146,8 @@ Use `okhp3-process-intake-and-scope` for a new process, then compose downstream 
 | `okhp3-elicitation-interviews` | Prepare interviews, workshops, question plans, or targeted follow-up to fill process gaps. |
 | `okhp3-stakeholder-and-role-mapping` | Identify affected parties, influence, interest, engagement, or RACI-ready roles from a process intake. |
 | `okhp3-process-narrative-authoring` | Turn a completed intake and stakeholder register into a Process Narrative Specification. |
-| `okhp3-visual-process-modeling` | Turn a PNS or process notes into a Mermaid-native bpmn-beta diagram, or validate and repair one. |
-| `okhp3-bpmn-to-process-narrative` | Rebuild a draft PNS from an existing `bpmn-beta` diagram, with an open question for everything the diagram does not say. |
+| `okhp3-visual-process-modeling` | Turn a PNS or process notes into a Mermaid-native `process-map` diagram, or validate and repair one. Also open a `.bpmn` file from Camunda, Signavio, Bizagi or a similar tool as diagram text, or save a diagram as one. |
+| `okhp3-bpmn-to-process-narrative` | Rebuild a draft PNS from an existing `process-map` or older `bpmn-beta` diagram, with an open question for everything the diagram does not say. For a `.bpmn` file, load `okhp3-visual-process-modeling` first to open it as text. |
 | `okhp3-bpmn-recoverability-audit` | Check which PNS fields a diagram can and cannot carry, before a diagram-derived PNS is treated as complete. |
 | `okhp3-decision-model-authoring` | Convert three or more meaningful gateway decisions or explicit business rules into a DMN-aligned decision model. |
 | `okhp3-process-gap-exception-analysis` | Find deviations, missing steps, breakdowns, and undefined exception paths between current and intended process. |
@@ -263,6 +263,7 @@ These are general-purpose or imported skills. Prefer the narrower OKHP3 family s
 | `okhp3-custom-gpt-builder` | Create, audit, test, improve, compare, document, or package a Custom GPT or related reusable AI workflow. Verify current platform facts before stating them as definitive. |
 | `okhp3-custom-gpt-readiness` | Assess an incomplete Custom GPT concept, inventory evidence, identify blockers and gaps, and prepare a builder handoff. |
 | `okhp3-gpt-skill-conversion-plan` | Assess an existing Custom GPT for conversion into a portable Agent Skill, map semantic coverage and loss, and prepare a Skill Foundry handoff. |
+| `prompt-capture-spec` | Save a prompt or prompt chain as an exact copy with a spec, rebuild it, compare versions for drift, or tighten it on request. Rebuilds the retired TellEPrompt-R and ToneStrik-R GPTs. Draftable; no benchmark. |
 
 The family is intended to expand to Gemini Gems, Copilot declarative agents, OpenClaw agents, and other agent runtimes when their creation or lifecycle methods become concrete skills.
 
@@ -498,6 +499,9 @@ Run from the repository root.
 # Check the full distribution catalog without writing generated files
 python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full --check
 
+# Fail if a generated README table, FAMILY.md or catalog metadata is out of date
+python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full --check-current
+
 # Lint distribution skill names against docs/naming-standard.md (warn mode during migration)
 python3 scripts/lint_skill_names.py
 python3 -m unittest scripts.test_lint_skill_names
@@ -511,6 +515,9 @@ node .agents/skills/catalog-integrity/run.mjs
 
 # Validate one skill with the bundled strict validator
 node .agents/skills/okhp3-skill-foundry/scripts/validate-skill-suite.cjs --root path/to/skill
+
+# Find placeholders and table cells that vanish when a SKILL.md is rendered
+python3 scripts/check_skill_text.py
 
 # Run one process-capture package's tests
 (cd process-capture/okhp3-process-intake-and-scope && node --test tests/*.test.mjs)
@@ -540,9 +547,10 @@ For generated catalog work, use `okhp3-skill-cataloger` in catalog mode for `.ag
 - `okhp3-mermaid-update` changes content while preserving style. `okhp3-mermaid-repair` fixes syntax with minimum intervention. Do not merge these workflows.
 - `okhp3-linkedin-voice` filters existing LinkedIn-bound text. It does not generate a post.
 - Keep public-surface decisions routed through OverKill Hill. Glee-fully and AskJamie are contextual side doors, not alternate canonical homes.
-- Keep employer references excluded by default. Every public-posting draft requires a public-context check; the LinkedIn post skill retains its explicit final scrub gate.
+- Keep employer references excluded by default. An author's own work history may appear once they say it may be public; internal material and uncleared figures never do. Every public-posting draft requires a public-context check; the LinkedIn post skill retains its explicit final scrub gate.
 - Do not add em dashes to generated content. Preserve a deliberate punchy standalone line, but do not stack them; `okhp3-linkedin-voice` defines the rhythm profiles. AutoCAD version references, when relevant, use locked R10 wording.
 - In `SKILL.md` prose, put a relative file path in code format only when that file ships in the package. Write a file the skill reads from or creates in the user's project as plain text (`pir.yaml` becomes pir.yaml) or as a name under a code-formatted folder (deploy-pages.yml under `.github/workflows/`). NVIDIA SkillSpector treats every code-formatted or slash-separated file name as a bundle reference and reports any it cannot find as incomplete analysis. Commands in fenced blocks keep their real paths; those gaps go to a signed review record.
+- In `SKILL.md`, put code marks around a placeholder such as `<date>` when it stands outside a code block, and never put a bare vertical bar inside code in a table row. Rendered Markdown drops the first and cuts the row at the second. `python3 scripts/check_skill_text.py` finds both.
 - A rendered diagram is disposable output unless explicitly requested for retention. Never delete source or rendered output as part of repair.
 
 ## Support documents
@@ -561,7 +569,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 432 distribution skills in 24 active families and 56 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 433 distribution skills in 24 active families and 56 project-local support skills. Regenerate README catalogs with the cataloger; its structure check alone does not establish freshness. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.

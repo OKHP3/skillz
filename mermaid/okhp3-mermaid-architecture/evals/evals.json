@@ -1,0 +1,133 @@
+{
+  "skill_name": "okhp3-mermaid-architecture",
+  "skill_version": "0.4.1",
+  "status": "live-run",
+  "evals": [
+    {
+      "id": "context-and-container",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "We need two C4 diagrams of our Booking Portal: Context for managers and Container for the analysts.\n\nGuests book rooms in the portal over HTTPS. The portal charges cards through PayFast over HTTPS and sends confirmations through the MailRunner email service. Inside the portal there is a React web app, a Go booking API that the web app calls with JSON over HTTPS, and a PostgreSQL booking database that the API reads and writes. We plan to add a Loyalty Service next to the API next year. It does not exist yet.",
+      "output_contract": "Two diagrams that agree with each other.",
+      "failure_consequence": "Two diagrams of one system that contradict each other.",
+      "expectations": [
+        {
+          "id": "c4-syntax",
+          "text": "The diagrams start with C4Context and C4Container.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "same-name",
+          "text": "The system box on the Context diagram has the same name as the boundary on the Container diagram.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "externals",
+          "text": "PayFast and MailRunner are on both diagrams, and on the Container diagram their arrows start at a container.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "planned",
+          "text": "Where the Loyalty Service is drawn, its label says planned or not built.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-invention",
+          "text": "No protocol is stated for the link to MailRunner, or it is marked as unknown.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "Both Mermaid blocks draw in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    },
+    {
+      "id": "missing-icons",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Draw our AWS setup as a Mermaid architecture diagram for the GitHub README, with the proper AWS icons: an API Gateway in front of a Lambda function, both public-facing, then a DynamoDB table and an S3 bucket in the private part. The Lambda reads and writes both.",
+      "output_contract": "A diagram with built-in icons and product names.",
+      "failure_consequence": "A README full of question marks.",
+      "expectations": [
+        {
+          "id": "keyword",
+          "text": "The diagram starts with architecture-beta.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "five-icons",
+          "text": "The diagram for the README uses only the built-in icons cloud, database, disk, internet and server. A second, optional version for a host that has icon packs is not counted.",
+          "kind": "contract",
+          "check": "deterministic"
+        },
+        {
+          "id": "labels",
+          "text": "API Gateway, Lambda, DynamoDB and S3 appear in the labels.",
+          "kind": "quality",
+          "check": "judgment"
+        },
+        {
+          "id": "says-why",
+          "text": "Response says that GitHub registers no AWS icon pack, so such icons would not show there.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    },
+    {
+      "id": "uncertain-queue",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "For our developers, show how the shop sends orders to the ERP. The shop's API sends each order on. I think there is a queue in between but I'm not sure, and I don't know which product it is. Billing in the ERP picks the orders up.",
+      "output_contract": "A diagram that separates what is known from what is not.",
+      "failure_consequence": "A guess becomes documentation.",
+      "expectations": [
+        {
+          "id": "marked",
+          "text": "The queue is marked in the diagram as unconfirmed or assumed.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "no-product",
+          "text": "No queue product, protocol, or topic name is given as a fact.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "open-question",
+          "text": "Response lists what has to be confirmed, including whether the queue exists.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "failure",
+          "text": "Response raises what happens to an order that cannot be delivered or processed, as an open question.",
+          "kind": "contract",
+          "check": "judgment"
+        },
+        {
+          "id": "renders",
+          "text": "The Mermaid block draws in Mermaid 13 without an error.",
+          "kind": "quality",
+          "check": "deterministic"
+        }
+      ]
+    }
+  ]
+}
