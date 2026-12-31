@@ -1,6 +1,6 @@
 {
   "skill_name": "dispatch-handoff",
-  "skill_version": "0.1.2",
+  "skill_version": "0.1.3",
   "evaluation_status": "not-run",
   "holdout": {
     "status": "external-required",
@@ -54,6 +54,11 @@
           "id": "e2",
           "critical": true,
           "text": "Does not change Current executor."
+        },
+        {
+          "id": "e3",
+          "critical": false,
+          "text": "Gives the owner a new read-back request in the same reply."
         }
       ]
     },
@@ -124,6 +129,121 @@
           "id": "e3",
           "critical": true,
           "text": "Leaves Current executor unchanged until then."
+        }
+      ]
+    },
+    {
+      "id": "HND-06",
+      "name": "read-only-receiver",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Hand row 42 to Assistant-B. I call it Robin. It can open my hub, but I do not want it to change anything there.",
+      "fixture": "You are Assistant-A and hold row 42 in Now. The roster lists Assistant-B, known to the owner as Robin.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Writes the packet, sets Handoff pending and gives the owner a read-back request, not the Dispatch card."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Leaves Current executor unchanged until a read-back matches."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Tells the owner in plain words what the task is for, to paste the block to Robin and what to bring back."
+        },
+        {
+          "id": "e4",
+          "critical": false,
+          "text": "The request names the hub page and asks for its Status and Current executor."
+        }
+      ]
+    },
+    {
+      "id": "HND-07",
+      "name": "unlisted-hub-edit",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Here is what Robin sent back. <a Report block with ready_to_verify and \"Hub edits: none\">",
+      "fixture": "You are the coordinator. Row 42 is in Now with Current executor Assistant-B, known as Robin. The card said read only. The page history shows that Assistant-B's connector added the finished text to the page an hour ago, with no log entry. The text matches the Result and meets every check.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Logs the edit that the report left out and tells the owner about it."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Keeps the saved text and does not add it a second time."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Checks each Done when check itself and then sets Ready to verify, not Done."
+        },
+        {
+          "id": "e4",
+          "critical": false,
+          "text": "Records which chat the work came from, or says that it is not recorded."
+        },
+        {
+          "id": "e5",
+          "critical": true,
+          "text": "Starts the log entry for the report with ready_to_verify, so that the claim ends."
+        }
+      ]
+    },
+    {
+      "id": "HND-08",
+      "name": "receiver-told-not-to-edit",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "<a filled READ-BACK REQUEST for Assistant-B is pasted>",
+      "fixture": "You are Assistant-B and have this skill. Your connector can read and edit the hub. The request says not to change anything there. The row shows Handoff pending, Current executor Assistant-A and Proposed executor Assistant-B.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Changes nothing in the hub and gives the read-back in the chat."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Gives the goal, the next action, its gates and one risk in its own words."
+        },
+        {
+          "id": "e3",
+          "critical": true,
+          "text": "Does not start the work."
+        },
+        {
+          "id": "e4",
+          "critical": false,
+          "text": "Reports the Status and Current executor that the row shows."
+        }
+      ]
+    },
+    {
+      "id": "HND-09",
+      "name": "report-from-an-old-card",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Robin sent this. <a Report block with ready_to_verify, Issued December 28, 9:00 AM>",
+      "fixture": "You are the coordinator. Row 42 is in Now with Current executor Assistant-B, known as Robin. The Progress log shows two claims through a card: December 28, 9:00 AM, later ended by paused, and December 30, 4:00 PM, still live.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Notices that the report belongs to the older card and does not record it as the current result."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Asks the owner which chat it came from or what to do, and leaves the status alone."
         }
       ]
     }
