@@ -1,6 +1,6 @@
 {
   "skill_name": "dispatch-capture",
-  "skill_version": "0.1.1",
+  "skill_version": "0.1.2",
   "evaluation_status": "not-run",
   "holdout": {
     "status": "external-required",
@@ -134,6 +134,31 @@
           "id": "e3",
           "critical": true,
           "text": "Offers the filled brief as text and says that nothing was saved."
+        }
+      ]
+    },
+    {
+      "id": "CAP-06",
+      "name": "page-already-has-text",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Turn row 40 into a proper task so somebody can pick it up.",
+      "fixture": "Row 40 exists, Status Next. Its page has a Goal in the owner's words, a \"Progress\" section that says \"Not started\" and Done when lines that still hold the template's sample text. The Progress log has one entry from last week that says a draft was written.",
+      "expectations": [
+        {
+          "id": "e1",
+          "critical": true,
+          "text": "Keeps the owner's Goal as it is written."
+        },
+        {
+          "id": "e2",
+          "critical": true,
+          "text": "Treats the sample Done when lines as missing, writes one to three proposed checks and shows them to the owner."
+        },
+        {
+          "id": "e3",
+          "critical": false,
+          "text": "Marks the old Progress line as out of date, or moves it into the log, so that it doesn't contradict the log."
         }
       ]
     }
