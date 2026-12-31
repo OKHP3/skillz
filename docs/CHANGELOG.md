@@ -3,8 +3,8 @@
 ## 2026-12-31 Theme builder skill 0.7.8
 
 - Update `okhp3-mermaid-theme-builder` from 0.7.4 to 0.7.8, an exact copy from
-  its home, [Mermaid Theme Builder](https://github.com/OKHP3/mermaid-theme-builder)
-  `fbccca8`.
+  its home, Mermaid Theme Builder, after its
+  [PR 213](https://github.com/OKHP3/mermaid-theme-builder/pull/213).
 - The scripts refuse an unknown renderer, scaffold format or theme color, and
   say so in one line. The drift check reads fences in nested lists and quotes,
   MkDocs containers and MDX components, which it used to skip without a word.
