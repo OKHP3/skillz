@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 Skill Creator evaluation workspace
+
+- Keep generated evaluation commands inside the current project. An evaluation
+  uses a new command file and preserves existing commands with the same name.
+
 ## 2026-12-31 Cleared work history, and no work made from spare allowance
 
 - Update `okhp3-linkedin-post` to 2.7.0 and `okhp3-linkedin-comment` to 1.4.0.
