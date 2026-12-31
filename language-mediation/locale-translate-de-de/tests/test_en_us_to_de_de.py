@@ -182,11 +182,12 @@ class EnUsToDeDeValidatorTests(unittest.TestCase):
             self.assertTrue(any("traits must be a non-empty object" in item for item in errors))
             self.assertTrue(any("samples must be a non-empty array" in item for item in errors))
 
-    def compare_payload(self, source_text, target_text, suffix=".md", target_config=None):
+    def compare_payload(self, source_text, target_text, suffix=".md", target_config=None, rules=None):
         with tempfile.TemporaryDirectory() as raw:
             directory = Path(raw)
             value = json.loads(json.dumps(PROJECT))
             value["target"].update(target_config or {})
+            value["rules"].update(rules or {})
             self.write_controls(directory)
             source = directory / f"source{suffix}"
             target = directory / f"target{suffix}"
@@ -345,9 +346,16 @@ class EnUsToDeDeValidatorTests(unittest.TestCase):
         ):
             self.assert_reported(message(plural), message(target), "placeholders drift", ".json")
         self.assert_reported(message("{n, plural, one {day} other {# days}}"), message("{n, plural, one {x} other {days!}}"), "placeholders drift", ".json")
+        self.assert_reported(message("{n, plural, =2 {{n} items} other {# items}}"), message("{n, plural, =2 {both} other {# x}}"), "placeholders drift", ".json")
+        self.assert_clean(message("{n, plural, =0 {# items} =1 {# item} other {# items}}"), message("{n, plural, =0 {none} =1 {single} other {# x}}"), ".json")
         self.assert_reported(message("{g, select, a {Hi {name}} other {Hi}}"), message("{g, select, a {Hi} other {Hi {name}}}"), "placeholders drift", ".json")
         self.assert_reported(message("{g, select, a {A} other {B}}"), message("{g, select, x {A} other {B}}"), "placeholders drift", ".json")
         self.assert_reported(message("{p, number, percent}"), message("{p, number}!"), "placeholders drift", ".json")
+
+    def test_links_inside_icu_messages_follow_the_url_rule(self):
+        source, target = (json.dumps({"m": "{n, plural, one {# at https://example.test/%s/} other {# at https://example.test/%s/}}" % (path, path)}) for path in ("a", "b"))
+        self.assertEqual(self.compare_texts(source, target, ".json", rules={"preserve_urls": False}), [])
+        self.assertTrue(self.compare_texts(source, target, ".json"))
 
     def test_plural_categories_follow_the_target_locale(self):
         def errors(source, target):
