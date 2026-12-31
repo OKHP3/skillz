@@ -59,6 +59,13 @@ class CheckSkillText(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(lines(text), [])
 
+    def test_html_with_its_closing_tag_passes(self):
+        for text in ("<table>\n<tr><td>x</td></tr>\n</table>", "press <code>x</code>", "<video controls>x</video>",
+                     '<picture>\n<source srcset="x">\n</picture>', "<figure>x</figure>", "<center>x</center>"):
+            with self.subTest(text):
+                self.assertEqual(lines(text), [])
+        self.assertEqual(lines("</code> then <code>"), [1])
+
     def test_html_names_used_as_placeholders_fail(self):
         for text in ("<source label>", "from <source>", "the <code>"):
             with self.subTest(text):

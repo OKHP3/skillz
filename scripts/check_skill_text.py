@@ -10,7 +10,8 @@ some apps that import skills:
 
 Put code marks around a placeholder. In a table, write the alternatives as separate pieces of
 code, or escape the bar. Real HTML and comments pass, and so does everything in fenced or
-inline code.
+inline code. Two limits: a table row is only checked when it starts with a bar, and a code
+block made by indenting four spaces is read as ordinary text, so use a fence.
 
 Reads each tracked ``SKILL.md`` outside ``docs/`` (records) and ``community/`` (kept as their
 authors wrote them). Exit code 0 when clean, 1 on any finding.
@@ -25,8 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKIPPED = ("docs", "community")
 HTML = frozenset(
-    "a abbr b blockquote br code dd del details div dl dt em h1 h2 h3 h4 h5 h6 hr i img ins kbd li mark ol p "
-    "picture pre q s samp small source span strong sub summary sup table tbody td th thead tr u ul var video".split()
+    "a abbr b blockquote br center code dd del details div dl dt em figcaption figure h1 h2 h3 h4 h5 h6 hr i "
+    "img ins kbd li mark ol p picture pre q s samp small source span strong sub summary sup table tbody td th "
+    "thead tr u ul var video".split()
 )
 NEEDS_ATTRIBUTE = frozenset("a code img picture source table video".split())  # likely placeholder names too
 FENCE = re.compile(r"[ \t]*(?:>[ \t]*)*(?:(?:[-*+]|\d+[.)])[ \t]+)?(`{3,}|~{3,})(.*)")
@@ -58,15 +60,15 @@ def prose(text: str) -> tuple[list[str], int]:
     return lines, opened if fence else 0
 
 
-def is_html(close: str, name: str, rest: str) -> bool:
-    """Real HTML, an autolink or an address, as opposed to a placeholder."""
+def is_html(close: str, name: str, rest: str, after: str) -> bool:
+    """Real HTML, an autolink or an address, as opposed to a placeholder. ``after`` is the text behind the tag."""
     if rest.startswith(":") or "@" in rest:
         return True
     if name.lower() not in HTML:
         return False
     if close:
         return not rest.strip()
-    if "=" in rest:
+    if "=" in rest or f"</{name.lower()}>" in after.lower():
         return True
     return name.lower() not in NEEDS_ATTRIBUTE and rest.strip() in ("", "/", "open")
 
@@ -82,7 +84,7 @@ def check_text(text: str) -> list[tuple[int, str]]:
                     found.append((number, f"a bar inside code cuts this table cell: {code[0]}"))
     body = HIDDEN.sub(blank, "\n".join(lines))
     for tag in TAG.finditer(body):
-        if not is_html(tag[1], tag[2], tag[3]):
+        if not is_html(tag[1], tag[2], tag[3], body[tag.end():]):
             shown = " ".join(tag[0].split())
             found.append((body.count("\n", 0, tag.start()) + 1, f"placeholder needs code marks: {shown}"))
     return sorted(found)
