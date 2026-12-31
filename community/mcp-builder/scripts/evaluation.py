@@ -299,7 +299,7 @@ def parse_headers(header_list: list[str]) -> dict[str, str]:
             key, value = header.split(":", 1)
             headers[key.strip()] = value.strip()
         else:
-            print(f"Warning: Ignoring malformed header: {header}")
+            print("Warning: Ignoring a header without a colon.", file=sys.stderr)
     return headers
 
 
@@ -314,7 +314,7 @@ def parse_env_vars(env_list: list[str]) -> dict[str, str]:
             key, value = env_var.split("=", 1)
             env[key.strip()] = value.strip()
         else:
-            print(f"Warning: Ignoring malformed environment variable: {env_var}")
+            print("Warning: Ignoring an environment argument without an equals sign.", file=sys.stderr)
     return env
 
 

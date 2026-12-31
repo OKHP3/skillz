@@ -6,7 +6,8 @@ The MCP builder now points its TypeScript and Python examples to the SDK
 revisions they use. The TypeScript document example lists and reads an explicit
 collection through the SDK resource API. The Python structured response
 example imports the types it declares. The evaluator serializes SDK content
-blocks and gives the model a generic message on tool failures.
+blocks and gives the model a generic message on tool failures. Warnings about
+malformed connection arguments omit the argument values.
 
 ## 2026-12-31 Cleared work history, and no work made from spare allowance
 

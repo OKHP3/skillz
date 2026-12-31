@@ -1,9 +1,10 @@
 """Runtime contract checks for the MCP SDK v2 Streamable HTTP client."""
 
+import io
 import json
 import sys
 import unittest
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, redirect_stderr
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
@@ -18,6 +19,18 @@ import evaluation  # noqa: E402 - exercise the evaluator's runtime imports too
 class PackageImportTests(unittest.TestCase):
     def test_evaluator_uses_connection_factory(self):
         self.assertIs(evaluation.create_connection, connections.create_connection)
+
+    def test_invalid_connection_arguments_do_not_echo_input(self):
+        diagnostics = io.StringIO()
+        with redirect_stderr(diagnostics):
+            headers = evaluation.parse_headers(["example-input", "Accept: application/json"])
+            environment = evaluation.parse_env_vars(["example-input", "MODE=validation"])
+
+        self.assertEqual(headers, {"Accept": "application/json"})
+        self.assertEqual(environment, {"MODE": "validation"})
+        self.assertNotIn("example-input", diagnostics.getvalue())
+        self.assertIn("without a colon", diagnostics.getvalue())
+        self.assertIn("without an equals sign", diagnostics.getvalue())
 
 
 class EvaluatorToolResultTests(unittest.IsolatedAsyncioTestCase):
