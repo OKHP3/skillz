@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import test, { mock } from 'node:test';
+import { cli } from '../scripts/release-test.mjs';
 
-const script = resolve(fileURLToPath(new URL('../scripts/release-test.mjs', import.meta.url)));
-const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
+function call(...args) {
+  const log = mock.method(console, 'log', () => {});
+  const error = mock.method(console, 'error', () => {});
+  const text = (method) => method.mock.calls.map(({ arguments: [line] }) => `${line}\n`).join('');
+  try { return { status: cli(args), stdout: text(log), stderr: text(error) }; } finally { log.mock.restore(); error.mock.restore(); }
+}
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const save = (file, value) => writeFileSync(file, typeof value === 'string' ? value : JSON.stringify(value));
 
@@ -28,7 +31,7 @@ function setup(t, { cases = CASES, plan = {} } = {}) {
   save(join(root, 'cases.json'), cases);
   save(join(root, 'plan.json'), { models: ['large', 'small'], runs: 1, skills: ['skill-one'], cases: 'cases.json', ...plan });
   const out = join(root, 'out');
-  return { root, out, skill, prepare: () => run('prepare', '--plan', join(root, 'plan.json'), '--out', out) };
+  return { root, out, skill, prepare: () => call('prepare', '--plan', join(root, 'plan.json'), '--out', out) };
 }
 
 function answer(out) {
@@ -64,13 +67,13 @@ test('a complete test reports quality, contract and what the skill made worse', 
   assert.ok(existsSync(join(out, 'EXECUTOR.md')));
   assert.ok(!existsSync(join(out, 'skills', 'skill-one', 'evals')), 'agents must not get the test cases');
   answer(out);
-  const blinded = run('blind', out);
+  const blinded = call('blind', out);
   assert.equal(blinded.status, 0, blinded.stderr);
   assert.ok(existsSync(join(out, 'grade', 'GRADER.md')));
   assert.doesNotMatch(readFileSync(join(out, 'grade', 'skill-one', 'cases.json'), 'utf8'), /large|small|with_skill|contract/);
   assert.equal(readFileSync(join(out, 'grade', 'skill-one', 'first-case', 'given', 'data', 'list.txt'), 'utf8'), '1 2');
   grade(out);
-  const result = run('tally', out);
+  const result = call('tally', out);
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /\| large, with skill \| 1 of 1 \| 1 of 1 \| 2 of 2 \| 2 \|/);
   assert.match(result.stdout, /\| small, with skill \| 0 of 1 \| 1 of 1 \| 1 of 2 \| 1 \|/);
@@ -87,7 +90,7 @@ test('blind stops when a reply is missing or empty', (t) => {
   prepare();
   answer(out);
   save(join(json(join(out, 'private', 'tasks.json'))[0].folders[0], 'reply.md'), ' \n');
-  const result = run('blind', out);
+  const result = call('blind', out);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /1 of 4 replies are missing or empty/);
   assert.ok(!existsSync(join(out, 'grade')));
@@ -107,9 +110,9 @@ for (const [name, change, message] of [
     const { out, prepare } = setup(t);
     prepare();
     answer(out);
-    run('blind', out);
+    call('blind', out);
     grade(out, change);
-    const result = run('tally', out);
+    const result = call('tally', out);
     assert.equal(result.status, 1);
     assert.match(result.stderr, message);
     assert.ok(!existsSync(join(out, 'results.json')));
@@ -122,7 +125,7 @@ test('changed expectations or a changed skill end the test', (t) => {
     prepare();
     answer(out);
     save(join(out, file), `${readFileSync(join(out, file), 'utf8')} `);
-    const result = run('blind', out);
+    const result = call('blind', out);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /changed after prepare/);
   }
@@ -188,10 +191,10 @@ test('a case named scratch is graded, and a link in a reply leaves nothing behin
   answer(out);
   const link = join(json(join(out, 'private', 'tasks.json'))[0].folders[0], 'link.txt');
   symlinkSync(join(root, 'plan.json'), link);
-  assert.match(run('blind', out).stderr, /symbolic link/);
+  assert.match(call('blind', out).stderr, /symbolic link/);
   assert.ok(!existsSync(join(out, 'grade')));
   rmSync(link);
-  assert.equal(run('blind', out).status, 0);
+  assert.equal(call('blind', out).status, 0);
   const [item] = json(join(out, 'grade', 'skill-one', 'cases.json'));
   for (const label of item.labels) assert.ok(existsSync(join(out, 'grade', 'skill-one', 'scratch', label, 'reply.md')));
 });
@@ -204,17 +207,17 @@ test('choice counts a missing skill and a needless one as wrong', (t) => {
     { id: 'q3', query: 'c', primary: ['x'] },
   ]);
   save(join(root, 'a.json'), { good: { q1: ['x', 'core'], q2: [], q3: ['x'] }, bad: { q1: ['core'], q2: ['x'], q3: ['x'] } });
-  const result = run('choice', '--messages', join(root, 'm.json'), '--answers', join(root, 'a.json'));
+  const result = call('choice', '--messages', join(root, 'm.json'), '--answers', join(root, 'a.json'));
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /\| good \| 3 of 3 \| none \| none \|/);
   assert.match(result.stdout, /\| bad \| 1 of 3 \| q1 \| q2 \|/);
   save(join(root, 'a.json'), { extra: { q1: [], q2: [], q3: [], q9: [] } });
-  assert.match(run('choice', '--messages', join(root, 'm.json'), '--answers', join(root, 'a.json')).stderr, /unknown messages: q9/);
+  assert.match(call('choice', '--messages', join(root, 'm.json'), '--answers', join(root, 'a.json')).stderr, /unknown messages: q9/);
   save(join(root, 'a.json'), { partial: { q1: ['x'] } });
-  assert.match(run('choice', '--messages', join(root, 'm.json'), '--answers', join(root, 'a.json')).stderr, /no answer for q2, q3/);
+  assert.match(call('choice', '--messages', join(root, 'm.json'), '--answers', join(root, 'a.json')).stderr, /no answer for q2, q3/);
 });
 
 test('wrong usage prints help and exits 2', () => {
-  for (const args of [[], ['prepare'], ['tally'], ['choice', '--messages'], ['nope']]) assert.equal(run(...args).status, 2);
-  assert.equal(run('--help').status, 0);
+  for (const args of [[], ['prepare'], ['tally'], ['choice', '--messages'], ['nope']]) assert.equal(call(...args).status, 2);
+  assert.equal(call('--help').status, 0);
 });

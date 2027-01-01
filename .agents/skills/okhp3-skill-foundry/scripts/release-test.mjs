@@ -134,7 +134,7 @@ function prepare(planFile, out) {
   }
   const tasks = [];
   plan.models.forEach((model) => {
-    for (let run = 1; run <= plan.runs; run += 1) {
+    for (let round = 1; round <= plan.runs; round += 1) {
       for (const withSkill of [true, false]) {
         for (const skill of names) {
           // A random name, so that a path quoted in a reply says nothing to a grader.
@@ -146,7 +146,7 @@ function prepare(planFile, out) {
             return resolve(folder);
           });
           tasks.push({
-            task, model, run, with_skill: withSkill, skill, folders,
+            task, model, run: round, with_skill: withSkill, skill, folders,
             instructions: resolve(out, 'EXECUTOR.md'),
             skill_to_read: withSkill ? resolve(out, 'skills', skill, 'SKILL.md') : null,
           });
@@ -361,8 +361,16 @@ function main([command, ...args]) {
   return 2;
 }
 
-try { process.exitCode = main(process.argv.slice(2)); } catch (error) {
-  if (!(error instanceof InputError)) throw error;
-  console.error(error.message);
-  process.exitCode = 1;
+// Returns the exit code, so that the tests can call it without starting a process.
+export function cli(args) {
+  try { return main(args); } catch (error) {
+    if (!(error instanceof InputError)) throw error;
+    console.error(error.message);
+    return 1;
+  }
+}
+
+// Installed skills are often links, so compare the real paths.
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+  process.exitCode = cli(process.argv.slice(2));
 }
