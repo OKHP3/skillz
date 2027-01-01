@@ -122,7 +122,7 @@ If the diagram was previously published via Mermaid Chart MCP, note that a re-pu
 
 ## Evaluation and release
 
-The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The latest replies with this skill are compared with earlier replies without it, one run per setup, so read the comparison as a small sample, not as proof.
 
 ---
 

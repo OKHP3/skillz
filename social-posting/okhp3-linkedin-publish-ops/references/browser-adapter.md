@@ -15,6 +15,7 @@ Identity-agnostic. Labels are platform interface text, not account data.
 |---|---|
 | `observed_on` | 2026-11-09 |
 | `ui_locale` | en-US, desktop web |
+| `audience_menu_observed_on` | 2027-01-01, same locale, three desktop browsers on one account |
 | `revalidate_after` | 2027-02-01 |
 
 Past `revalidate_after`, run every expected-label precheck before acting and
@@ -51,6 +52,10 @@ record the result. A missing label is a stop, not a guess.
 
 ## Audience (who can see the post)
 
+- As of 2027-01-01 the menu lists only Anyone and Connections only. A group is
+  not a choice here. Open the group's page to post to it, and never pick
+  another audience as a stand-in. The group notes below were observed earlier
+  in 2026-12 and apply only if the menu lists Group again.
 - The visibility control sits under the author name. Its label can be wrong:
   observed 2026-12, it read "Post to Anyone" while the menu had the last-used
   group selected. Open the menu and read the selected radio option. Close the
@@ -91,6 +96,10 @@ record the result. A missing label is a stop, not a guess.
 
 ## Group posts with images
 
+- Group posts go out live. Observed 2027-01-01: the group page's composer has
+  no clock icon. At the planned time, confirm the user is present and still
+  wants the post, check the group's feed and the account's recent activity for
+  an existing copy, then post once.
 - Open the composer from the group page (see the group composer notes in
   `okhp3-linkedin-browser-ops`) and confirm the dialog names the group.
 - Attach media before typing. Observed 2026-12: attaching or re-attaching an
@@ -110,6 +119,8 @@ record the result. A missing label is a stop, not a guess.
 
 ## Scheduling
 
+- Feed posts only, unless the audience menu lists groups again. A bundle that
+  pairs a group with a schedule goes back to the user (Step 1).
 - Confirm the audience first (see Audience). Then the clock icon and the date
   and time fields. Use the field's own format (it
   can be locale-dependent; en-US showed `mm/dd/yyyy` and `h:mm AM`). Close any
