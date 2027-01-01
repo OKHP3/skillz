@@ -67,11 +67,18 @@ jobs:
       - name: Regenerate the catalogs
         if: steps.sync.outputs.changed == 'true'
         working-directory: registry
+        env:
+          # Only the manifest is kept. The site data is built when Pages deploys.
+          FORGE_PUBLIC_DIR: ${{ runner.temp }}/forge-public
+          ALLOW_SHALLOW_CATALOG_BUILD: '1'
         run: |
           set -euo pipefail
           cataloger=.agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py
           python3 "$cataloger" --full --no-absorb-readme --repo-name skillz --quiet
           python3 "$cataloger" --repo-name skillz --quiet
+          # A copied benchmark can change the evidence counts in skillz.manifest.json.
+          node artifacts/forge/scripts/build-catalog.js --check-manifest \
+            || node artifacts/forge/scripts/build-catalog.js
 
       - name: Open or update the draft pull request
         if: steps.sync.outputs.changed == 'true'
