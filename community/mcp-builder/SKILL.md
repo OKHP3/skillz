@@ -53,16 +53,16 @@ Key pages to review:
 - **Language**: TypeScript (high-quality SDK support and good compatibility in many execution environments e.g. MCPB. Plus AI models are good at generating TypeScript code, benefiting from its broad usage, static typing and good linting tools)
 - **Transport**: Streamable HTTP for remote servers, using stateless JSON (simpler to scale and maintain, as opposed to stateful sessions and streaming responses). stdio for local servers.
 
-**Load framework documentation:**
+**Load framework documentation:** Use the source URLs as reference material. Check the SDK version against the project lock before adapting an example. Run tests with synthetic data in an isolated development project. Any new dependency, server startup or external API call needs the authorization appropriate to the current task.
 
 - **MCP Best Practices**: [View Best Practices](./reference/mcp_best_practices.md) - Core guidelines
 
 **For TypeScript (recommended):**
-- **TypeScript SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/%40modelcontextprotocol/server%402.6.0/README.md`
+- **TypeScript SDK**: Read the [v1.32.3 SDK reference](https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/430ae35504035ccc309a7d199c74a12c20dd2962/README.md) for the imports used in the TypeScript examples.
 - [TypeScript Guide](./reference/node_mcp_server.md) - TypeScript patterns and examples
 
 **For Python:**
-- **Python SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.4.1/README.md`
+- **Python SDK**: Read the [v2.4.1 SDK reference](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/8472c8a24364fe3015cae5948de5f58904edd708/README.md) for the FastMCP examples.
 - [Python Guide](./reference/python_mcp_server.md) - Python patterns and examples
 
 #### 1.4 Plan Your Implementation
@@ -138,11 +138,11 @@ Review for:
 
 **TypeScript:**
 - Run `npm run build` to verify compilation
-- Test with MCP Inspector: `npx @modelcontextprotocol/inspector`
+- Test against a local development server with the approved MCP Inspector version.
 
 **Python:**
 - Verify syntax: `python -m py_compile your_server.py`
-- Test with MCP Inspector
+- Test against a local development server with the approved MCP Inspector version.
 
 See language-specific guides for detailed testing approaches and quality checklists.
 
@@ -209,8 +209,8 @@ Load these resources as needed during development:
   - Security and error handling standards
 
 ### SDK Documentation (Load During Phase 1/2)
-- **Python SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.4.1/README.md`
-- **TypeScript SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/%40modelcontextprotocol/server%402.6.0/README.md`
+- [Python SDK v2.4.1](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/8472c8a24364fe3015cae5948de5f58904edd708/README.md)
+- [TypeScript SDK v1.32.3](https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/430ae35504035ccc309a7d199c74a12c20dd2962/README.md)
 
 ### Language-Specific Implementation Guides (Load During Phase 2)
 - [Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python/FastMCP guide with:
@@ -223,7 +223,7 @@ Load these resources as needed during development:
 - [TypeScript Implementation Guide](./reference/node_mcp_server.md) - Complete TypeScript guide with:
   - Project structure
   - Zod schema patterns
-  - Tool registration with `server.registerTool`
+  - Tool registration and input schemas through the SDK
   - Complete working examples
   - Quality checklist
 

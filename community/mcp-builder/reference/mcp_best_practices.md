@@ -158,10 +158,10 @@ Example pagination response:
 - Validate access tokens before processing requests
 - Only accept tokens specifically intended for your server
 
-**API Keys**:
-- Store API keys in environment variables, never in code
-- Validate keys on server startup
-- Provide clear error messages when authentication fails
+**API keys**
+- Obtain the service credential from the deployment's approved secret store through server-side configuration.
+- Scope the credential to the service endpoints this server needs. Send it only to that configured service over HTTPS.
+- Validate the configured credential at startup. Log an error category that keeps credential values, request headers and response bodies out of the error report.
 
 ### Input Validation
 

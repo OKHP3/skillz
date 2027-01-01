@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-31 MCP builder SDK examples
+
+The MCP builder now points its TypeScript and Python examples to the SDK
+revisions they use. The TypeScript document example lists and reads an explicit
+collection through the SDK resource API. The Python structured response
+example imports the types it declares. The evaluator serializes SDK content
+blocks and gives the model a generic message on tool failures. Warnings about
+malformed connection arguments omit the argument values. The TypeScript async
+example uses a supplied data reader and can run against a local fixture.
+
 ## 2026-12-31 Theme builder skill 0.7.8
 
 - Update `okhp3-mermaid-theme-builder` from 0.7.4 to 0.7.8, copied from its
