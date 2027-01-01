@@ -184,7 +184,7 @@ This completes the repair. Do not add style improvements, layout suggestions, or
 
 ## Evaluation and release
 
-The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof. It ran on version 0.6.0. The check for a step in the wrong phase and the check for `linkStyle` numbers came later, and the cases do not cover them.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
 
 ---
 
