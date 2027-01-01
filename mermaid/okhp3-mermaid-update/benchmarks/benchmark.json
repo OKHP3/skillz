@@ -15,7 +15,7 @@
       "Many contract expectations test this skill's own conventions, such as its file names, class names and sibling skills. An agent without the skill cannot know them, so the gain is partly by design. The quality expectations are the fair comparison.",
       "The executors share a model family with the grader, ran all cases of one skill in one context, and could see the names of installed skills in both configurations.",
       "One model in one host.",
-      "The replies with and without the skill were graded on different days by different graders."
+      "The new replies were graded alone, on another day and by another grader, not blind against the replies without the skill."
     ]
   },
   "runs": [
