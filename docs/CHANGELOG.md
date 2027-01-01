@@ -80,6 +80,14 @@
 - All nine skills also ran on 18 unseen requests with two models. The results
   are in `docs/skill-release-test/` of OKHP3/mermaid-theme-builder.
 
+## 2027-01-01 Conversion planner tests the method before a build
+
+- `okhp3-gpt-skill-conversion-plan` 1.3.0 adds a value test: run the GPT's own
+  instructions against the same model without them before planning a skill.
+- A new `no_measured_gain` disposition stops the plan when the method adds
+  nothing on the cases tested. It never means deleting or retiring the GPT.
+- The new eval case has not been run as a benchmark.
+
 ## 2027-01-01 Cloudflare Worker proxy review notes
 
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
