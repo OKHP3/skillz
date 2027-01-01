@@ -432,7 +432,7 @@ pnpm --filter @workspace/forge run dev
 |---|---|---|
 | [glee-fully-repo-standardizer](glee-fully/glee-fully-repo-standardizer/SKILL.md) | Scaffold and standardize any Glee-fully child repository (Toolbox, Tool, or Tool-ette tier). When... | 1.1.0 |
 | [okhp3-glee-fully-brand](glee-fully/okhp3-glee-fully-brand/SKILL.md) | OverKill Hill P³ Glee-fully SPA styling. Use when a user wants a Glee-fully application, document... | 1.1.0 |
-| [okhp3-glee-fully-foundry](glee-fully/okhp3-glee-fully-foundry/SKILL.md) | Design, author, audit, and canon-seal portable Glee-fully Agent Skills across the Trunk, Branch, ... | 1.0.0 |
+| [okhp3-glee-fully-foundry](glee-fully/okhp3-glee-fully-foundry/SKILL.md) | Design, author, audit, and canon-seal portable Glee-fully Agent Skills across the Trunk, Branch, ... | 1.1.0 |
 | [okhp3-glee-fully-gpt-builder](glee-fully/okhp3-glee-fully-gpt-builder/SKILL.md) | Build, audit, and improve Glee-fully Custom GPT Tools and Tool-ettes with production-grade method... | 1.0.0 |
 | [okhp3-glee-fully-gpt-readiness](glee-fully/okhp3-glee-fully-gpt-readiness/SKILL.md) | Assess an incomplete or newly proposed Glee-fully Tool or Tool-ette for build readiness. Use when... | 1.0.0 |
 | [okhp3-glee-fully-wwgd-review](glee-fully/okhp3-glee-fully-wwgd-review/SKILL.md) | Run a WWGD (What Would Glee Do, Say, Think, Feel) reception check on a draft email, post, article... | 0.1.0 |
