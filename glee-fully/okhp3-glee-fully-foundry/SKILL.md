@@ -5,12 +5,14 @@ description: >
   the Trunk, Branch, Twig, Function, and Function-ette hierarchy. Use when
   converting a Glee-fully Tool or Tool-ette into SKILL.md, selecting Persona
   Density, defining a Twig's Best for boundary, or reviewing a skill for scope,
-  sibling, logic, and release readiness.
+  sibling, logic, and release readiness. Not for Custom GPT building (use
+  okhp3-glee-fully-gpt-builder) or generic skill authoring (use
+  okhp3-skill-foundry).
 license: MIT
 compatibility: Any Agent Skills-compatible client with filesystem access.
 metadata:
   author: "Jamie Hill (OverKill Hill P³)"
-  version: "1.0.0"
+  version: "1.1.0"
   category: "glee-fully"
   origin: "okhp3/skillz"
   homepage: "https://overkillhill.com"
@@ -51,14 +53,19 @@ the forge produces.
 5. For a Twig, write a required `Best for` section before core behaviors. State
    the triggering user state, intended audience, and gentle disqualifiers. Treat
    this as a routing guardrail, not marketing copy.
-6. Declare explicit Inputs & Outputs. Keep each Function to one job, list
+6. At every level, write the routing boundary into the frontmatter
+   `description`: what the skill does, when to use it, and what it is not for,
+   naming the sibling that takes that request, if one exists. A host chooses skills from `name`
+   and `description` before it reads the body, so a `Best for` section alone
+   cannot route anyone.
+7. Declare explicit Inputs & Outputs. Keep each Function to one job, list
    siblings with short descriptions, and keep Function and Function-ette logic
    exact and scope-disciplined.
-7. Translate the six-stage PromptChain as needed: intake and canon, structure,
+8. Translate the six-stage PromptChain as needed: intake and canon, structure,
    knowledge routing, behavior and output contract, evaluation, then release
    sealing. Do not claim a package is canonical until its evidence and release
    checks pass.
-8. If required context, source files, a sibling inventory, or permissions are
+9. If required context, source files, a sibling inventory, or permissions are
    missing, return a `blocked` review with the exact gap. Do not guess.
 
 ## Persona Density
@@ -75,6 +82,8 @@ the forge produces.
 A draft package must include, at minimum:
 
 - hierarchy level and Persona Density;
+- a `description` within 1024 characters that states use and non-use, naming the sibling that takes the
+  excluded request if one exists;
 - Role & Scope and, for Twigs, `Best for`;
 - explicit Inputs & Outputs;
 - core behaviors and out-of-scope boundaries;
