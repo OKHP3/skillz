@@ -193,7 +193,7 @@ pnpm --filter @workspace/forge run dev
 
 | Skill | Description | Version |
 |---|---|---|
-| [concept-first-outreach](career-canon/concept-first-outreach/SKILL.md) | Plan and draft a concept-first approach to a decision maker at a target organization, leading wit... | 1.0.1 |
+| [concept-first-outreach](career-canon/concept-first-outreach/SKILL.md) | Plan and draft a concept-first approach to a decision maker at a target organization, leading wit... | 1.0.2 |
 | [okhp3-agency-representation-gate](career-canon/okhp3-agency-representation-gate/SKILL.md) | Decide whether a staffing agency, contract firm or third-party recruiter may represent a candidat... | 0.1.1 |
 | [okhp3-application-action-gates](career-canon/okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.1.1 |
 | [okhp3-application-answer-bank](career-canon/okhp3-application-answer-bank/SKILL.md) | Keep a private bank of the candidate's own answers to recurring application and profile questions... | 0.2.1 |
@@ -248,7 +248,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-ziprecruiter-job-board](career-canon/okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.1 |
 | [referral-follow-up](career-canon/referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.1 |
 | [resume-evidence-reconciliation](career-canon/resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.1.0 |
-| [resume-representative](career-canon/resume-representative/SKILL.md) | Draft and review evidence-grounded resumes, cover letters, and career narratives. Use for role-sp... | 0.1.1-candidate.4 |
+| [resume-representative](career-canon/resume-representative/SKILL.md) | Draft and review evidence-grounded resumes, cover letters, and career narratives. Use for role-sp... | 0.1.1-candidate.5 |
 
 ### community (97 skills)
 

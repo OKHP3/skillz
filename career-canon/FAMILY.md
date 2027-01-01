@@ -25,7 +25,8 @@ re-mirrors have their own records, most recently
 [the preparation filing sync](../docs/career-canon-prep-sync-2026-12-18.json),
 [the truth and pairing sync](../docs/career-canon-truth-sync-2026-12-18.json),
 [the small-count sync](../docs/career-canon-count-boundaries-sync-2026-12-19.json),
-and [the search feedback sync](../docs/career-canon-search-feedback-sync-2026-12-25.json)).
+[the search feedback sync](../docs/career-canon-search-feedback-sync-2026-12-25.json),
+and [the license sync](../docs/career-canon-license-sync-2027-01-01.json)).
 Five packages are canonical in Skillz: `okhp3-professional-headshot`,
 `okhp3-caricature-brief`, `okhp3-career-addendum`,
 `okhp3-recruiter-legitimacy-check` and `okhp3-network-referral-tracker`.
@@ -111,7 +112,7 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 
 | Skill | Description | Version |
 |---|---|---|
-| [concept-first-outreach](concept-first-outreach/SKILL.md) | Plan and draft a concept-first approach to a decision maker at a target organization, leading wit... | 1.0.1 |
+| [concept-first-outreach](concept-first-outreach/SKILL.md) | Plan and draft a concept-first approach to a decision maker at a target organization, leading wit... | 1.0.2 |
 | [okhp3-agency-representation-gate](okhp3-agency-representation-gate/SKILL.md) | Decide whether a staffing agency, contract firm or third-party recruiter may represent a candidat... | 0.1.1 |
 | [okhp3-application-action-gates](okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.1.1 |
 | [okhp3-application-answer-bank](okhp3-application-answer-bank/SKILL.md) | Keep a private bank of the candidate's own answers to recurring application and profile questions... | 0.2.1 |
@@ -166,5 +167,5 @@ Evidence-grounded career work: canon, résumés, quality gates, applications and
 | [okhp3-ziprecruiter-job-board](okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.1 |
 | [referral-follow-up](referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.1 |
 | [resume-evidence-reconciliation](resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.1.0 |
-| [resume-representative](resume-representative/SKILL.md) | Draft and review evidence-grounded resumes, cover letters, and career narratives. Use for role-sp... | 0.1.1-candidate.4 |
+| [resume-representative](resume-representative/SKILL.md) | Draft and review evidence-grounded resumes, cover letters, and career narratives. Use for role-sp... | 0.1.1-candidate.5 |
 <!-- FAMILY_INVENTORY_END -->

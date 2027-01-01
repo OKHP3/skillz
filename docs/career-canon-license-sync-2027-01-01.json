@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "date": "2027-01-01",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "claude/mit-two-career-skills",
+  "canonical_commit": "f1013ec6b35d857f0f1db9e8b052f3440bd80d59",
+  "canonical_base": "7dc442b6587d4865266e11dfc8c3756f1274326c",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "b85de75fc6725f7672ba3d803d90fb90c449792f",
+  "scope": "MIT License for two packages, by owner decision on 2027-01-01. Instructions unchanged.",
+  "verification": "Both packages match their source by Git tree. SHA-256 digests cover the whole package.",
+  "packages": {
+    "concept-first-outreach": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/concept-first-outreach",
+      "mirror_path": "career-canon/concept-first-outreach",
+      "prior_tree": "b12f27057bc70e29f24b453237992f3b54cf4db2",
+      "tree": "b9c4c5a36f34f943f94121408877aeb353857c55",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "4f4537d19a9f3985297a286be1d4cce50a34fb113a75ca4878640dc98f1c3873",
+        "benchmarks/equilibrium-review-2026-11-09.json": "6077b7971b73e0e7711e793bde063411a5f0053079147d269acc5d914d17c226",
+        "evals/evals.json": "7049284d9958d24d4e91ea71f7ad3d8060ffa76c940ce59bfb7c0492b31ebf4a",
+        "references/concept-brief.md": "eb0b6254b404c8909983b98d35ecb232c2ca822a90275a13ac116ccf8be32720",
+        "references/deliverables.md": "0fea50b053cceb5f485e7c73c7241ab086a6685748753cb0404e56b5d00633f3",
+        "references/posture.md": "329886845d106de1da1c25abc0d326dcac009d450ab55156b70a5e8259de3cef",
+        "references/sequence-and-cadence.md": "fa913ae396f6a1f4ecd3dc1dc51d9797b5059d95f01d1a26a636121a69f1e0e6"
+      },
+      "exact_match": true
+    },
+    "resume-representative": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/resume-representative",
+      "mirror_path": "career-canon/resume-representative",
+      "prior_tree": "ca6d9bdba3d58a67be17177ff4bb91556a8d64be",
+      "tree": "bf1db208f89a2e451f62ea2bcbc30b161b6fc2b4",
+      "files": {
+        "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
+        "SKILL.md": "e181a2a2984cd26976402cc4274127c2ff6b323c6f6f9fe7d7a45e008ca5b732"
+      },
+      "exact_match": true
+    }
+  }
+}
