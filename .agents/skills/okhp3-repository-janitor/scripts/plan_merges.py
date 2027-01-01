@@ -22,6 +22,14 @@ GOOD = {'success', 'neutral', 'skipped'}
 IDENTITY = {f'GIT_{who}_{key}': value for who in ('AUTHOR', 'COMMITTER') for key, value in
             (('NAME', 'merge plan'), ('EMAIL', 'merge-plan@example.invalid'),
              ('DATE', '2000-01-01T00:00:00Z'))}
+# Git and the GitHub CLI get only these: where things are, how to reach GitHub, and how to sign in.
+PASSED_ON = '''PATH PATHEXT SYSTEMROOT WINDIR COMSPEC TEMP TMP TMPDIR LANG LC_ALL USER USERNAME LOGNAME
+HOME USERPROFILE HOMEDRIVE HOMEPATH APPDATA LOCALAPPDATA PROGRAMDATA PROGRAMFILES
+XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS
+HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy
+SSL_CERT_FILE SSL_CERT_DIR CURL_CA_BUNDLE GIT_SSL_CAINFO GIT_SSL_CAPATH GIT_CONFIG_GLOBAL GIT_CONFIG_SYSTEM
+GIT_CONFIG_NOSYSTEM GIT_SSH GIT_SSH_COMMAND GIT_ASKPASS SSH_AUTH_SOCK SSH_ASKPASS
+GH_TOKEN GITHUB_TOKEN GH_CONFIG_DIR GH_HOST'''.split()
 RESULTS = {'clean': 'Merges cleanly', 'conflict': 'Conflict', 'held': 'Hold', 'adds nothing': 'Adds nothing',
            'empty': 'No changes yet'}
 
@@ -31,7 +39,7 @@ class PlanError(Exception):
 
 
 def run(command, ok=(0,), timeout=300):
-    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_') or k.startswith('GIT_CONFIG')}
+    env = {name: os.environ[name] for name in PASSED_ON if name in os.environ}
     env.update(IDENTITY, GIT_TERMINAL_PROMPT='0', GIT_OPTIONAL_LOCKS='0')
     try:
         result = subprocess.run(command, capture_output=True, encoding='utf-8', errors='replace',

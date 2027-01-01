@@ -31,8 +31,8 @@ class PlanTests(unittest.TestCase):
         self.root = Path(temp.name).resolve()
         config = self.root / 'gitconfig'
         config.write_text('[user]\nname=Test\nemail=test@example.invalid\n[init]\ndefaultBranch=main\n')
-        self.env = dict(os.environ, GIT_CONFIG_GLOBAL=str(config), GIT_CONFIG_NOSYSTEM='1',
-                        PATH=f'{self.root / "bin"}{os.pathsep}{os.environ["PATH"]}')
+        self.env = {'PATH': f'{self.root / "bin"}{os.pathsep}{os.environ["PATH"]}', 'HOME': str(self.root),
+                    'GIT_CONFIG_GLOBAL': str(config), 'GIT_CONFIG_NOSYSTEM': '1'}
         self.remote, self.work = self.root / 'remote.git', self.root / 'work'
         subprocess.run(['git', 'init', '-q', '--bare', str(self.remote)], check=True, env=self.env)
         subprocess.run(['git', 'clone', '-q', str(self.remote), str(self.work)], check=True,
@@ -249,6 +249,17 @@ class PlanTests(unittest.TestCase):
         self.commit({'index.html': 'site\n'})
         self.pull(1, {'index.html': 'new\n'}, start='other')
         self.assertIn('--unshallow', self.run_plan(code=1).stderr)
+
+    def test_unrelated_settings_are_not_passed_to_git_or_gh(self):
+        env = dict(self.env, OTHER_SECRET='x', GIT_DIR='/nowhere', GH_TOKEN='y')
+        seen = self.root / 'seen.json'
+        self.run_plan()
+        gh = self.root / 'bin/gh'
+        gh.write_text(f'#!{sys.executable}\nimport json, os\njson.dump(sorted(os.environ), open({str(seen)!r}, "w"))\n')
+        subprocess.run([sys.executable, str(SCRIPT), f'{self.clone}=o/r'], capture_output=True, env=env)
+        names = json.loads(seen.read_text())
+        self.assertIn('GH_TOKEN', names)
+        self.assertFalse({'OTHER_SECRET', 'GIT_DIR'} & set(names))
 
     def test_any_failure_counts_when_checks_share_a_name(self):
         sha = self.pull(1, {'one.txt': '1\n'})
