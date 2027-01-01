@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 
 FILE_DIRS = ("user-uploads", "generated-files")
+OWN_FILES = {"manifest.json", "conversation.md", "extract.md"}
+OS_JUNK = {".DS_Store", "Thumbs.db", "desktop.ini"}
 
 
 def verify(folder):
@@ -19,30 +21,39 @@ def verify(folder):
     if not isinstance(data, dict) or not isinstance(data.get("files"), list):
         raise ValueError("manifest needs a 'files' list")
     problems, listed = [], set()
-    if not (root / "conversation.md").is_file():
-        problems.append("no conversation.md")
+    text = root / "conversation.md"
+    if not text.is_file() or not text.read_bytes().strip():
+        problems.append("no conversation.md text")
+    if not data["files"]:
+        problems.append("no files listed")
     for entry in data["files"]:
         if not isinstance(entry, dict):
             raise ValueError("each files entry must be an object")
-        if entry.get("status") == "missing":
+        if "status" in entry:
+            if str(entry["status"]).lower() != "missing":
+                raise ValueError("the only status is 'missing'")
             problems.append("missing: %s" % entry.get("name", "unnamed"))
             continue
         rel = entry.get("path")
         if not isinstance(rel, str) or not rel:
             raise ValueError("a captured entry needs a 'path'")
         target = (root / rel).resolve()
-        if root not in target.parents:
-            problems.append("outside the capture folder: %s" % rel)
+        if not any(root / name in target.parents for name in FILE_DIRS):
+            problems.append("outside the file folders: %s" % rel)
             continue
         listed.add(target)
         if not target.is_file():
             problems.append("not on disk: %s" % rel)
-        elif hashlib.sha256(target.read_bytes()).hexdigest() != entry.get("sha256"):
+        elif hashlib.sha256(target.read_bytes()).hexdigest() != str(entry.get("sha256")).lower():
             problems.append("hash mismatch: %s" % rel)
-    for name in FILE_DIRS:
-        for path in sorted((root / name).rglob("*")):
-            if path.is_file() and path.resolve() not in listed:
-                problems.append("not in manifest: %s" % path.relative_to(root).as_posix())
+    for path in sorted(root.rglob("*")):
+        rel = path.relative_to(root).as_posix()
+        if path.is_symlink():
+            problems.append("symlink, not a captured copy: %s" % rel)
+        elif not path.is_file() or path.name in OS_JUNK or rel in OWN_FILES:
+            continue
+        elif path.resolve() not in listed:
+            problems.append("not in manifest: %s" % rel)
     if data.get("complete") is True and problems:
         problems.append("manifest says complete but it is not")
     return problems
