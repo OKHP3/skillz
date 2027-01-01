@@ -1,0 +1,82 @@
+name: Sync skills from their home repositories
+
+# Every day: compare the skills here with the repositories that own them, copy
+# what changed, and propose it as one draft pull request. Never merges. Set
+# repository variable SKILL_SYNC=off to pause.
+#
+# GitHub starts no checks on a pull request that the built-in token opens. The
+# publish step uses secret AUTOMATION_TOKEN, as shield-pin-sync.yml does, so the
+# security scan and the other checks run. It stops when the secret is missing.
+
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: skill-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Propose updated skills
+    if: github.ref == 'refs/heads/main' && vars.SKILL_SYNC != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: registry
+          persist-credentials: false
+
+      - name: Check out Mermaid Theme Builder
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: OKHP3/mermaid-theme-builder
+          path: siblings/mermaid-theme-builder
+          persist-credentials: false
+
+      - name: Check out BPMN for Mermaid
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: OKHP3/mermaid-diagram-bpmn
+          path: siblings/mermaid-diagram-bpmn
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: registry/.github/node-version
+
+      - name: Copy the skills that changed
+        id: sync
+        working-directory: registry
+        run: |
+          set -euo pipefail
+          node scripts/sync-owned-skills.mjs --write \
+            --checkout "OKHP3/mermaid-theme-builder=$GITHUB_WORKSPACE/siblings/mermaid-theme-builder" \
+            --checkout "OKHP3/mermaid-diagram-bpmn=$GITHUB_WORKSPACE/siblings/mermaid-diagram-bpmn" \
+            --summary "$RUNNER_TEMP/summary.md" --paths "$RUNNER_TEMP/paths" \
+            | tee -a "$GITHUB_STEP_SUMMARY" | sed 's/^HELD /::warning::Left alone: /'
+
+      - name: Regenerate the catalogs
+        if: steps.sync.outputs.changed == 'true'
+        working-directory: registry
+        run: |
+          set -euo pipefail
+          cataloger=.agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py
+          python3 "$cataloger" --full --no-absorb-readme --repo-name skillz --quiet
+          python3 "$cataloger" --repo-name skillz --quiet
+
+      - name: Open or update the draft pull request
+        if: steps.sync.outputs.changed == 'true'
+        working-directory: registry
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+          KEY: ${{ steps.sync.outputs.key }}
+        run: bash .github/scripts/publish-skill-sync.sh "$RUNNER_TEMP/summary.md" "$RUNNER_TEMP/paths"
