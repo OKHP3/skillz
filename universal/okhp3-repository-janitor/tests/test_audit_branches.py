@@ -33,7 +33,7 @@ class AuditTests(unittest.TestCase):
         self.root = Path(temp.name).resolve()
         config = self.root / 'gitconfig'
         config.write_text('[user]\nname=Test\nemail=test@example.invalid\n[init]\ndefaultBranch=main\n')
-        self.env = dict(os.environ, GIT_CONFIG_GLOBAL=str(config), GIT_CONFIG_NOSYSTEM='1',
+        self.env = dict(HOME=str(self.root), GIT_CONFIG_GLOBAL=str(config), GIT_CONFIG_NOSYSTEM='1',
                         GIT_AUTHOR_DATE='2020-01-01T00:00:00Z', GIT_COMMITTER_DATE='2020-01-01T00:00:00Z',
                         PATH=f'{self.root / "bin"}{os.pathsep}{os.environ["PATH"]}')
         self.remote, self.work, self.clone = (self.root / n for n in ('remote.git', 'work', 'clone'))
@@ -332,6 +332,17 @@ class AuditTests(unittest.TestCase):
         approved = self.root / 'approved.txt'
         approved.write_text('o/r a 1234567\n')
         self.assertIn('cannot read line 1', self.call('--recheck', str(approved), code=2).stderr)
+
+    def test_unrelated_settings_are_not_passed_to_git_or_gh(self):
+        seen, gh = self.root / 'seen.json', self.root / 'bin/gh'
+        gh.parent.mkdir(exist_ok=True)
+        gh.write_text(f'#!{sys.executable}\nimport json, os\njson.dump(sorted(os.environ), open({str(seen)!r}, "w"))\n')
+        gh.chmod(0o755)
+        env = dict(self.env, OTHER_SECRET='x', GIT_DIR='/nowhere', GH_TOKEN='y')
+        subprocess.run([sys.executable, str(SCRIPT), f'{self.clone}=o/r'], capture_output=True, env=env)
+        names = json.loads(seen.read_text())
+        self.assertIn('GH_TOKEN', names)
+        self.assertFalse({'OTHER_SECRET', 'GIT_DIR'} & set(names))
 
 
 if __name__ == '__main__':

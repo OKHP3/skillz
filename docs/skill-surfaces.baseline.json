@@ -5,7 +5,7 @@
     "okhp3/mermaid-theme-builder": "d691bb56477ef8b0a8bfa49cc7f5044517e2f807",
     "okhp3/mermaid-diagram-bpmn": "2319cec977c52f5402a24e51645a72257686838f",
     "okhp3/first-diagram-is-a-liar": "e3b3cf003a0ef5786188e9e8562271472df59010",
-    "okhp3/skillz": "badbe7d08c3ee3883ade32778ad88e23dd28dd23"
+    "okhp3/skillz": "2ff7e48249845faf3f8709566b2d7f131b9b8f8e"
   },
   "entries": [
     {
@@ -400,11 +400,6 @@
     },
     {
       "key": "okhp3-repository-janitor|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-repository-janitor",
-      "owner": "OKHP3/skillz:universal/okhp3-repository-janitor",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-repository-janitor|OKHP3/skillz|.agents/skills/okhp3-repository-janitor",
       "owner": "OKHP3/skillz:universal/okhp3-repository-janitor",
       "difference": "divergent"
     },

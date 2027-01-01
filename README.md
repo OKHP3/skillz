@@ -193,7 +193,7 @@ pnpm --filter @workspace/forge run dev
 
 | Skill | Description | Version |
 |---|---|---|
-| [concept-first-outreach](career-canon/concept-first-outreach/SKILL.md) | Plan and draft a concept-first approach to a decision maker at a target organization, leading wit... | 1.0.1 |
+| [concept-first-outreach](career-canon/concept-first-outreach/SKILL.md) | Plan and draft a concept-first approach to a decision maker at a target organization, leading wit... | 1.0.2 |
 | [okhp3-agency-representation-gate](career-canon/okhp3-agency-representation-gate/SKILL.md) | Decide whether a staffing agency, contract firm or third-party recruiter may represent a candidat... | 0.1.1 |
 | [okhp3-application-action-gates](career-canon/okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.1.1 |
 | [okhp3-application-answer-bank](career-canon/okhp3-application-answer-bank/SKILL.md) | Keep a private bank of the candidate's own answers to recurring application and profile questions... | 0.2.1 |
@@ -248,7 +248,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-ziprecruiter-job-board](career-canon/okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.1 |
 | [referral-follow-up](career-canon/referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.1 |
 | [resume-evidence-reconciliation](career-canon/resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.1.0 |
-| [resume-representative](career-canon/resume-representative/SKILL.md) | Draft and review evidence-grounded resumes, cover letters, and career narratives. Use for role-sp... | 0.1.1-candidate.4 |
+| [resume-representative](career-canon/resume-representative/SKILL.md) | Draft and review evidence-grounded resumes, cover letters, and career narratives. Use for role-sp... | 0.1.1-candidate.5 |
 
 ### community (97 skills)
 
@@ -461,11 +461,11 @@ pnpm --filter @workspace/forge run dev
 
 | Skill | Description | Version |
 |---|---|---|
-| [locale-translate-de-de](language-mediation/locale-translate-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.2 |
-| [locale-translate-en-gb](language-mediation/locale-translate-en-gb/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.2 |
-| [locale-translate-es-es](language-mediation/locale-translate-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.2 |
-| [locale-translate-es-mx](language-mediation/locale-translate-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.2 |
-| [locale-translate-fr-fr](language-mediation/locale-translate-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.3 |
+| [locale-translate-de-de](language-mediation/locale-translate-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.3 |
+| [locale-translate-en-gb](language-mediation/locale-translate-en-gb/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.3 |
+| [locale-translate-es-es](language-mediation/locale-translate-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.3 |
+| [locale-translate-es-mx](language-mediation/locale-translate-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.3 |
+| [locale-translate-fr-fr](language-mediation/locale-translate-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.4 |
 
 ### lifetrkr (2 skills)
 

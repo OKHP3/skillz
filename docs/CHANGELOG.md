@@ -10,6 +10,23 @@
   deleted, because agents reuse branch names.
 - It never deletes, pushes or changes a ref.
 
+## 2027-01-01 Merge plan for open pull requests
+
+- `okhp3-repository-janitor` 0.4.0 adds `plan_merges.py`. It trial-merges the
+  open pull requests of one or more repositories and prints an order. It names
+  the files and pull requests that clash, finds work that is already merged, and
+  flags version numbers that collide without a conflict.
+- It reads GitHub and the local clone. It never merges, pushes or changes a ref.
+- The project-local copy in `.agents/skills/` was still 0.1.0. It now matches the
+  distribution package.
+
+## 2027-01-01 Translation skills teach the current name pattern
+
+- The five `locale-translate-*` skills still named the next pair with the old
+  `okhp3-translation-<source-locale>-<target-locale>` pattern. They now say
+  `locale-translate-<target-locale>`. `de-de`, `en-gb`, `es-es` and `es-mx` are
+  1.2.3, and `fr-fr` is 1.3.4. Nothing was renamed.
+
 ## 2027-01-01 Project doc audit checks the guides against the repository
 
 - `okhp3-project-doc-audit` 0.2.0 includes `check_docs.py`. It lists links,
