@@ -36,7 +36,7 @@ benchmarks the final SKILL.md.
 ## Conversion method
 
 1. **Collect the source package.** Inventory GPT name and purpose, instructions, knowledge files, actions/apps, starters, examples, eval prompts, user feedback, platform assumptions, version history, and any prompt-chain stages with their outputs. Mark each item `available`, `partial`, `missing`, or `unverified` and label its claim class.
-2. **Test the method before planning a build.** A polished GPT can score no better than the same model with no instructions. Follow [Value test](#value-test) and record one result per model: `gain`, `format_only`, `no_gain`, `inconclusive`, or `not_run`. If every result is `no_gain`, stop here with the disposition `no_measured_gain`. On `format_only`, ask the owner whether a consistent format is reason enough to build, and use `no_measured_gain` until they say yes. If the instructions are missing, use `needs_source_artifacts` instead.
+2. **Test the method before planning a build.** A polished GPT can score no better than the same model with no instructions. Follow [Value test](#value-test) and record one result per model: `gain`, `format_only`, `no_gain`, `inconclusive`, or `not_run`. If no model qualifies and none is `not_run` or `inconclusive`, stop here with the disposition `no_measured_gain`. On `format_only`, ask the owner whether a consistent format is reason enough to build for that model, and don't count the model as qualifying until they say yes. Set the disposition only after you have a result for every model. If the instructions are missing, use `needs_source_artifacts` instead.
 3. **Map semantics, not wording.** For each source behavior record its skill equivalent: trigger description, imperative procedure, reference, script, output contract, safety rule, or unresolved platform dependency. Convert a useful chain stage into a named procedure with inputs, observable exit criteria, and a recovery path. Preserve intent while removing UI-only language. Treat a claimed behavior as unproven until an example, preview result, or evaluation demonstrates it.
 4. **Separate portable from platform-bound behavior.** Keep reasoning patterns, schemas, rubrics, and public references in the skill. Isolate Builder toggles, ChatGPT-only UI, proprietary connectors, credentials, and undocumented model behavior as adapters or explicit exclusions.
 5. **Detect semantic loss.** Identify capabilities that cannot transfer cleanly: retrieval ranking, hidden system behavior, tool auth, connector permissions, conversation memory, model-specific formatting, and publishing controls. For each, state impact and a mitigation or acceptance test.
@@ -67,9 +67,14 @@ Judge each model separately and use the first row that fits:
 | `format_only` | Fact, omission, and safety checks tie on at least two hard cases, and the method side's layout is more consistent. |
 | `no_gain` | Anything else on at least two hard cases, including when the plain side does better. |
 
-Plan a build only for models with a `gain`, or with a `format_only` the owner
-accepted. Use `no_measured_gain` only when no tested model qualifies and none
-is `not_run` or `inconclusive`.
+A model qualifies when it shows a `gain`, or a `format_only` the owner accepted.
+One qualifying model is enough to plan a build, and the plan names the models it
+covers. Use `no_measured_gain` only when no model qualifies and none is
+`not_run` or `inconclusive`.
+
+When no model qualifies but one is `not_run` or `inconclusive`, the plan can
+continue as provisional. Say in the verdict that the gain is unproven, and make
+the missing test the first item in the migration backlog.
 
 `no_measured_gain` covers only the cases and models tested. Keep the source
 archived so that the owner can reopen it with a harder case. It isn't a reason
