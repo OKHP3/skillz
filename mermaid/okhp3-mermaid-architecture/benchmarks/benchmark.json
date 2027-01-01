@@ -11,10 +11,10 @@
     "fixtures": "evals/evals.json",
     "known_limitations": [
       "One run per configuration. A difference of one or two expectations can be chance.",
-      "Development cases, written by the same agent that fixed the skill. There is no unseen holdout.",
+      "Development cases, written by the same agent that fixed the skill. Unseen cases, on two models, are in docs/skill-release-test/ of OKHP3/mermaid-theme-builder.",
       "Many contract expectations test this skill's own conventions, such as its file names, class names and sibling skills. An agent without the skill cannot know them, so the gain is partly by design. The quality expectations are the fair comparison.",
       "The executors share a model family with the grader, ran all cases of one skill in one context, and could see the names of installed skills in both configurations.",
-      "One model in one host. Nothing here covers other models or hosts."
+      "One model in one host."
     ]
   },
   "runs": [
