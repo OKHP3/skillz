@@ -44,6 +44,7 @@ on:
       - "universal/okhp3-cloudflare-worker-api-proxy/**"
       - "universal/okhp3-github-notification-maintainer/**"
       - "universal/okhp3-github-mirror-janitor/**"
+      - "universal/okhp3-project-doc-audit/**"
       - "universal/okhp3-database-cartographer/**"
       - "scripts/test_schema_to_mermaid.py"
   push:
@@ -91,6 +92,7 @@ on:
       - "universal/okhp3-cloudflare-worker-api-proxy/**"
       - "universal/okhp3-github-notification-maintainer/**"
       - "universal/okhp3-github-mirror-janitor/**"
+      - "universal/okhp3-project-doc-audit/**"
       - "universal/okhp3-database-cartographer/**"
       - "scripts/test_schema_to_mermaid.py"
   workflow_dispatch:
@@ -183,6 +185,9 @@ jobs:
 
       - name: Exercise offline GitHub inventory and incident gates
         run: python3 -m unittest discover -s universal/okhp3-github-notification-maintainer/tests -v
+
+      - name: Exercise the docs check in the project doc audit
+        run: python3 -B -m unittest discover -s universal/okhp3-project-doc-audit/tests -v
 
       - name: Exercise skill cataloger links, freshness and family files
         run: python3 -B -m unittest discover -s universal/okhp3-skill-cataloger/tests -v

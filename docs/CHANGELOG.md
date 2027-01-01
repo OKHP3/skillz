@@ -10,6 +10,16 @@
   deleted, because agents reuse branch names.
 - It never deletes, pushes or changes a ref.
 
+## 2027-01-01 Project doc audit checks the guides against the repository
+
+- `okhp3-project-doc-audit` 0.2.0 includes `check_docs.py`. It lists links,
+  paths, scripts and command files in a repository's guides that the repository
+  doesn't have, and says when a file with the same name exists elsewhere. It
+  changes nothing and needs only Git and Python.
+- The audit now starts with that check. Before, an agent had to find stale
+  lines by reading.
+- Run the check's tests in the release validation workflow.
+
 ## 2027-01-01 Skills follow their home repositories
 
 - A daily workflow copies skills that changed in BPMN for Mermaid or Mermaid
