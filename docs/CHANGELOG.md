@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-01 Find leftover branches whose work already landed
+
+- `okhp3-repository-janitor` 0.5.0 adds `audit_branches.py`. It sorts a
+  repository's GitHub branches into done, needs review, no pull request and keep.
+  It recognizes squash merges, which Git alone reports as unmerged.
+- `--list` writes the finished branches with full commits for the owner's
+  decision. `--recheck` compares that list with GitHub before anything is
+  deleted, because agents reuse branch names.
+- It never deletes, pushes or changes a ref.
+
 ## 2027-01-01 Skills follow their home repositories
 
 - A daily workflow copies skills that changed in BPMN for Mermaid or Mermaid
