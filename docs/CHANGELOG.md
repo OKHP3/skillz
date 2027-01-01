@@ -55,6 +55,14 @@
   status, and its setup test sends the origin it needs to reach the caller check.
 - Run the Worker's tests in the release validation workflow.
 
+## 2027-01-01 Out-of-date skill tables fail a check
+
+- `.github/workflows/catalog-freshness.yml` compares every generated skill table
+  with the skills, on pull requests and on `main`. Since December 20, 47 of 101
+  versions of `main` had a table that was out of date, and no check said so.
+- It runs on `main` too, because two pull requests that each add a skill can
+  merge cleanly and still leave a wrong count.
+
 ## 2026-12-31 Cloudflare Worker proxy checks who is calling
 
 - Update `okhp3-cloudflare-worker-api-proxy` to 1.2.0. Its Worker added the API
