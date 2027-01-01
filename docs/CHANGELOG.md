@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-31 MCP builder names for Python SDK version 2
+
+- The MCP builder's Python guide uses `MCPServer` and the other names of the
+  SDK version it pins, with `httpx2` for requests. Its imports of
+  `mcp.server.fastmcp` failed there.
+- The guide no longer asks the user for an API key through the MCP client.
+- The evaluator can list a server's tools again. It read a field that version
+  2 renamed, so every evaluation stopped before its first question.
+
 ## 2026-12-31 MCP builder SDK examples
 
 The MCP builder now points its TypeScript and Python examples to the SDK

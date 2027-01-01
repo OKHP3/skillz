@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
-from mcp.types import Annotations, CallToolResult, TextContent
+from mcp.types import Annotations, CallToolResult, ListToolsResult, TextContent, Tool
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import connections  # noqa: E402 - import itself checks the installed SDK API
@@ -31,6 +31,19 @@ class PackageImportTests(unittest.TestCase):
         self.assertNotIn("example-input", diagnostics.getvalue())
         self.assertIn("without a colon", diagnostics.getvalue())
         self.assertIn("without an equals sign", diagnostics.getvalue())
+
+
+class ListToolsTests(unittest.IsolatedAsyncioTestCase):
+    async def test_lists_tools_in_the_shape_the_evaluator_sends(self):
+        schema = {"type": "object", "properties": {"name": {"type": "string"}}}
+        connection = connections.MCPConnectionStdio(command="unused")
+        connection.session = SimpleNamespace(list_tools=AsyncMock(return_value=ListToolsResult(
+            tools=[Tool(name="read_example", description="Read an example.", input_schema=schema)],
+        )))
+
+        self.assertEqual(await connection.list_tools(), [
+            {"name": "read_example", "description": "Read an example.", "input_schema": schema},
+        ])
 
 
 class EvaluatorToolResultTests(unittest.IsolatedAsyncioTestCase):
