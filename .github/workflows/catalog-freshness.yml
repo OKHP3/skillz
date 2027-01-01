@@ -5,26 +5,11 @@ name: Catalog freshness
 # longer match the skills. It also runs on main, because two pull requests that
 # each add a skill can merge cleanly and still leave a wrong count.
 
+# No path filters: new or renamed top-level folders change the tables too.
 on:
   pull_request:
-    paths:
-      - '**/SKILL.md'
-      - '**/FAMILY.md'
-      - '**/README.md'
-      - '**/.catalog-meta.json'
-      - '.agents/skills/okhp3-skill-cataloger/scripts/**'
-      - '.github/workflows/catalog-freshness.yml'
-      - '.github/python-version'
   push:
     branches: [main]
-    paths:
-      - '**/SKILL.md'
-      - '**/FAMILY.md'
-      - '**/README.md'
-      - '**/.catalog-meta.json'
-      - '.agents/skills/okhp3-skill-cataloger/scripts/**'
-      - '.github/workflows/catalog-freshness.yml'
-      - '.github/python-version'
   workflow_dispatch:
 
 permissions:
@@ -47,13 +32,13 @@ jobs:
       - name: Check the distribution catalog
         run: |
           python "$CATALOGER" --full --no-absorb-readme --check-current || {
-            echo "::error::Skill tables don't match the skills. On an up-to-date branch, run: python3 $CATALOGER --full --no-absorb-readme --repo-name skillz"
+            echo "::error::Skill tables don't match the skills. Fix any error listed above first. Then, on an up-to-date branch, run: python3 $CATALOGER --full --no-absorb-readme --repo-name skillz"
             exit 1
           }
       - name: Check the project-local catalog
         if: ${{ !cancelled() }}
         run: |
           python "$CATALOGER" --check-current || {
-            echo "::error::The .agents/skills table doesn't match its skills. On an up-to-date branch, run: python3 $CATALOGER --repo-name skillz"
+            echo "::error::The .agents/skills table doesn't match its skills. Fix any error listed above first. Then, on an up-to-date branch, run: python3 $CATALOGER --repo-name skillz"
             exit 1
           }

@@ -9,7 +9,7 @@
 ## 2027-01-01 Out-of-date skill tables fail a check
 
 - `.github/workflows/catalog-freshness.yml` compares every generated skill table
-  with the skills, on pull requests and on `main`. Since December 20, 29 of 83
+  with the skills, on pull requests and on `main`. Since December 20, 47 of 101
   versions of `main` had a table that was out of date, and no check said so.
 - It runs on `main` too, because two pull requests that each add a skill can
   merge cleanly and still leave a wrong count.
