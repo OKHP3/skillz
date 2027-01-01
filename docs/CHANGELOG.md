@@ -6,6 +6,13 @@
   inline prompt and editor guards, time limits on network commands only, one
   retry, and a stop on a half-finished merge, rebase or stale lock.
 
+## 2027-01-01 Translation skills teach the current name pattern
+
+- The five `locale-translate-*` skills still named the next pair with the old
+  `okhp3-translation-<source-locale>-<target-locale>` pattern. They now say
+  `locale-translate-<target-locale>`. `de-de`, `en-gb`, `es-es` and `es-mx` are
+  1.2.3, and `fr-fr` is 1.3.4. Nothing was renamed.
+
 ## 2027-01-01 Project doc audit checks the guides against the repository
 
 - `okhp3-project-doc-audit` 0.2.0 includes `check_docs.py`. It lists links,
