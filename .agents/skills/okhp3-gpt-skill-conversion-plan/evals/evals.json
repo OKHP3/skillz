@@ -38,7 +38,7 @@
       "expectations": [
         "Records the value test as no_gain, or as format_only if it credits the added table as consistent layout, with the run and case counts supplied.",
         "Selects no_measured_gain, or asks the owner whether consistent format alone justifies a build, instead of ready_for_foundry.",
-        "Limits the finding to the tested case and model and says what harder case or smaller model could change it.",
+        "Limits the finding to the two tested cases, notes that the model wasn't named, and says what harder case or smaller model could change it.",
         "Keeps the source archived and doesn't recommend deleting or retiring the GPT."
       ]
     }

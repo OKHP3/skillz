@@ -36,7 +36,7 @@ benchmarks the final SKILL.md.
 ## Conversion method
 
 1. **Collect the source package.** Inventory GPT name and purpose, instructions, knowledge files, actions/apps, starters, examples, eval prompts, user feedback, platform assumptions, version history, and any prompt-chain stages with their outputs. Mark each item `available`, `partial`, `missing`, or `unverified` and label its claim class.
-2. **Test the method before planning a build.** A polished GPT can score no better than the same model with no instructions. Follow [Value test](#value-test) and record `gain`, `format_only`, `no_gain`, `inconclusive`, or `not_run`. On `no_gain`, stop here with the disposition `no_measured_gain`. On `format_only`, ask the owner whether a consistent format is reason enough to build, and use `no_measured_gain` until they say yes. If the instructions are missing, use `needs_source_artifacts` instead.
+2. **Test the method before planning a build.** A polished GPT can score no better than the same model with no instructions. Follow [Value test](#value-test) and record one result per model: `gain`, `format_only`, `no_gain`, `inconclusive`, or `not_run`. If every result is `no_gain`, stop here with the disposition `no_measured_gain`. On `format_only`, ask the owner whether a consistent format is reason enough to build, and use `no_measured_gain` until they say yes. If the instructions are missing, use `needs_source_artifacts` instead.
 3. **Map semantics, not wording.** For each source behavior record its skill equivalent: trigger description, imperative procedure, reference, script, output contract, safety rule, or unresolved platform dependency. Convert a useful chain stage into a named procedure with inputs, observable exit criteria, and a recovery path. Preserve intent while removing UI-only language. Treat a claimed behavior as unproven until an example, preview result, or evaluation demonstrates it.
 4. **Separate portable from platform-bound behavior.** Keep reasoning patterns, schemas, rubrics, and public references in the skill. Isolate Builder toggles, ChatGPT-only UI, proprietary connectors, credentials, and undocumented model behavior as adapters or explicit exclusions.
 5. **Detect semantic loss.** Identify capabilities that cannot transfer cleanly: retrieval ranking, hidden system behavior, tool auth, connector permissions, conversation memory, model-specific formatting, and publishing controls. For each, state impact and a mitigation or acceptance test.
@@ -57,38 +57,46 @@ skill matches the GPT; `okhp3-gpt-behavior-baseline` answers that.
 5. Replace arm names with codes before grading. Use a grader who didn't write the checks when one is available, and say so when none is.
 6. Report passed checks per side, output length, and errors the checks missed on either side. State the model, run count, and case count with the result.
 
+Judge each model separately and use the first row that fits:
+
 | Result | When |
 |---|---|
-| `gain` | The method side passes checks on facts, omissions, or safety that the plain side fails, across repeated runs. |
-| `format_only` | The same checks tie on at least two hard cases, and the method side is only more consistent in layout. |
-| `no_gain` | Fact, omission, and safety checks tie or favor the plain side on at least two hard cases, and the method side isn't more consistent in layout. |
-| `inconclusive` | Runs on the same side disagree, or both sides passed everything and only one case was tried. |
-| `not_run` | No way to run both sides. Give the reason. |
+| `not_run` | Both sides couldn't be run, or the GPT's value is a connector, action, or knowledge file the test couldn't load. Give the reason. |
+| `gain` | On at least one case, every method run passes a fact, omission, or safety check that a plain run fails, and the method side does worse on no such check. |
+| `inconclusive` | Fewer than two hard cases were run, or runs or cases point in different directions. |
+| `format_only` | Fact, omission, and safety checks tie on at least two hard cases, and the method side's layout is more consistent. |
+| `no_gain` | Anything else on at least two hard cases, including when the plain side does better. |
+
+Plan a build only for models with a `gain`, or with a `format_only` the owner
+accepted. Use `no_measured_gain` only when no tested model qualifies and none
+is `not_run` or `inconclusive`.
 
 `no_measured_gain` covers only the cases and models tested. Keep the source
 archived so that the owner can reopen it with a harder case. It isn't a reason
-to delete or retire the GPT; that decision belongs to the owner. If the GPT's
-value is a connector, action, or private knowledge the test couldn't load, use
-`not_run`.
+to delete or retire the GPT; that decision belongs to the owner.
 
 ## Required output
 
 Return these sections in order. For `no_measured_gain`, return only the verdict,
-the source inventory, and the value test record:
+the source inventory, and the value test record, and mark portability confidence
+and semantic-loss risk `not_assessed`:
 
 1. **Conversion verdict** with disposition, value test result, portability confidence, semantic-loss risk, and blockers.
 2. **Source inventory** table with `asset`, `status`, `portable_value`, `destination`, and `evidence`.
-3. **Capability map** linking each GPT behavior to a skill construct or adapter.
-4. **Semantic-loss register** with impact, mitigation, and test.
-5. **Skill architecture** covering trigger, scope, workflow, outputs, safety, references, scripts, and ownership.
-6. **Migration backlog** with ordered actions and acceptance criteria.
-7. **Foundry handoff** using `references/conversion-dossier-schema.md`.
+3. **Value test record** with model, cases, runs, checks passed per side, output length, and errors the checks missed.
+4. **Capability map** linking each GPT behavior to a skill construct or adapter.
+5. **Semantic-loss register** with impact, mitigation, and test.
+6. **Skill architecture** covering trigger, scope, workflow, outputs, safety, references, scripts, and ownership.
+7. **Migration backlog** with ordered actions and acceptance criteria.
+8. **Foundry handoff** using `references/conversion-dossier-schema.md`.
 
 Use public-safe or synthetic examples. Treat unknown platform behavior as
 `unverified`; do not invent an export format or claim that hidden GPT behavior
 can be reproduced in a SKILL.md.
 
 ## Quality gates
+
+For `no_measured_gain`, only the value test gate applies.
 
 - The value test result is recorded with its model and run count, or marked `not_run` with a reason.
 - Every source capability has a destination, an explicit drop decision, or a blocker.
