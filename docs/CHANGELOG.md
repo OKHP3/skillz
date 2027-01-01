@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01 Cloudflare Worker proxy review notes
+
+- `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
+  status, and its setup test sends the origin it needs to reach the caller check.
+- Run the Worker's tests in the release validation workflow.
+
 ## 2026-12-31 Cloudflare Worker proxy checks who is calling
 
 - Update `okhp3-cloudflare-worker-api-proxy` to 1.2.0. Its Worker added the API

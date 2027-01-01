@@ -66,6 +66,14 @@ test('the access code lets a caller in and is not passed on', async () => {
   assert.ok(!JSON.stringify(calls).includes(CODE));
 });
 
+test('the API success status is kept', async () => {
+  const headers = { 'X-Access-Code': CODE };
+  for (const upstream of [Response.json({ id: 1 }, { status: 201 }), new Response(null, { status: 204 })]) {
+    const { status } = await call(privateApp, { headers, upstream });
+    assert.equal(status, upstream.status);
+  }
+});
+
 test('Turnstile must pass, for this site', async () => {
   const headers = { 'X-Turnstile-Token': 'token' };
   const check = async (turnstile) => (await call(publicApp, { headers, turnstile })).status;

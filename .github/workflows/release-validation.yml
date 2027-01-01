@@ -41,6 +41,7 @@ on:
       - "mermaid/okhp3-universe-map/**"
       - "universal/okhp3-repository-janitor/**"
       - "universal/okhp3-repository-settings/**"
+      - "universal/okhp3-cloudflare-worker-api-proxy/**"
       - "universal/okhp3-github-notification-maintainer/**"
       - "universal/okhp3-github-mirror-janitor/**"
       - "universal/okhp3-database-cartographer/**"
@@ -87,6 +88,7 @@ on:
       - "mermaid/okhp3-universe-map/**"
       - "universal/okhp3-repository-janitor/**"
       - "universal/okhp3-repository-settings/**"
+      - "universal/okhp3-cloudflare-worker-api-proxy/**"
       - "universal/okhp3-github-notification-maintainer/**"
       - "universal/okhp3-github-mirror-janitor/**"
       - "universal/okhp3-database-cartographer/**"
@@ -133,6 +135,21 @@ jobs:
 
       - name: Reject machine-local pnpm lock importers
         run: node --test scripts/pnpm-lock-hygiene.test.mjs
+
+  worker-proxy-contract:
+    name: Check Cloudflare Worker proxy caller checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .github/node-version
+      - name: Run the Worker that the skill prints
+        run: node --test universal/okhp3-cloudflare-worker-api-proxy/tests/worker.test.mjs
 
   universe-map-contract:
     name: Check universe-map skill contract
