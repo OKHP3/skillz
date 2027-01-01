@@ -88,9 +88,9 @@ authority, technical meaning, or uncertainty.
 
 | Skill | Description | Version |
 |---|---|---|
-| [locale-translate-de-de](locale-translate-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.2 |
-| [locale-translate-en-gb](locale-translate-en-gb/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.2 |
-| [locale-translate-es-es](locale-translate-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.2 |
-| [locale-translate-es-mx](locale-translate-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.2 |
-| [locale-translate-fr-fr](locale-translate-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.3 |
+| [locale-translate-de-de](locale-translate-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.3 |
+| [locale-translate-en-gb](locale-translate-en-gb/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.3 |
+| [locale-translate-es-es](locale-translate-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.3 |
+| [locale-translate-es-mx](locale-translate-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.3 |
+| [locale-translate-fr-fr](locale-translate-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.4 |
 <!-- FAMILY_INVENTORY_END -->

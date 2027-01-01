@@ -1,15 +1,11 @@
 # Changelog
 
-## 2027-01-01 LinkedIn group posts go out live
+## 2027-01-01 Translation skills teach the current name pattern
 
-- `okhp3-linkedin-publish-ops` 1.3.0 stops planning scheduled group posts. On
-  2026-12-31 and 2027-01-01 the feed composer listed only Anyone and Connections
-  only, and the group page's composer had no clock icon, in three desktop
-  browsers on one account. A bundle with a group and a schedule now goes back to
-  the user with two choices, and the agent never swaps the audience. Adds one
-  development case, which has not been run.
-- `okhp3-linkedin-browser-ops` 1.1.5 records the same change in its selector
-  notes. Older group notes stay, marked as earlier, in case the option returns.
+- The five `locale-translate-*` skills still named the next pair with the old
+  `okhp3-translation-<source-locale>-<target-locale>` pattern. They now say
+  `locale-translate-<target-locale>`. `de-de`, `en-gb`, `es-es` and `es-mx` are
+  1.2.3, and `fr-fr` is 1.3.4. Nothing was renamed.
 
 ## 2027-01-01 Project doc audit checks the guides against the repository
 
@@ -48,6 +44,17 @@
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
   status, and its setup test sends the origin it needs to reach the caller check.
 - Run the Worker's tests in the release validation workflow.
+
+## 2027-01-01 LinkedIn group posts go out live
+
+- `okhp3-linkedin-publish-ops` 1.3.0 stops planning scheduled group posts. On
+  2026-12-31 and 2027-01-01 the feed composer listed only Anyone and Connections
+  only, and the group page's composer had no clock icon, in three desktop
+  browsers on one account. A bundle with a group and a schedule now goes back to
+  the user with two choices, and the agent never swaps the audience. Adds one
+  development case, which has not been run.
+- `okhp3-linkedin-browser-ops` 1.1.5 records the same change in its selector
+  notes. Older group notes stay, marked as earlier, in case the option returns.
 
 ## 2026-12-31 Cloudflare Worker proxy checks who is calling
 
