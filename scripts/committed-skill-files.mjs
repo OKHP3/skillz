@@ -2,6 +2,9 @@ import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 
 const SKIPPED_DIRECTORIES = new Set([".git", "node_modules", "__pycache__"]);
+// A plugin icon stays in the repository that owns the skill, because the security
+// scan reports a package with a picture as incomplete. Copies are compared without it.
+export const UNCOMPARED_FILE = ".claude-plugin/icon.png";
 const REGULAR_BLOB_MODES = new Set(["100644", "100755"]);
 const MAX_BUFFER = 512 * 1024 * 1024;
 
@@ -62,6 +65,7 @@ function packagesInTree(tree, surfaces) {
       }
       if (!markers.has(`${prefix}SKILL.md`)) continue;
       if (mode === "160000") throw new Error(`Skill package contains a Git submodule: ${path}`);
+      if (path.slice(prefix.length) === UNCOMPARED_FILE) continue;
       if (!byPath.has(prefix)) byPath.set(prefix, { surface: surface.id, path: prefix.slice(0, -1), files: [] });
       byPath.get(prefix).files.push({ path: path.slice(prefix.length), oid, mode });
     }

@@ -48,15 +48,6 @@ class GeneratedOutputTests(unittest.TestCase):
         for link in links:
             self.assertTrue((file.parent / unquote(link)).is_file(), link)
 
-    def age(self, path):
-        """Give a generated file old dates so that a rewrite would show."""
-        file = self.root / path
-        text = re.sub(r"\d{4}-\d{2}-\d{2}([ T])\d{2}:\d{2}", r"2020-01-02\g<1>03:04",
-                      file.read_text(encoding="utf-8"))
-        text = re.sub(r"updated: \*\*[^*]+\*\*", "updated: **January 2, 2020**", text)
-        file.write_text(text, encoding="utf-8")
-        return file.read_bytes()
-
     def test_links_start_from_the_output_file(self):
         for name in ("alpha", "beta"):
             self.skill(f"skills/{name}")
@@ -115,13 +106,17 @@ class GeneratedOutputTests(unittest.TestCase):
                 file.write_bytes(saved)
         self.run_tool("--full", "--check-current")
 
-    def test_unchanged_run_leaves_files_and_dates_alone(self):
+    def test_unchanged_run_leaves_files_alone(self):
         self.write("README.md", FAMILY_MARKERS + MARKERS)
         self.skill("one/alpha")
         self.skill("two/beta")
         self.run_tool("--full")
+        # An older release wrote this one. Its version alone is no change.
+        family = self.root / "two/FAMILY.md"
+        family.write_text(re.sub(r"cataloger v[\d.]+", "cataloger v1.0.0",
+                                 family.read_text(encoding="utf-8")), encoding="utf-8")
         paths = ("README.md", "one/FAMILY.md", "two/FAMILY.md", ".catalog-meta.json")
-        old = {path: self.age(path) for path in paths}
+        old = {path: (self.root / path).read_bytes() for path in paths}
         self.run_tool("--full")
         for path in paths:
             self.assertEqual((self.root / path).read_bytes(), old[path], path)
@@ -129,6 +124,32 @@ class GeneratedOutputTests(unittest.TestCase):
         self.run_tool("--full")
         self.assertNotEqual((self.root / "one/FAMILY.md").read_bytes(), old["one/FAMILY.md"])
         self.assertEqual((self.root / "two/FAMILY.md").read_bytes(), old["two/FAMILY.md"])
+
+    def test_generated_files_carry_no_dates(self):
+        self.write("README.md", FAMILY_MARKERS + MARKERS)
+        self.write(".agents/skills/README.md", MARKERS)
+        self.skill("one/alpha")
+        self.skill(".agents/skills/beta")
+        self.run_tool("--full")
+        self.run_tool()
+        for path in ("README.md", "one/FAMILY.md", ".catalog-meta.json",
+                     ".agents/skills/README.md", ".agents/skills/.catalog-meta.json"):
+            text = (self.root / path).read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"\b20\d\d\b|\d\d:\d\d", path)
+
+    def test_dates_from_an_older_release_are_removed_once(self):
+        args = ("--skills-dir", "skills", "--mode", "project")
+        self.skill("skills/alpha")
+        readme = self.write("skills/README.md", MARKERS)
+        self.run_tool(*args)
+        clean = readme.read_bytes()
+        readme.write_text(readme.read_text(encoding="utf-8").replace(
+            "***1** skill", "*Catalog last updated: **January 2, 2020** &nbsp;·&nbsp; **1** skill"),
+            encoding="utf-8")
+        self.assertNotEqual(readme.read_bytes(), clean)
+        self.run_tool(*args, "--check-current", code=1)
+        self.run_tool(*args)
+        self.assertEqual(readme.read_bytes(), clean)
 
     def test_text_after_the_markers_does_not_grow(self):
         self.skill("skills/alpha")
@@ -141,7 +162,7 @@ class GeneratedOutputTests(unittest.TestCase):
             with self.subTest(target=target):
                 self.write(target, MARKERS + after + FAMILY_MARKERS + after)
                 self.run_tool(*args)
-                old = self.age(target)
+                old = (self.root / target).read_bytes()
                 self.run_tool(*args, "--check-current")
                 self.run_tool(*args)
                 self.assertEqual((self.root / target).read_bytes(), old)

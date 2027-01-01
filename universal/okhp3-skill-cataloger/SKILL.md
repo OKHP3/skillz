@@ -12,7 +12,7 @@ description: >
 license: MIT
 metadata:
   author: "Jamie Hill (OverKill Hill P³)"
-  version: "1.8.0"
+  version: "1.9.0"
   category: "universal"
   origin: "okhp3/skillz"
   homepage: "https://overkillhill.com"
@@ -94,7 +94,7 @@ the README, FAMILY.md, or .catalog-meta.json; it does not prove the generated
 catalog is current.
 
 `--check-current` runs the same validation, then compares each generated file
-with what a normal run would write. It ignores dates, the tool version and a
+with what a normal run would write. It ignores the tool version and a
 repository name you did not pass. It writes nothing, lists every out-of-date
 file and exits with an error if it finds one. Use it in CI. Pass the same
 `--mode`, `--output`, `--no-family-md` and `--no-absorb-readme` options as the
@@ -126,7 +126,9 @@ python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py \
   --full --no-absorb-readme
 ```
 
-A run that finds nothing to change leaves every file alone, dates included.
+Generated files carry no dates, so the same skills always give the same files
+and two branches don't conflict on a time. Git records when a file changed. A
+run that finds nothing to change leaves every file alone.
 
 `--dry-run` validates and previews the generated block without writing any file.
 It reports full-mode FAMILY.md creates/updates and any family README that would
@@ -162,8 +164,8 @@ generated sections are delimited by:
 <!-- SKILLS_CATALOG_END -->
 ```
 
-Do not hand-edit content between markers. The metadata file records UTC
-`last_indexed`, `skill_count`, `mode`, `surface`, `indexed_by`, and optional
+Do not hand-edit content between markers. The metadata file records
+`skill_count`, `mode`, `surface`, `indexed_by`, and optional
 repository identity. Validate it with `assets/catalog-meta-schema.json` when a
 consumer requires schema validation.
 
