@@ -16,7 +16,7 @@ compatibility: >
 metadata:
   public_artifact: true
   author: Public Agent Skill Library
-  version: "1.2.1"
+  version: "1.3.0"
   category: social-posting
   origin: portable-agent-skills
   in_scope: "Packaging, scheduling, scheduled-queue changes, document attach, and the author's first comment for an already-approved LinkedIn post, with per-action approval and verification."
@@ -79,6 +79,12 @@ Before any action, run these checks and report the results:
 - **Audience.** State where the post goes: the public feed (Anyone),
   connections only, or a named group. A feed post defaults to Anyone; a group
   post must name the group. Never infer the audience from the composer.
+- **Group plus schedule.** A group post cannot be scheduled where the composer
+  no longer lists groups (see Platform behavior). If the bundle has both a
+  group and a schedule, return `NEEDS INPUT` with two choices: post it live
+  from the group's page at that time with the user present, or schedule it to
+  the feed instead. Either one needs the user's approval. Never swap the
+  audience to make the schedule work.
 
 ## Step 2: choose the mode
 
@@ -140,8 +146,9 @@ and only after the user confirms which copy to delete.
 
 ## Platform behavior to plan around
 
-These were observed in the English (US) web interface on 2026-11-09. Recheck
-them when the adapter's `revalidate_after` date passes or a label is missing.
+These were observed in the English (US) web interface on 2026-11-09 unless a
+row gives a later date. Recheck them when the adapter's `revalidate_after` date
+passes or a label is missing.
 
 | Behavior | Consequence |
 |---|---|
@@ -151,11 +158,12 @@ them when the adapter's `revalidate_after` date passes or a label is missing.
 | In the post composer, Enter starts a new paragraph. In a comment box, Enter submits. | Comments use Shift+Enter for line breaks. A plain Enter in a comment can post a partial comment. |
 | Observed 2026-12: group composers offer images, video, and polls but no document. | Post a carousel to a group as its page images, uploaded in one selection. |
 | Observed 2026-12: attaching media after typing can revert the editor to an earlier draft. | Attach media first, then type. After any media change, read the full text back before posting. |
+| Observed 2026-12-31 and 2027-01-01, one account in three desktop browsers: the feed composer's visibility menu lists only Anyone and Connections only, and a group page's own composer has no clock icon. Mobile apps were not checked. | Publish group posts live from the group's page. Do not plan a scheduled group post, and do not look for the group in the feed composer. If the menu lists Group again, the older group rows below apply. |
 | Observed 2026-12: many groups hold new posts for admin approval. | Log the post as pending, not live, and recheck later on the group feed. |
-| Observed 2026-12: the feed composer remembers the last group posted to. The visibility button can still read "Post to Anyone" while the menu has that group selected. | Open the menu and confirm the selected option before every schedule or post. Verify the scheduled entry's audience icon afterward. |
+| Observed earlier in 2026-12, while the menu still listed groups: the feed composer remembers the last group posted to. The visibility button can still read "Post to Anyone" while the menu has that group selected. | Open the menu and confirm the selected option before every schedule or post. Verify the scheduled entry's audience icon afterward. |
 | Observed 2026-12: changing the audience of a scheduled post that has media asks to remove the media first. | Images or video: remove, set the audience, confirm the selection, re-attach the same files (and alt text), read the text back, then save. Confirm one entry in the list. A document cannot be re-added to a scheduled post, so a document post goes through the recreate flow instead, with the old copy deleted only on separate approval. |
 | Observed 2026-12: a group post scheduled for a past time can stay in the scheduled list with a group icon. | Treat it as possibly waiting on the group admin, not as stuck. Do not reschedule or delete it without the user's direction. |
-| Observed 2026-12: the scheduled list shows only the audience icon, never the group's name. Modify schedule on a group post can reopen the composer with the last-used group selected instead of that post's group. | Record the target group in the action log when scheduling. Before saving a schedule change, open the visibility menu and set the post's own group again. |
+| Observed earlier in 2026-12, while group posts could be scheduled: the scheduled list shows only the audience icon, never the group's name. Modify schedule on a group post can reopen the composer with the last-used group selected instead of that post's group. | Record the target group in the action log when scheduling. Before saving a schedule change, open the visibility menu and set the post's own group again. If the menu no longer lists groups, do not save: leave the entry alone and tell the user. |
 | Observed 2026-12: opening Edit post on a scheduled entry and then closing with Discard changes drops only the unsaved edit; the scheduled post is unchanged. | Use it to read a queued post's full text. Afterward, confirm the scheduled count is the same as before. |
 
 ## Output contract
