@@ -6,6 +6,11 @@
   inline prompt and editor guards, time limits on network commands only, one
   retry, and a stop on a half-finished merge, rebase or stale lock.
 
+## 2027-01-01 General employer wording
+
+- Docs, one mirrored review record and the capture-note tag example now use
+  general employer wording. `okhp3-openclaw-capture-note` is 0.1.1.
+
 ## 2027-01-01 Draft support skill for capturing thread files
 
 - Add `thread-capture-files` 0.1.0 under `.agents/skills/` (incubating, not a

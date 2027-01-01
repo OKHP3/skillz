@@ -21,7 +21,7 @@ capability audit and build directive), `docs/STACK-POSITION.md`, and
 Per `okhp3-linkedin-angles`' output contract: 5 candidates, including the
 mandatory Surprising/Contrarian category (2 of the 5 below qualify).
 
-| Date | Source artifact | Category | One-line summary | Suggested length | BFS flag | Status | Reason it's publishable |
+| Date | Source artifact | Category | One-line summary | Suggested length | Employer flag | Status | Reason it's publishable |
 |---|---|---|---|---|---|---|---|
 | 2026-08-06 | `docs/PRD-SKILLZ-FORGE-INDEPENDENT-AUDIT-2026-08-06.md` §0, §5 + `docs/archive/planning-2026-08/` | Surprising / Contrarian | A documented gap survived six dated planning documents over eight days without being fixed; archiving the paper trail, not writing a seventh document, was the one thing actually within scope to fix. | post | no | drafting | Concrete, verifiable process failure (six dated documents citing the same gap, 13 docs archived) with a self-deprecating twist that stops short of claiming the underlying page was fixed; no employer or client context involved. |
 | 2026-08-06 | `docs/STACK-POSITION.md` "Conceptual Evolution" | Behind-the-Scenes / Process | A mega-prompt is used once and forgotten; the skill-promotion ladder exists specifically to stop that from happening. | post | no | drafting | Describes a general, reusable architecture idea (prompt-to-contract promotion) that stands on its own without needing to name the product or point at the repo. |
@@ -39,8 +39,8 @@ handled once the trio's own worked example exists to contrast against.
 ## 2. Drafted posts
 
 Each draft below went through `okhp3-linkedin-post`'s pipeline: draft, voice
-pass (`okhp3-linkedin-voice`), then the BFS employer-reference scrub gate
-(`okhp3-linkedin-post/references/bfs-scrub-checklist.md`) as the final,
+pass (`okhp3-linkedin-voice`), then the employer-reference scrub gate
+(`okhp3-linkedin-post/references/public-context-scrub-checklist.md`) as the final,
 non-negotiable step.
 
 ### Draft 1 — "The paper trail is not the fix" (Surprising / Contrarian)
@@ -57,7 +57,7 @@ non-negotiable step.
 
 **Fact check:** "At least six dated planning documents" and the eight-day span are paraphrased directly from `docs/PRD-SKILLZ-FORGE-INDEPENDENT-AUDIT-2026-08-06.md` line 18. The fix itself (hand-editing the dossier in the separate `OKHP3/OverKill-Hill` repo, then adding a live-sync script against `project-summary.json` so the two drifting numbers self-correct going forward) is confirmed in `docs/PUBLISHING.md`'s "Syncing the overkillhill.com dossier" section, both dated 2026-08-06. The draft does not claim the page is now permanently accurate or that the broader publish pipeline is fixed (that remains open as project task "Fix the OverKill Hill site's stuck publish pipeline so page edits actually go live" — this draft is scoped to the one count-drift fix that already shipped, not that pipeline).
 
-**BFS scrub gate:** Passed, nothing caught. No employer name, internal codename, proprietary system name, or organizational detail appears; the subject is this public open-source project's own planning and publishing history.
+**Public-context scrub gate:** Passed, nothing caught. No employer name, internal codename, proprietary system name, or organizational detail appears; the subject is this public open-source project's own planning and publishing history.
 
 ---
 
@@ -73,7 +73,7 @@ non-negotiable step.
 
 **Voice pass change log:** No em dashes present. Paragraphs consolidated for LinkedIn's renderer. Tone kept decision-memo, no sycophantic opener. Ending is hard.
 
-**BFS scrub gate:** Passed, nothing caught. Describes the project's own general architecture concept; no employer or client reference of any kind.
+**Public-context scrub gate:** Passed, nothing caught. Describes the project's own general architecture concept; no employer or client reference of any kind.
 
 ---
 
@@ -91,7 +91,7 @@ non-negotiable step.
 
 **Fact check:** A `v0.1.0` tag exists (`git tag -l` returns `v0.1.0`), tagged 2026-08-06. `docs/PUBLISHING.md`'s "Release gate" section confirms the gate policy was written after that tag, retroactively, and its reconciliation table confirms the two open criteria named in the draft: public-truth convergence was open at tag time (the dossier was still stale when the tag was cut), and live verification against the deployed app was "not documented as performed." All five "held up" criteria match that same table.
 
-**BFS scrub gate:** Passed, nothing caught. Describes this project's own release process; no proprietary system, employer, or internal tooling reference.
+**Public-context scrub gate:** Passed, nothing caught. Describes this project's own release process; no proprietary system, employer, or internal tooling reference.
 
 ---
 

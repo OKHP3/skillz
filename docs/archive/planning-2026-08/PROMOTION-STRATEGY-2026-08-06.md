@@ -17,7 +17,7 @@ Pulled from `skillz.manifest.json` and `docs/PUBLISHING.md` at time of writing:
 - Competitive/landscape review is worth doing — it calibrates whether the BPMN-aware-Mermaid and LinkedIn-angle-mining claims are actually differentiated, and it surfaces where to submit once something is promotion-ready.
 - The catalog is not promotion-ready by its own written gate. 1 usable skill out of 113 is a credibility risk if a reviewer opens three random folders.
 - `docs/BACKLOG.md` already sets the promotion order: Mermaid trio (`core` → `bpmn` → `publish`) first, `okhp3-linkedin-angles` second. Don't reorder it without a reason.
-- The LinkedIn tooling for this exact job already exists: `okhp3-linkedin-angles` → `okhp3-linkedin-post` → `okhp3-linkedin-voice`, with a BFS-scrub gate as the final pass.
+- The LinkedIn tooling for this exact job already exists: `okhp3-linkedin-angles` → `okhp3-linkedin-post` → `okhp3-linkedin-voice`, with a public-context-scrub gate as the final pass.
 - Stars and follows come from one real thing working, not from a catalog count. Leading with "113 skills" invites someone to go looking for the 87 that are draft-grade.
 - The dossier drift is self-inflicted and should be fixed before pointing anyone at overkillhill.com.
 
