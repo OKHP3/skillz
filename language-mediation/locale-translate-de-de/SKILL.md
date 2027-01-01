@@ -14,7 +14,7 @@ compatibility: >
   agent and does not require a paid API.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.2.2"
+  version: "1.2.3"
   category: language-mediation
   publisher: okhp3
   family: language-mediation
@@ -158,7 +158,7 @@ This package does not create French or Spanish copies, and it does not create
 Austrian German (`de-AT`) or Swiss German (`de-CH`) copies. Create a separately
 named pair package only after its exact target locale, audience policy, and
 dictionary are chosen. The adjacent naming pattern is
-`okhp3-translation-<source-locale>-<target-locale>`.
+`locale-translate-<target-locale>`.
 
 ## Quality and review gates
 

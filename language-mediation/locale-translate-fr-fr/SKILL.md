@@ -15,7 +15,7 @@ compatibility: >
   agent and does not require a paid API.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.3.3
+  version: 1.3.4
   category: language-mediation
   publisher: okhp3
   family: language-mediation
@@ -172,7 +172,7 @@ is missing.
 This package does not create Spanish or German copies. Create a separately
 named pair package only after its exact target locale, audience policy, and
 dictionary are chosen. The adjacent naming pattern is
-`okhp3-translation-<source-locale>-<target-locale>`.
+`locale-translate-<target-locale>`.
 
 ## Quality and review gates
 

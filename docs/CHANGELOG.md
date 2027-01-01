@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01 Translation skills teach the current name pattern
+
+- The five `locale-translate-*` skills still named the next pair with the old
+  `okhp3-translation-<source-locale>-<target-locale>` pattern. They now say
+  `locale-translate-<target-locale>`. `de-de`, `en-gb`, `es-es` and `es-mx` are
+  1.2.3, and `fr-fr` is 1.3.4. Nothing was renamed.
+
 ## 2027-01-01 Skills follow their home repositories
 
 - A daily workflow copies skills that changed in BPMN for Mermaid or Mermaid
