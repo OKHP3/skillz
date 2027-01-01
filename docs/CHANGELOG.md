@@ -6,6 +6,16 @@
   distribution skill). It keeps a chat thread's uploads and generated files with
   its text and verifies them against a manifest. The browser walk has not run.
 
+## 2027-01-01 Merge plan for open pull requests
+
+- `okhp3-repository-janitor` 0.4.0 adds `plan_merges.py`. It trial-merges the
+  open pull requests of one or more repositories and prints an order. It names
+  the files and pull requests that clash, finds work that is already merged, and
+  flags version numbers that collide without a conflict.
+- It reads GitHub and the local clone. It never merges, pushes or changes a ref.
+- The project-local copy in `.agents/skills/` was still 0.1.0. It now matches the
+  distribution package.
+
 ## 2027-01-01 Translation skills teach the current name pattern
 
 - The five `locale-translate-*` skills still named the next pair with the old
