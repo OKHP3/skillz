@@ -129,6 +129,7 @@ Use the readiness result and the complete source inventory as inputs.
 It must produce:
 
 - conversion verdict;
+- value test result, or `not_run` with a reason;
 - source inventory;
 - capability map;
 - portable versus platform-bound behavior;
@@ -143,7 +144,11 @@ Use the disposition required by that skill:
 - `needs_source_artifacts`
 - `partial_port`
 - `not_a_skill`
+- `no_measured_gain`
 - `blocked_by_permissions`
+
+On `no_measured_gain`, stop and report to the owner. Keep the source archived;
+don't build, delete, or retire anything.
 
 Always distinguish:
 
