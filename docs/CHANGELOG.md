@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01 Find stale skill copies in Notion
+
+- `scripts/check_notion_installs.py` reports skills installed in Notion that
+  have changed here since installation, or whose installed SKILL.md is missing
+  words. It is read-only and works from files you export.
+
 ## 2027-01-01 Cloudflare Worker proxy review notes
 
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success

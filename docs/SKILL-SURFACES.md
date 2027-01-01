@@ -152,6 +152,28 @@ Three findings need an owner decision and are not changed by this check:
   duplicate, one in `OKHP3/mermaid-theme-builder` and six in
   `OKHP3/first-diagram-is-a-liar`.
 
+## Skills installed in Notion
+
+A skill installed in Notion is another copy, and nothing here updates it. The
+check above cannot see it. `scripts/check_notion_installs.py` takes an
+inventory you export from Notion (`name<TAB>installed-at`) and lists packages
+that changed in git since then. Add `--downloads` with the SKILL.md text Notion
+returns, saved as `<name>.md`, to list words the installed copy is missing.
+
+It never contacts Notion and writes nothing. It compares the SKILL.md body by
+word count, so it misses changed operators, reordered words, description edits
+and other package files. A clean result is not proof of a match. Keep the export
+outside this repository.
+
+```bash
+python3 scripts/check_notion_installs.py ../notion-inventory.tsv \
+  --downloads ../notion-downloads --show 5
+python3 -m unittest scripts.test_check_notion_installs
+```
+
+Replacing an installed copy changes what your assistants load, so review the
+list before you upload anything.
+
 ## Reconciling a difference
 
 Use `okhp3-skill-promotion`. Inventory every copy, select the source on
