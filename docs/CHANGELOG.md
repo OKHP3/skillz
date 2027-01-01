@@ -1,10 +1,14 @@
 # Changelog
 
-## 2027-01-01 Find stale skill copies in Notion
+## 2027-01-01 Release test kit in the Skill Foundry
 
-- `scripts/check_notion_installs.py` reports skills installed in Notion that
-  have changed here since installation, or whose installed SKILL.md is missing
-  words. It is read-only and works from files you export.
+- `okhp3-skill-foundry` 3.2.0 adds a method and a script for testing skills as they
+  ship, on requests that nobody tuned them for. The script prepares the runs, hides
+  which reply had the skill, adds up the grades, and lists what the skill made worse.
+  It calls no model.
+- First trial, on the five Dispatch Desk skills: 10 new requests, two models, one run
+  each. Results and limits are in `docs/skill-release-tests/dispatch-desk-2027-01-01/`.
+  The skills did not change.
 
 ## 2027-01-01 Merge plan for open pull requests
 
@@ -45,6 +49,17 @@
 - The comparison ignores `.claude-plugin/icon.png`, which stays in the
   repository that owns the skill.
 
+## 2027-01-01 LinkedIn group posts go out live
+
+- `okhp3-linkedin-publish-ops` 1.3.0 stops planning scheduled group posts. On
+  2026-12-31 and 2027-01-01 the feed composer listed only Anyone and Connections
+  only, and the group page's composer had no clock icon, in three desktop
+  browsers on one account. A bundle with a group and a schedule now goes back to
+  the user with two choices, and the agent never swaps the audience. Adds one
+  development case, which has not been run.
+- `okhp3-linkedin-browser-ops` 1.1.5 records the same change in its selector
+  notes. Older group notes stay, marked as earlier, in case the option returns.
+
 ## 2027-01-01 Live results for three Mermaid skills
 
 - Run the test cases of `okhp3-mermaid-governance`, `okhp3-mermaid-repair` and
@@ -60,6 +75,20 @@
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
   status, and its setup test sends the origin it needs to reach the caller check.
 - Run the Worker's tests in the release validation workflow.
+
+## 2027-01-01 Out-of-date skill tables fail a check
+
+- `.github/workflows/catalog-freshness.yml` compares every generated skill table
+  with the skills, on pull requests and on `main`. Since December 20, 47 of 101
+  versions of `main` had a table that was out of date, and no check said so.
+- It runs on `main` too, because two pull requests that each add a skill can
+  merge cleanly and still leave a wrong count.
+
+## 2027-01-01 Find stale skill copies in Notion
+
+- `scripts/check_notion_installs.py` reports skills installed in Notion that
+  have changed here since installation, or whose installed SKILL.md is missing
+  words. It is read-only and works from files you export.
 
 ## 2026-12-31 Cloudflare Worker proxy checks who is calling
 
