@@ -177,7 +177,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-custom-gpt-builder](agent-foundry/okhp3-custom-gpt-builder/SKILL.md) | Build, audit, and improve OpenAI Custom GPTs with production-grade methodology. Use this skill wh... | 1.3.0 |
 | [okhp3-custom-gpt-readiness](agent-foundry/okhp3-custom-gpt-readiness/SKILL.md) | Assess an incomplete or newly proposed Custom GPT concept for build readiness. Use when a user ha... | 1.2.0 |
 | [okhp3-gpt-behavior-baseline](agent-foundry/okhp3-gpt-behavior-baseline/SKILL.md) | Capture a Custom GPT's live configuration and run a scored behavior baseline (on-topic, off-topic... | 1.0.0 |
-| [okhp3-gpt-skill-conversion-plan](agent-foundry/okhp3-gpt-skill-conversion-plan/SKILL.md) | Plan conversion of an existing Custom GPT into a portable Agent Skill. Use when a GPT already has... | 1.2.0 |
+| [okhp3-gpt-skill-conversion-plan](agent-foundry/okhp3-gpt-skill-conversion-plan/SKILL.md) | Plan conversion of an existing Custom GPT into a portable Agent Skill. Use when a GPT already has... | 1.3.0 |
 | [prompt-capture-spec](agent-foundry/prompt-capture-spec/SKILL.md) | Save an AI prompt or prompt chain as an exact copy plus a spec, rebuild the original from that sp... | 1.0.0 |
 
 ### askjamie (4 skills)
@@ -700,7 +700,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-project-compass](universal/okhp3-project-compass/SKILL.md) | Discover what a project folder is for, set up its charter and backlog, or reassess progress again... | 1.3.1 |
 | [okhp3-project-doc-audit](universal/okhp3-project-doc-audit/SKILL.md) | Audit a code repository for a clear stated purpose, then seed or patch root AGENTS.md and CLAUDE.... | 0.2.0 |
 | [okhp3-repository-creator](universal/okhp3-repository-creator/SKILL.md) | Create governed FoundRy child repositories from Custom GPTs, Gemini Gems, Copilot agents, prompt ... | 1.2.1 |
-| [okhp3-repository-janitor](universal/okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.4.0 |
+| [okhp3-repository-janitor](universal/okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.5.0 |
 | [okhp3-repository-organizer](universal/okhp3-repository-organizer/SKILL.md) | OverKill Hill P³ repository organizer for content-first Git repositories. Use when a local Git re... | 1.2.1 |
 | [okhp3-repository-settings](universal/okhp3-repository-settings/SKILL.md) | Audit and configure GitHub repository settings for one owner working with AI agents. Use for bran... | 2.0.0 |
 | [okhp3-skill-cataloger](universal/okhp3-skill-cataloger/SKILL.md) | OverKill Hill P³ skill cataloger. Inventory and validate repository-local Agent Skills, then safe... | 1.9.0 |

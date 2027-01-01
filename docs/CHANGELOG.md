@@ -7,6 +7,16 @@
   other request where one exists. A host picks a skill from `name` and `description`, so a
   boundary written only in the body cannot route anyone.
 
+## 2027-01-01 Find leftover branches whose work already landed
+
+- `okhp3-repository-janitor` 0.5.0 adds `audit_branches.py`. It sorts a
+  repository's GitHub branches into done, needs review, no pull request and keep.
+  It recognizes squash merges, which Git alone reports as unmerged.
+- `--list` writes the finished branches with full commits for the owner's
+  decision. `--recheck` compares that list with GitHub before anything is
+  deleted, because agents reuse branch names.
+- It never deletes, pushes or changes a ref.
+
 ## 2027-01-01 Release test kit in the Skill Foundry
 
 - `okhp3-skill-foundry` 3.2.0 adds a method and a script for testing skills as they
@@ -77,6 +87,14 @@
 - All nine skills also ran on 18 unseen requests with two models. The results
   are in `docs/skill-release-test/` of OKHP3/mermaid-theme-builder.
 
+## 2027-01-01 Conversion planner tests the method before a build
+
+- `okhp3-gpt-skill-conversion-plan` 1.3.0 adds a value test: run the GPT's own
+  instructions against the same model without them before planning a skill.
+- A new `no_measured_gain` disposition stops the plan when the method adds
+  nothing on the cases tested. It never means deleting or retiring the GPT.
+- The new eval case has not been run as a benchmark.
+
 ## 2027-01-01 Cloudflare Worker proxy review notes
 
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
@@ -90,6 +108,12 @@
   versions of `main` had a table that was out of date, and no check said so.
 - It runs on `main` too, because two pull requests that each add a skill can
   merge cleanly and still leave a wrong count.
+
+## 2027-01-01 Find stale skill copies in Notion
+
+- `scripts/check_notion_installs.py` reports skills installed in Notion that
+  have changed here since installation, or whose installed SKILL.md is missing
+  words. It is read-only and works from files you export.
 
 ## 2026-12-31 Cloudflare Worker proxy checks who is calling
 

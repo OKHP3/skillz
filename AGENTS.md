@@ -262,7 +262,7 @@ These are general-purpose or imported skills. Prefer the narrower OKHP3 family s
 |---|---|
 | `okhp3-custom-gpt-builder` | Create, audit, test, improve, compare, document, or package a Custom GPT or related reusable AI workflow. Verify current platform facts before stating them as definitive. |
 | `okhp3-custom-gpt-readiness` | Assess an incomplete Custom GPT concept, inventory evidence, identify blockers and gaps, and prepare a builder handoff. |
-| `okhp3-gpt-skill-conversion-plan` | Assess an existing Custom GPT for conversion into a portable Agent Skill, map semantic coverage and loss, and prepare a Skill Foundry handoff. |
+| `okhp3-gpt-skill-conversion-plan` | Assess an existing Custom GPT for conversion into a portable Agent Skill, test whether its method beats the plain model, map semantic coverage and loss, and prepare a Skill Foundry handoff. |
 | `prompt-capture-spec` | Save a prompt or prompt chain as an exact copy with a spec, rebuild it, compare versions for drift, or tighten it on request. Rebuilds the retired TellEPrompt-R and ToneStrik-R GPTs. Draftable; no benchmark. |
 
 The family is intended to expand to Gemini Gems, Copilot declarative agents, OpenClaw agents, and other agent runtimes when their creation or lifecycle methods become concrete skills.
