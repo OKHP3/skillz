@@ -625,7 +625,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-kofi-post](social-posting/okhp3-kofi-post/SKILL.md) | Draft a Ko-fi post for a supplied audience and post form. Use when the user needs a public or sup... | 1.1.0 |
 | [okhp3-kofi-supporter-reply](social-posting/okhp3-kofi-supporter-reply/SKILL.md) | Draft a private, privacy-preserving Ko-fi reply to a supplied supporter message. Use when the use... | 1.1.0 |
 | [okhp3-linkedin-angles](social-posting/okhp3-linkedin-angles/SKILL.md) | Mine finished work, repository history, or a current conversation for 3 to 5 evidence-linked Link... | 2.3.0 |
-| [okhp3-linkedin-browser-ops](social-posting/okhp3-linkedin-browser-ops/SKILL.md) | Carry out already-approved LinkedIn actions through a browser pane: send a direct message, post a... | 1.1.4 |
+| [okhp3-linkedin-browser-ops](social-posting/okhp3-linkedin-browser-ops/SKILL.md) | Carry out already-approved LinkedIn actions through a browser pane: send a direct message, post a... | 1.1.5 |
 | [okhp3-linkedin-carousel](social-posting/okhp3-linkedin-carousel/SKILL.md) | Plan and build a LinkedIn document carousel (a multi-page PDF shown as swipeable pages) that acco... | 1.1.0 |
 | [okhp3-linkedin-comment](social-posting/okhp3-linkedin-comment/SKILL.md) | Draft a thoughtful LinkedIn comment or reply to an existing post. Use when the user wants to resp... | 1.4.0 |
 | [okhp3-linkedin-connection-note](social-posting/okhp3-linkedin-connection-note/SKILL.md) | Draft one personalized LinkedIn connection request note per recipient, within the sender's charac... | 1.1.1 |
@@ -635,7 +635,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-linkedin-message](social-posting/okhp3-linkedin-message/SKILL.md) | Draft a LinkedIn direct message or a counter reply to an inbound message from raw dictation, note... | 1.1.0 |
 | [okhp3-linkedin-network-plan](social-posting/okhp3-linkedin-network-plan/SKILL.md) | Plan a LinkedIn network expansion: audit followed-but-unconnected accounts, research new prospect... | 1.1.1 |
 | [okhp3-linkedin-post](social-posting/okhp3-linkedin-post/SKILL.md) | Draft a source-backed LinkedIn post from a chosen angle or named topic. Use for standalone posts,... | 2.7.0 |
-| [okhp3-linkedin-publish-ops](social-posting/okhp3-linkedin-publish-ops/SKILL.md) | Get an approved LinkedIn post live: package it with its document and first comment, then schedule... | 1.2.1 |
+| [okhp3-linkedin-publish-ops](social-posting/okhp3-linkedin-publish-ops/SKILL.md) | Get an approved LinkedIn post live: package it with its document and first comment, then schedule... | 1.3.0 |
 | [okhp3-linkedin-series-continuity](social-posting/okhp3-linkedin-series-continuity/SKILL.md) | Plan a source-backed continuation of a LinkedIn post series. Use when a follow-up must connect pr... | 0.10.0 |
 | [okhp3-linkedin-voice](social-posting/okhp3-linkedin-voice/SKILL.md) | Apply the platform-specific voice contract to any LinkedIn-bound text. Use as the final pass on a... | 2.4.0 |
 | [okhp3-patreon-comment](social-posting/okhp3-patreon-comment/SKILL.md) | Draft a Patreon comment or reply from supplied post and access context. Use when the user needs a... | 1.0.0 |

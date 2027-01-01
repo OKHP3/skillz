@@ -1,5 +1,16 @@
 # Changelog
 
+## 2027-01-01 LinkedIn group posts go out live
+
+- `okhp3-linkedin-publish-ops` 1.3.0 stops planning scheduled group posts. On
+  2026-12-31 and 2027-01-01 the feed composer listed only Anyone and Connections
+  only, and the group page's composer had no clock icon, in three desktop
+  browsers on one account. A bundle with a group and a schedule now goes back to
+  the user with two choices, and the agent never swaps the audience. Adds one
+  development case, which has not been run.
+- `okhp3-linkedin-browser-ops` 1.1.5 records the same change in its selector
+  notes. Older group notes stay, marked as earlier, in case the option returns.
+
 ## 2027-01-01 Project doc audit checks the guides against the repository
 
 - `okhp3-project-doc-audit` 0.2.0 includes `check_docs.py`. It lists links,

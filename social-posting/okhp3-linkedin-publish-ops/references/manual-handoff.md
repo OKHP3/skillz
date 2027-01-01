@@ -2,7 +2,8 @@
 
 Fill the placeholders from the publish bundle and give the user the matching
 section. Labels are from the English (US) web interface as observed on
-2026-11-09; they may differ by locale or after an interface change.
+2026-11-09 unless a step gives a later date; they may differ by locale or after
+an interface change.
 
 ## Public artifact boundary
 
@@ -12,8 +13,10 @@ Identity-agnostic. Placeholders only.
 
 1. Open the feed and select **Start a post**.
 2. Select the visibility control under your name and choose `<AUDIENCE>`
-   (Anyone for your feed). Read the selected option in the menu; the button
-   label can show "Post to Anyone" while your last group is still selected.
+   (Anyone for your feed, or Connections only). Read the selected option in
+   the menu, not the button label. If the post is for a group, stop here and
+   use **Post to a group** below: as of 2027-01-01 this menu no longer lists
+   groups.
 3. Paste or type `<POST_TEXT>`. Check that paragraph breaks survived; pasting
    can drop them.
 4. If there is a document: select **+** (more), then the document option,
@@ -50,7 +53,11 @@ Identity-agnostic. Placeholders only.
 
 Give the user one kit per group post: the group name and link, `<POST_TEXT>`
 in its own file, the images in upload order (`<IMAGE_1>`, `<IMAGE_2>`, ...),
-and the planned day.
+and the planned day and time.
+
+A group post goes out live. As of 2027-01-01 the group page's composer has no
+clock icon and the feed composer does not list groups, so there is nothing to
+schedule. Set a reminder for the planned time and do these steps then.
 
 1. Open `<GROUP_URL>` and select **Start a post in this group** (public
    groups say **Start a public post**). Confirm the composer says "Post to
