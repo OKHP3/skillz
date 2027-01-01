@@ -61,6 +61,21 @@ function fixture({ here = "1.0.0", home = "1.1.0" } = {}) {
   return { registry, product, checkouts: new Map([["example/registry", registry], ["example/product", product]]) };
 }
 
+test("local work in any outdated package stops the whole copy", () => {
+  const changes = {
+    edited: (root) => write(root, "tools/alpha/SKILL.md", "my edit\n"),
+    untracked: (root) => write(root, "tools/alpha/notes.md", "my notes\n"),
+    ignored: (root) => { write(root, ".gitignore", "*.local\n"); write(root, "tools/alpha/draft.local", "my draft\n"); },
+  };
+  for (const [kind, change] of Object.entries(changes)) {
+    const { registry, checkouts } = fixture();
+    change(registry);
+    const { updates } = planSync(LEDGER, checkouts);
+    assert.throws(() => applySync(updates, registry), /Nothing was copied[\s\S]*tools\/alpha/, kind);
+    for (const path of ["tools/alpha", ".agents/skills/alpha"]) assert.ok(existsSync(join(registry, path, "old.md")), kind);
+  }
+});
+
 test("outdated copies become exact copies, and registry skills stay", () => {
   const { registry, checkouts } = fixture();
   const { updates, held } = planSync(LEDGER, checkouts);
