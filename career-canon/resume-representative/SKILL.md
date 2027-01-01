@@ -4,9 +4,10 @@ description: >-
   Draft and review evidence-grounded resumes, cover letters, and career narratives.
    Use for role-specific career representation and interview practice from supplied evidence. Keep an
   individual's career facts separate from another user's materials.
+license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.1.1-candidate.4"
+  version: "0.1.1-candidate.5"
   status: "integration-candidate"
   category: career-operations
   origin: okhp3/askjamie-foundry
