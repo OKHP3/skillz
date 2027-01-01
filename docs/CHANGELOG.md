@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-01 Skills follow their home repositories
+
+- A daily workflow copies skills that changed in BPMN for Mermaid or Mermaid
+  Theme Builder and proposes them as one draft pull request. It never merges.
+  See `docs/SKILL-SURFACES.md`.
+- `okhp3-skill-cataloger` 1.9.0 writes no dates into the catalogs. Two branches
+  that changed different skills always had a conflict on those lines.
+- The list of known differences between skill copies drops the copies that now
+  match, and one skill that BPMN for Mermaid removed.
+- The comparison ignores `.claude-plugin/icon.png`, which stays in the
+  repository that owns the skill.
+
 ## 2027-01-01 Live results for three Mermaid skills
 
 - Run the test cases of `okhp3-mermaid-governance`, `okhp3-mermaid-repair` and

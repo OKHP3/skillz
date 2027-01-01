@@ -2,8 +2,7 @@
 family: social-posting
 display_name: Social posting
 skill_count: 42
-generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T14:45:59Z
+generated_by: okhp3-skill-cataloger v1.9.0
 ---
 
 # social-posting
@@ -120,7 +119,7 @@ Telegram.
 ## Skills (42)
 
 <!-- FAMILY_INVENTORY_START -->
-*42 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 14:45 UTC***
+*42 skills*
 
 | Skill | Description | Version |
 |---|---|---|

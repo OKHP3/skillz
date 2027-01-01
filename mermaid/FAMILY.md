@@ -2,8 +2,7 @@
 family: mermaid
 display_name: Mermaid
 skill_count: 10
-generated_by: okhp3-skill-cataloger v1.8.0
-generated_at: 2026-12-31T18:44:03Z
+generated_by: okhp3-skill-cataloger v1.9.0
 ---
 
 # mermaid
@@ -156,7 +155,7 @@ Ten skills. One foundation, four domain skills, one publish layer, one update sk
 ## Skills (10)
 
 <!-- FAMILY_INVENTORY_START -->
-*10 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 18:44 UTC***
+*10 skills*
 
 | Skill | Description | Version |
 |---|---|---|
