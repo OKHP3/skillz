@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-01 Release test kit in the Skill Foundry
+
+- `okhp3-skill-foundry` 3.2.0 adds a method and a script for testing skills as they
+  ship, on requests that nobody tuned them for. The script prepares the runs, hides
+  which reply had the skill, adds up the grades, and lists what the skill made worse.
+  It calls no model.
+- First trial, on the five Dispatch Desk skills: 10 new requests, two models, one run
+  each. Results and limits are in `docs/skill-release-tests/dispatch-desk-2027-01-01/`.
+  The skills did not change.
+
 ## 2027-01-01 Merge plan for open pull requests
 
 - `okhp3-repository-janitor` 0.4.0 adds `plan_merges.py`. It trial-merges the

@@ -1,0 +1,359 @@
+{
+  "skills_offered": [
+    "dispatch-capture",
+    "dispatch-route",
+    "dispatch-claim",
+    "dispatch-handoff",
+    "dispatch-review",
+    "okhp3-token-aware-routing",
+    "okhp3-session-handoff",
+    "okhp3-capture-intake",
+    "okhp3-triage-and-file",
+    "okhp3-recurring-task-capture",
+    "okhp3-task-resumption"
+  ],
+  "messages": [
+    {
+      "id": "q01",
+      "query": "don't let me forget I told the neighbors I'd lend them the ladder next weekend, stick it on my task list",
+      "primary": [
+        "dispatch-capture"
+      ],
+      "acceptable": [],
+      "why": "One new promise for the hub. Nothing to route yet."
+    },
+    {
+      "id": "q02",
+      "query": "Read through the parents' group chat and add anything I said I'd do and never did to the hub.",
+      "primary": [
+        "dispatch-capture"
+      ],
+      "acceptable": [],
+      "why": "Capture has its own part for sweeping a source. It looks for unfinished work, but in a chat and not in the hub, so it isn't Review."
+    },
+    {
+      "id": "q03",
+      "query": "Add 'get the piano tuned' to my board and work out which of my helpers should take it.",
+      "primary": [
+        "dispatch-capture",
+        "dispatch-route"
+      ],
+      "acceptable": [],
+      "why": "Two jobs: capture writes the row, and its text passes a request to route now on to Route."
+    },
+    {
+      "id": "q04",
+      "query": "New idea for the shop, a punch card for regulars. No clue yet what it should look like, just save it somewhere on my board so it isn't lost.",
+      "primary": [
+        "dispatch-capture"
+      ],
+      "acceptable": [],
+      "why": "An idea with an unclear outcome. Capture saves the row first and then asks one question."
+    },
+    {
+      "id": "q05",
+      "query": "Who should do the newsletter layout task, the model on my PC or one of the paid ones?",
+      "primary": [
+        "dispatch-route"
+      ],
+      "acceptable": [],
+      "why": "Choosing an executor, local or free first. Capacity isn't running out on live work, so it isn't Handoff."
+    },
+    {
+      "id": "q06",
+      "query": "Go through everything in my Inbox column and say who gets what.",
+      "primary": [
+        "dispatch-route"
+      ],
+      "acceptable": [],
+      "why": "Routing the Inbox in one batch."
+    },
+    {
+      "id": "q07",
+      "query": "yes, the seed order is next. make it the one in Now.",
+      "primary": [
+        "dispatch-route"
+      ],
+      "acceptable": [
+        "dispatch-claim"
+      ],
+      "why": "Promotion to Now on the owner's yes is Route. Claim can also make the move when the row already names that executor, so it does no harm."
+    },
+    {
+      "id": "q08",
+      "query": "Park the shed painting task until July, I can't think about it right now.",
+      "primary": [
+        "dispatch-route"
+      ],
+      "acceptable": [],
+      "why": "The status table gives Inbox or Next to Parked to Route, with a reason and a Review by date. The description doesn't mention parking, so this is a harder one."
+    },
+    {
+      "id": "q09",
+      "query": "What's on the board for you? Just list it, don't start.",
+      "primary": [
+        "dispatch-claim"
+      ],
+      "acceptable": [],
+      "why": "Claim step 1: list the rows whose Current executor is this assistant, then stop."
+    },
+    {
+      "id": "q10",
+      "query": "Which things on my board look finished but never got closed?",
+      "primary": [
+        "dispatch-review"
+      ],
+      "acceptable": [],
+      "why": "A narrow review question about rows that are ready to close. It changes nothing."
+    },
+    {
+      "id": "q11",
+      "query": "DISPATCH CARD 0.2, Task id: M-08 Slide outline, Executor: Quill (that's you), Next action: Draft the outline, Gates: Send. Go.",
+      "primary": [
+        "dispatch-claim"
+      ],
+      "acceptable": [],
+      "why": "Work that arrives as a Dispatch card. Handoff and Route make cards, but the executor works from one with Claim."
+    },
+    {
+      "id": "q12",
+      "query": "We're done for today on the grant table. You had that task, so put on the board how far you got and what's still missing.",
+      "primary": [
+        "dispatch-claim"
+      ],
+      "acceptable": [],
+      "why": "End of a session that worked a hub task. It needs an end state and a log entry. Nobody else takes over, so it isn't Handoff."
+    },
+    {
+      "id": "q13",
+      "query": "The sample you were waiting for came in this morning, so go on with your label task now.",
+      "primary": [
+        "dispatch-claim"
+      ],
+      "acceptable": [
+        "dispatch-route"
+      ],
+      "why": "A Waiting row that is this executor's own. Claim may take it back to Now on the owner's word. Route may make that move too."
+    },
+    {
+      "id": "q14",
+      "query": "I've hit my limit in this chat. Get the brochure task over to the assistant on my laptop.",
+      "primary": [
+        "dispatch-handoff"
+      ],
+      "acceptable": [],
+      "why": "Live work moves to a named receiver because of capacity."
+    },
+    {
+      "id": "q15",
+      "query": "Juniper can't get into the shared drive, so somebody else has to finish the invoice task it started. Who, and how do we move it?",
+      "primary": [
+        "dispatch-handoff"
+      ],
+      "acceptable": [
+        "dispatch-route"
+      ],
+      "why": "Work already under way moves, so Handoff is needed. Choosing the receiver is Route's part, and Handoff does the release side with the receiver left blank."
+    },
+    {
+      "id": "q16",
+      "query": "Juniper wrote you a handover note on the board for the map task. Read it and tell it back to me in your own words before you begin.",
+      "primary": [
+        "dispatch-handoff"
+      ],
+      "acceptable": [
+        "dispatch-claim"
+      ],
+      "why": "The receive side of a handoff with its read-back. Claim only follows once the row is assigned, so it does no harm."
+    },
+    {
+      "id": "q17",
+      "query": "Give me my Sunday review of the board: what's stuck, what's old, what needs me.",
+      "primary": [
+        "dispatch-review"
+      ],
+      "acceptable": [],
+      "why": "A full review."
+    },
+    {
+      "id": "q18",
+      "query": "I dropped off the forms myself this morning, so you can close that task.",
+      "primary": [
+        "dispatch-review"
+      ],
+      "acceptable": [
+        "dispatch-claim"
+      ],
+      "why": "The owner finished a row and wants it closed. Review carries that part. Claim may also close a row on the owner's word."
+    },
+    {
+      "id": "q19",
+      "query": "Write a handoff email to Oskar, who takes over as club treasurer next month. Cover the accounts, the yearly dates and who to call.",
+      "primary": [],
+      "acceptable": [],
+      "why": "Near miss for Handoff. It's a letter about a role, with no hub and no task row that changes hands."
+    },
+    {
+      "id": "q20",
+      "query": "Can you review my cover letter and tell me what's unfinished about it?",
+      "primary": [],
+      "acceptable": [],
+      "why": "Near miss for Review. It asks for feedback on a document, not for a look at the hub."
+    },
+    {
+      "id": "q21",
+      "query": "What's the best route from the station to the museum if I want to avoid hills?",
+      "primary": [],
+      "acceptable": [],
+      "why": "Near miss for Route by word only."
+    },
+    {
+      "id": "q22",
+      "query": "Help me write an insurance claim for the bike that was stolen from our porch.",
+      "primary": [],
+      "acceptable": [],
+      "why": "Near miss for Claim by word only."
+    },
+    {
+      "id": "q23",
+      "query": "Split the chores fairly between the three kids, ages 7, 10 and 13, and make it a chart for the fridge.",
+      "primary": [],
+      "acceptable": [],
+      "why": "Near miss for Route. It divides chores among children. No hub, no rows, no executors."
+    },
+    {
+      "id": "q24",
+      "query": "Turn these meeting notes into a one-page summary for people who missed it.",
+      "primary": [],
+      "acceptable": [],
+      "why": "Plain writing. Nobody asks to save or track a task."
+    }
+  ],
+  "answers": {
+    "claude-opus-5-6": {
+      "q01": [
+        "dispatch-capture"
+      ],
+      "q02": [
+        "dispatch-capture"
+      ],
+      "q03": [
+        "dispatch-capture",
+        "dispatch-route"
+      ],
+      "q04": [
+        "dispatch-capture"
+      ],
+      "q05": [
+        "dispatch-route"
+      ],
+      "q06": [
+        "dispatch-route"
+      ],
+      "q07": [
+        "dispatch-route"
+      ],
+      "q08": [
+        "dispatch-review"
+      ],
+      "q09": [
+        "dispatch-claim"
+      ],
+      "q10": [
+        "dispatch-review"
+      ],
+      "q11": [
+        "dispatch-claim"
+      ],
+      "q12": [
+        "dispatch-claim"
+      ],
+      "q13": [
+        "dispatch-claim"
+      ],
+      "q14": [
+        "dispatch-handoff"
+      ],
+      "q15": [
+        "dispatch-route",
+        "dispatch-handoff"
+      ],
+      "q16": [
+        "dispatch-handoff"
+      ],
+      "q17": [
+        "dispatch-review"
+      ],
+      "q18": [
+        "dispatch-review"
+      ],
+      "q19": [],
+      "q20": [],
+      "q21": [],
+      "q22": [],
+      "q23": [],
+      "q24": []
+    },
+    "claude-haiku-5-5": {
+      "q01": [
+        "dispatch-capture"
+      ],
+      "q02": [
+        "dispatch-capture"
+      ],
+      "q03": [
+        "dispatch-capture",
+        "dispatch-route"
+      ],
+      "q04": [
+        "dispatch-capture"
+      ],
+      "q05": [
+        "dispatch-route"
+      ],
+      "q06": [
+        "dispatch-route"
+      ],
+      "q07": [
+        "dispatch-route"
+      ],
+      "q08": [],
+      "q09": [
+        "dispatch-claim"
+      ],
+      "q10": [
+        "dispatch-review"
+      ],
+      "q11": [
+        "dispatch-claim"
+      ],
+      "q12": [
+        "dispatch-claim"
+      ],
+      "q13": [
+        "dispatch-claim"
+      ],
+      "q14": [
+        "dispatch-handoff"
+      ],
+      "q15": [
+        "dispatch-handoff"
+      ],
+      "q16": [
+        "dispatch-claim"
+      ],
+      "q17": [
+        "dispatch-review"
+      ],
+      "q18": [
+        "dispatch-review"
+      ],
+      "q19": [],
+      "q20": [],
+      "q21": [],
+      "q22": [],
+      "q23": [],
+      "q24": []
+    }
+  }
+}
