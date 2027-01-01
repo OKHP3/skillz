@@ -35,7 +35,7 @@ Catalog mode requires the output README to already contain:
 
 The script replaces only the content between these markers. A successful
 non-check, non-dry run also writes `.agents/skills/.catalog-meta.json`. It
-skips any file whose content would change only in its dates or tool version.
+skips any file whose content would change only in its tool version.
 
 `--output` writes the table to another file, which must contain the markers.
 Links start from the folder that holds that file. Metadata stays in the scanned

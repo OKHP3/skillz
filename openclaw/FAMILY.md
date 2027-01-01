@@ -2,8 +2,7 @@
 family: openclaw
 display_name: OpenClaw Agent Skills
 skill_count: 8
-generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T15:16:51Z
+generated_by: okhp3-skill-cataloger v1.9.0
 ---
 
 # openclaw
@@ -133,7 +132,7 @@ Host-oriented Agent Skills for OpenClaw-branded runtimes (Larry on Mac Studio, G
 ## Skills (8)
 
 <!-- FAMILY_INVENTORY_START -->
-*8 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:16 UTC***
+*8 skills*
 
 | Skill | Description | Version |
 |---|---|---|
