@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-01 Merge plan for open pull requests
+
+- `okhp3-repository-janitor` 0.4.0 adds `plan_merges.py`. It trial-merges the
+  open pull requests of one or more repositories and prints an order. It names
+  the files and pull requests that clash, finds work that is already merged, and
+  flags version numbers that collide without a conflict.
+- It reads GitHub and the local clone. It never merges, pushes or changes a ref.
+
 ## 2027-01-01 Cloudflare Worker proxy review notes
 
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
