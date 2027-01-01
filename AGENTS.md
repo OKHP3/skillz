@@ -446,7 +446,7 @@ production-readiness, legal, or behavioral-uplift claims from their presence.
 | `okhp3-i18n-page-sync` | Detect which pages on a static site are missing a translation or have drifted from a changed English source, by reusing the site's own search index as the page inventory. Reports drift and names the exact-pair translation skill for each flagged route; never translates or writes a page itself. |
 | `okhp3-local-ai-stack-upgrade` | Check, upgrade, verify and document a self-hosted local AI stack on one macOS host (Open WebUI and other Docker containers, Ollama, LM Studio, Qdrant, SearXNG, OpenClaw, Tailscale) with backups, a kept rollback and automatic rollback. Canonical source is `OKHP3/mac-studio-local-ai-workbench`. Draftable; helper tests only, no live agent benchmark. |
 | `okhp3-project-compass` | Infer project intent from evidence, adopt local trackers, and report progress and scope drift on repeat runs. Use the file sink for shared state and Mode A for optional GitHub evidence and manual action plans. |
-| `okhp3-repository-janitor` | Reconcile local Git mirrors against GitHub, preserve local variations, review branch lifecycle, and prepare safe merge or pruning actions. |
+| `okhp3-repository-janitor` | Reconcile local Git mirrors against GitHub, preserve local variations, review branch lifecycle, plan the merge order of open pull requests, and prepare safe merge or pruning actions. |
 | `okhp3-repository-organizer` | Profile and safely reorganize content-first Git repositories containing mixed knowledge, prompt, document, research, and media assets, with cross-platform naming and symlink-boundary safeguards. |
 | `okhp3-skill-cataloger` | Catalog local `.agents/skills/` or run full-index mode over root family directories. Use the script below and do not hand-edit generated catalog sections. |
 | `okhp3-skill-discovery` | Find, verify, compare, and route to currently available project-local, installed, runtime, or plugin-provided skills. |
@@ -499,8 +499,9 @@ Run from the repository root.
 # Check the full distribution catalog without writing generated files
 python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full --check
 
-# Fail if a generated README table, FAMILY.md or catalog metadata is out of date
-python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full --check-current
+# Fail if a generated README table, FAMILY.md or catalog metadata is out of date (CI runs this on pull requests and main)
+python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --full --no-absorb-readme --check-current
+python3 .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py --check-current
 
 # Lint distribution skill names against docs/naming-standard.md (warn mode during migration)
 python3 scripts/lint_skill_names.py
