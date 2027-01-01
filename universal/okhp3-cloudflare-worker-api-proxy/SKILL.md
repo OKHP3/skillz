@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.2.0"
+  version: "1.2.1"
   category: universal
   origin: kierans-lifetrkr
   published-to: okhp3/skillz
@@ -169,6 +169,7 @@ export default {
       return refuse(upstream.status === 429 ? 429 : 502, 'The API did not accept the request');
     }
     return new Response(upstream.body, {
+      status: upstream.status,
       headers: { ...headers, 'Content-Type': 'application/json' },
     });
   },
@@ -198,7 +199,16 @@ export default {
 4. **Deploy, then try to get in**
    - Click Deploy
    - Worker URL: `https://my-api-proxy.your-account.workers.dev`
-   - Call it with no code or token, and again with a wrong one. Both must return `401`
+   - Send your own origin, because the Worker answers `403` without it. Call it once as shown, and once without the last header. Both must return `401`
+
+     ```bash
+     curl -i -X POST https://my-api-proxy.your-account.workers.dev \
+       -H 'Origin: https://username.github.io' \
+       -d '{"input":"test"}' \
+       -H 'X-Access-Code: wrong'
+     ```
+
+     For a Turnstile app, use `X-Turnstile-Token` in place of `X-Access-Code`
 
 5. **Add the Worker URL to your frontend**
    - Store as an environment variable: `VITE_PROXY_URL=https://my-api-proxy.your-account.workers.dev`
@@ -229,8 +239,8 @@ async function callApi(input: string, proof: Proof) {
 - **Access code:** the person types it. Keep it in memory or `sessionStorage`. Never
   put it in the source, a `VITE_` variable, or a link, because those ship to everyone.
 - **Turnstile:** [render the widget](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/)
-  with your site key, which is public. Each token works once and lasts five
-  minutes, so call `turnstile.reset(widgetId)` after every request and wait for the
+  with your site key, which is public. Each token is meant for one use and
+  lasts five minutes, so call `turnstile.reset(widgetId)` after every request and wait for the
   new token.
 
 ## Anthropic-specific variant
