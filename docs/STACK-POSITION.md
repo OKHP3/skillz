@@ -81,7 +81,7 @@ What is not public:
 - Any employer-specific color values, system names, or branded artifacts
 - Internal process examples tied to identifiable organizations
 
-This boundary is enforced in every skill via the BFS exclusion rule. See `SECURITY.md`.
+This boundary is enforced in every skill via the employer-exclusion rule. See `SECURITY.md`.
 
 ---
 
