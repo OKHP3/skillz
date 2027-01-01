@@ -2,8 +2,8 @@
 family: agent-foundry
 display_name: Agent Foundry
 skill_count: 5
-generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T13:36:01Z
+generated_by: okhp3-skill-cataloger v1.8.0
+generated_at: 2027-01-01T16:05:56Z
 ---
 
 # agent-foundry
@@ -29,13 +29,13 @@ The agent-foundry family covers the creation, readiness assessment, and portabil
 ## Skills (5)
 
 <!-- FAMILY_INVENTORY_START -->
-*5 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 13:36 UTC***
+*5 skills &nbsp;·&nbsp; inventory last updated: **January 1, 2027 at 16:05 UTC***
 
 | Skill | Description | Version |
 |---|---|---|
 | [okhp3-custom-gpt-builder](okhp3-custom-gpt-builder/SKILL.md) | Build, audit, and improve OpenAI Custom GPTs with production-grade methodology. Use this skill wh... | 1.3.0 |
 | [okhp3-custom-gpt-readiness](okhp3-custom-gpt-readiness/SKILL.md) | Assess an incomplete or newly proposed Custom GPT concept for build readiness. Use when a user ha... | 1.2.0 |
 | [okhp3-gpt-behavior-baseline](okhp3-gpt-behavior-baseline/SKILL.md) | Capture a Custom GPT's live configuration and run a scored behavior baseline (on-topic, off-topic... | 1.0.0 |
-| [okhp3-gpt-skill-conversion-plan](okhp3-gpt-skill-conversion-plan/SKILL.md) | Plan conversion of an existing Custom GPT into a portable Agent Skill. Use when a GPT already has... | 1.2.0 |
+| [okhp3-gpt-skill-conversion-plan](okhp3-gpt-skill-conversion-plan/SKILL.md) | Plan conversion of an existing Custom GPT into a portable Agent Skill. Use when a GPT already has... | 1.3.0 |
 | [prompt-capture-spec](prompt-capture-spec/SKILL.md) | Save an AI prompt or prompt chain as an exact copy plus a spec, rebuild the original from that sp... | 1.0.0 |
 <!-- FAMILY_INVENTORY_END -->
