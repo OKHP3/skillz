@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01 Replit GitHub sync stops hanging on git prompts
+
+- `okhp3-replit-github-sync` 1.1.0 adds a non-interactive execution section:
+  inline prompt and editor guards, time limits on network commands only, one
+  retry, and a stop on a half-finished merge, rebase or stale lock.
+
 ## 2027-01-01 Cloudflare Worker proxy review notes
 
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
