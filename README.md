@@ -606,7 +606,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-replit-contest-score-keeper](replit/okhp3-replit-contest-score-keeper/SKILL.md) | Review and score fresh Replit BuildHub contest submissions with live rubric checks, safe public-a... | 1.0.0 |
 | [okhp3-replit-design-pipeline](replit/okhp3-replit-design-pipeline/SKILL.md) | The complete Replit design iteration loop as a single coherent workflow — extract → sandbox → var... | 1.0.0 |
 | [okhp3-replit-free-mode-autonomy](replit/okhp3-replit-free-mode-autonomy/SKILL.md) | Keep Replit project work autonomous and Free Mode-first with bounded execution, checkpointed quot... | 1.1.0 |
-| [okhp3-replit-github-sync](replit/okhp3-replit-github-sync/SKILL.md) | Recover and maintain safe GitHub synchronization for a Replit project. Use when Replit reports PU... | 1.0.0 |
+| [okhp3-replit-github-sync](replit/okhp3-replit-github-sync/SKILL.md) | Recover and maintain safe GitHub synchronization for a Replit project. Use when Replit reports PU... | 1.1.0 |
 | [okhp3-replit-multi-artifact](replit/okhp3-replit-multi-artifact/SKILL.md) | Navigate and build in a Replit pnpm multi-artifact monorepo without silent failures. Covers the n... | 1.0.0 |
 | [okhp3-replit-repository-janitor](replit/okhp3-replit-repository-janitor/SKILL.md) | OverKill Hill P³ one-Repl repository cleanup workflow for safely auditing and tidying a single Re... | 1.0.3 |
 | [okhp3-replit-task-executor](replit/okhp3-replit-task-executor/SKILL.md) | Execute Replit-planned tasks with an external coding agent while Replit remains project manager a... | 1.2.0 |
