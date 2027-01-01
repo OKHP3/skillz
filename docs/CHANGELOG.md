@@ -7,6 +7,8 @@
   the files and pull requests that clash, finds work that is already merged, and
   flags version numbers that collide without a conflict.
 - It reads GitHub and the local clone. It never merges, pushes or changes a ref.
+- The project-local copy in `.agents/skills/` was still 0.1.0. It now matches the
+  distribution package.
 
 ## 2027-01-01 Skills follow their home repositories
 

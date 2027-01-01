@@ -227,6 +227,29 @@ class PlanTests(unittest.TestCase):
         self.checks(sha, {})
         self.assertEqual(dict(self.results(self.plan())), {1: 'clean', 2: 'empty'})
 
+    def test_stack_that_restores_the_base_still_counts_after_a_merge_commit(self):
+        self.pull(1, {'code.txt': 'b\n'})
+        self.pull(2, {'code.txt': 'a\n'}, start='b1', target='b1')
+        plan = json.loads(self.run_plan('--json', '--method', 'merge').stdout)[0]
+        self.assertEqual(self.results(plan), [(1, 'clean'), (2, 'clean')])
+        self.assertEqual(self.git('show', f'{plan["combined_sha"]}:code.txt', path=self.clone), 'a')
+
+    def test_unrelated_target_branch_is_held_without_losing_the_plan(self):
+        self.pull(1, {'code.txt': 'b\n'})
+        self.git('checkout', '-q', '--orphan', 'pages')
+        self.commit({'s/SKILL.md': SKILL.format('9.0.0', 'site')})
+        self.pull(2, {'index.html': 'site\n'}, start='pages', target='pages')
+        plan = self.plan()
+        self.assertEqual(self.results(plan), [(1, 'clean'), (2, 'held')])
+        self.assertEqual(plan['versions'], [])
+        self.assertIn('shares no history with the base', self.run_plan().stdout)
+
+    def test_unrelated_history_aimed_at_the_base_is_an_error(self):
+        self.git('checkout', '-q', '--orphan', 'other')
+        self.commit({'index.html': 'site\n'})
+        self.pull(1, {'index.html': 'new\n'}, start='other')
+        self.assertIn('--unshallow', self.run_plan(code=1).stderr)
+
     def test_any_failure_counts_when_checks_share_a_name(self):
         sha = self.pull(1, {'one.txt': '1\n'})
         self.data[f'repos/o/r/commits/{sha}/check-runs']['check_runs'] = [

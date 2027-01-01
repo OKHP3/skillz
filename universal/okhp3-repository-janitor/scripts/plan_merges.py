@@ -197,10 +197,11 @@ def plan_repo(repo, only=None):
 def inspect(repo, base, pull, checks, base_failed, heads):
     sha, target = pull['head']['sha'], pull['base']['ref']
     fork = repo.merge_base(base, sha)
-    if not fork:
+    if not fork and target == repo.branch:
         raise PlanError(f'#{pull["number"]} shares no history with {repo.branch} in this clone; '
                         'if the clone is shallow, run git fetch --unshallow')
-    merged, conflicts = repo.merge(base, sha)
+    # Work for an unrelated branch, such as a site branch, is held; it must not stop the plan.
+    merged, conflicts = repo.merge(base, sha) if fork else (None, [])
     return {'number': pull['number'], 'title': pull['title'], 'url': pull['html_url'], 'sha': sha,
             'draft': bool(pull['draft']),
             'bot': (pull['user'] or {}).get('type') == 'Bot' or
@@ -209,9 +210,9 @@ def inspect(repo, base, pull, checks, base_failed, heads):
             'known_failures': sorted(set(checks['failed']) & base_failed),
             'behind': int(repo.git('rev-list', '--count', f'{sha}..{base}')),
             'conflicts_with_base': conflicts, 'fork': fork,
-            'empty': sha != fork and not repo.changed(fork, sha),
+            'empty': bool(fork) and sha != fork and not repo.changed(fork, sha),
             # What it would still change on the base; for a conflict, what it changed since it split off.
-            'files': repo.changed(base, merged) if merged else repo.changed(fork, sha),
+            'files': repo.changed(base, merged) if merged else repo.changed(fork, sha) if fork else [],
             'target': target, 'stacked_on': heads.get(target) if target != repo.branch else None}
 
 
@@ -230,7 +231,7 @@ def simulate(repo, base, items):
         step = {'number': item['number'], 'result': 'clean', 'conflicts': [], 'clashes_with': []}
         steps.append(step)
         below = next((s['result'] for s in steps if s['number'] == item['stacked_on']), None)
-        if item['target'] != repo.branch and below not in ('clean', 'adds nothing'):
+        if not item['fork'] or item['target'] != repo.branch and below not in ('clean', 'adds nothing'):
             step['result'] = 'held'
             continue
         merged, conflicts = repo.merge(tip, item['sha'])
@@ -239,14 +240,14 @@ def simulate(repo, base, items):
             known = set(item['conflicts_with_base'])
             if set(conflicts) - known:
                 step['clashes_with'] = [n for n in done if clash(repo, base, items[n], item, known)]
-        elif item['empty']:
-            step['result'] = 'empty'
-        elif not repo.changed(tip, merged):
-            step['result'] = 'adds nothing'
-            step['covered_by'] = 'earlier steps' if item['files'] else 'the base'
-        else:
+        elif repo.changed(tip, merged):
             tip = merged
             done.append(item['number'])
+        elif item['empty']:
+            step['result'] = 'empty'
+        else:
+            step['result'] = 'adds nothing'
+            step['covered_by'] = 'earlier steps' if item['files'] else 'the base'
     return steps, tip
 
 
@@ -260,7 +261,7 @@ def version_notes(repo, base, items):
     """Version lines can merge without a conflict and still be wrong."""
     claims, notes = {}, []
     for number, item in sorted(items.items()):
-        for name in repo.changed(item['fork'], item['sha']):
+        for name in repo.changed(item['fork'], item['sha']) if item['fork'] else []:
             folder = posixpath.dirname(name) + '/' if '/' in name else ''
             if posixpath.basename(name) not in VERSIONED or not any(f.startswith(folder) for f in item['files']):
                 continue
@@ -307,7 +308,9 @@ def describe(item, step):
         notes.append(f'behind the base by {item["behind"]}')
     if item['contains']:
         notes.append('contains ' + numbers_text(item['contains']))
-    if item['stacked_on']:
+    if not item['fork']:
+        notes.append(f'targets {plain(item["target"])} and shares no history with the base')
+    elif item['stacked_on']:
         notes.append(f'stacked on #{item["stacked_on"]}')
     elif step['result'] == 'held':
         notes.append(f'targets {plain(item["target"])}, which has no open pull request here')
