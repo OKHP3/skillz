@@ -60,6 +60,32 @@ class ClaudeToolBoundaryTests(unittest.TestCase):
             self.assertFalse((Path(project_root) / ".claude").exists())
             launch.assert_not_called()
 
+    def test_trigger_uses_current_git_workspace_when_a_parent_has_claude_settings(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            outer = Path(temporary).resolve()
+            (outer / ".claude").mkdir()
+            project = outer / "project"
+            nested = project / "src"
+            nested.mkdir(parents=True)
+            (project / ".git").write_text("gitdir: ../worktrees/project\n", encoding="utf-8")
+            with patch.object(Path, "cwd", return_value=nested):
+                self.assertEqual(run_eval.find_project_root(), project)
+
+    def test_trigger_preserves_an_existing_command_on_name_collision(self):
+        with tempfile.TemporaryDirectory() as project_root:
+            directory = Path(project_root) / ".claude" / "commands"
+            directory.mkdir(parents=True)
+            command = directory / "sample-2-skill-cafefeed.md"
+            command.write_text("Existing project command\n", encoding="utf-8")
+            with (
+                patch.object(run_eval.uuid, "uuid4", return_value=SimpleNamespace(hex="cafefeed")),
+                patch.object(run_eval.subprocess, "Popen") as launch,
+            ):
+                with self.assertRaises(FileExistsError):
+                    run_eval.run_single_query("Example query", "sample-2", "Description", 5, project_root)
+            self.assertEqual(command.read_text(encoding="utf-8"), "Existing project command\n")
+            launch.assert_not_called()
+
     def test_eval_cli_rejects_invalid_name_before_starting_workers(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             fixture = Path(temp_dir)

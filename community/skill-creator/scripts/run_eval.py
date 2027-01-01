@@ -21,14 +21,15 @@ from scripts.utils import claude_eval_environment, parse_skill_md
 
 
 def find_project_root() -> Path:
-    """Find the project root by walking up from cwd looking for .claude/.
-
-    Mimics how Claude Code discovers its project root, so the command file
-    we create ends up where claude -p will look for it.
-    """
+    """Find the closest evaluation workspace within the current project."""
     current = Path.cwd()
+    home = Path.home().resolve()
+    if current == home or current == current.parent:
+        raise ValueError("Run the evaluation from a project directory.")
     for parent in [current, *current.parents]:
-        if (parent / ".claude").is_dir():
+        if parent == home or parent == parent.parent:
+            break
+        if (parent / ".claude").is_dir() or (parent / ".git").exists():
             return parent
     return current
 
@@ -61,8 +62,12 @@ def run_single_query(
     _validate_skill_name(skill_name)
     unique_id = uuid.uuid4().hex[:8]
     clean_name = f"{skill_name}-skill-{unique_id}"
-    project_commands_dir = Path(project_root) / ".claude" / "commands"
+    project_path = Path(project_root).resolve()
+    project_commands_dir = (project_path / ".claude" / "commands").resolve()
+    if project_path not in project_commands_dir.parents:
+        raise ValueError("The evaluation command directory must be inside the project.")
     command_file = project_commands_dir / f"{clean_name}.md"
+    created_command = False
 
     try:
         project_commands_dir.mkdir(parents=True, exist_ok=True)
@@ -76,7 +81,9 @@ def run_single_query(
             f"# {skill_name}\n\n"
             f"This skill handles: {skill_description}\n"
         )
-        command_file.write_text(command_content)
+        with command_file.open("x", encoding="utf-8") as handle:
+            created_command = True
+            handle.write(command_content)
 
         # Trigger measurement needs Skill, but no shell, file, or MCP tools.
         # --allowedTools approves Skill; --tools is what restricts built-ins.
@@ -194,8 +201,8 @@ def run_single_query(
 
         return triggered
     finally:
-        if command_file.exists():
-            command_file.unlink()
+        if created_command:
+            command_file.unlink(missing_ok=True)
 
 
 def run_eval(

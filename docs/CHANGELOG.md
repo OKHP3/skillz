@@ -18,6 +18,11 @@
   incomplete. Every other file is identical.
 - The benchmark ran on 0.7.4 and is marked historical.
 
+## 2026-12-31 Skill Creator evaluation workspace
+
+- Keep generated evaluation commands inside the current project. An evaluation
+  uses a new command file and preserves existing commands with the same name.
+
 ## 2026-12-31 Hermes backup ownership
 
 - Update `okhp3-hermes-agent-upkeep` to 0.1.1. Link the vendor's backup and
