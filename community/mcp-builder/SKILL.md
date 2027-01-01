@@ -62,7 +62,7 @@ Key pages to review:
 - [TypeScript Guide](./reference/node_mcp_server.md) - TypeScript patterns and examples
 
 **For Python:**
-- **Python SDK**: Read the [v2.4.1 SDK reference](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/8472c8a24364fe3015cae5948de5f58904edd708/README.md) for the FastMCP examples.
+- **Python SDK**: Read the [v2.4.1 SDK reference](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/8472c8a24364fe3015cae5948de5f58904edd708/README.md) for the `MCPServer` examples. Version 1 called this class `FastMCP`.
 - [Python Guide](./reference/python_mcp_server.md) - Python patterns and examples
 
 #### 1.4 Plan Your Implementation
@@ -213,7 +213,7 @@ Load these resources as needed during development:
 - [TypeScript SDK v1.32.3](https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/430ae35504035ccc309a7d199c74a12c20dd2962/README.md)
 
 ### Language-Specific Implementation Guides (Load During Phase 2)
-- [Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python/FastMCP guide with:
+- [Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python guide for `MCPServer` with:
   - Server initialization patterns
   - Pydantic model examples
   - Tool registration with `@mcp.tool`

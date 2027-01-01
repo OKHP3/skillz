@@ -10,16 +10,16 @@ This document provides Python-specific best practices and examples for implement
 
 ### Key Imports
 ```python
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from pydantic import BaseModel, Field, field_validator, ConfigDict
 from typing import Optional, List, Dict, Any
 from enum import Enum
-import httpx
+import httpx2
 ```
 
 ### Server Initialization
 ```python
-mcp = FastMCP("service_mcp")
+mcp = MCPServer("service_mcp")
 ```
 
 ### Tool Registration Pattern
@@ -32,15 +32,14 @@ async def tool_function(params: InputModel) -> str:
 
 ---
 
-## MCP Python SDK and FastMCP
+## MCP Python SDK and MCPServer
 
-The official MCP Python SDK provides FastMCP, a high-level framework for building MCP servers. It provides:
-- Automatic description and inputSchema generation from function signatures and docstrings
+These examples use version 2 of the official MCP Python SDK. Its high-level server class is `MCPServer`, which version 1 called `FastMCP`. It provides:
+- Automatic description and input schema generation from function signatures and docstrings
 - Pydantic model integration for input validation
 - Decorator-based tool registration with `@mcp.tool`
 
-**For complete SDK documentation, use WebFetch to load:**
-`https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
+For code that still imports `mcp.server.fastmcp`, read the [v2.4.1 migration guide](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/8472c8a24364fe3015cae5948de5f58904edd708/docs/migration.md). The [v2.4.1 SDK reference](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/8472c8a24364fe3015cae5948de5f58904edd708/README.md) covers the rest.
 
 ## Server Naming Convention
 
@@ -65,16 +64,16 @@ Use snake_case for tool names (e.g., "search_users", "create_project", "get_chan
 - Use "github_create_issue" instead of just "create_issue"
 - Use "asana_list_tasks" instead of just "list_tasks"
 
-### Tool Structure with FastMCP
+### Tool Structure with MCPServer
 
 Tools are defined using the `@mcp.tool` decorator with Pydantic models for input validation:
 
 ```python
 from pydantic import BaseModel, Field, ConfigDict
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 # Initialize the MCP server
-mcp = FastMCP("example_mcp")
+mcp = MCPServer("example_mcp")
 
 # Define Pydantic model for input validation
 class ServiceToolInput(BaseModel):
@@ -87,7 +86,7 @@ class ServiceToolInput(BaseModel):
 
     param1: str = Field(..., description="First parameter description (e.g., 'user123', 'project-abc')", min_length=1, max_length=100)
     param2: Optional[int] = Field(default=None, description="Optional integer parameter with constraints", ge=0, le=1000)
-    tags: Optional[List[str]] = Field(default_factory=list, description="List of tags to apply", max_items=10)
+    tags: Optional[List[str]] = Field(default_factory=list, description="List of tags to apply", max_length=10)
 
 @mcp.tool(
     name="service_tool_name",
@@ -211,7 +210,7 @@ Provide clear, actionable error messages:
 ```python
 def _handle_api_error(e: Exception) -> str:
     '''Consistent error formatting across all tools.'''
-    if isinstance(e, httpx.HTTPStatusError):
+    if isinstance(e, httpx2.HTTPStatusError):
         if e.response.status_code == 404:
             return "Error: Resource not found. Please check the ID is correct."
         elif e.response.status_code == 403:
@@ -219,7 +218,7 @@ def _handle_api_error(e: Exception) -> str:
         elif e.response.status_code == 429:
             return "Error: Rate limit exceeded. Please wait before making more requests."
         return f"Error: API request failed with status {e.response.status_code}"
-    elif isinstance(e, httpx.TimeoutException):
+    elif isinstance(e, httpx2.TimeoutException):
         return "Error: Request timed out. Please try again."
     return f"Error: Unexpected error occurred: {type(e).__name__}"
 ```
@@ -232,7 +231,7 @@ Extract common functionality into reusable functions:
 # Shared API request function
 async def _make_api_request(endpoint: str, method: str = "GET", **kwargs) -> dict:
     '''Reusable function for all API calls.'''
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         response = await client.request(
             method,
             f"{API_BASE_URL}/{endpoint}",
@@ -250,7 +249,7 @@ Always use async/await for network requests and I/O operations:
 ```python
 # Good: Async network request
 async def fetch_data(resource_id: str) -> dict:
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         response = await client.get(f"{API_URL}/resource/{resource_id}")
         response.raise_for_status()
         return response.json()
@@ -342,12 +341,12 @@ project management, and data export capabilities.
 
 from typing import Optional, List, Dict, Any
 from enum import Enum
-import httpx
+import httpx2
 from pydantic import BaseModel, Field, field_validator, ConfigDict
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 # Initialize the MCP server
-mcp = FastMCP("example_mcp")
+mcp = MCPServer("example_mcp")
 
 # Constants
 API_BASE_URL = "https://api.example.com/v1"
@@ -381,7 +380,7 @@ class UserSearchInput(BaseModel):
 # Shared utility functions
 async def _make_api_request(endpoint: str, method: str = "GET", **kwargs) -> dict:
     '''Reusable function for all API calls.'''
-    async with httpx.AsyncClient() as client:
+    async with httpx2.AsyncClient() as client:
         response = await client.request(
             method,
             f"{API_BASE_URL}/{endpoint}",
@@ -393,7 +392,7 @@ async def _make_api_request(endpoint: str, method: str = "GET", **kwargs) -> dic
 
 def _handle_api_error(e: Exception) -> str:
     '''Consistent error formatting across all tools.'''
-    if isinstance(e, httpx.HTTPStatusError):
+    if isinstance(e, httpx2.HTTPStatusError):
         if e.response.status_code == 404:
             return "Error: Resource not found. Please check the ID is correct."
         elif e.response.status_code == 403:
@@ -401,7 +400,7 @@ def _handle_api_error(e: Exception) -> str:
         elif e.response.status_code == 429:
             return "Error: Rate limit exceeded. Please wait before making more requests."
         return f"Error: API request failed with status {e.response.status_code}"
-    elif isinstance(e, httpx.TimeoutException):
+    elif isinstance(e, httpx2.TimeoutException):
         return "Error: Request timed out. Please try again."
     return f"Error: Unexpected error occurred: {type(e).__name__}"
 
@@ -473,56 +472,65 @@ if __name__ == "__main__":
 
 ---
 
-## Advanced FastMCP Features
+## Advanced MCPServer Features
 
 ### Context Parameter Injection
 
-FastMCP can automatically inject a `Context` parameter into tools for advanced capabilities like logging, progress reporting, resource reading, and user interaction:
+MCPServer can automatically inject a `Context` parameter into tools for progress reporting, resource reading and server details. A resolver can ask the user for a missing answer:
 
 ```python
-from mcp.server.fastmcp import FastMCP, Context
+import logging
+from typing import Annotated
 
-mcp = FastMCP("example_mcp")
+from mcp.server.mcpserver import Context, Elicit, MCPServer, Resolve
+from pydantic import BaseModel, Field
+
+logger = logging.getLogger(__name__)
+
+mcp = MCPServer("example_mcp")
 
 @mcp.tool()
 async def advanced_search(query: str, ctx: Context) -> str:
     '''Advanced tool with context access for logging and progress.'''
 
     # Report progress for long operations
-    await ctx.report_progress(0.25, "Starting search...")
+    await ctx.report_progress(1, total=4, message="Starting search...")
 
-    # Log information for debugging
-    await ctx.log_info("Processing query", {"query": query, "timestamp": datetime.now()})
+    # Write diagnostics to the server log, without the user's input
+    logger.info("Processing a search of %d characters", len(query))
 
     # Perform search
     results = await search_api(query)
-    await ctx.report_progress(0.75, "Formatting results...")
+    await ctx.report_progress(3, total=4, message="Formatting results...")
 
     # Access server configuration
-    server_name = ctx.fastmcp.name
+    server_name = ctx.mcp_server.name
 
-    return format_results(results)
+    return f"{server_name}: {format_results(results)}"
+
+class ExportFormat(BaseModel):
+    file_format: str = Field(description="Export as csv or json?")
+
+async def ask_export_format() -> Elicit[ExportFormat]:
+    return Elicit("Which format should the export use?", ExportFormat)
 
 @mcp.tool()
-async def interactive_tool(resource_id: str, ctx: Context) -> str:
-    '''Tool that can request additional input from users.'''
-
-    # Request sensitive information when needed
-    api_key = await ctx.elicit(
-        prompt="Please provide your API key:",
-        input_type="password"
-    )
-
-    # Use the provided key
-    return await api_call(resource_id, api_key)
+async def interactive_tool(
+    resource_id: str,
+    answer: Annotated[ExportFormat, Resolve(ask_export_format)],
+) -> str:
+    '''Tool that asks the user for a missing choice before it runs.'''
+    return await export_resource(resource_id, answer.file_format)
 ```
 
-**Context capabilities:**
-- `ctx.report_progress(progress, message)` - Report progress for long operations
-- `ctx.log_info(message, data)` / `ctx.log_error()` / `ctx.log_debug()` - Logging
-- `ctx.elicit(prompt, input_type)` - Request input from users
-- `ctx.fastmcp.name` - Access server configuration
+**Never ask for a password, API key or token this way.** The answer passes through the MCP client. Read service credentials from server-side configuration, or send the user to a page outside the protocol with `ctx.elicit_url()`.
+
+**Context and resolver capabilities:**
+- `ctx.report_progress(progress, total, message)` - Report progress for long operations
+- `Annotated[Model, Resolve(function)]` - Ask the user for an answer before the tool runs. If the user declines, the tool does not run
+- `ctx.mcp_server.name` - Access server configuration
 - `ctx.read_resource(uri)` - Read MCP resources
+- Python's `logging` module - Write server logs. The `ctx.info()` family is deprecated
 
 ### Resource Registration
 
@@ -553,7 +561,7 @@ async def get_setting(key: str, ctx: Context) -> str:
 
 ### Structured Output Types
 
-FastMCP supports multiple return types beyond strings:
+MCPServer supports multiple return types beyond strings:
 
 ```python
 from datetime import datetime
@@ -600,31 +608,31 @@ Initialize resources that persist across requests:
 from contextlib import asynccontextmanager
 
 @asynccontextmanager
-async def app_lifespan():
+async def app_lifespan(server: MCPServer):
     '''Manage resources that live for the server's lifetime.'''
     # Initialize connections, load config, etc.
     db = await connect_to_database()
     config = load_configuration()
 
-    # Make available to all tools
-    yield {"db": db, "config": config}
+    # Make available to all tools, and clean up on shutdown
+    try:
+        yield {"db": db, "config": config}
+    finally:
+        await db.close()
 
-    # Cleanup on shutdown
-    await db.close()
-
-mcp = FastMCP("example_mcp", lifespan=app_lifespan)
+mcp = MCPServer("example_mcp", lifespan=app_lifespan)
 
 @mcp.tool()
 async def query_data(query: str, ctx: Context) -> str:
     '''Access lifespan resources through context.'''
-    db = ctx.request_context.lifespan_state["db"]
+    db = ctx.request_context.lifespan_context["db"]
     results = await db.query(query)
     return format_results(results)
 ```
 
 ### Transport Options
 
-FastMCP supports two main transport mechanisms:
+MCPServer supports two main transport mechanisms:
 
 ```python
 # stdio transport (for local tools) - default
@@ -633,7 +641,7 @@ if __name__ == "__main__":
 
 # Streamable HTTP transport (for remote servers)
 if __name__ == "__main__":
-    mcp.run(transport="streamable_http", port=8000)
+    mcp.run(transport="streamable-http", port=8000)
 ```
 
 **Transport selection:**
@@ -667,7 +675,7 @@ Your implementation MUST prioritize composability and code reuse:
 2. **Pydantic Models**: Define clear Pydantic models for all input validation
 3. **Avoid Manual Validation**: Let Pydantic handle input validation with constraints
 4. **Proper Imports**: Group imports (standard library, third-party, local)
-5. **Error Handling**: Use specific exception types (httpx.HTTPStatusError, not generic Exception)
+5. **Error Handling**: Use specific exception types (httpx2.HTTPStatusError, not generic Exception)
 6. **Async Context Managers**: Use `async with` for resources that need cleanup
 7. **Constants**: Define module-level constants in UPPER_CASE
 
@@ -703,7 +711,7 @@ Before finalizing your Python MCP server implementation, ensure:
 - [ ] Pydantic models handle input validation (no manual validation needed)
 
 ### Advanced Features (where applicable)
-- [ ] Context injection used for logging, progress, or elicitation
+- [ ] Context injection used for progress, and resolvers for questions to the user
 - [ ] Resources registered for appropriate data endpoints
 - [ ] Lifespan management implemented for persistent connections
 - [ ] Structured output types used (TypedDict, Pydantic models)
