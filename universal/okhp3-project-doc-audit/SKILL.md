@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.1.0"
+  version: "0.2.0"
   category: universal
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -60,7 +60,30 @@ the question that would resolve it.
 
 ## 3. Audit the docs
 
-Judge AGENTS.md and CLAUDE.md separately:
+Start with the bundled check. It finds links, paths, scripts and command files
+in the guides that no longer match the repository, and it changes nothing. It
+needs Git and Python 3.9 or later. Run it from this skill's folder:
+
+```bash
+python3 scripts/check_docs.py --root /path/to/repository
+```
+
+On Windows, use `py -3` in place of `python3`. Exit code 1 means there are
+findings to review, and 2 means the check could not run.
+
+Open every finding before you report it. A guide may name a file that a build
+creates, a file in another project, or an example. When a finding shows a file
+with the same name elsewhere, the file probably moved. The note about folders
+and workflows that AGENTS.md never names is a prompt to check the directory
+map, not a defect.
+
+Read the folder tree, bare file names and paths in folders that no longer exist
+yourself. The check skips those, and the top of the script lists its other
+limits. It also can't tell whether a true-looking sentence is
+wrong, so still compare the guides' claims with the code. If it can't run, do
+the same checks by hand and say so.
+
+Then judge AGENTS.md and CLAUDE.md separately:
 
 - **Missing**
 - **Weak:** boilerplate, stale, or contradicted by the code. AGENTS.md is also
@@ -90,6 +113,7 @@ not a patch.
 
 - One-line verdict: purpose **CLEAR** or **NEEDS INPUT** with the question.
 - Files created or edited.
+- Result of the docs check: how many findings were real, and how many were not.
 - Dependency and CI findings.
 - Anything the repository alone cannot answer, marked `TBD`.
 - If the user keeps an audit tracker, one row: `Repo name | Local path | Date
