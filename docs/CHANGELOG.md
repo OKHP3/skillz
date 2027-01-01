@@ -8,6 +8,16 @@
   flags version numbers that collide without a conflict.
 - It reads GitHub and the local clone. It never merges, pushes or changes a ref.
 
+## 2027-01-01 Live results for three Mermaid skills
+
+- Run the test cases of `okhp3-mermaid-governance`, `okhp3-mermaid-repair` and
+  `okhp3-mermaid-update` again on the versions that ship. Their benchmark
+  records were historical and are live now: 15 of 16, 15 of 15 and 12 of 12.
+- Their instructions did not change, so the versions stay the same. Only the
+  evaluation note in each `SKILL.md` did.
+- All nine skills also ran on 18 unseen requests with two models. The results
+  are in `docs/skill-release-test/` of OKHP3/mermaid-theme-builder.
+
 ## 2027-01-01 Cloudflare Worker proxy review notes
 
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
