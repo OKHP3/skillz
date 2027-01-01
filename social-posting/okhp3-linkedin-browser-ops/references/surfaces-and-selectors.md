@@ -48,16 +48,22 @@ Observed 2026-12. Mechanics for an approved group post belong to
 - Media: the composer's "Add media" control takes images or one video. Group
   composers showed no document option, so a carousel goes up as several
   images.
+- Observed 2027-01-01: this composer has no clock icon, so a group post goes
+  out live. The feed composer no longer offers groups either (see Post composer
+  audience).
 - Outcome: a toast reads "Post successful" when the post is live, or "submitted
   to the group admin for approval" when the group moderates posts.
 
 ## Post composer audience
 
-Observed 2026-12 in the feed composer.
+Observed in the feed composer, on desktop web.
 
-- The visibility control under the author name opens "Who can see your
-  post?" with Anyone, Connections only, and Group. The composer remembers the
-  last group posted to, and the button label can still read "Post to Anyone".
+- The visibility control under the author name opens "Who can see your post?".
+  On 2026-12-31 and 2027-01-01 it listed only Anyone and Connections only, in
+  three browsers on one account. To post to a group, open the group's page.
+- Earlier in 2026-12 the menu also listed Group, and the notes on groups below
+  come from then. They apply only if the option returns. The composer remembered
+  the last group posted to, and the button label could still read "Post to Anyone".
   The selected radio option in the open menu is the only reliable readout.
 - Hints only: with a group selected the avatar shows a small group badge and
   "Add collaborators" is disabled; with Anyone the avatar is plain and the
