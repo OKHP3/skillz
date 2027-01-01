@@ -23,7 +23,7 @@
   "distributionSkillCount": 433,
   "activeFamilyCount": 24,
   "placeholderFamilyCount": 0,
-  "projectLocalSupportSkillCount": 56,
+  "projectLocalSupportSkillCount": 57,
   "maturityCounts": {
     "draftable": 348,
     "skeleton": 80,
@@ -629,6 +629,6 @@
     ]
   },
   "distributionFamilyCount": 24,
-  "countsGeneratedAt": "2027-01-01T05:04:21.236Z",
+  "countsGeneratedAt": "2027-01-01T16:23:56.449Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }
