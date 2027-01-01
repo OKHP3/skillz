@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "date": "2027-01-01",
+  "canonical_repository": "OKHP3/askjamie-foundry",
+  "canonical_branch": "claude/project-thread-7xhjyo",
+  "canonical_commit": "c54c27caf30151e5e533d79a9e366a780a5af7a7",
+  "canonical_base": "5367693bdefe7b6754706ec4d3d1952ca9466182",
+  "mirror_repository": "OKHP3/skillz",
+  "mirror_base": "ce406428bb23a3029ce3726113de9bd6343b96a7",
+  "scope": "One line of wording in a review record. Instructions unchanged.",
+  "verification": "SHA-256 of the changed file matches its source.",
+  "packages": {
+    "okhp3-career-ai-resilience": {
+      "kind": "exact-mirror",
+      "canonical_path": "capabilities/resume-representative/skills/okhp3-career-ai-resilience",
+      "mirror_path": "career-canon/okhp3-career-ai-resilience",
+      "files": {
+        "reviews/0.1.0-2026-11-09.md": "b94ed1bbd8ec4836ea8f26d5b40c1d8eac69f6e905f25296b21bf9c2a5c7e70f"
+      },
+      "exact_match": true
+    }
+  }
+}

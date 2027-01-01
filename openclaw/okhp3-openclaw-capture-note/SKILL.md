@@ -4,7 +4,7 @@ description: Append a quick capture note to a dated local inbox file, for later 
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.1.0"
+  version: "0.1.1"
   category: openclaw
   origin: okhp3/skillz
   homepage: https://overkillhill.com
@@ -29,7 +29,7 @@ place without derailing the current conversation into a full task.
    `~/.openclaw/workspace/inbox/<YYYY-MM-DD>.md` (create the file with a
    `# Inbox -- <date>` heading if it doesn't exist yet for today).
 3. Tag it with a best-guess one-word category in brackets at the start of
-   the line if the content makes one obvious (`[okhp3]`, `[bfs]`, `[wgu]`,
+   the line if the content makes one obvious (`[okhp3]`, `[work]`, `[wgu]`,
    `[personal]`) -- skip the tag entirely rather than force one that doesn't
    fit.
 

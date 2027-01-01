@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 General employer wording
+
+- Docs, one mirrored review record and the capture-note tag example now use
+  general employer wording. `okhp3-openclaw-capture-note` is 0.1.1.
+
 ## 2027-01-01 Project doc audit checks the guides against the repository
 
 - `okhp3-project-doc-audit` 0.2.0 includes `check_docs.py`. It lists links,
