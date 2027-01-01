@@ -461,11 +461,11 @@ pnpm --filter @workspace/forge run dev
 
 | Skill | Description | Version |
 |---|---|---|
-| [locale-translate-de-de](language-mediation/locale-translate-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.2 |
-| [locale-translate-en-gb](language-mediation/locale-translate-en-gb/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.2 |
-| [locale-translate-es-es](language-mediation/locale-translate-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.2 |
-| [locale-translate-es-mx](language-mediation/locale-translate-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.2 |
-| [locale-translate-fr-fr](language-mediation/locale-translate-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.3 |
+| [locale-translate-de-de](language-mediation/locale-translate-de-de/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Germany ... | 1.2.3 |
+| [locale-translate-en-gb](language-mediation/locale-translate-en-gb/SKILL.md) | Adapt owned plainspoken text artifacts one way from United States English (en-US) to British Engl... | 1.2.3 |
+| [locale-translate-es-es](language-mediation/locale-translate-es-es/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Spain Sp... | 1.2.3 |
+| [locale-translate-es-mx](language-mediation/locale-translate-es-mx/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to Mexican ... | 1.2.3 |
+| [locale-translate-fr-fr](language-mediation/locale-translate-fr-fr/SKILL.md) | Translate owned plainspoken text artifacts one way from United States English (en-US) to France F... | 1.3.4 |
 
 ### lifetrkr (2 skills)
 
