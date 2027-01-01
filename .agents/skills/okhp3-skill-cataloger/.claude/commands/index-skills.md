@@ -8,7 +8,7 @@ Steps:
 3. Run: `python3 {script} --full`
    Full index mode always uses library layout (family/skill/SKILL.md).
    README.md is created automatically if it doesn't exist. Preview first with `--dry-run`: a first run can absorb and delete a family README.md unless you pass `--no-absorb-readme`.
-4. Report: number of skills indexed, how many per family, whether README.md was created or updated, any validation warnings, and the updated timestamp.
+4. Report: number of skills indexed, how many per family, whether README.md was created or updated, and any validation warnings.
 
 Note: .agents/ is excluded from the root scan. The cataloger does not include itself in the distribution index.
 

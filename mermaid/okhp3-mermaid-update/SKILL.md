@@ -122,7 +122,7 @@ If the diagram was previously published via Mermaid Chart MCP, note that a re-pu
 
 ## Evaluation and release
 
-The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill ran on version 0.4.0, one run per setup, so read it as a small sample, not as proof. Later versions add the rules for `linkStyle` numbers and for arrows that leave a subgraph, and the cases were not run again.
+The test cases are in `evals/evals.json`, and the results, versions and limits are in `benchmarks/benchmark.json`. The live comparison with and without this skill is one run per setup, so read it as a small sample, not as proof.
 
 ---
 

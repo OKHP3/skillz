@@ -1,9 +1,8 @@
 {
-  "last_indexed": "2027-01-01T16:24:01Z",
   "skill_count": 57,
   "mode": "project",
   "surface": "project-skills",
-  "indexed_by": "okhp3-skill-cataloger v1.8.0",
+  "indexed_by": "okhp3-skill-cataloger v1.9.0",
   "repo": "skillz",
   "homepage": "https://overkillhill.com",
   "github": "https://github.com/OKHP3"
