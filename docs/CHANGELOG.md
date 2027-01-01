@@ -4,7 +4,7 @@
 
 - `okhp3-glee-fully-foundry` 1.1.0 asks for each skill's use and non-use
   boundary in its frontmatter `description`, naming the sibling that takes the
-  other request. A host picks a skill from `name` and `description`, so a
+  other request where one exists. A host picks a skill from `name` and `description`, so a
   boundary written only in the body cannot route anyone.
 
 ## 2027-01-01 Cloudflare Worker proxy review notes

@@ -5,7 +5,9 @@ description: >
   the Trunk, Branch, Twig, Function, and Function-ette hierarchy. Use when
   converting a Glee-fully Tool or Tool-ette into SKILL.md, selecting Persona
   Density, defining a Twig's Best for boundary, or reviewing a skill for scope,
-  sibling, logic, and release readiness.
+  sibling, logic, and release readiness. Not for Custom GPT building (use
+  okhp3-glee-fully-gpt-builder) or generic skill authoring (use
+  okhp3-skill-foundry).
 license: MIT
 compatibility: Any Agent Skills-compatible client with filesystem access.
 metadata:
@@ -53,7 +55,7 @@ the forge produces.
    this as a routing guardrail, not marketing copy.
 6. At every level, write the routing boundary into the frontmatter
    `description`: what the skill does, when to use it, and what it is not for,
-   naming the sibling that takes that request. A host chooses skills from `name`
+   naming the sibling that takes that request, if one exists. A host chooses skills from `name`
    and `description` before it reads the body, so a `Best for` section alone
    cannot route anyone.
 7. Declare explicit Inputs & Outputs. Keep each Function to one job, list
@@ -80,7 +82,8 @@ the forge produces.
 A draft package must include, at minimum:
 
 - hierarchy level and Persona Density;
-- a `description` within 1024 characters that states use and non-use;
+- a `description` within 1024 characters that states use and non-use, naming the sibling that takes the
+  excluded request if one exists;
 - Role & Scope and, for Twigs, `Best for`;
 - explicit Inputs & Outputs;
 - core behaviors and out-of-scope boundaries;

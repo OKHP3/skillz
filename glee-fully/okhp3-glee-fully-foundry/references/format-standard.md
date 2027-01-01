@@ -8,7 +8,7 @@ Use this reference when drafting or reviewing a Glee-fully Tool or Tool-ette.
 |---|---|
 | Hierarchy | Name exactly one of Trunk, Branch, Twig, Function, or Function-ette |
 | Persona Density | Select Full, Standard, Lean, or None with a user-experience rationale |
-| Description | Within 1024 characters: the job, when to use it, and what it is not for, naming the sibling that takes that request |
+| Description | Within 1024 characters: the job, when to use it, and what it is not for, naming the sibling that takes that request, if one exists |
 | Role & Scope | State the job, intended user, and explicit non-goals |
 | Best for | Required for Twigs; describe triggering user state and gentle disqualifiers |
 | Inputs & Outputs | State what the user supplies and what the skill returns |
@@ -32,7 +32,7 @@ Use this reference when drafting or reviewing a Glee-fully Tool or Tool-ette.
 ## Canon-seal gate
 
 The seal is blocked when the hierarchy is ambiguous, the description states no
-non-use boundary, the Best for boundary is
+non-use boundary or omits an existing sibling that takes the excluded request, the Best for boundary is
 missing for a Twig, Functions overlap, sibling routing is incomplete, required
 inputs or outputs are unknown, safety behavior is absent, or the reviewer is
 relying only on a historical artifact without inspecting the current package.
