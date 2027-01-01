@@ -1,12 +1,11 @@
 # Changelog
 
-## 2027-01-01 Conversion planner tests the method before a build
+## 2027-01-01 Translation skills teach the current name pattern
 
-- `okhp3-gpt-skill-conversion-plan` 1.3.0 adds a value test: run the GPT's own
-  instructions against the same model without them before planning a skill.
-- A new `no_measured_gain` disposition stops the plan when the method adds
-  nothing on the cases tested. It never means deleting or retiring the GPT.
-- The new eval case has not been run as a benchmark.
+- The five `locale-translate-*` skills still named the next pair with the old
+  `okhp3-translation-<source-locale>-<target-locale>` pattern. They now say
+  `locale-translate-<target-locale>`. `de-de`, `en-gb`, `es-es` and `es-mx` are
+  1.2.3, and `fr-fr` is 1.3.4. Nothing was renamed.
 
 ## 2027-01-01 Project doc audit checks the guides against the repository
 
@@ -39,6 +38,14 @@
   evaluation note in each `SKILL.md` did.
 - All nine skills also ran on 18 unseen requests with two models. The results
   are in `docs/skill-release-test/` of OKHP3/mermaid-theme-builder.
+
+## 2027-01-01 Conversion planner tests the method before a build
+
+- `okhp3-gpt-skill-conversion-plan` 1.3.0 adds a value test: run the GPT's own
+  instructions against the same model without them before planning a skill.
+- A new `no_measured_gain` disposition stops the plan when the method adds
+  nothing on the cases tested. It never means deleting or retiring the GPT.
+- The new eval case has not been run as a benchmark.
 
 ## 2027-01-01 Cloudflare Worker proxy review notes
 

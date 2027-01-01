@@ -8,9 +8,10 @@ description: >-
   or advise. Produces a posture decision, a three-part deliverable set, a
   multi-contact send order, a reply playbook, and a follow-up cadence. Drafts
   only; never applies, sends, or uploads.
+license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "1.0.1"
+  version: "1.0.2"
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
