@@ -56,7 +56,6 @@ Thumbs.db
 !assets/**/*.svg
 !mermaid/okhp3-mermaid-publish/examples/*.png
 !mermaid/okhp3-mermaid-publish/examples/*.svg
-!**/.claude-plugin/icon.png
 
 # Forge artifact exceptions -- without these, favicons, app icons,
 # social-preview art, and the Home

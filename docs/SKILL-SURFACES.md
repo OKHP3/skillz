@@ -95,6 +95,13 @@ node scripts/check-skill-surfaces.mjs --committed \
 The path names the copy, relative to its repository. The checker uses the
 ledger to find the owner. It never copies or promotes the package.
 
+### The plugin icon
+
+A package's `.claude-plugin/icon.png` stays with its owner. The security scan
+reports a package with a picture as incomplete, so the copies here leave it
+out, and the comparison and the daily copy ignore that one path. Any other
+missing file is still a difference.
+
 ### Copy what changed automatically
 
 `.github/workflows/skill-sync.yml` runs every day. It compares the committed

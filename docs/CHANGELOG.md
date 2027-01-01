@@ -9,13 +9,8 @@
   that changed different skills always had a conflict on those lines.
 - The list of known differences between skill copies drops the copies that now
   match, and one skill that BPMN for Mermaid removed.
-
-## 2027-01-01 Theme builder plugin icon
-
-- Add the plugin icon that Mermaid Theme Builder's own copy of
-  `okhp3-mermaid-theme-builder` already has. The two packages match again.
-- Let Git track `.claude-plugin/icon.png`. The rule against committed diagram
-  renders hid the icon when 0.7.8 was copied here.
+- The comparison ignores `.claude-plugin/icon.png`, which stays in the
+  repository that owns the skill.
 
 ## 2027-01-01 Cloudflare Worker proxy review notes
 
