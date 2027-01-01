@@ -94,6 +94,12 @@
 - It runs on `main` too, because two pull requests that each add a skill can
   merge cleanly and still leave a wrong count.
 
+## 2027-01-01 Find stale skill copies in Notion
+
+- `scripts/check_notion_installs.py` reports skills installed in Notion that
+  have changed here since installation, or whose installed SKILL.md is missing
+  words. It is read-only and works from files you export.
+
 ## 2026-12-31 Cloudflare Worker proxy checks who is calling
 
 - Update `okhp3-cloudflare-worker-api-proxy` to 1.2.0. Its Worker added the API
