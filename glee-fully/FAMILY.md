@@ -2,8 +2,7 @@
 family: glee-fully
 display_name: Glee-fully
 skill_count: 7
-generated_by: okhp3-skill-cataloger v1.8.0
-generated_at: 2027-01-01T16:15:40Z
+generated_by: okhp3-skill-cataloger v1.9.0
 ---
 
 # glee-fully
@@ -66,7 +65,7 @@ Conversion target for the Glee-fully custom GPT catalog (~42 GPTs from the `Glee
 ## Skills (7)
 
 <!-- FAMILY_INVENTORY_START -->
-*7 skills &nbsp;·&nbsp; inventory last updated: **January 1, 2027 at 16:15 UTC***
+*7 skills*
 
 | Skill | Description | Version |
 |---|---|---|

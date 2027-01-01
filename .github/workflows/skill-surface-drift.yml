@@ -33,7 +33,7 @@ jobs:
           node-version-file: .github/node-version
 
       - name: Test the surface check
-        run: node --test scripts/check-skill-surfaces.test.mjs scripts/committed-skill-files.test.mjs
+        run: node --test scripts/check-skill-surfaces.test.mjs scripts/committed-skill-files.test.mjs scripts/sync-owned-skills.test.mjs
 
       - name: Reject new drift between copies in this repository
         run: node scripts/check-skill-surfaces.mjs --committed --strict

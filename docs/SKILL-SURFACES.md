@@ -95,6 +95,38 @@ node scripts/check-skill-surfaces.mjs --committed \
 The path names the copy, relative to its repository. The checker uses the
 ledger to find the owner. It never copies or promotes the package.
 
+### The plugin icon
+
+A package's `.claude-plugin/icon.png` stays with its owner. The security scan
+reports a package with a picture as incomplete, so the copies here leave it
+out, and the comparison and the daily copy ignore that one path. Any other
+missing file is still a difference.
+
+### Copy what changed automatically
+
+`.github/workflows/skill-sync.yml` runs every day. It compares the committed
+files here with BPMN for Mermaid and Mermaid Theme Builder, replaces each copy
+that fell behind its owner with an exact copy, regenerates the catalogs and
+keeps one draft pull request up to date. The usual checks, including the
+security scan, run on that pull request. It never merges. Set the repository
+variable `SKILL_SYNC` to `off` to pause it.
+
+These cases are reported and left for a person:
+
+- The copy here has a higher version than its owner.
+- The owner no longer has the skill.
+- The package holds a symbolic link or a submodule.
+- Someone else added a commit to the automatic pull request.
+
+It does not add a skill that has no copy here yet, and it does not change the
+copies in other repositories. Preview a run from local checkouts:
+
+```bash
+node scripts/sync-owned-skills.mjs \
+  --checkout OKHP3/mermaid-theme-builder=../mermaid-theme-builder \
+  --checkout OKHP3/mermaid-diagram-bpmn=../mermaid-diagram-bpmn
+```
+
 ### Maintain the baseline
 
 [`skill-surfaces.baseline.json`](skill-surfaces.baseline.json) lists the
