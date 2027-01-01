@@ -193,7 +193,7 @@ pnpm --filter @workspace/forge run dev
 
 | Skill | Description | Version |
 |---|---|---|
-| [concept-first-outreach](career-canon/concept-first-outreach/SKILL.md) | Plan and draft a concept-first approach to a decision maker at a target organization, leading wit... | 1.0.1 |
+| [concept-first-outreach](career-canon/concept-first-outreach/SKILL.md) | Plan and draft a concept-first approach to a decision maker at a target organization, leading wit... | 1.0.2 |
 | [okhp3-agency-representation-gate](career-canon/okhp3-agency-representation-gate/SKILL.md) | Decide whether a staffing agency, contract firm or third-party recruiter may represent a candidat... | 0.1.1 |
 | [okhp3-application-action-gates](career-canon/okhp3-application-action-gates/SKILL.md) | Check and apply role-specific approvals on live job application forms. Use when asked to fill, up... | 1.1.1 |
 | [okhp3-application-answer-bank](career-canon/okhp3-application-answer-bank/SKILL.md) | Keep a private bank of the candidate's own answers to recurring application and profile questions... | 0.2.1 |
@@ -248,7 +248,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-ziprecruiter-job-board](career-canon/okhp3-ziprecruiter-job-board/SKILL.md) | Work a candidate's ZipRecruiter account in four lanes: profile, résumé, search and apply. Encodes... | 0.1.1 |
 | [referral-follow-up](career-canon/referral-follow-up/SKILL.md) | Prepare and track a job-referral or introduction follow-up across one or more exact roles. Use wh... | 0.1.1 |
 | [resume-evidence-reconciliation](career-canon/resume-evidence-reconciliation/SKILL.md) | Audit a specific resume against career masters and historical or role-specific versions. Use to r... | 1.1.0 |
-| [resume-representative](career-canon/resume-representative/SKILL.md) | Draft and review evidence-grounded resumes, cover letters, and career narratives. Use for role-sp... | 0.1.1-candidate.4 |
+| [resume-representative](career-canon/resume-representative/SKILL.md) | Draft and review evidence-grounded resumes, cover letters, and career narratives. Use for role-sp... | 0.1.1-candidate.5 |
 
 ### community (97 skills)
 
@@ -698,7 +698,7 @@ pnpm --filter @workspace/forge run dev
 | [okhp3-local-ai-stack-upgrade](universal/okhp3-local-ai-stack-upgrade/SKILL.md) | Check, upgrade, verify and document a self-hosted local AI stack on one macOS host: Open WebUI an... | 0.1.1 |
 | [okhp3-overkill-hill-brand](universal/okhp3-overkill-hill-brand/SKILL.md) | OverKill Hill P³ OverKill Hill SPA styling. Use when a user wants an OverKill Hill application, d... | 1.1.0 |
 | [okhp3-project-compass](universal/okhp3-project-compass/SKILL.md) | Discover what a project folder is for, set up its charter and backlog, or reassess progress again... | 1.3.1 |
-| [okhp3-project-doc-audit](universal/okhp3-project-doc-audit/SKILL.md) | Audit a code repository for a clear stated purpose, then seed or patch root AGENTS.md and CLAUDE.... | 0.1.0 |
+| [okhp3-project-doc-audit](universal/okhp3-project-doc-audit/SKILL.md) | Audit a code repository for a clear stated purpose, then seed or patch root AGENTS.md and CLAUDE.... | 0.2.0 |
 | [okhp3-repository-creator](universal/okhp3-repository-creator/SKILL.md) | Create governed FoundRy child repositories from Custom GPTs, Gemini Gems, Copilot agents, prompt ... | 1.2.1 |
 | [okhp3-repository-janitor](universal/okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.3.0 |
 | [okhp3-repository-organizer](universal/okhp3-repository-organizer/SKILL.md) | OverKill Hill P³ repository organizer for content-first Git repositories. Use when a local Git re... | 1.2.1 |

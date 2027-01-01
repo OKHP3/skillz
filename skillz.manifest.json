@@ -32,8 +32,8 @@
   "evidenceStatusCounts": {
     "historical": 15,
     "not-run": 247,
-    "none": 108,
-    "local-checks": 35,
+    "none": 107,
+    "local-checks": 36,
     "analytical": 14,
     "live": 14
   },
@@ -629,6 +629,6 @@
     ]
   },
   "distributionFamilyCount": 24,
-  "countsGeneratedAt": "2027-01-01T16:48:21.405Z",
+  "countsGeneratedAt": "2027-01-01T16:58:17.289Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }
