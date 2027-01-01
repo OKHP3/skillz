@@ -22,7 +22,7 @@ Cross-project skills for repository maintenance, evidence-led review, integratio
 | [diagram-review-claims](diagram-review-claims/SKILL.md) | Check whether a process diagram, flowchart or workflow tells the truth before people rely on it. ... | 0.1.0 |
 | [localai-compare-answers](localai-compare-answers/SKILL.md) | Score two or more AI model answers to the same prompt on a fixed rubric and recommend which model... | 0.1.0 |
 | [okhp3-brand-style-registry](okhp3-brand-style-registry/SKILL.md) | OverKill Hill P³ visual style registry and application workflow. Use when a user wants to extract... | 1.3.0 |
-| [okhp3-cloudflare-worker-api-proxy](okhp3-cloudflare-worker-api-proxy/SKILL.md) | Create a Cloudflare Worker that proxies API calls from a static frontend to a keyed API, keeping ... | 1.1.0 |
+| [okhp3-cloudflare-worker-api-proxy](okhp3-cloudflare-worker-api-proxy/SKILL.md) | Create a Cloudflare Worker that proxies API calls from a static frontend to a keyed API, keeping ... | 1.2.0 |
 | [okhp3-database-cartographer](okhp3-database-cartographer/SKILL.md) | OverKill Hill P³ database cartographer. Reverse-engineers and documents the live structure of Pos... | 1.2.0 |
 | [okhp3-equilibrium-review](okhp3-equilibrium-review/SKILL.md) | Review a document, report, spreadsheet, hypothesis, decision memo, or Agent Skill with independen... | 1.0.1 |
 | [okhp3-github-mirror-janitor](okhp3-github-mirror-janitor/SKILL.md) | Audit and safely maintain local GitHub clones, compare files and branches with origin/main, revie... | 0.1.2 |

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-31 Cloudflare Worker proxy checks who is calling
+
+- Update `okhp3-cloudflare-worker-api-proxy` to 1.2.0. Its Worker added the API
+  key to any request, and the text said `ALLOWED_ORIGIN` kept other callers out.
+  The Worker now needs an access code or a Turnstile check, and refuses every
+  call until one is set up.
+- The Worker, not the browser, sets the model, length limit and system prompt.
+- Anyone who deployed the earlier Worker should replace it and its API key.
+
 ## 2026-12-31 MCP builder names for Python SDK version 2
 
 - The MCP builder's Python guide uses `MCPServer` and the other names of the
