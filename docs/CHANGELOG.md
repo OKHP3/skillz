@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01 Glee-fully Foundry routing boundary
+
+- `okhp3-glee-fully-foundry` 1.1.0 asks for each skill's use and non-use
+  boundary in its frontmatter `description`, naming the sibling that takes the
+  other request. A host picks a skill from `name` and `description`, so a
+  boundary written only in the body cannot route anyone.
+
 ## 2027-01-01 Cloudflare Worker proxy review notes
 
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
