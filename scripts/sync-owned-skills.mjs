@@ -9,6 +9,7 @@
 //   node scripts/sync-owned-skills.mjs --checkout owner/repository=<path> ...
 //        [--write] [--summary <file>] [--paths <file>] [--date YYYY-MM-DD]
 
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -67,7 +68,17 @@ export function planSync(ledger, checkouts) {
   return { updates, held };
 }
 
+/** Files that only exist here, or differ from the last commit. Replacing a package would destroy them. */
+function localChanges(updates, root) {
+  const args = ["status", "--porcelain", "--untracked-files=all", "--ignored", "--", ...updates.map(({ path }) => path)];
+  const result = spawnSync("git", args, { cwd: root, encoding: "utf8" });
+  if (result.status !== 0) throw new Error(`git status failed: ${result.stderr || result.error?.message}`);
+  return result.stdout.split("\n").filter(Boolean).map((line) => line.slice(3));
+}
+
 export function applySync(updates, root) {
+  const local = updates.length ? localChanges(updates, root) : [];
+  if (local.length) throw new Error(`Nothing was copied. Commit, move or delete these local files first:\n${local.join("\n")}`);
   for (const { path, files } of updates) {
     const target = join(root, path);
     rmSync(target, { recursive: true, force: true });
