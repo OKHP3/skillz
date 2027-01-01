@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01 Draft support skill for capturing thread files
+
+- Add `thread-capture-files` 0.1.0 under `.agents/skills/` (incubating, not a
+  distribution skill). It keeps a chat thread's uploads and generated files with
+  its text and verifies them against a manifest. The browser walk has not run.
+
 ## 2027-01-01 Glee-fully Foundry routing boundary
 
 - `okhp3-glee-fully-foundry` 1.1.0 asks for each skill's use and non-use
