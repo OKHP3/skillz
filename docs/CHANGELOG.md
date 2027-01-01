@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01 Theme builder plugin icon
+
+- Add the plugin icon that Mermaid Theme Builder's own copy of
+  `okhp3-mermaid-theme-builder` already has. The two packages match again.
+- Let Git track `.claude-plugin/icon.png`. The rule against committed diagram
+  renders hid the icon when 0.7.8 was copied here.
+
 ## 2027-01-01 Cloudflare Worker proxy review notes
 
 - `okhp3-cloudflare-worker-api-proxy` 1.2.1 passes on the API's own success
