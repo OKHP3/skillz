@@ -11,6 +11,8 @@ generated_by: okhp3-skill-cataloger v1.9.0
 and have not been run as a benchmark. On December 30, 2026, one supervised pilot
 carried a made-up task through Capture, Route, Claim and Handoff on a live Notion
 hub, from Claude to ChatGPT. The handoff worked, and its findings are in 0.1.3.
+On January 1, 2027, the five skills answered 10 new requests in a small
+[release test](../docs/skill-release-tests/dispatch-desk-2027-01-01/README.md).
 
 ## How the skills fit together
 

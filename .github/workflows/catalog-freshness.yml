@@ -1,0 +1,44 @@
+name: Catalog freshness
+
+# The skill tables in README.md, every FAMILY.md, .agents/skills/README.md and
+# both .catalog-meta.json files are generated. This check fails when they no
+# longer match the skills. It also runs on main, because two pull requests that
+# each add a skill can merge cleanly and still leave a wrong count.
+
+# No path filters: new or renamed top-level folders change the tables too.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    name: Compare the skill tables with the skills
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CATALOGER: .agents/skills/okhp3-skill-cataloger/scripts/gen-skills-readme.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version-file: .github/python-version
+      - name: Check the distribution catalog
+        run: |
+          python "$CATALOGER" --full --no-absorb-readme --check-current || {
+            echo "::error::Skill tables don't match the skills. Fix any error listed above first. Then, on an up-to-date branch, run: python3 $CATALOGER --full --no-absorb-readme --repo-name skillz"
+            exit 1
+          }
+      - name: Check the project-local catalog
+        if: ${{ !cancelled() }}
+        run: |
+          python "$CATALOGER" --check-current || {
+            echo "::error::The .agents/skills table doesn't match its skills. Fix any error listed above first. Then, on an up-to-date branch, run: python3 $CATALOGER --repo-name skillz"
+            exit 1
+          }
