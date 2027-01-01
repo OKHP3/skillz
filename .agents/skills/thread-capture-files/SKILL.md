@@ -55,7 +55,7 @@ tracked path unless the user confirms the repository is private.
   manifest.json
 ```
 
-`manifest.json`:
+manifest.json:
 
 ```json
 {
@@ -83,8 +83,8 @@ tracked path unless the user confirms the repository is private.
 4. **Record gaps.** A file name on screen is not a file. Never rebuild a missing
    file from memory and present it as the original.
 5. **Copy the text** of every turn, in order and unabridged, into
-   `conversation.md`. If any turn cannot be copied, add a `missing` entry. An
-   `okhp3-thread-extract-*` skill may then write `extract.md`; it never
+   conversation.md. If any turn cannot be copied, add a `missing` entry. An
+   `okhp3-thread-extract-*` skill may then write extract.md; it never
    replaces the full text.
 6. **Verify:** `python3 scripts/verify_capture.py <root>/<thread-slug>`. Set
    `complete` to true only when it passes with no missing entry.
