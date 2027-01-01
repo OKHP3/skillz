@@ -5,7 +5,7 @@
     "evaluated_skill_version": "0.5.1",
     "evaluation_status": "live",
     "timestamp": "2027-01-01T16:28:00Z",
-    "runner": "Claude Code subagents: one executor per configuration, blind graders with shuffled labels",
+    "runner": "Claude Code subagents: one executor per configuration. The replies without the skill were graded blind with shuffled labels, the replies with it alone",
     "model": "claude-opus-5-6",
     "runs_per_configuration": 1,
     "fixtures": "evals/evals.json",
