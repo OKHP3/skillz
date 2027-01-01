@@ -2,8 +2,7 @@
 family: process-capture
 display_name: Process Capture
 skill_count: 20
-generated_by: okhp3-skill-cataloger v1.8.0
-generated_at: 2026-12-31T18:14:08Z
+generated_by: okhp3-skill-cataloger v1.9.0
 ---
 
 # process-capture
@@ -31,7 +30,7 @@ The family includes `okhp3-recurring-task-capture` as its meta-layer.
 ## Skills (20)
 
 <!-- FAMILY_INVENTORY_START -->
-*20 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 18:14 UTC***
+*20 skills*
 
 | Skill | Description | Version |
 |---|---|---|

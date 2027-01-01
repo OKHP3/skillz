@@ -2,8 +2,7 @@
 family: copilot
 display_name: Copilot Agent Skills
 skill_count: 42
-generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T15:16:51Z
+generated_by: okhp3-skill-cataloger v1.9.0
 ---
 
 # copilot
@@ -141,7 +140,7 @@ Host-oriented Agent Skills for GitHub Copilot, Copilot Cowork, SharePoint Copilo
 ## Skills (42)
 
 <!-- FAMILY_INVENTORY_START -->
-*42 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:16 UTC***
+*42 skills*
 
 | Skill | Description | Version |
 |---|---|---|

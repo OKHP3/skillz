@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-gen-skills-readme.py — okhp3-skill-cataloger v1.8.0
+gen-skills-readme.py — okhp3-skill-cataloger v1.9.0
 OverKill Hill P³ · https://overkillhill.com · https://github.com/OKHP3
 =======================================================
 Bundled with the okhp3-skill-cataloger Agent Skill.
@@ -28,6 +28,12 @@ Two modes of operation:
     $ python3 scripts/gen-skills-readme.py --full --no-absorb-readme
 
 No external dependencies. Python 3.9+ only.
+
+What changed in v1.9.0 vs v1.8.0:
+  - Generated files carry no dates. Two branches that changed different skills
+    each wrote their own time on the same lines, so the second one to merge
+    always had a conflict. The same skills now give the same files.
+    The first run after the update removes the old dates.
 
 What changed in v1.8.0 vs v1.7.2:
   - Links are written relative to the output file, so --output works for a file
@@ -111,7 +117,6 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -122,7 +127,7 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-CATALOGER_VERSION = "1.8.0"
+CATALOGER_VERSION = "1.9.0"
 OKHP3_HOMEPAGE    = "https://overkillhill.com"
 OKHP3_GITHUB      = "https://github.com/OKHP3"
 
@@ -138,11 +143,6 @@ FAMILY_INVENTORY_END   = "<!-- FAMILY_INVENTORY_END -->"
 
 FAMILIES_TABLE_START = "<!-- FAMILIES_TABLE_START -->"
 FAMILIES_TABLE_END   = "<!-- FAMILIES_TABLE_END -->"
-
-
-def display_timestamp(value: datetime) -> str:
-    """Format a human timestamp without POSIX-only %-d directives."""
-    return f"{value.strftime('%B')} {value.day}, {value.strftime('%Y at %H:%M UTC')}"
 
 
 def write_text(path: Path, text: str) -> None:
@@ -171,22 +171,14 @@ def table_cell(value: str) -> str:
     return re.sub(r"(?<!\\)\|", r"\\|", re.sub(r"\s+", " ", str(value)))
 
 
-# Lines that record when a file was generated, or by which release. They are
-# ignored when deciding whether generated content changed.
-VOLATILE_PATTERNS = (
-    (re.compile(r"<!-- Generated: \d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})? UTC"),
-     "<!-- Generated: __TS__"),
-    (re.compile(r"^(\*(?:Catalog last updated|\d+ .*updated): \*\*)[^*\n]+(\*\*)",
-                re.MULTILINE), r"\1__TS__\2"),
-    (re.compile(r"^generated_(at|by): .*$", re.MULTILINE), r"generated_\1: __TS__"),
-)
+# The line that records which release wrote a FAMILY.md. It is ignored when
+# deciding whether generated content changed.
+GENERATED_BY = re.compile(r"^generated_by: .*$", re.MULTILINE)
 
 
-def without_dates(text: str) -> str:
-    """Return text with generation dates and tool versions blanked out."""
-    for pattern, replacement in VOLATILE_PATTERNS:
-        text = pattern.sub(replacement, text)
-    return text
+def without_tool_version(text: str) -> str:
+    """Return text with the cataloger's own version blanked out."""
+    return GENERATED_BY.sub("generated_by:", text)
 
 
 def marked_section(text: str, start: str, end: str, source: Path) -> tuple[int, int] | None:
@@ -474,12 +466,12 @@ def _extract_readme_bio(readme_path: Path) -> str:
     return text.strip()
 
 
-def _build_family_inventory(skills: list[dict], now_disp: str) -> str:
+def _build_family_inventory(skills: list[dict]) -> str:
     """Build the auto-regenerated inventory table block (inside markers)."""
     n  = len(skills)
     sw = "skill" if n == 1 else "skills"
     rows = [
-        f"*{n} {sw} &nbsp;·&nbsp; inventory last updated: **{now_disp}***",
+        f"*{n} {sw}*",
         "",
         "| Skill | Description | Version |",
         "|---|---|---|",
@@ -537,10 +529,7 @@ def write_family_md(
     readme_path = family_dir / "README.md"
     existed    = family_md.exists()
 
-    now      = datetime.now(timezone.utc)
-    now_iso  = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    now_disp = display_timestamp(now)
-    n        = len(skills)
+    n          = len(skills)
 
     bio     = ""
     summary = extract_family_summary(family_dir, skills)
@@ -588,7 +577,7 @@ def write_family_md(
             bio = _extract_readme_bio(readme_path)
             absorb_this_run = True
 
-    inventory_block = _build_family_inventory(skills, now_disp)
+    inventory_block = _build_family_inventory(skills)
     name = family_dir.name
 
     bio_section = f"\n{bio}\n\n" if bio else "\n"
@@ -599,7 +588,6 @@ def write_family_md(
         f"{display_name_line}"
         f"skill_count: {n}\n"
         f"generated_by: okhp3-skill-cataloger v{CATALOGER_VERSION}\n"
-        f"generated_at: {now_iso}\n"
         f"---\n"
         f"\n"
         f"# {name}\n"
@@ -615,12 +603,12 @@ def write_family_md(
         f"{FAMILY_INVENTORY_END}\n"
     )
 
-    # Already current: leave the file and its dates alone.
+    # Already current: leave the file alone.
     current = False
     if existed:
         try:
             old = family_md.read_text(encoding="utf-8")
-            current = without_dates(new_content) == without_dates(old)
+            current = without_tool_version(new_content) == without_tool_version(old)
         except (OSError, UnicodeDecodeError):
             pass
     if check:
@@ -709,20 +697,17 @@ def discover_all_families(root: Path, skills: list[dict]) -> list[dict]:
     return families
 
 
-def build_families_table(families: list[dict], now_disp: str,
-                         root: Path = Path("."), output: Path | None = None) -> str:
+def build_families_table(families: list[dict], root: Path = Path("."), output: Path | None = None) -> str:
     """Build the auto-generated families table block, linked from output."""
     output_dir = output.parent if output is not None else root
-    now_iso   = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     n_active  = sum(1 for f in families if not f["is_placeholder"])
     n_total   = len(families)
 
     lines = [
         FAMILIES_TABLE_START,
-        f"<!-- Generated: {now_iso} | Families: {n_total} ({n_active} active) -->",
+        f"<!-- Generated | Families: {n_total} ({n_active} active) -->",
         "",
-        f"*{n_total} families &nbsp;·&nbsp; {n_active} active"
-        f" &nbsp;·&nbsp; updated: **{now_disp}***",
+        f"*{n_total} families &nbsp;·&nbsp; {n_active} active*",
         "",
         "| Family | Skills | What it covers |",
         "|---|---|---|",
@@ -826,9 +811,6 @@ def build_block(skills: list[dict], mode: str, full: bool = False,
     def link(skill: dict) -> str:
         return link_target(scan_root, skill["path"], output_dir)
 
-    now      = datetime.now(timezone.utc)
-    now_iso  = now.strftime("%Y-%m-%d %H:%M UTC")
-    now_disp = display_timestamp(now)
     n        = len(skills)
     sw       = "skill" if n == 1 else "skills"
     cats     = len({s["category"] for s in skills})
@@ -838,23 +820,22 @@ def build_block(skills: list[dict], mode: str, full: bool = False,
 
     if mode == "library":
         lines.append(
-            f"<!-- Generated: {now_iso} | Skills: {n} | Categories: {cats}"
+            f"<!-- Generated | Skills: {n} | Categories: {cats}"
             f" | Mode: library | Surface: {surface} -->"
         )
         lines += [
             "",
-            f"*Catalog last updated: **{now_disp}** &nbsp;·&nbsp; "
-            f"**{n}** {sw} across **{cats}** categories*",
+            f"***{n}** {sw} across **{cats}** categories*",
             "",
             _library_sections(skills, link),
         ]
     else:
         lines.append(
-            f"<!-- Generated: {now_iso} | Skills: {n} | Mode: project | Surface: {surface} -->"
+            f"<!-- Generated | Skills: {n} | Mode: project | Surface: {surface} -->"
         )
         lines += [
             "",
-            f"*Catalog last updated: **{now_disp}** &nbsp;·&nbsp; **{n}** {sw} indexed*",
+            f"***{n}** {sw} indexed*",
             "",
             _project_table(skills, link),
             "",
@@ -908,22 +889,19 @@ def render_output(output: Path, block: str, skills: list[dict],
     if not full:
         return inject_strict(output, block)
     table = build_families_table(discover_all_families(scan_root, skills),
-                                 display_timestamp(datetime.now(timezone.utc)),
                                  scan_root, output)
     return inject_families_table(inject_soft(output, block), table, output)
 
 
 def output_is_current(output: Path, new_content: str) -> bool:
-    """Compare the file with new content, ignoring dates."""
-    return (output.exists() and without_dates(new_content)
-            == without_dates(output.read_text(encoding="utf-8")))
+    """Compare the file with new content."""
+    return output.exists() and new_content == output.read_text(encoding="utf-8")
 
 
 # ── Catalog meta JSON ─────────────────────────────────────────────────────────
 
 def catalog_meta(n: int, mode: str, repo: str, surface: str) -> dict:
     return {
-        "last_indexed": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "skill_count":  n,
         "mode":         mode,
         "surface":      surface,
@@ -935,7 +913,7 @@ def catalog_meta(n: int, mode: str, repo: str, surface: str) -> dict:
 
 
 def meta_is_current(target_dir: Path, meta: dict, compare_repo: bool) -> bool:
-    """Compare everything except the date and the tool version.
+    """Compare everything except the tool version.
 
     The repository name counts only when the caller passed one. Its default is
     the checkout folder, which differs between clones of the same repository.
@@ -946,7 +924,7 @@ def meta_is_current(target_dir: Path, meta: dict, compare_repo: bool) -> bool:
         return False
     if not isinstance(old, dict):
         return False
-    ignored = {"last_indexed", "indexed_by"} | (set() if compare_repo else {"repo"})
+    ignored = {"indexed_by"} | (set() if compare_repo else {"repo"})
     return ({k: v for k, v in old.items() if k not in ignored}
             == {k: v for k, v in meta.items() if k not in ignored})
 
