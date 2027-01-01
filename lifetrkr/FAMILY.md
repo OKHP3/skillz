@@ -2,8 +2,7 @@
 family: lifetrkr
 display_name: LifeTrkr
 skill_count: 2
-generated_by: okhp3-skill-cataloger v1.7.2
-generated_at: 2026-12-31T15:16:51Z
+generated_by: okhp3-skill-cataloger v1.9.0
 ---
 
 # lifetrkr
@@ -15,7 +14,7 @@ A family of 2 skills. Calculate moon phase, astrological season, and Mercury ret
 ## Skills (2)
 
 <!-- FAMILY_INVENTORY_START -->
-*2 skills &nbsp;·&nbsp; inventory last updated: **December 31, 2026 at 15:16 UTC***
+*2 skills*
 
 | Skill | Description | Version |
 |---|---|---|

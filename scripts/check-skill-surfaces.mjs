@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readCommittedSurfaces } from "./committed-skill-files.mjs";
+import { readCommittedSurfaces, UNCOMPARED_FILE } from "./committed-skill-files.mjs";
 
 const SKIPPED_DIRECTORIES = new Set([".git", "node_modules", "__pycache__"]);
 const DIFFERENCE_CLASSES = ["identical", "eol-only", "frontmatter-only", "divergent"];
@@ -57,7 +57,7 @@ function listFiles(root) {
     }
   };
   walk(root);
-  return files;
+  return files.filter((path) => path !== UNCOMPARED_FILE);
 }
 
 function sha256(buffer) {

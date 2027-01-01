@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-skill-cataloger",
-  "skill_version": "1.8.0",
+  "skill_version": "1.9.0",
   "status": "designed_not_run",
   "notes": "Four discriminating evals are defined; no live benchmark results are claimed.",
   "evals": [

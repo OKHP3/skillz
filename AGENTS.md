@@ -530,6 +530,9 @@ node scripts/sync-dispatch-contract.mjs
 
 # Reject new drift between copies of a skill in this repository
 node scripts/check-skill-surfaces.mjs --strict
+
+# Preview the daily copy of skills from their home repositories (docs/SKILL-SURFACES.md)
+node scripts/sync-owned-skills.mjs --checkout OKHP3/mermaid-diagram-bpmn=../mermaid-diagram-bpmn
 ```
 
 The full-index check discovers the root distribution skills in 24 active families. The project cataloger indexes the project-local support skills separately. Structural validators establish package integrity only, not task-quality uplift or production readiness; preserve their warnings and known test gaps in validation reports rather than treating them as release evidence.

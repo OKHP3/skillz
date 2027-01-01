@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { readCommittedSurfaces } from "./committed-skill-files.mjs";
-import { main } from "./check-skill-surfaces.mjs";
+import { main, readPackage } from "./check-skill-surfaces.mjs";
 
 function git(directory, ...args) {
   return execFileSync("git", args, { cwd: directory, encoding: "utf8", windowsHide: true }).trim();
@@ -174,4 +174,19 @@ test("committed reconciliation checks modes and refuses to add new baseline entr
   const updated = JSON.parse(readFileSync(baseline, "utf8"));
   assert.deepEqual(updated.entries, []);
   assert.equal(updated.commits["example/registry"], git(directory, "rev-parse", "HEAD"));
+});
+
+test("the plugin icon is not compared, and any other missing file is", (t) => {
+  const directory = fixture();
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  write(directory, "skills/gamma/SKILL.md", "---\nname: gamma\n---\n");
+  write(directory, "skills/gamma/.claude-plugin/icon.png", "picture");
+  write(directory, "skills/gamma/.claude-plugin/plugin.json", "{}");
+  write(directory, "skills/gamma/assets/icon.png", "picture");
+  git(directory, "add", "--force", ".");
+  git(directory, "commit", "--quiet", "-m", "gamma");
+  const expected = [".claude-plugin/plugin.json", "SKILL.md", "assets/icon.png"];
+  const [committed] = readCommittedSurfaces(directory, [{ id: "one", root: "skills/gamma" }]).packages;
+  assert.deepEqual(committed.files.map(({ path }) => path), expected);
+  assert.deepEqual([...readPackage(join(directory, "skills/gamma")).files.keys()], expected);
 });
