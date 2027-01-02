@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "skill": {
+    "name": "okhp3-artifact-validation",
+    "version": "0.1.0",
+    "maturity": "canonical",
+    "evidence_status": "not-run"
+  },
+  "source": {
+    "repository": "OKHP3/skillz (this repl: overkill-hill/skillz)",
+    "package_path": ".agents/skills/okhp3-artifact-validation",
+    "selected_as_canonical_incubator": true,
+    "selection_reason": "Retained as the editable project-local source; the accepted canonical distribution is tracked separately under the knowledge-operations family."
+  },
+  "mirrors": [],
+  "retired_mirrors": [
+    {
+      "path": "skills/okhp3-artifact-validation",
+      "role": "publication-mirror",
+      "authorized": true,
+      "status": "retired",
+      "retired_at": "2026-08-28",
+      "retirement_reason": "Redundant after canonical family placement; runtime source and canonical distribution retained.",
+      "aggregate_sha256": "88b974564dbb92bdc080b287dd9845162fda96cd5077b8f9a7ea4391d51703eb"
+    }
+  ],
+  "canonical_target": {
+    "repository": "OKHP3/skillz",
+    "family": "knowledge-operations",
+    "package_path": "knowledge-operations/okhp3-artifact-validation",
+    "accepted_commit_or_hash": "de27730c24663c2f75f7d324a6018efa17fd5b0c"
+  },
+  "inventory": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "evals/evals.json"
+  ],
+  "decision": {
+    "status": "canonical",
+    "alternatives_considered": [],
+    "unresolved_items": []
+  },
+  "safety": {
+    "license": "MIT",
+    "public_safety": "reviewed-clean",
+    "private_material_found": false,
+    "external_writes": "none-declared",
+    "adapter_differences": []
+  },
+  "authorization": {
+    "requested_actions": ["create-publication-mirror", "retire-publication-mirror"],
+    "approved_actions": ["create-publication-mirror", "retire-publication-mirror"],
+    "withheld_actions": ["commit", "push", "pull-request", "external-publication", "canonical-write"]
+  },
+  "verification": {
+    "checks": [
+      {
+        "check": "sync_skill_mirror.py --check (pre-sync)",
+        "result": "PASS",
+        "evidence": "destination absent, source hash 88b974...1703eb"
+      },
+      {
+        "check": "sync_skill_mirror.py --sync",
+        "result": "PASS",
+        "evidence": "Historical mirror-creation verification: source and publication mirror matched exactly before retirement (verified 2026-08-03)."
+      },
+      {
+        "check": "manual diff -rq source vs mirror",
+        "result": "PASS",
+        "evidence": "no output (byte-identical)"
+      },
+      {
+        "check": "publication-mirror retirement and continuity",
+        "result": "PASS",
+        "evidence": "retired mirror path absent; runtime source and knowledge-operations canonical package remain present; catalog and Forge references resolve to the canonical package"
+      }
+    ],
+    "review_record": null,
+    "verified_at": "2026-08-28",
+    "limitations": [
+      "okhp3-skill-foundry review (architecture/portability/evaluation/evidence gates) was not run against this candidate in this pass.",
+      "No live task-quality or unseen holdout evaluation has been run for version 0.1.0."
+    ]
+  },
+  "recovery": {
+    "path": "Runtime source remains at .agents/skills/okhp3-artifact-validation and canonical distribution remains at knowledge-operations/okhp3-artifact-validation. The retired mirror can be restored from Git commit fdf3ad4a9a4d966c7e1e037322cb6cebd9b4ac13 or regenerated with sync_skill_mirror.py --sync if a future owner-approved need arises.",
+    "pre_sync_git_status_recorded": true
+  }
+}

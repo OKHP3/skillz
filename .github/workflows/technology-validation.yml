@@ -116,8 +116,8 @@ jobs:
             const { readFileSync } = require("node:fs");
             const read = (file) => JSON.parse(readFileSync(file, "utf8"));
             for (const [name, pin] of Object.entries(read("package.json").devDependencies)) {
-              const { version } = read(`node_modules/${name}/package.json`);
-              if (version !== pin) throw new Error(`${name} is ${version}, not ${pin}`);
+              const { version } = read("node_modules/" + name + "/package.json");
+              if (version !== pin) throw new Error(name + " is " + version + ", not " + pin);
             }'
           # Version 0.5.0 of the skill brings tests that draw.
           if [ -f tests/render.test.mjs ]; then node --test tests/render.test.mjs; fi

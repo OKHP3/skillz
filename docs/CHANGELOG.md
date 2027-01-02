@@ -11,13 +11,12 @@
 
 ## 2027-01-02 Support copies brought up to date
 
-- Seven skills in `.agents/skills/` match their packages in this repository again:
-  `okhp3-artifact-validation`, `okhp3-chatgpt-project-migration`, `okhp3-custom-gpt-builder`,
-  `okhp3-notion-capture-router`, `okhp3-replit-github-sync`, `okhp3-repository-organizer`,
-  `okhp3-thread-context-extraction`. They held older
-  text of the same skills and nothing of their own.
-- The list of known differences loses the entries that this fixes, and three for folders
-  named "copy" that First Diagram no longer has.
+- Three skills in `.agents/skills/` match their packages in this repository again:
+  `okhp3-chatgpt-project-migration`, `okhp3-repository-organizer` and
+  `okhp3-thread-context-extraction`.
+- The list of known differences loses the entries that this fixes, one for a copy in the
+  BPMN repository that matches again, and three for folders named "copy" that First Diagram
+  no longer has.
 
 ## 2027-01-02 Skills copied from their home repositories
 
