@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 Repository janitor passes Git only the settings it needs
+
+- `okhp3-repository-janitor` 0.5.1. `audit_mirrors.py` and `repo_sweep.py` handed Git the
+  whole environment, saved keys included. They now pass the same named settings as
+  `plan_merges.py` and `audit_branches.py`, and a test keeps the four lists equal.
+
 ## 2027-01-02 Live results for the LinkedIn facts rule
 
 - Record a [release test](skill-release-tests/linkedin-2027-01-02/README.md) of
