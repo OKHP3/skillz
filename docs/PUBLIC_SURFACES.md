@@ -64,23 +64,24 @@ skillz: Agent Skills by OverKill Hill
 Recommended positioning:
 
 ```text
-149 reusable SKILL.md delegation contracts across 16 active families for Claude, OpenClaw, Codex, and compatible AI agents.
+Reusable SKILL.md delegation contracts for Claude, OpenClaw, Codex, and compatible AI agents.
 ```
 
-Current inventory: 149 public distribution skills across 16 active families.
-The repository also contains 46 project-local support skills, which are not
-public distribution entries. Forge is a live discovery workbench with guided
-discovery and visitor-built local stack composition, not a claim that every
-listed contract is released or fully trustworthy for every use. See
-[`docs/PRD-SKILLZ-FORGE-INDEPENDENT-AUDIT-2026-08-06.md`](PRD-SKILLZ-FORGE-INDEPENDENT-AUDIT-2026-08-06.md)
-for the current build directive; the earlier capability score is preserved in
-[`docs/archive/planning-2026-08/SKILLZ-FORGE-CAPABILITY-MATURITY-AUDIT-2026-08-04.md`](archive/planning-2026-08/SKILLZ-FORGE-CAPABILITY-MATURITY-AUDIT-2026-08-04.md).
+Leave the skill and family counts out of copied text, because they change
+often. `distributionSkillCount` and `activeFamilyCount` in
+[`skillz.manifest.json`](../skillz.manifest.json) hold the current numbers.
+Project-local support skills are counted separately and are not public
+distribution entries.
 
-The overkillhill.com dossier now live-syncs these two counts (skill count,
-family count) directly from `project-summary.json` at page load, rather than
-relying on a hand-typed copy of this snapshot; see “Syncing the
-overkillhill.com dossier” in [`docs/PUBLISHING.md`](PUBLISHING.md) for the
-mechanism and what still requires a manual update.
+Forge is a live discovery workbench with guided discovery and visitor-built
+local stack composition. That is not a claim that every listed contract is
+released or fully trustworthy for every use. The current requirements are in
+[`docs/PRD-SKILLZ-FORGE-CURRENT.md`](PRD-SKILLZ-FORGE-CURRENT.md).
+
+The overkillhill.com page reads both counts and the snapshot date from
+`project-summary.json` when it loads. See "Syncing the overkillhill.com dossier"
+in [`docs/PUBLISHING.md`](PUBLISHING.md) for how that works and what still needs
+a manual update.
 
 Recommended sections:
 
@@ -100,17 +101,26 @@ Recommended sections:
 | Abrahamic | Scripture lookup, observance calendars, tradition reference, and cross-tradition comparison | Active distribution family |
 | Agent Foundry | AI-agent creation, readiness, portability, comparison, and lifecycle | Active distribution family |
 | AskJamie | AskJamie-specific Custom GPT and professional-support capabilities | Active distribution family |
+| Career Canon | Career evidence, résumés, applications, interviews, and offers | Active distribution family |
 | Community | General-purpose UI, MCP, authoring, social, and engineering guidance | Active distribution family |
 | Context Extraction | Cross-platform AI-thread extraction, provenance preservation, and migration | Active distribution family |
+| Copilot | Task-focused skills for Copilot-branded hosts, each naming its exact host | Active distribution family |
+| Dispatch Desk | One personal task hub shared by several AI assistants, local agents, and people | Active distribution family |
 | Glee-fully | Tool and Tool-ette architecture, persona density, and future consumer-skill conversion | Active distribution family |
 | Knowledge Operations | Capture, classify, research, validate, and promote information work | Active distribution family |
+| Language Mediation | Translation from US English and plain-language versions of specialist text | Active distribution family |
 | LifeTrkr | Offline celestial data and daily oracle workflows | Active distribution family |
 | Social posting | Turn finished work into platform-specific drafts, comments, and LinkedIn-ready angles | Active distribution family |
 | Mermaid | Governed diagram authoring, theming, publishing, updating, and repair | Active distribution family |
+| MurderBird | Thesis building and editorial red-teaming of draft arguments | Active distribution family |
 | Notion | Route AI conversations into Notion with deduplication and GitHub reconciliation | Active distribution family |
+| OpenClaw | Task-focused skills for OpenClaw agent runtimes | Active distribution family |
 | Outcome Modeling | Event-to-state forecasting and constrained decision adapters | Active distribution family |
 | Process Capture | Document, validate, govern, and package recurring organizational processes | Active distribution family |
+| Red Teaming | Defensive agentic security assessment, detection, response, and governance | Active distribution family |
 | ReFolDec | Transform artifacts across representations while tracking semantic loss | Active distribution family |
+| Replit | Build, present, deploy, and maintain projects on Replit | Active distribution family |
+| Software Reclamation | Document undocumented applications and plan their support or replacement | Active distribution family |
 | Universal | Cross-project builders, cataloging, database, API proxy, OAuth, and deployment skills | Active distribution family |
 
 ## Glee-fully Toolbox touchpoint

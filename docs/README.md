@@ -1,8 +1,11 @@
 # `docs/` index
 
-**Current directive:** [`PRD-SKILLZ-FORGE-INDEPENDENT-AUDIT-2026-08-06.md`](PRD-SKILLZ-FORGE-INDEPENDENT-AUDIT-2026-08-06.md)
-is the active product PRD and build directive for Skillz Forge. It is the only
-document in `docs/` that should be treated as the current roadmap.
+**Current directive:** [`PRD-SKILLZ-FORGE-CURRENT.md`](PRD-SKILLZ-FORGE-CURRENT.md)
+holds the source and acceptance requirements for Skillz Forge and its public page.
+Treat no other document in `docs/` as the current directive. The
+[August 2026 independent audit](PRD-SKILLZ-FORGE-INDEPENDENT-AUDIT-2026-08-06.md)
+and the [September 2026 follow-up audit](PRD-SKILLZ-FORGE-FOLLOWUP-AUDIT-2026-09-20.md)
+are dated records.
 
 Superseded PRDs, audits, and product evaluations from this project's planning
 history are preserved in [`archive/planning-2026-08/`](archive/planning-2026-08/)

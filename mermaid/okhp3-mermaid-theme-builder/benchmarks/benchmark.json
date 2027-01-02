@@ -233,6 +233,6 @@
     "rationale": "Set after the runs, so they describe the result and do not test a prediction."
   },
   "notes": [
-    "Run on 0.7.4. Later versions change what the scripts write for Notion and Microsoft 365, for diagrams inside a diagram and for harmful theme names, and what they refuse. These results are historical, not a run of 0.7.8."
+    "Run on 0.7.4. Later versions change what the scripts write for Notion and Microsoft 365, for diagrams inside a diagram and for harmful theme names, and what they refuse. 0.7.9 also takes the Mermaid version of a host. These results are historical, not a run of 0.7.9."
   ]
 }

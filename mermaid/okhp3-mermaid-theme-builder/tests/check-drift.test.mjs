@@ -203,6 +203,20 @@ test("a renderer changes what matches", async () => {
   assert.match(read(plain, "a.mmd"), /look: classic/);
 });
 
+test("takes the version that a Confluence app runs", async () => {
+  const pie = '%%{init: {"pie": {"legendPosition": "center"}}}%%\npie\n  "Dogs": 3\n  "Cats": 1';
+  const version = ["--renderer", "confluence", "--mermaid-version", "12.1.0"];
+  const root = folder({ "a.mmd": pie });
+  assert.equal((await check(root, ...version, "--fix", ".")).code, 0);
+  assert.equal((await check(root, ...version, ".")).code, 0);
+  assert.equal((await check(root, "--renderer", "confluence", ".")).code, 1);
+
+  const apply = join(dirname(script), "apply-theme.mjs");
+  const plain = folder({ "a.mmd": pie });
+  const args = ["ocean-depth", "a.mmd", "confluence", "12.1.0"];
+  assert.equal((await runCli(apply, args, plain)).stdout.trim(), read(root, "a.mmd").trim());
+});
+
 test("takes a complete theme file and the older palette file", async () => {
   const colors = builtinTheme("ocean-depth").colors.map((c) =>
     c.key === "primaryColor" ? { ...c, value: "#123456" } : c
@@ -268,6 +282,9 @@ test("bad usage and unreadable theme files exit 2", async () => {
     ["--theme", "ocean-depth", "x.txt"],
     ["--theme", "ocean-depth", "--renderer", "nope", "a.mmd"],
     ["--theme", "ocean-depth", "--wat", "a.mmd"],
+    ["--theme", "ocean-depth", "--renderer", "confluence", "--mermaid-version", "12", "a.mmd"],
+    ["--theme", "ocean-depth", "--renderer", "github", "--mermaid-version", "12.1.0", "a.mmd"],
+    ["--theme", "ocean-depth", "--mermaid-version", "12.1.0", "a.mmd"],
   ]) {
     const result = await run(root, ...args);
     assert.equal(result.status, 2, args.join(" ") + ": " + result.stdout);

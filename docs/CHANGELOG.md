@@ -9,6 +9,26 @@
   polishing, every reply passed every general quality check, with or without the skill.
 - No skill text changed.
 
+## 2027-01-02 Theme builder skill 0.7.9
+
+- Update `okhp3-mermaid-theme-builder` from 0.7.8 to 0.7.9, copied from its
+  home, Mermaid Theme Builder, after its
+  [PR 224](https://github.com/OKHP3/mermaid-theme-builder/pull/224).
+- `apply-theme.mjs` and `check-drift.mjs` take the Mermaid version that a
+  Confluence app or self-managed GitLab runs, so a centered pie legend gets the
+  right color there.
+- `validate-theme.mjs` warns when the words on arrows are hard to read.
+- The description also covers CI and pull request checks for off-theme diagrams.
+- The plugin icon stays in Theme Builder. Every other file is identical.
+
+## 2027-01-02 Public-surface docs match the current library
+
+- `docs/PUBLIC_SURFACES.md` lists all 24 families and no longer repeats the August
+  skill count. It points to the manifest instead.
+- `docs/PUBLISHING.md` describes the page at `/skillz-forge/` as it works today,
+  without stored fallback numbers.
+- `docs/README.md` names `PRD-SKILLZ-FORGE-CURRENT.md` as the current directive.
+
 ## 2027-01-01 Replit GitHub sync stops hanging on git prompts
 
 - `okhp3-replit-github-sync` 1.1.0 adds a non-interactive execution section:
