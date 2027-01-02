@@ -9,7 +9,8 @@ description: >
   renderer-safe output for GitHub, GitLab, Obsidian, Notion, Confluence, or
   the Mermaid CLI; when they want to make Mermaid output renderer-safe or
   renderer-compatible; when they mention Mermaid colors, palettes, CSS
-  variables, diagram cleanup, or on-brand diagrams; or when they want to
+  variables, diagram cleanup, or on-brand diagrams; when they want CI or a pull
+  request check to fail on diagrams that are off theme; or when they want to
   extract and re-theme existing styled Mermaid code.
 license: MIT
 compatibility: >
@@ -19,7 +20,7 @@ compatibility: >
   Mermaid text.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.7.8"
+  version: "0.7.9"
   category: diagram-governance
   catalog_display_name: "Theme Builder"
   catalog_role: "tooling"
@@ -70,7 +71,7 @@ Visual governance for Mermaid diagram code: apply a palette or team theme, check
 
 ```bash
 node scripts/detect-diagram.mjs --list                  # families, palettes, renderers
-node scripts/apply-theme.mjs ocean-depth diagram.mmd    # [renderer] as third argument
+node scripts/apply-theme.mjs ocean-depth diagram.mmd    # [renderer] [Mermaid version there] can follow
 node scripts/validate-theme.mjs themed.mmd
 node scripts/generate-prompt-scaffold.mjs askjamie notion C
 ```
@@ -106,12 +107,13 @@ Read the current values from `detect-diagram.mjs --list` or `assets/renderer-pro
 - Promise a feature only when the profile says `full`. State the caveat for `partial`. Leave it out for `none`, and say why. `unknown` means nobody has tested it: say that, not that it is unsupported.
 - When a look parameter is requested, check the `neo` and `handDrawn` columns of `--list` first. For `none`, warn and use Classic. For `unknown`, warn that it is untested.
 - GitHub and GitLab block CSS injection and custom web fonts. Notion, Confluence and Microsoft Loop may apply only part of a theme. Loop refuses a diagram with a line of more than 200 characters. `apply-theme.mjs` and `check-drift.mjs` warn about such a line.
+- The Mermaid version in Confluence and self-managed GitLab depends on the app or server. A diagram that holds only `info` shows it there. Give that version, such as `12.1.0`, and a centered pie legend gets the right color.
 - For families marked beta or experimental, say the diagram may not render everywhere, especially in Notion and Confluence.
 
 ## Enforce a theme in CI
 
 ```bash
-node scripts/check-drift.mjs --theme team.theme.json [--renderer github] [--fix] [--json] <files or folders>
+node scripts/check-drift.mjs --theme team.theme.json [--renderer confluence [--mermaid-version 12.1.0]] [--fix] [--json] <files or folders>
 ```
 
 `--theme` takes the app's complete-theme JSON, the older palette JSON, or a palette ID. It checks `.mmd`, `.mermaid`, and Mermaid blocks in `.md` and `.mdx`, and reports each diagram as `matches`, `no theme`, `different theme` or `unreadable settings`. Exit code 0 is clean, 1 is drift, 2 is bad usage or input. Copy-paste CI and pre-commit setup is in `README.md`.

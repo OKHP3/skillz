@@ -9,11 +9,13 @@ import {
   frontmatterEnd,
   generateThemedCode,
   getCopyFormat,
+  getHost,
   getRendererDefaultOutputFormat,
   KNOWN_COLOR_KEYS,
   paletteToCompleteTheme,
   parseThemeImport,
   readDiagramSource,
+  readMermaidVersion,
   RENDERER_PROFILES,
 } from "./theme-core.mjs";
 
@@ -58,13 +60,20 @@ export function loadTheme(source) {
 }
 
 /** The renderer to write for: the one named, or else the one the theme records. */
-export function hostProfile(theme, renderer) {
+export function hostProfile(theme, renderer, hostVersion) {
   const named = RENDERER_PROFILES.find(({ id }) => id === renderer);
   if (renderer && !named) {
     const ids = RENDERER_PROFILES.map(({ id }) => id).join(", ");
     throw new UsageError('Unknown renderer "' + renderer + '". Use one of: ' + ids);
   }
-  return named ?? RENDERER_PROFILES.find(({ id }) => id === theme.rendererTarget);
+  const host = getHost({ rendererTarget: named?.id ?? theme.rendererTarget, hostVersion });
+  if (hostVersion !== undefined && !readMermaidVersion(hostVersion))
+    throw new UsageError("The Mermaid version needs all three numbers, such as 12.1.0");
+  if (hostVersion !== undefined && !host?.versionVaries) {
+    const ids = RENDERER_PROFILES.filter((profile) => profile.versionVaries).map(({ id }) => id);
+    throw new UsageError("A Mermaid version can be given only for: " + ids.join(", "));
+  }
+  return host;
 }
 
 /** Accept a palette id, a skill palette (`themeVariables`) or an app theme. */
@@ -103,8 +112,8 @@ function hasSettings(code) {
 }
 
 /** The options the app would use to export `source` with `theme`. */
-export function exportOptions(theme, family, { renderer, source = "" } = {}) {
-  const profile = hostProfile(theme, renderer);
+export function exportOptions(theme, family, { renderer, hostVersion, source = "" } = {}) {
+  const profile = hostProfile(theme, renderer, hostVersion);
   const rendererTarget = profile?.id;
   let outputFormat = theme.outputFormatOverridden
     ? theme.outputFormat
@@ -123,6 +132,7 @@ export function exportOptions(theme, family, { renderer, source = "" } = {}) {
     strokeWidth: theme.strokeWidth,
     advancedMermaidConfig: advancedConfig(theme.advancedMermaidConfig),
     rendererTarget,
+    hostVersion,
     outputFormat,
     // Refresh what an earlier export added. Never add it to a diagram that lacks it.
     includeMetaComments: METADATA.test(source),

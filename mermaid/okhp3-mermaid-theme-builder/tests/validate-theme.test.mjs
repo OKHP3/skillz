@@ -87,6 +87,16 @@ test("fontSize without px (number only) - error", () => {
   assert.ok(result.errors.some((e) => e.includes("fontSize")));
 });
 
+test("words on arrows that blend into their background - warning", () => {
+  const themed = (ink, diagram = "flowchart TD") =>
+    `%%{init: {"theme": "base", "themeVariables": {"primaryTextColor": "${ink}", "edgeLabelBackground": "#ffffff"}}}%%\n${diagram}\n  A -->|x| B`;
+  const { valid, warnings } = validateTheme(themed("#ffffff"));
+  assert.equal(valid, true);
+  assert.match(warnings.join(), /Words on arrows are hard to read: .* 1\.00:1/);
+  assert.deepEqual(validateTheme(themed("#1f1f21")).warnings, []);
+  assert.deepEqual(validateTheme(themed("#ffffff", "sequenceDiagram")).warnings, []);
+});
+
 test("unknown variable name - warning (not error)", () => {
   const code =
     '%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#1a4f8a", "magicInvisibleColor": "#aabbcc"}}}%%\nflowchart TD\n  A --> B';
@@ -148,8 +158,10 @@ test("valid fontSize with px - no error", () => {
 });
 
 test("accepts everything applyTheme writes, for every family and renderer", () => {
-  const source = "---\ntitle: T\n---\nflowchart TD\n  A --> B";
   for (const { id, declarations } of DIAGRAM_CAPABILITIES) {
+    // Flowcharts are also checked for contrast, so only flowchart colors go on one.
+    const body = id === "flowchart" ? "flowchart TD\n  A -->|x| B" : "sequenceDiagram\n  A->>B: x";
+    const source = "---\ntitle: T\n---\n" + body;
     for (const palette of palettes) {
       for (const renderer of [undefined, "github"]) {
         const code = generateThemedCode(source, {

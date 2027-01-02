@@ -3719,6 +3719,7 @@ var RENDERER_PROFILES = [
 		customFontSupport: "none",
 		mermaidVersionApprox: "12 on GitLab.com (documented)",
 		mermaidVersion: "12.0.0",
+		versionVaries: true,
 		caveats: [
 			"CSS injection not supported",
 			"Custom web fonts blocked by CSP, so a system font applies",
@@ -3797,6 +3798,7 @@ var RENDERER_PROFILES = [
 		cssInjectionSupport: "none",
 		customFontSupport: "none",
 		mermaidVersionApprox: "varies by app (11.10 to 12.x in three checked)",
+		versionVaries: true,
 		caveats: [
 			"Third-party plugin required — not native Confluence functionality",
 			"Plugin version determines Mermaid version and feature support",
@@ -3888,6 +3890,22 @@ function getCopyFormat(profile, chosen) {
 function getRendererById(id) {
 	return RENDERER_PROFILES.find((r) => r.id === id);
 }
+/** "v12.1.0", as an `info` diagram shows it, or the number alone. Less than that proves too little. */
+function readMermaidVersion(text = "") {
+	return text.trim().match(/^v?(\d{1,3}\.\d{1,3}\.\d{1,3})$/i)?.[1];
+}
+/** The chosen host, with the version that the reader entered where it depends on their setup. */
+function getHost(options) {
+	const profile = getRendererById(options.rendererTarget ?? "");
+	const entered = profile?.versionVaries && readMermaidVersion(options.hostVersion);
+	if (!profile || !entered) return profile;
+	return {
+		...profile,
+		mermaidVersion: entered,
+		mermaidVersionApprox: "".concat(entered, " (as entered)"),
+		versionEntered: true
+	};
+}
 function supportLabel(s) {
 	switch (s) {
 		case "full": return "Full";
@@ -3914,8 +3932,11 @@ function buildRendererHeaderComment(rendererId) {
 	const suffix = blocked.length > 0 ? " — ".concat(blocked.join(", ")) : "";
 	return "<!-- Target renderer: ".concat(renderer.shortName, suffix, " -->");
 }
-function rendererToScaffoldSection(rendererId, look) {
-	const renderer = getRendererById(rendererId);
+function rendererToScaffoldSection(rendererId, look, hostVersion) {
+	const renderer = getHost({
+		rendererTarget: rendererId,
+		hostVersion
+	});
 	if (!renderer) return "";
 	const lookKey = look ?? "classic";
 	const lookSupport = renderer.looksSupported[lookKey] ?? "unknown";
@@ -4101,8 +4122,8 @@ function embeddedThemeVariables({ palette, diagramFamily, diagram = "", look, fo
 }
 function resolveThemeVariables(options, configTarget, authorConfig) {
 	const { palette, diagramFamily: family, look, fontSize, typography, forPreview } = options;
-	const { diagram, rendererTarget } = options;
-	const version = forPreview ? MERMAID_VERSION_VERIFIED : rendererTarget && getRendererById(rendererTarget)?.mermaidVersion;
+	const { diagram } = options;
+	const version = forPreview ? MERMAID_VERSION_VERIFIED : getHost(options)?.mermaidVersion;
 	const baseVars = buildThemeVars(palette);
 	const overlay = {
 		...familyThemeOverlay(palette, family, configTarget, diagram, authorConfig, version),
@@ -4294,7 +4315,7 @@ function generateThemeHeader(source, options) {
 		diagram: source.body,
 		hasTitle
 	}, resolveMermaidConfigTarget(options), withSankeyColors(source, options.palette, options.diagramFamily));
-	return options.outputFormat === "frontmatter" ? toFrontmatter(settings, source.settings.frontmatter) : toInitDirective(settings, getRendererById(options.rendererTarget ?? "")?.maxLineLength);
+	return options.outputFormat === "frontmatter" ? toFrontmatter(settings, source.settings.frontmatter) : toInitDirective(settings, getHost(options)?.maxLineLength);
 }
 function generateThemedCode(originalCode, options) {
 	const { palette, diagramFamily, includeMetaComments, includeBadge, customThemeName } = options;
@@ -4978,7 +4999,7 @@ function generatePromptScaffoldWithFormat(palette, options, format) {
 	const sourceUrl = palette.sourceUrls?.[0] ? sanitizeSourceUrl(palette.sourceUrls[0]) : null;
 	const colorLines = palette.colors.filter((c) => !["fontFamily", "edgeLabelBackground"].includes(c.key)).map((c) => "- ".concat(COLOR_LABELS[c.key] ?? sanitizeMdText(c.label), ": `", sanitizeMdCode(c.value), "`")).join("\n");
 	const optionalSection = (text) => text ? "".concat(text, "\n\n---\n\n") : "";
-	return "# Mermaid Diagram Prompt Scaffold: ".concat(themeName, "\n\n**Theme:** ", themeLabel, "  \n**Theme ID:** `", paletteId, "`  \n**Version:** ", sanitizeMdText(palette.version), "  \n**Tool:** [Mermaid Theme Builder](", TOOL_URL, ")", sourceUrl ? "\n**Source:** <".concat(sourceUrl, ">") : "", "\n\n", options.rendererTarget ? "".concat(buildRendererHeaderComment(options.rendererTarget), "\n") : "", "---\n\n", partHeader("PART 1: THREAD OPENER", "Paste this whole part as your first message in a new AI thread."), "\n\n## Instructions for AI\n\nWhen you write a ", displayName, ", apply this visual theme exactly. Do not invent colors, do not add CSS, and do not change the theme directive.\n", getBrandGuidance(palette), "\n\n---\n\n## Required: Theme directive\n\n", directiveSection, "\n\n---\n\n## Required: Metadata comments\n\nAdd these lines right after the theme directive:\n\n```\n", metadata, "\n```\n\n---\n\n", classSection, subgraphSection, "## Theme: ", themeName, "\n\n", mdParagraph(palette.description ?? ""), "\n", palette.themeIntent ? "\n**Intended use:** ".concat(sanitizeMdText(palette.themeIntent), "\n") : "", "\n**What takes the theme:** ", capability.notes, "\n\n### Color reference\n\n", colorLines, "\n\n### Font\n\n`", font, "`\n\n---\n\n", optionalSection(options.typography ? typographyToScaffoldSection(options.typography) : ""), optionalSection(options.rendererTarget ? rendererToScaffoldSection(options.rendererTarget, options.look) : ""), "## Rules\n\n", numbered(rules), "\n\n---\n\n## Example\n\n```mermaid\n", example(), "\n```\n\n---\n\n", partHeader("PART 2: UPDATE PROMPT", "Paste this when the diagram has lost its styling."), "\n\n## Update Prompt\n\nThe diagram above has drifted from its theme. Write it again in full with these corrections:\n\n", numbered(updateRules), "\n\nTheme reference:\n\n- Theme: **", themeName, "** (`", paletteId, "`)\n- Primary node color: `", color("primaryColor"), "`\n- Border color: `", color("primaryBorderColor"), "`\n- Accent and line color: `", color("lineColor"), "`\n- Font: `", font, "`\n\n---\n\n", partHeader("PART 3: REPAIR PROMPT", "Paste this when Mermaid reports an error. Add the error text."), "\n\n## Repair Prompt\n\nThe diagram below fails with this error:\n\n```\n[PASTE ERROR HERE]\n```\n\nRepair it so that it renders:\n\n", numbered([
+	return "# Mermaid Diagram Prompt Scaffold: ".concat(themeName, "\n\n**Theme:** ", themeLabel, "  \n**Theme ID:** `", paletteId, "`  \n**Version:** ", sanitizeMdText(palette.version), "  \n**Tool:** [Mermaid Theme Builder](", TOOL_URL, ")", sourceUrl ? "\n**Source:** <".concat(sourceUrl, ">") : "", "\n\n", options.rendererTarget ? "".concat(buildRendererHeaderComment(options.rendererTarget), "\n") : "", "---\n\n", partHeader("PART 1: THREAD OPENER", "Paste this whole part as your first message in a new AI thread."), "\n\n## Instructions for AI\n\nWhen you write a ", displayName, ", apply this visual theme exactly. Do not invent colors, do not add CSS, and do not change the theme directive.\n", getBrandGuidance(palette), "\n\n---\n\n## Required: Theme directive\n\n", directiveSection, "\n\n---\n\n## Required: Metadata comments\n\nAdd these lines right after the theme directive:\n\n```\n", metadata, "\n```\n\n---\n\n", classSection, subgraphSection, "## Theme: ", themeName, "\n\n", mdParagraph(palette.description ?? ""), "\n", palette.themeIntent ? "\n**Intended use:** ".concat(sanitizeMdText(palette.themeIntent), "\n") : "", "\n**What takes the theme:** ", capability.notes, "\n\n### Color reference\n\n", colorLines, "\n\n### Font\n\n`", font, "`\n\n---\n\n", optionalSection(options.typography ? typographyToScaffoldSection(options.typography) : ""), optionalSection(options.rendererTarget ? rendererToScaffoldSection(options.rendererTarget, options.look, options.hostVersion) : ""), "## Rules\n\n", numbered(rules), "\n\n---\n\n## Example\n\n```mermaid\n", example(), "\n```\n\n---\n\n", partHeader("PART 2: UPDATE PROMPT", "Paste this when the diagram has lost its styling."), "\n\n## Update Prompt\n\nThe diagram above has drifted from its theme. Write it again in full with these corrections:\n\n", numbered(updateRules), "\n\nTheme reference:\n\n- Theme: **", themeName, "** (`", paletteId, "`)\n- Primary node color: `", color("primaryColor"), "`\n- Border color: `", color("primaryBorderColor"), "`\n- Accent and line color: `", color("lineColor"), "`\n- Font: `", font, "`\n\n---\n\n", partHeader("PART 3: REPAIR PROMPT", "Paste this when Mermaid reports an error. Add the error text."), "\n\n## Repair Prompt\n\nThe diagram below fails with this error:\n\n```\n[PASTE ERROR HERE]\n```\n\nRepair it so that it renders:\n\n", numbered([
 		"Fix only what causes the error.",
 		"Do NOT change the theme directive, the metadata comments".concat(classUse ? ", the classDef lines" : "", " or any color value."),
 		"Do NOT change the logic of the diagram unless the structure itself causes the error.",
@@ -5726,4 +5747,4 @@ function parseThemeImport(json) {
 		};
 	}
 }
-export { BUILTIN_PALETTES, DIAGRAM_CAPABILITIES, GOVERNANCE_PROFILE_TYPE, KNOWN_COLOR_KEYS, MERMAID_VERSION_VERIFIED, RENDERER_PROFILES, REQUIRED_COLOR_KEYS, completeThemeToPalette, contrastRatio, createGovernanceProfile, describeLongLine, detectDiagram, extractTheme, findLongLine, frontmatterEnd, generatePromptScaffoldWithFormat, generateThemedCode, getCopyFormat, getRendererDefaultOutputFormat, paletteToCompleteTheme, parseGovernanceProfile, parseThemeImport, profileToPortableJson, readDiagramSource, rendererToScaffoldSection, resolveMermaidConfigTarget, sanitizeMdText };
+export { BUILTIN_PALETTES, DIAGRAM_CAPABILITIES, GOVERNANCE_PROFILE_TYPE, KNOWN_COLOR_KEYS, MERMAID_VERSION_VERIFIED, RENDERER_PROFILES, REQUIRED_COLOR_KEYS, completeThemeToPalette, contrastRatio, contrastRatioOf, createGovernanceProfile, describeLongLine, detectDiagram, extractTheme, findLongLine, frontmatterEnd, generatePromptScaffoldWithFormat, generateThemedCode, getCopyFormat, getHost, getRendererDefaultOutputFormat, paletteToCompleteTheme, parseGovernanceProfile, parseThemeImport, profileToPortableJson, readDiagramSource, readMermaidVersion, rendererToScaffoldSection, resolveMermaidConfigTarget, sanitizeMdText };

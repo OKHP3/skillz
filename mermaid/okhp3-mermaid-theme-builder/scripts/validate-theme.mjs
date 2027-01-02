@@ -7,6 +7,8 @@
 import { isMain, readText, runScript } from "./lib/cli.mjs";
 import {
   BUILTIN_PALETTES,
+  contrastRatioOf,
+  detectDiagram,
   DIAGRAM_CAPABILITIES,
   generateThemedCode,
   KNOWN_COLOR_KEYS,
@@ -95,6 +97,19 @@ export function validateTheme(input) {
     }
     if (!emittedVariables().has(key)) {
       warnings.push(`themeVariable "${key}" is not one the Theme Builder writes. Check the name.`);
+    }
+  }
+
+  // Mermaid writes the words on a flowchart's arrows in the color of the words in its shapes.
+  const colorOf = (name) => values.get("themeVariables." + name);
+  const ink = colorOf("nodeTextColor") ?? colorOf("primaryTextColor");
+  const behind = colorOf("edgeLabelBackground");
+  if (detectDiagram(code).family === "flowchart" && ink && behind) {
+    const ratio = contrastRatioOf(String(ink), String(behind));
+    if (ratio !== null && ratio < 4.5) {
+      warnings.push(
+        `Words on arrows are hard to read: ${ink} on edgeLabelBackground ${behind} is ${ratio.toFixed(2)}:1. Aim for 4.5:1.`
+      );
     }
   }
   return { valid: errors.length === 0, errors, warnings };

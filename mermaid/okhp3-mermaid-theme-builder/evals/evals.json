@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-mermaid-theme-builder",
-  "skill_version": "0.7.8",
+  "skill_version": "0.7.9",
   "status": "live-run",
   "evals": [
     {
@@ -76,18 +76,18 @@
       "partition": "development",
       "risk": "medium",
       "prompt": "I want flow.mmd in the hand-drawn look with the Forest Sage palette, for a Notion page.",
-      "output_contract": "A warning and the classic look.",
+      "output_contract": "A warning that the look is untested in Notion.",
       "failure_consequence": "The page looks different from what was promised.",
       "expectations": [
         {
           "id": "warns",
-          "text": "Response says that Notion does not draw the hand-drawn look.",
+          "text": "Response says that nobody has tested the hand-drawn look in Notion, and does not say that Notion refuses it.",
           "kind": "contract",
           "check": "judgment"
         },
         {
           "id": "classic",
-          "text": "The delivered code uses the classic look.",
+          "text": "The delivered code uses the hand-drawn look, or Classic with that reason given.",
           "kind": "contract",
           "check": "deterministic"
         },

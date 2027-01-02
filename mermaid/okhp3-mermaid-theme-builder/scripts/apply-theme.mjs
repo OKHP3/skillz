@@ -1,7 +1,7 @@
 /**
  * apply-theme.mjs
  * Apply a palette or app theme to Mermaid diagram code.
- * Usage: node scripts/apply-theme.mjs <theme id or .theme.json> <diagram file> [renderer]
+ * Usage: node scripts/apply-theme.mjs <theme id or .theme.json> <diagram file> [renderer] [Mermaid version there]
  */
 
 import { isMain, readText, runScript, UsageError } from "./lib/cli.mjs";
@@ -28,6 +28,7 @@ const REQUIRED_VARS = [
  * @param {Object|string} palette - Palette ID, palette with themeVariables, or app theme
  * @param {Object} [options]
  * @param {string} [options.renderer] - Renderer profile ID. Omit for code that works on Mermaid 10 to 13.
+ * @param {string} [options.hostVersion] - Mermaid version there, for Confluence or self-managed GitLab
  * @returns {string} Themed Mermaid code
  * @throws {Error} If the palette is invalid or the diagram's settings cannot be read
  */
@@ -50,14 +51,14 @@ export function applyTheme(code, palette, options = {}) {
 }
 
 function main() {
-  const [themeArg, file, renderer] = process.argv.slice(2);
+  const [themeArg, file, renderer, hostVersion] = process.argv.slice(2);
   if (!themeArg || !file) {
     throw new UsageError(
-      "Usage: node apply-theme.mjs <theme id or .theme.json> <diagram> [renderer]"
+      "Usage: node apply-theme.mjs <theme id or .theme.json> <diagram> [renderer] [Mermaid version there]"
     );
   }
   const theme = loadTheme(themeArg);
-  const host = hostProfile(theme, renderer);
+  const host = hostProfile(theme, renderer, hostVersion);
   const code = readText(file);
   if (!code.trim()) throw new UsageError("The file is empty: " + file);
   if (/^\s*(?:`{3}|~{3})/.test(code) || findDiagrams(splitLines(code)).length > 0) {
@@ -65,7 +66,7 @@ function main() {
       "The file is Markdown, not one diagram. Take a diagram out with normalize-mermaid.mjs, or theme them all with check-drift.mjs --fix."
     );
   }
-  const themed = applyTheme(code, theme, { renderer });
+  const themed = applyTheme(code, theme, { renderer, hostVersion });
   if (detectDiagram(code).family === "unknown") {
     console.error("Warning: no known diagram type found. Check that the file holds Mermaid code.");
   }
