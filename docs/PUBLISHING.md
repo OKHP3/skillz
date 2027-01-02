@@ -145,57 +145,34 @@ Before adding or promoting `overkillhill.com/skillz-forge/`:
 
 ## Syncing the overkillhill.com dossier
 
-The dossier moved to `overkillhill.com/skillz-forge/`. The old
-`/projects/skillz/` address is now a notice page that points there. The 2026-08
-record below describes the page at its old address; the current source files are
-listed in `docs/PRD-SKILLZ-FORGE-CURRENT.md`.
+The dossier is `overkillhill.com/skillz-forge/`. The old `/projects/skillz/`
+address is a notice page that points there.
 
-`overkillhill.com/projects/skillz/` is **not** generated from this repository --
-it lives in the separate `OKHP3/OverKill-Hill` repo as hand-authored static
-HTML, so nothing in this codebase or its CI can push an update to it directly.
-Confirmed live on 2026-08-05, the dossier still read "75 public distribution
-skills across 12 active families" and labeled Compare and Activity as
-"Planned," while this repo's own docs already carried the correct current
-numbers and feature state. It was hand-corrected on 2026-08-06, but a
-hand-corrected page can drift again the same way with no warning.
+The page is **not** generated from this repository. It is authored in the
+separate `OKHP3/OverKill-Hill` repo under `site-src/pages/skillz-forge/`, and that
+repo's site builder writes `skillz-forge/index.html`. Nothing in this codebase or
+its CI can push an update to it. Its requirements are in
+[`PRD-SKILLZ-FORGE-CURRENT.md`](PRD-SKILLZ-FORGE-CURRENT.md).
 
-**Decision (2026-08-06): hybrid sync.** The two fields that actually drifted
-(skill count, family count) are simple numbers with one unambiguous source
-(`project-summary.json`), so the dossier now fetches and displays them live
-instead of relying on a human to notice and re-type them. The richer
-shipped-feature roadmap section (Compare/Activity/Composer/etc., with curated
-descriptive prose per feature) is not similarly automated -- mapping a
-`capabilities` boolean onto the right prose block is a judgment call each
-time a feature ships, not a safe blind substitution, so it stays
-hand-maintained behind an explicit manual-sync checklist instead.
+**Decision (2026-08-06): hybrid sync.** The skill and family counts drifted when
+they were typed by hand, so the page now reads them from one source. The
+shipped-feature roadmap stays hand-maintained, because matching a `capabilities`
+flag to the right description is a judgment call each time a feature ships.
 
-### Live-synced when reachable (fallback review required)
+### Live-synced counts (no stored fallback numbers)
 
-`projects/skillz/index.html` in `OKHP3/OverKill-Hill` carries an inline
-`<script>` (added 2026-08-06) that fetches
-`https://okhp3.github.io/skillz/data/project-summary.json` on every page load
-and rewrites:
+A script on the page fetches
+`https://okhp3.github.io/skillz/data/project-summary.json` on every page load and
+fills in the skill count, the family count, the snapshot date, and the maturity
+summary.
 
-- the "Hot off the FORGE" banner's skill/family count,
-- the "Current Inventory" heading's skill/family count,
-- the inventory paragraph's "as of" date.
+Before the fetch finishes, the page shows neutral text such as "Pending". If the
+fetch fails, it shows "Unavailable" and a link to the live Forge catalog, and
+writes a `[skillz dossier]` warning to the browser console. Repeated warnings mean
+the endpoint moved or its response changed.
 
-This is progressive enhancement, not a hard dependency: the HTML already
-carries the last-known-good numbers as static text, and the script only
-overwrites them on a successful fetch. If `project-summary.json` is
-unreachable (CORS change, endpoint move, visitor offline), the page silently
-keeps showing the last hand-synced numbers rather than breaking or showing a
-blank state -- check the browser console for a `[skillz dossier]` warning if
-the live numbers ever look stale; that's the signal the fetch is failing and
-this mechanism needs attention (endpoint moved, response shape changed,
-etc.), not that a human forgot to type new numbers.
-
-When the generated inventory changes, update every static fallback in
-`projects/skillz/index.html` in the same OverKill Hill change: the banner, the
-inventory heading's `data-fallback` values, any summary cards, and the
-last-synced date. This preserves truthful offline and fetch-failure behavior;
-the live fetch is a convergence check, not permission to leave stale fallback
-copy behind.
+Do not add static fallback counts to the page. Never leave a stale number labeled
+current.
 
 ### Still manual (documented trigger + checklist)
 
@@ -216,8 +193,8 @@ When either happens, whoever has edit access to `OKHP3/OverKill-Hill` should:
       longer matches, and its description if the feature scope changed.
 - [ ] Update the "Recommended positioning" one-liner in
       `docs/PUBLIC_SURFACES.md` if it changed, then paste the new copy in.
-- [ ] Refresh the static count and date fallbacks described above, even though
-      the live page will replace them after a successful fetch.
+- [ ] Edit the page under `site-src/pages/skillz-forge/`, not the generated
+      `skillz-forge/index.html`, and run that repo's site builder.
 
 There is no automated trigger for this half -- it remains a manual step, owned
 by whoever maintains `OKHP3/OverKill-Hill`, same as before this decision.
@@ -247,8 +224,8 @@ Before cutting any release tag, all of the following must hold:
       `artifacts/forge/scripts/verify-deploy-trigger.mjs` passes, confirming the Pages
       deploy workflow's trigger paths stay family-agnostic (adding or
       renaming a family does not silently stop deploys from firing).
-- [ ] **Doc counts agree.** `README.md`, `docs/PUBLIC_SURFACES.md`, and
-      `docs/CHANGELOG.md` all state the same skill count and family count as
+- [ ] **Doc counts agree.** Every current skill or family count in `README.md`,
+      `AGENTS.md`, and the release notes in `docs/CHANGELOG.md` matches
       the generated `artifacts/forge/public/data/catalog.json` / `skillz.manifest.json`
       at tag time.
 - [ ] **No fabricated provenance.** Every catalogued skill's
@@ -260,7 +237,7 @@ Before cutting any release tag, all of the following must hold:
       shallow checkout -- see `forge-shallow-checkout-provenance` decision.)
 - [ ] **Public-truth convergence, if the tag will be described publicly.**
       If the release notes or any public surface (e.g. the
-      `overkillhill.com/projects/skillz/` dossier) will describe this tag's
+      `overkillhill.com/skillz-forge/` dossier) will describe this tag's
       state, that public description must already match what the tag
       actually contains -- not what it is planned to contain next.
 - [ ] **Live verification, when the deploy target is reachable.** If the tag

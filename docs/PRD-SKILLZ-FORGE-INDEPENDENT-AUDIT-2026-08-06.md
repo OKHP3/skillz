@@ -2,6 +2,7 @@
 
 **Author:** Claude (Cowork), acting as independent second opinion, per direct instruction from Jamie Hill
 **Date:** 2026-08-06
+**Update, 2027-01-02:** This is a dated record. [`PRD-SKILLZ-FORGE-CURRENT.md`](PRD-SKILLZ-FORGE-CURRENT.md) is the current directive.
 **Status:** Authoritative for next-phase planning. This is the current top-level directive in `docs/`; other PRDs, audits, and evaluations from this project's planning history are archived at `docs/archive/planning-2026-08/`. Supersedes nothing on the P0 fixes already verified live below; extends and partially corrects `docs/archive/planning-2026-08/PRD-SKILLZ-FORGE-M4-CONVERGENCE-2026-08-05.md`.
 **Method:** Reconstructed vision from 24 repo documents (README, AGENTS.md, docs/, ADRs, audits, evidence, handoffs). Verified current state by fetching the live app at `okhp3.github.io/skillz`, its live `catalog.json` and `project-summary.json`, the live `overkillhill.com/projects/skillz/` dossier and its GitHub source, and by reading the `forge/` React/TypeScript source directly. Every claim below is tagged **live-verified**, **source-verified**, or **doc-only** so you can tell what I actually checked from what I'm relaying.
 
