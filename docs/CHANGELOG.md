@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-02 Theme builder skill 0.7.9
+
+- Update `okhp3-mermaid-theme-builder` from 0.7.8 to 0.7.9, copied from its
+  home, Mermaid Theme Builder, after its
+  [PR 224](https://github.com/OKHP3/mermaid-theme-builder/pull/224).
+- `apply-theme.mjs` and `check-drift.mjs` take the Mermaid version that a
+  Confluence app or self-managed GitLab runs, so a centered pie legend gets the
+  right color there.
+- `validate-theme.mjs` warns when the words on arrows are hard to read.
+- The description also covers CI and pull request checks for off-theme diagrams.
+- The plugin icon stays in Theme Builder. Every other file is identical.
+
 ## 2027-01-02 Public-surface docs match the current library
 
 - `docs/PUBLIC_SURFACES.md` lists all 24 families and no longer repeats the August

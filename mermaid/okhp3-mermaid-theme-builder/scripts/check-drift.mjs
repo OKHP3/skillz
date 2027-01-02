@@ -2,7 +2,7 @@
  * check-drift.mjs
  * Enforce one theme across the Mermaid diagrams of a repository.
  *
- * node check-drift.mjs --theme <file or palette id> [--renderer <id>] [--fix] [--json] <paths>
+ * node check-drift.mjs --theme <file or palette id> [--renderer <id> [--mermaid-version <x.y.z>]] [--fix] [--json] <paths>
  *
  * Exit codes: 0 clean, 1 drift, 2 bad usage or unreadable input.
  */
@@ -29,7 +29,7 @@ import { hostProfile, loadTheme, readThemeSettings, themedCode } from "./lib/the
 export { loadTheme };
 
 const USAGE =
-  "Usage: node check-drift.mjs --theme <theme.json or palette id> [--renderer <id>] [--fix] [--json] <files or folders>";
+  "Usage: node check-drift.mjs --theme <theme.json or palette id> [--renderer <id> [--mermaid-version <x.y.z>]] [--fix] [--json] <files or folders>";
 const DIAGRAM_FILES = new Set([".mmd", ".mermaid"]);
 const MARKDOWN_FILES = new Set([".md", ".mdx"]);
 const STATUS = {
@@ -57,12 +57,14 @@ function comparable(path, value) {
   return hex.length === 3 || hex.length === 4 ? [...hex].map((c) => c + c).join("") : hex;
 }
 
-export function checkDiagram(code, theme, renderer) {
+export function checkDiagram(code, theme, renderer, hostVersion) {
   const { family } = detectDiagram(code);
   const actual = readThemeSettings(code);
   if (actual.unreadable) return { family, status: "unreadable-settings", differences: [] };
 
-  const expected = readThemeSettings(themedCode(code, theme, family, { renderer })).values;
+  const expected = readThemeSettings(
+    themedCode(code, theme, family, { renderer, hostVersion })
+  ).values;
   const differences = [...new Set([...expected.keys(), ...actual.values.keys()])]
     .filter(
       (path) => comparable(path, expected.get(path)) !== comparable(path, actual.values.get(path))
@@ -107,7 +109,7 @@ function rewrite(lines, block, code, eol) {
 
 const lineName = ({ line }) => "Line " + line + " of this diagram";
 
-function processFile(path, theme, renderer, fix) {
+function processFile(path, { theme, renderer, hostVersion, fix }) {
   const bytes = readFileSync(path);
   const decoded = bytes.toString("utf8");
   const bom = decoded.startsWith("\uFEFF") ? "\uFEFF" : "";
@@ -117,7 +119,7 @@ function processFile(path, theme, renderer, fix) {
     ? [{ line: 1, start: 0, end: lines.length, lead: "", closed: true }]
     : findDiagrams(lines, { mdx: extname(path).toLowerCase() === ".mdx" });
   const eol = lines.find((line) => line.eol)?.eol ?? "\n";
-  const host = hostProfile(theme, renderer);
+  const host = hostProfile(theme, renderer, hostVersion);
   const results = [];
   let changed = false;
 
@@ -126,7 +128,7 @@ function processFile(path, theme, renderer, fix) {
     const codeOf = (slice) => slice.map((line) => dedent(line.text, block.lead)).join("\n");
     const code = codeOf(lines.slice(block.start, block.end));
     if (!code.trim()) continue;
-    const result = { line: block.line, ...checkDiagram(code, theme, renderer) };
+    const result = { line: block.line, ...checkDiagram(code, theme, renderer, hostVersion) };
     results.unshift(result);
     const longLine = findLongLine(host, code);
     if (longLine) {
@@ -140,10 +142,10 @@ function processFile(path, theme, renderer, fix) {
     else if (!block.closed) reason = "the fence is not closed";
     else if (!Buffer.from(decoded).equals(bytes)) reason = "the file is not valid UTF-8";
     if (!reason) {
-      const themed = themedCode(code, theme, result.family, { renderer });
+      const themed = themedCode(code, theme, result.family, { renderer, hostVersion });
       const replacement = rewrite(lines, block, themed, eol);
       // Never write something that would still fail the check, or that is no longer that diagram.
-      const verified = checkDiagram(codeOf(replacement), theme, renderer);
+      const verified = checkDiagram(codeOf(replacement), theme, renderer, hostVersion);
       if (verified.status === "matches" && verified.family === result.family) {
         lines = [...lines.slice(0, block.start), ...replacement, ...lines.slice(block.end)];
         result.fixed = true;
@@ -214,11 +216,16 @@ function collect(paths) {
   return { files: [...files.values()], skipped };
 }
 
-export function checkDrift({ theme, renderer, fix = false, paths }) {
+export function checkDrift({ theme, renderer, hostVersion, fix = false, paths }) {
   const { files, skipped } = collect(paths);
   const results = [];
   for (const { path, readOnly } of files) {
-    for (const result of processFile(path, theme, renderer, fix && !readOnly)) {
+    for (const result of processFile(path, {
+      theme,
+      renderer,
+      hostVersion,
+      fix: fix && !readOnly,
+    })) {
       if (fix && readOnly && result.status !== "matches") {
         result.reason = "the path is a symlink";
       }
@@ -279,6 +286,8 @@ function parseArgs(argv) {
     else if (arg === "--theme" || arg === "--renderer") {
       if (argv[i + 1] === undefined) throw new UsageError(arg + " needs a value");
       args[arg.slice(2)] = argv[++i];
+    } else if (arg === "--mermaid-version") {
+      args.hostVersion = argv[++i] ?? "";
     } else if (arg === "--") args.paths.push(...argv.splice(i + 1));
     else if (arg.startsWith("-")) throw new UsageError("Unknown option: " + arg);
     else args.paths.push(arg);
@@ -296,11 +305,12 @@ export function main(argv) {
   try {
     const args = parseArgs([...argv]);
     const theme = loadTheme(args.theme);
+    const host = hostProfile(theme, args.renderer, args.hostVersion);
     const outcome = checkDrift({ ...args, theme });
     if (args.json) {
       const header = {
         theme: { id: theme.id, name: theme.name },
-        renderer: hostProfile(theme, args.renderer)?.id ?? null,
+        renderer: host?.id ?? null,
       };
       console.log(JSON.stringify({ ...header, ...outcome }, null, 2));
     } else report(outcome);
