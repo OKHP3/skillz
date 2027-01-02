@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-02 Public-surface docs match the current library
+
+- `docs/PUBLIC_SURFACES.md` lists all 24 families and no longer repeats the August
+  skill count. It points to the manifest instead.
+- `docs/PUBLISHING.md` describes the page at `/skillz-forge/` as it works today,
+  without stored fallback numbers.
+- `docs/README.md` names `PRD-SKILLZ-FORGE-CURRENT.md` as the current directive.
+
 ## 2027-01-01 Replit GitHub sync stops hanging on git prompts
 
 - `okhp3-replit-github-sync` 1.1.0 adds a non-interactive execution section:
