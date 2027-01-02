@@ -25,7 +25,8 @@ class SweepTests(unittest.TestCase):
         config = cls.base / 'gitconfig'
         config.write_text('[user]\nname=Test\nemail=test@example.invalid\n'
                           '[init]\ndefaultBranch=main\n[protocol "file"]\nallow=always\n')
-        cls.env = dict(os.environ, HOME=str(cls.home), USERPROFILE=str(cls.home),
+        cls.env = {name: os.environ[name] for name in ('PATH', 'SYSTEMROOT', 'TMPDIR') if name in os.environ}
+        cls.env.update(HOME=str(cls.home), USERPROFILE=str(cls.home),
                        GIT_CONFIG_GLOBAL=str(config), GIT_CONFIG_NOSYSTEM='1')
         cls.build()
         cls.before = cls.files()
@@ -204,6 +205,14 @@ class SweepTests(unittest.TestCase):
                             '--out', str(out)], check=True, capture_output=True, env=self.env)
             text = (out / 'combined-ledger.csv').read_text(encoding='utf-8-sig')
             self.assertEqual(sorted(l.split(',')[0] for l in text.splitlines()[1:]), expected, into)
+
+    def test_unrelated_settings_are_not_passed_to_git(self):
+        code = 'import json, runpy, sys; print(json.dumps(sorted(runpy.run_path(sys.argv[1])["ENV"])))'
+        env = dict(self.env, OTHER_SECRET='x', GIT_DIR='/nowhere', HTTPS_PROXY='http://proxy.invalid')
+        names = json.loads(subprocess.run([sys.executable, '-c', code, str(SCRIPT)], check=True,
+                                          capture_output=True, text=True, env=env).stdout)
+        self.assertIn('HTTPS_PROXY', names)
+        self.assertFalse({'OTHER_SECRET', 'GIT_DIR'} & set(names))
 
     def test_ignored_folder_holding_only_a_checkout_is_not_reported_as_loose_files(self):
         rows = {Path(r['path']).name: r for r in self.fetched['folders']}
