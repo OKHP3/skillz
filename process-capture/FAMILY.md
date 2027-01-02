@@ -37,7 +37,7 @@ The family includes `okhp3-recurring-task-capture` as its meta-layer.
 | [okhp3-ai-workforce-bench-gate](okhp3-ai-workforce-bench-gate/SKILL.md) | Review an AI automation or headcount-reduction proposal for hidden apprenticeship, succession and... | 0.2.0 |
 | [okhp3-as-is-process-capture](okhp3-as-is-process-capture/SKILL.md) | Capture and normalise a current-state process description into a structured as-is process YAML wi... | 0.3.2 |
 | [okhp3-bpmn-recoverability-audit](okhp3-bpmn-recoverability-audit/SKILL.md) | Audit a diagram-derived pns.yaml — lacking a companion pir.yaml, typically from okhp3-bpmn-to-pro... | 0.3.4 |
-| [okhp3-bpmn-to-process-narrative](okhp3-bpmn-to-process-narrative/SKILL.md) | Reconstruct a traceable draft Process Narrative Specification from a textual process-map diagram.... | 0.2.12 |
+| [okhp3-bpmn-to-process-narrative](okhp3-bpmn-to-process-narrative/SKILL.md) | Reconstruct a traceable draft Process Narrative Specification from a textual process-map diagram.... | 0.2.13 |
 | [okhp3-decision-model-authoring](okhp3-decision-model-authoring/SKILL.md) | Author and validate decision models from PNS decision points using DMN-aligned rule tables. Use t... | 0.3.4 |
 | [okhp3-elicitation-interviews](okhp3-elicitation-interviews/SKILL.md) | Use an existing Process Intake Record (PIR) to plan interviews and workshops. Check one case with... | 0.8.1 |
 | [okhp3-future-state-change-strategy](okhp3-future-state-change-strategy/SKILL.md) | Design a target-state process and a structured change strategy from a gap analysis. Use this skil... | 0.4.1 |
@@ -54,5 +54,5 @@ The family includes `okhp3-recurring-task-capture` as its meta-layer.
 | [okhp3-sop-work-instructions](okhp3-sop-work-instructions/SKILL.md) | Generate Standard Operating Procedures (SOPs) and work instructions from a validated PNS. Use thi... | 0.8.1 |
 | [okhp3-stakeholder-and-role-mapping](okhp3-stakeholder-and-role-mapping/SKILL.md) | Derive and validate a structured stakeholder register from a completed Process Intake Record. Use... | 0.5.2 |
 | [okhp3-success-reconstruction](okhp3-success-reconstruction/SKILL.md) | Reconstruct a successful one-off and design tests for a repeatable success class. Use for "bottle... | 0.1.0 |
-| [okhp3-visual-process-modeling](okhp3-visual-process-modeling/SKILL.md) | Check readiness and choose a diagram type. Use a validated PNS to draw a BPMN process or skill wo... | 0.7.12 |
+| [okhp3-visual-process-modeling](okhp3-visual-process-modeling/SKILL.md) | Check readiness and choose a diagram type. Use a validated PNS to draw a BPMN process or skill wo... | 0.7.13 |
 <!-- FAMILY_INVENTORY_END -->

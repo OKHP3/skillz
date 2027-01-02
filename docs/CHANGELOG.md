@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 Skills copied from their home repositories
+
+- `okhp3-bpmn-to-process-narrative`: 0.2.12 to 0.2.13 (OKHP3/mermaid-diagram-bpmn `497f3ca`)
+- `okhp3-process-validation-scoring`: 0.8.2, files changed (OKHP3/mermaid-diagram-bpmn `497f3ca`)
+- `okhp3-visual-process-modeling`: 0.7.12 to 0.7.13 (OKHP3/mermaid-diagram-bpmn `497f3ca`)
+
 ## 2027-01-02 Repository janitor passes Git only the settings it needs
 
 - `okhp3-repository-janitor` 0.5.1. `audit_mirrors.py` and `repo_sweep.py` handed Git the
