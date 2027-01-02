@@ -1,10 +1,14 @@
 {
   "name": "@okhp3/mermaid-publish-tools",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@mermaid-js/mermaid-cli": "12.2.0",
+    "@mermaid-js/layout-elk": "13.0.0",
+    "@mermaid-js/plugin-hand-drawn": "13.0.0",
+    "@mermaid-js/plugin-math": "13.0.0",
+    "@okhp3/mermaid-diagram-bpmn": "0.4.1",
+    "@resvg/resvg-js": "2.6.2",
     "mermaid": "13.0.0"
   }
 }

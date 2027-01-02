@@ -1,24 +1,37 @@
 #!/usr/bin/env bash
 #
 # OKHP3 Mermaid render pipeline
-# Usage: render-pipeline.sh <input.mmd> [output.svg|output.txt|output.png] [puppeteer-config.json]
+# Usage: render-pipeline.sh [--live-colors] <input.mmd> [output.svg|output.txt|output.png]
 #
-#   .svg, .txt  Mermaid's own command. It needs no browser.
-#   .png        mermaid-cli, which downloads a browser on first use. The optional
-#               third argument is its browser config; the other formats ignore it.
+# Draws with Mermaid itself. No format needs a browser.
+#   .svg   Plain colors, which programs other than browsers can read. With
+#          --live-colors, colors are CSS variables that a web page can change.
+#   .png   The same drawing at double size, on white.
+#   .txt   Characters, for a terminal or a commit message.
 #
-# Both tools run at the exact version that ../package.json pins.
-# Input and output are never deleted.
+# The npm packages come from the versions that ../package.json pins, and only
+# those that the diagram needs. Input and output are never deleted.
 # Exit codes: 0 = success, 1 = bad usage, 2 = missing dependency, 3 = could not draw.
 
 set -euo pipefail
 
-INPUT="${1:-}"
-OUTPUT="${2:-}"
-PUPPETEER_CONFIG="${3:-}"
+FLAGS=()
+FILES=()
+for arg in "$@"; do
+  case "$arg" in
+    --live-colors) FLAGS+=("$arg") ;;
+    --*)
+      echo "ERROR: unknown option: $arg" >&2
+      exit 1
+      ;;
+    *) FILES+=("$arg") ;;
+  esac
+done
+INPUT="${FILES[0]:-}"
+OUTPUT="${FILES[1]:-${INPUT%.mmd}.svg}"
 
 if [[ -z "$INPUT" ]]; then
-  echo "Usage: render-pipeline.sh <input.mmd> [output.svg|output.txt|output.png] [puppeteer-config.json]" >&2
+  echo "Usage: render-pipeline.sh [--live-colors] <input.mmd> [output.svg|output.txt|output.png]" >&2
   echo "  Without an output, it writes <input-basename>.svg next to the input." >&2
   exit 1
 fi
@@ -26,21 +39,25 @@ if [[ ! -f "$INPUT" ]]; then
   echo "ERROR: input file not found: $INPUT" >&2
   exit 1
 fi
-if [[ -n "$PUPPETEER_CONFIG" && ! -f "$PUPPETEER_CONFIG" ]]; then
-  echo "ERROR: Puppeteer config file not found: $PUPPETEER_CONFIG" >&2
+if [[ ! "$OUTPUT" =~ \.(svg|txt|png)$ ]]; then
+  echo "ERROR: the output must end in .svg, .txt or .png: $OUTPUT" >&2
   exit 1
 fi
-OUTPUT="${OUTPUT:-${INPUT%.mmd}.svg}"
-
-case "$OUTPUT" in
-  *.svg) PACKAGE="mermaid" COMMAND="mermaid" FORMAT="svg" ;;
-  *.txt) PACKAGE="mermaid" COMMAND="mermaid" FORMAT="ascii" ;;
-  *.png) PACKAGE="@mermaid-js/mermaid-cli" COMMAND="mmdc" ;;
-  *)
-    echo "ERROR: the output must end in .svg, .txt or .png: $OUTPUT" >&2
-    exit 1
-    ;;
-esac
+if [[ ! -d "$(dirname -- "$OUTPUT")" ]]; then
+  echo "ERROR: the output folder does not exist: $(dirname -- "$OUTPUT")" >&2
+  exit 1
+fi
+if [[ -d "$OUTPUT" ]]; then
+  echo "ERROR: the output is a folder: $OUTPUT" >&2
+  exit 1
+fi
+if [[ "$INPUT" -ef "$OUTPUT" ]]; then
+  echo "ERROR: the output would overwrite the diagram source: $OUTPUT" >&2
+  exit 1
+fi
+if [[ -n "${FILES[2]:-}" ]]; then
+  echo "Note: ignoring ${FILES[2]}. PNG no longer needs a browser, so it has no browser config." >&2
+fi
 
 if ! command -v node >/dev/null 2>&1 || ! command -v npx >/dev/null 2>&1; then
   echo "ERROR: Node.js and npx are required for local rendering." >&2
@@ -48,40 +65,31 @@ if ! command -v node >/dev/null 2>&1 || ! command -v npx >/dev/null 2>&1; then
   exit 2
 fi
 
-PACKAGE_JSON="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/package.json"
-VERSION="$(node -p 'require(process.argv[1]).devDependencies[process.argv[2]]' "$PACKAGE_JSON" "$PACKAGE")"
-if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  echo "ERROR: package.json must pin $PACKAGE to an exact version." >&2
+RENDER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/render.mjs"
+if [[ ! -f "$RENDER" || ! -f "${RENDER%/*}/../package.json" ]]; then
+  echo "ERROR: render.mjs or package.json is missing. Run the script from its own skill folder, not from a copy or a link to the file." >&2
   exit 2
 fi
-
-RUN=(npx --yes "--package=$PACKAGE@$VERSION" "$COMMAND")
-LOCAL="$(dirname "$PACKAGE_JSON")/node_modules/.bin/$COMMAND"
-if [[ -x "$LOCAL" ]] && [[ "$("$LOCAL" --version)" == "$VERSION" ]]; then
-  RUN=("$LOCAL")
+MISSING="$(node "$RENDER" --packages "$INPUT" "$OUTPUT")"
+RUN=(node "$RENDER")
+if [[ -n "$MISSING" ]]; then
+  PACKAGES=()
+  while IFS= read -r package; do PACKAGES+=("--package=${package%$'\r'}"); done <<<"$MISSING"
+  RUN=(npx --yes "${PACKAGES[@]}" -- node "$RENDER")
+  echo "Using npm packages (the first run downloads them):" $MISSING
 fi
 
-echo "Rendering $INPUT -> $OUTPUT with $PACKAGE $VERSION (the first run may download it)..."
+echo "Rendering $INPUT -> $OUTPUT ..."
+status=0
+"${RUN[@]}" "$INPUT" "$OUTPUT" ${FLAGS[@]+"${FLAGS[@]}"} || status=$?
 
-draw() {
-  if [[ "$COMMAND" == "mmdc" ]]; then
-    local args=(-i "$INPUT" -o "$OUTPUT")
-    [[ -n "$PUPPETEER_CONFIG" ]] && args+=(-p "$PUPPETEER_CONFIG")
-    "${RUN[@]}" "${args[@]}"
-  else
-    # Through a second file, so that a failure keeps an earlier render.
-    "${RUN[@]}" render "$INPUT" --format "$FORMAT" >"$OUTPUT.partial" && mv "$OUTPUT.partial" "$OUTPUT"
-  fi
-}
-
-if draw; then
+if [[ $status == 0 ]]; then
   echo "OK: $OUTPUT written. Input preserved at $INPUT."
-  [[ "$OUTPUT" == *.svg ]] && echo "Note: this SVG is for browsers. For Word, slides or PDF, render a .png."
   echo "Next: view $OUTPUT and check it against the audience profile (Gate 3)."
-else
-  rm -f "$OUTPUT.partial"
-  echo "FAILED: $PACKAGE could not draw the diagram. The error is above." >&2
-  echo "For a syntax error, return to okhp3-mermaid-core Gate 1. For a browser or" >&2
-  echo "download error, repair the tool and leave the diagram as it is." >&2
-  exit 3
+  exit 0
 fi
+echo "FAILED: $OUTPUT was not written. The error is above." >&2
+[[ $status == 2 ]] && exit 2
+echo "For a syntax error, return to okhp3-mermaid-core Gate 1. For a download" >&2
+echo "error, repair the tool and leave the diagram as it is." >&2
+exit 3

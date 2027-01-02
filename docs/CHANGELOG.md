@@ -1,13 +1,10 @@
 # Changelog
 
-## 2027-01-02 Process version comparison, and a check that fits the new renderer
+## 2027-01-02 Process version comparison
 
-- Add `okhp3-process-version-comparison` 0.1.4 to the Process Capture family, an exact
+- Add `okhp3-process-version-comparison` 0.1.5 to the Process Capture family, an exact
   copy from its home, BPMN for Mermaid. It compares the records of one process across
   sites, teams or revisions. The SOP skill already pointed to it.
-- The technology check also works with `okhp3-mermaid-publish` 0.5.0, which draws with
-  Mermaid itself and no longer pins Mermaid CLI. It compares every pinned package with
-  the installed version, and runs the package's drawing tests where it has them.
 
 ## 2027-01-02 Support copies brought up to date
 
@@ -38,6 +35,16 @@
 - `okhp3-sop-work-instructions`: 0.7.2 to 0.8.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-stakeholder-and-role-mapping`: 0.5.1 to 0.5.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-visual-process-modeling`: 0.7.7 to 0.7.12 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+
+## 2027-01-02 Mermaid publish skill draws without a browser
+
+- `okhp3-mermaid-publish`: 0.4.1 to 0.5.0, an exact copy of OKHP3/mermaid-theme-builder
+  `d50006b`. The render script draws SVG, PNG and text with Mermaid itself and no longer
+  uses Mermaid CLI or a browser. SVG files have plain colors, so programs that aren't
+  browsers can read them; `--live-colors` brings the CSS variables back.
+- The technology check installs and compares every package that the skill pins, and runs
+  the skill's drawing tests where it has them.
+- The skill's recorded benchmark is for 0.4.1, so its evidence now counts as historical.
 
 ## 2027-01-02 Live results for the LinkedIn facts rule
 

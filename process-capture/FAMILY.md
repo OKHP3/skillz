@@ -46,7 +46,7 @@ The family includes `okhp3-recurring-task-capture` as its meta-layer.
 | [okhp3-process-measures-controls](okhp3-process-measures-controls/SKILL.md) | Define process performance measures, KPIs, and compliance controls for a validated PNS. Use this ... | 0.4.1 |
 | [okhp3-process-narrative-authoring](okhp3-process-narrative-authoring/SKILL.md) | Author and validate a Process Narrative Specification (PNS) from a PIR and stakeholder register. ... | 0.6.1 |
 | [okhp3-process-validation-scoring](okhp3-process-validation-scoring/SKILL.md) | Orchestrate the full V1–V9 validation suite across all BP-SKILL process artifacts and produce a 0... | 0.8.2 |
-| [okhp3-process-version-comparison](okhp3-process-version-comparison/SKILL.md) | Compare two or more process records side by side across sites, teams or revisions. Use for differ... | 0.1.4 |
+| [okhp3-process-version-comparison](okhp3-process-version-comparison/SKILL.md) | Compare two or more process records side by side across sites, teams or revisions. Use for differ... | 0.1.5 |
 | [okhp3-publication-handoff-packaging](okhp3-publication-handoff-packaging/SKILL.md) | Assemble all validated BP-SKILL process artifacts into a publication-ready bundle with a manifest... | 0.3.2 |
 | [okhp3-raci-governance-matrix](okhp3-raci-governance-matrix/SKILL.md) | Generate and validate a RACI matrix and governance responsibility document from a validated PNS. ... | 0.4.2 |
 | [okhp3-recurring-task-capture](okhp3-recurring-task-capture/SKILL.md) | Capture a recurring task as either a backlog entry or a new skill skeleton. Use when the user say... | 1.1.1 |

@@ -8,14 +8,13 @@ description: >
   rendered output; the render IS the deliverable.
 license: MIT
 compatibility: >
-  Local render requires Node.js/npx. SVG and text use the command that ships
-  with Mermaid 13 and need no browser. PNG uses mermaid-cli, which downloads
-  one on first use. MCP publishing requires the
+  Local render requires Node.js/npx, and npm access on the first run. No format
+  needs a browser. PNG needs a font on the computer. MCP publishing requires the
   Mermaid Chart MCP connector to be available and connected; falls back to
   local-only render and a registry note when it is not.
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.4.1"
+  version: "0.5.0"
   maturity: usable
   category: diagramming
   catalog_display_name: "Publish & Export"
@@ -54,10 +53,13 @@ The output layer. Runs after core's Gate 1–3 validation.
 
 ## Local render
 
-Use `references/render-pipeline.sh <path.mmd> [output.svg|output.txt|output.png] [puppeteer-config.json]`. The script:
+Use `references/render-pipeline.sh <path.mmd> [output.svg|output.txt|output.png] [--live-colors]`. The script:
 
 - Checks for Node.js/npx and gives a clear, actionable error if missing — it does NOT fail silently or produce a confusing stack trace as the only signal.
-- Draws SVG and text with Mermaid 13 itself, without a browser, and PNG with mermaid-cli 12. `package.json` pins both versions. A type that only Mermaid 13 knows has no PNG this way.
+- Draws every format with Mermaid 13 itself, without a browser. It turns the SVG into a PNG with resvg.
+- Writes plain colors into the SVG. The `mermaid render` command writes CSS variables, which come out as black shapes outside a browser. Add `--live-colors` only for a web page that changes the colors.
+- Draws `process-map` diagrams (BPMN for Mermaid), ELK layouts, the Hand-Drawn look and math. It fetches the package for each only when the diagram uses it. `package.json` pins every version.
+- Passes on each warning from Mermaid, such as an icon that it could not draw. Tell the user about it.
 - Keeps an earlier render when a new one fails.
 - Never deletes the input `.mmd` or the output render. This directly addresses a defect found in mgranberry's community skill, which instructs deletion of "temporary" output after user approval — the rendered file is the deliverable, not scratch space.
 
