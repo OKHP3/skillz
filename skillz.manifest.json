@@ -20,22 +20,22 @@
   "stackDocs": "docs/STACK-POSITION.md",
   "publishingGuide": "docs/PUBLISHING.md",
   "securityPolicy": "docs/SECURITY.md",
-  "distributionSkillCount": 433,
+  "distributionSkillCount": 434,
   "activeFamilyCount": 24,
   "placeholderFamilyCount": 0,
   "projectLocalSupportSkillCount": 57,
   "maturityCounts": {
-    "draftable": 348,
+    "draftable": 349,
     "skeleton": 80,
     "usable": 5
   },
   "evidenceStatusCounts": {
-    "historical": 16,
-    "not-run": 245,
+    "historical": 17,
+    "not-run": 246,
     "none": 107,
     "local-checks": 36,
     "analytical": 14,
-    "live": 15
+    "live": 14
   },
   "evidencePolicy": "Evidence status is separate from maturity. Historical or design-only records do not validate a newer package version; validated maturity requires fresh version-matched evaluation and a protected holdout.",
   "families": [
@@ -444,6 +444,7 @@
         "okhp3-process-measures-controls",
         "okhp3-process-narrative-authoring",
         "okhp3-process-validation-scoring",
+        "okhp3-process-version-comparison",
         "okhp3-publication-handoff-packaging",
         "okhp3-raci-governance-matrix",
         "okhp3-recurring-task-capture",
@@ -629,6 +630,6 @@
     ]
   },
   "distributionFamilyCount": 24,
-  "countsGeneratedAt": "2027-01-02T13:57:20.245Z",
+  "countsGeneratedAt": "2027-01-02T14:20:57.346Z",
   "countsGeneratedFrom": "artifacts/forge/scripts/build-catalog.js (do not hand-edit these count fields)"
 }

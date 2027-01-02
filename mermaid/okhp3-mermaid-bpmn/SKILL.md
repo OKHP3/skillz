@@ -5,13 +5,15 @@ description: >
   wants to diagram a business process, workflow, approval chain,
   decision/gateway logic, swim lanes, cross-department handoffs, onboarding
   flows, procurement flows, or anything describable as "who does what, in what
-  order, with what decision points." Covers gateways, events, tasks, swim
-  lanes and subprocesses. Always load okhp3-mermaid-core first for
-  audience/type/theming, then this skill for BPMN vocabulary and patterns.
+  order, with what decision points," including personal and household
+  processes such as a morning routine, a move or trip planning. Covers
+  gateways, events, tasks, swim lanes and subprocesses. Always load
+  okhp3-mermaid-core first for audience/type/theming, then this skill for BPMN
+  vocabulary and patterns.
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: "0.5.0"
+  version: "0.5.1"
   maturity: usable
   category: diagramming
   catalog_display_name: "BPMN / Business Process"

@@ -114,11 +114,6 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-chatgpt-project-migration|OKHP3/skillz|.agents/skills/okhp3-chatgpt-project-migration",
-      "owner": "OKHP3/skillz:context-extraction/okhp3-chatgpt-project-migration",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-custom-gpt-builder|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-custom-gpt-builder",
       "owner": "OKHP3/skillz:agent-foundry/okhp3-custom-gpt-builder",
       "difference": "divergent"
@@ -324,11 +319,6 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-replit-design-pipeline|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-design-pipeline copy",
-      "owner": "OKHP3/skillz:replit/okhp3-replit-design-pipeline",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-replit-design-pipeline|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-replit-design-pipeline",
       "owner": "OKHP3/skillz:replit/okhp3-replit-design-pipeline",
       "difference": "divergent"
@@ -349,11 +339,6 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-replit-github-sync|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-github-sync copy",
-      "owner": "OKHP3/skillz:replit/okhp3-replit-github-sync",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-replit-github-sync|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-replit-github-sync",
       "owner": "OKHP3/skillz:replit/okhp3-replit-github-sync",
       "difference": "divergent"
@@ -365,11 +350,6 @@
     },
     {
       "key": "okhp3-replit-multi-artifact|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-multi-artifact",
-      "owner": "OKHP3/skillz:replit/okhp3-replit-multi-artifact",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-replit-multi-artifact|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-replit-multi-artifact copy",
       "owner": "OKHP3/skillz:replit/okhp3-replit-multi-artifact",
       "difference": "divergent"
     },
@@ -419,11 +399,6 @@
       "difference": "divergent"
     },
     {
-      "key": "okhp3-repository-organizer|OKHP3/skillz|.agents/skills/okhp3-repository-organizer",
-      "owner": "OKHP3/skillz:universal/okhp3-repository-organizer",
-      "difference": "divergent"
-    },
-    {
       "key": "okhp3-session-handoff|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-session-handoff",
       "owner": "OKHP3/skillz:context-extraction/okhp3-session-handoff",
       "difference": "divergent"
@@ -440,11 +415,6 @@
     },
     {
       "key": "okhp3-skill-cataloger|OKHP3/first-diagram-is-a-liar|.agents/skills/okhp3-skill-cataloger",
-      "owner": "OKHP3/skillz:universal/okhp3-skill-cataloger",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-skill-cataloger|OKHP3/mermaid-diagram-bpmn|.agents/skills/okhp3-skill-cataloger",
       "owner": "OKHP3/skillz:universal/okhp3-skill-cataloger",
       "difference": "divergent"
     },
@@ -525,11 +495,6 @@
     },
     {
       "key": "okhp3-thread-context-extraction|OKHP3/mermaid-theme-builder|.agents/skills/okhp3-thread-context-extraction",
-      "owner": "OKHP3/skillz:context-extraction/okhp3-thread-context-extraction",
-      "difference": "divergent"
-    },
-    {
-      "key": "okhp3-thread-context-extraction|OKHP3/skillz|.agents/skills/okhp3-thread-context-extraction",
       "owner": "OKHP3/skillz:context-extraction/okhp3-thread-context-extraction",
       "difference": "divergent"
     },

@@ -9,7 +9,7 @@ This is the canonical agent guide and routing index for this repository. Read it
 - **Type:** Public Agent Skills distribution library, using the `SKILL.md` format
 - **License:** MIT at the repository level; individual skills may declare a different license in frontmatter
 - **Release state:** Unreleased. There are no Git tags.
-- **Current inventory:** 433 distribution skills in 24 active families (catalog audit, 2026-12-31). OpenClaw and persona capability packages remain unbenchmarked candidates.
+- **Current inventory:** 434 distribution skills in 24 active families (catalog audit, 2026-12-31). OpenClaw and persona capability packages remain unbenchmarked candidates.
 - **Source of truth:** GitHub repository for installable files; the public landing surface is OverKill Hill `/skillz-forge/`
 
 ### Mission: confirmed
@@ -149,6 +149,7 @@ Use `okhp3-process-intake-and-scope` for a new process, then compose downstream 
 | `okhp3-visual-process-modeling` | Turn a PNS or process notes into a Mermaid-native `process-map` diagram, or validate and repair one. Also open a `.bpmn` file from Camunda, Signavio, Bizagi or a similar tool as diagram text, or save a diagram as one. |
 | `okhp3-bpmn-to-process-narrative` | Rebuild a draft PNS from an existing `process-map` or older `bpmn-beta` diagram, with an open question for everything the diagram does not say. For a `.bpmn` file, load `okhp3-visual-process-modeling` first to open it as text. |
 | `okhp3-bpmn-recoverability-audit` | Check which PNS fields a diagram can and cannot carry, before a diagram-derived PNS is treated as complete. |
+| `okhp3-process-version-comparison` | Compare two or more process records of one process across sites, teams or revisions, item by item, with sources and open questions. It never ranks them. |
 | `okhp3-decision-model-authoring` | Convert three or more meaningful gateway decisions or explicit business rules into a DMN-aligned decision model. |
 | `okhp3-process-gap-exception-analysis` | Find deviations, missing steps, breakdowns, and undefined exception paths between current and intended process. |
 | `okhp3-future-state-change-strategy` | Design a target-state process and change strategy from a gap analysis. |
@@ -483,7 +484,7 @@ source locale to target locale. Do not collapse or parallelize the two stages.
 ## Technology and runtime
 
 - Markdown, JSON, YAML, Mermaid, and SKILL.md are the primary artifact formats.
-- Node.js runs the 18 process-capture package test suites and JavaScript utilities. The tracked CI LTS pin is `.github/node-version`.
+- Node.js runs the 19 process-capture package test suites and JavaScript utilities. The tracked CI LTS pin is `.github/node-version`.
 - Python runs the cataloger, skill-authoring utilities, MCP examples, and technology inventory script. The tracked CI pin is `.github/python-version`; `.replit` requests Python 3.13.
 - `process-capture/*/package.json` files are private, standalone ESM packages at version `0.1.0` with no npm dependencies and the test script `node --test tests/*.test.mjs`.
 - `artifacts/forge/package.json` is the private Vite/React frontend package for Skillz Forge; its build is deployed to GitHub Pages by `.github/workflows/deploy-pages.yml`.
@@ -573,7 +574,7 @@ Read only when relevant:
 
 ## Known gaps and maintenance notes
 
-- The source inventory contains 433 distribution skills in 24 active families and 57 project-local support skills. Regenerate README catalogs with the cataloger. `--check` validates structure only; `--check-current` also finds out-of-date files. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
+- The source inventory contains 434 distribution skills in 24 active families and 57 project-local support skills. Regenerate README catalogs with the cataloger. `--check` validates structure only; `--check-current` also finds out-of-date files. Forge manifest validation compares committed inventory with a fresh catalog before regeneration can conceal drift.
 - `skillz.manifest.json` is a machine-readable package summary and must stay synchronized with the current family and skill inventory when public metadata is refreshed.
 - `docs/BACKLOG.md`, `docs/PUBLISHING.md`, and `docs/CHANGELOG.md` contain historical references to the old one-skill process-capture family and the removed `SKILLS.md` catalog. Do not treat those historical claims as the current inventory.
 - The cataloger warns only for imported packages that intentionally do not declare a version; those warnings do not block structural catalog validation.

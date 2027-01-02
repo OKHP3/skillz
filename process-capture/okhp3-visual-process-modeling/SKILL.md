@@ -6,7 +6,7 @@ compatibility: "The worksheets and manual review need no special runtime. Run th
 metadata:
   bp_skill_version: 0.4.0
   status: "core"
-  version: "0.7.7"
+  version: "0.7.12"
   origin: "OKHP3/mermaid-diagram-bpmn"
   author-github: "https://github.com/OKHP3"
   in_scope: "Diagram readiness, view selection and Mermaid-native process-map models derived from a Process Narrative Specification. Conversion between process-map text and BPMN 2.0 XML files, with a report of what was left out."
@@ -136,10 +136,13 @@ exceptions. A short list of steps in a row needs no diagram.
 - **`boundary:error`** is what to do when a step fails.
 
 Put the diagram in `SKILL.md` in a `mermaid` block, tell the agent to open the step file with the same id, and
-run `node scripts/check-skill-map.mjs <skill-folder>` from the visual modeling skill directory. It fails when a step has no file or a file has no step.
+run `node scripts/check-skill-map.mjs <skill-folder>`. It fails when a step has no file or a file has no step.
 
 A diagram tells an agent the order and the roles. It does not enforce them: a rule that must hold belongs in a
-script or in the runtime. Whether a diagram makes a given model follow a skill better has not been measured here.
+script or in the runtime. In this project's small test, no form was reliably better for a small model (24 agents, six for each form). As a hint, it got the
+order right in 12 of 12 cases with the numbered steps and the diagram together, and in 4 of 12 with the diagram alone. With both, it also did the most
+steps that belong to other roles. So don't give it the diagram alone. Put the steps next to it, and let a tool refuse what a role may not do:
+the playground's **Read as steps** button writes them from it, and so does the npm package's `/steps` entry. See <https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/benchmarks/process-acting/results.md>.
 
 ---
 
@@ -218,7 +221,7 @@ Rules:
 
 ## Validation and Repair
 
-Run these commands from the visual modeling skill directory. Supply the paths to your own diagram or skill folder. Choose a new path for any output you want to keep.
+Run these commands from the folder that holds your diagram, with this skill's full path before `scripts/`. Choose a new path for any output you want to keep.
 
 - `node scripts/validate-bpmn-beta.mjs <file.mmd>` reports errors that prevent drawing and warnings to review. Warnings cover connection rules, unconnected elements, a gateway that joins and splits at once, and missing start or end events. A gateway that only joins and a pool without lanes are valid here. These checks cover the documented subset only.
 - `node scripts/repair-bpmn-beta.mjs <file.mmd>` previews fixes for a missing header, unquoted labels, `# pns:` lines and a few old spellings. Review the preview and any remaining errors first. Adding `--write` overwrites the input even when some errors still need a person. Use it only with permission to replace that file.
@@ -265,6 +268,8 @@ Load on demand:
 
 ## Scripts
 
+The commands here write `scripts/` for the folder inside this skill. Run them from the folder that holds your process files, and put this skill's full path before `scripts/`. Reports and documents then land beside your files and not in the skill.
+
 - `scripts/validate-bpmn-beta.mjs`: syntax, connection and modeling checks
 - `scripts/normalize-bpmn-beta.mjs`: indentation and blank lines
 - `scripts/repair-bpmn-beta.mjs`: repair for errors that have one safe answer
@@ -305,6 +310,16 @@ Version 0.7.5 leaves a comment after `accTitle:` or `accDescr:` out of the text,
 Version 0.7.6 brings the example in line with the example process record, which now has three decisions. The scripts are unchanged. Classified patch per the versioning table.
 
 Version 0.7.7 makes `repair-bpmn-beta.mjs` easier to read for people and for security scanners. It goes through the reported lines in a plain loop, and the tests import the scripts at the top. What it repairs is unchanged. Classified patch per the versioning table.
+
+Version 0.7.8 says where to run the script commands from: your process folder, with this skill's full path before `scripts/`. The scripts are unchanged. Classified patch per the versioning table.
+
+Version 0.7.9 keeps more of a diagram in a BPMN file. A group keeps its steps when an input beside them has to move out of a sub-process, and when its frame is drawn over another step. The report names every default path that BPMN does not allow, a group that has nothing left, and notes and data that are drawn in another lane or group. A visible title stays visible. The reader no longer stops with an internal error at a group inside a block on a task, such as `task a "A" {`. It reports the line. Classified patch per the versioning table.
+
+Version 0.7.10 puts the title of an opened file in quotes, so a title that begins with an arrow or a colon stays a title. Classified patch per the versioning table.
+
+Version 0.7.11 says to give an agent the numbered steps next to the diagram, with the test behind it. The scripts are unchanged. Classified patch per the versioning table.
+
+Version 0.7.12 draws a message around the pools that stand between its two ends, in the picture part of a saved BPMN file. Before, it ran through them. Classified patch per the versioning table.
 
 ---
 
