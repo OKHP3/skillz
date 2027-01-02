@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -107,6 +108,20 @@ class AuditTests(unittest.TestCase):
             payload = json.dumps(self.report(fetch=True))
         self.assertNotIn('supersecret', payload)
         self.assertNotIn('anothersecret', payload)
+
+    def test_unrelated_settings_are_not_passed_to_git(self):
+        with patch.dict(audit.os.environ, {'OTHER_SECRET': 'x', 'GIT_DIR': '/nowhere', 'HTTPS_PROXY': 'http://proxy.invalid'}), \
+                patch.object(audit.subprocess, 'run') as run:
+            audit.Git(self.repo).run('status')
+        passed = run.call_args.kwargs['env']
+        self.assertEqual(passed['HTTPS_PROXY'], 'http://proxy.invalid')
+        self.assertFalse({'OTHER_SECRET', 'GIT_DIR'} & set(passed))
+
+    def test_scripts_pass_on_the_same_settings(self):
+        lists = {path.name: re.search(r"PASSED_ON = '''(.*?)'''", path.read_text(encoding='utf-8'), re.S).group(1).split()
+                 for path in SCRIPT.parent.glob('*.py')}
+        self.assertEqual(len(lists), 4)
+        self.assertEqual(len({tuple(names) for names in lists.values()}), 1)
 
     def test_fetch_preserves_configured_prunable_refs_tags(self):
         self.git(self.origin, 'branch', 'old')

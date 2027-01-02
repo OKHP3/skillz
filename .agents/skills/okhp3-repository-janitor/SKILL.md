@@ -4,7 +4,7 @@ description: Reconcile a collection of local Git repositories with their GitHub 
 license: MIT
 metadata:
   author: "Jamie Hill (OverKill Hill P³)"
-  version: "0.5.0"
+  version: "0.5.1"
   category: "universal"
   origin: "okhp3/skillz"
   homepage: "https://overkillhill.com"
