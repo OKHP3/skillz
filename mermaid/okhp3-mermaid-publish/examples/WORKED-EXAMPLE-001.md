@@ -105,11 +105,9 @@ is unchanged.
 ## Known limitations / follow-on work
 
 - This example was made with an earlier script that drew everything in a browser. The
-  current one draws SVG and text without a browser, and only PNG needs one. The commands
-  and output above are the record of the original run.
+  current one needs no browser for any format. The commands and output above are the
+  record of the original run.
 - The Puppeteer browser-launch workaround needed in this specific sandbox
   (`PUPPETEER_EXECUTABLE_PATH` pointed at a system-installed `chromium`) is an
-  environment fact, not a documented fallback in `render-pipeline.sh`. A future task
-  could add this as a documented troubleshooting note if this environment gap recurs
-  for other users of the script, but that is out of scope for clearing this promotion
-  gate.
+  environment fact, not a documented fallback in `render-pipeline.sh`. It no longer
+  applies: since version 0.5.0 the script starts no browser.
