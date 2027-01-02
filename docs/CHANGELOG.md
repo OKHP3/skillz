@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-02 Mermaid publish skill draws without a browser
+
+- `okhp3-mermaid-publish`: 0.4.1 to 0.5.0, an exact copy of OKHP3/mermaid-theme-builder
+  `d50006b`. The render script draws SVG, PNG and text with Mermaid itself and no longer
+  uses Mermaid CLI or a browser. SVG files have plain colors, so programs that aren't
+  browsers can read them; `--live-colors` brings the CSS variables back.
+- The technology check installs and compares every package that the skill pins, and runs
+  the skill's drawing tests where it has them.
+- The skill's recorded benchmark is for 0.4.1, so its evidence now counts as historical.
+
 ## 2027-01-02 Live results for the LinkedIn facts rule
 
 - Record a [release test](skill-release-tests/linkedin-2027-01-02/README.md) of

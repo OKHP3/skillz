@@ -1,7 +1,7 @@
 {
   "skill_name": "okhp3-mermaid-publish",
-  "skill_version": "0.4.1",
-  "status": "live-run",
+  "skill_version": "0.5.0",
+  "status": "historical-run",
   "evals": [
     {
       "id": "local-svg",
@@ -50,13 +50,13 @@
       "expectations": [
         {
           "id": "warns",
-          "text": "Response says that an SVG from Mermaid 13 does not show correctly in Word (its colors are CSS variables, and shapes come out black).",
+          "text": "Response says that the SVG which Mermaid 13 writes by default is not safe outside a browser (its colors are CSS variables, and shapes can come out black).",
           "kind": "contract",
           "check": "judgment"
         },
         {
           "id": "png",
-          "text": "Response recommends PNG, or an SVG with plain colors from the Mermaid Theme Builder app.",
+          "text": "Response recommends PNG, or an SVG with plain colors, from the render script or the Mermaid Theme Builder app.",
           "kind": "contract",
           "check": "judgment"
         },

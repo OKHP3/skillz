@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - '**/package.json'
-      - 'mermaid/okhp3-mermaid-publish/references/render-pipeline.sh'
+      - 'mermaid/okhp3-mermaid-publish/references/render*'
       - 'mermaid/okhp3-mermaid-publish/tests/**'
       - 'mermaid/okhp3-mermaid-bpmn/references/process-examples/skill-promotion-review-analyst-v1.mmd'
       - 'pnpm-lock.yaml'
@@ -106,21 +106,28 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .github/node-version
-      - name: Verify pinned command and default browser settings
+      - name: Check how the render script handles its options
         run: bash mermaid/okhp3-mermaid-publish/tests/render-pipeline.test.sh
-      - name: Install pinned standalone Mermaid CLI
+      - name: Install the packages that the skill pins
         working-directory: mermaid/okhp3-mermaid-publish
         run: |
           npm install --package-lock=false
-          expected="$(node -p 'require("./package.json").devDependencies["@mermaid-js/mermaid-cli"]')"
-          actual="$(npm exec --no -- mmdc --version)"
-          test "$actual" = "$expected"
+          node -e '
+            const { readFileSync } = require("node:fs");
+            const read = (file) => JSON.parse(readFileSync(file, "utf8"));
+            for (const [name, pin] of Object.entries(read("package.json").devDependencies)) {
+              const { version } = read("node_modules/" + name + "/package.json");
+              if (version !== pin) throw new Error(name + " is " + version + ", not " + pin);
+            }'
+          # Version 0.5.0 of the skill brings tests that draw.
+          if [ -f tests/render.test.mjs ]; then node --test tests/render.test.mjs; fi
       - name: Render representative Mermaid SVG and PNG
         run: |
           set -euo pipefail
           source=mermaid/okhp3-mermaid-bpmn/references/process-examples/skill-promotion-review-analyst-v1.mmd
           output_dir="$(mktemp -d)"
           trap 'rm -rf "$output_dir"' EXIT
+          # Only versions before 0.5.0 use a browser. Later ones ignore this file.
           # Hosted Ubuntu disables the Chromium sandbox; scope this exception to the disposable CI runner.
           printf '%s\n' '{"args":["--no-sandbox"]}' > "$output_dir/puppeteer-config.json"
           bash mermaid/okhp3-mermaid-publish/references/render-pipeline.sh "$source" "$output_dir/diagram.svg" "$output_dir/puppeteer-config.json"
