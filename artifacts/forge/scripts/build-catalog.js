@@ -94,11 +94,6 @@ const APPROVED_COMPANION_REFERENCES = new Map([
     label: 'Project-local',
     explanation: 'This companion is an approved project-local support skill under .agents/skills/, so it is intentionally outside the public catalog.',
   }],
-  ['process-capture/okhp3-sop-work-instructions/SKILL.md::okhp3-process-version-comparison', {
-    kind: 'deferred',
-    label: 'Deferred',
-    explanation: 'This companion ships with BPMN for Mermaid (OKHP3/mermaid-diagram-bpmn), its home repository. It has no copy in the public catalog yet.',
-  }],
 ]);
 
 // Kept as a Set because catalog integrity checks use it as the allow-list of

@@ -1,5 +1,35 @@
 # Changelog
 
+## 2027-01-02 Process version comparison, and a check that fits the new renderer
+
+- Add `okhp3-process-version-comparison` 0.1.4 to the Process Capture family, an exact
+  copy from its home, BPMN for Mermaid. It compares the records of one process across
+  sites, teams or revisions. The SOP skill already pointed to it.
+- The technology check also works with `okhp3-mermaid-publish` 0.5.0, which draws with
+  Mermaid itself and no longer pins Mermaid CLI. It compares every pinned package with
+  the installed version, and runs the package's drawing tests where it has them.
+
+## 2027-01-02 Skills copied from their home repositories
+
+- `okhp3-as-is-process-capture`: 0.3.1 to 0.3.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-bpmn-recoverability-audit`: 0.3.2 to 0.3.4 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-bpmn-to-process-narrative`: 0.2.10 to 0.2.12 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-decision-model-authoring`: 0.3.3 to 0.3.4 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-elicitation-interviews`: 0.8.0 to 0.8.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-future-state-change-strategy`: 0.4.0 to 0.4.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-mermaid-bpmn`: 0.5.0 to 0.5.1 (OKHP3/mermaid-theme-builder `d50006b`)
+- `okhp3-process-gap-exception-analysis`: 0.3.1 to 0.3.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-process-intake-and-scope`: 0.5.2 to 0.5.3 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-process-measures-controls`: 0.4.0 to 0.4.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-process-narrative-authoring`: 0.6.0 to 0.6.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-process-validation-scoring`: 0.6.2 to 0.8.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-publication-handoff-packaging`: 0.3.1 to 0.3.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-raci-governance-matrix`: 0.4.1 to 0.4.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-sipoc-generation`: 0.5.0 to 0.5.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-sop-work-instructions`: 0.7.2 to 0.8.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-stakeholder-and-role-mapping`: 0.5.1 to 0.5.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-visual-process-modeling`: 0.7.7 to 0.7.12 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+
 ## 2027-01-02 Live results for the LinkedIn facts rule
 
 - Record a [release test](skill-release-tests/linkedin-2027-01-02/README.md) of
