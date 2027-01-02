@@ -374,6 +374,7 @@ Every response from this skill must conform to the following contract. Deviation
 | `references/quality-tiers.md` | Four-tier scoring rubric, weighted criteria, portfolio triage |
 | `references/taxonomy.md` | 16-term taxonomy of adjacent AI constructs |
 | `references/eval-and-redteam.md` | Systematic test pack, adversarial cases, test log template |
+| `references/mega-vs-meta-prompts.md` | Mega-prompt vs meta-prompt comparison, anatomy, examples, migration recipe |
 | `evals/evals.json` | Assertion-graded eval cases |
 
 ---
