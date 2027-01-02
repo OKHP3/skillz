@@ -25,7 +25,7 @@
 
 - `okhp3-as-is-process-capture`: 0.3.1 to 0.3.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-bpmn-recoverability-audit`: 0.3.2 to 0.3.4 (OKHP3/mermaid-diagram-bpmn `7add55c`)
-- `okhp3-bpmn-to-process-narrative`: 0.2.10 to 0.2.12 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-bpmn-to-process-narrative`: 0.2.10 to 0.2.13 (OKHP3/mermaid-diagram-bpmn `91dc557`)
 - `okhp3-decision-model-authoring`: 0.3.3 to 0.3.4 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-elicitation-interviews`: 0.8.0 to 0.8.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-future-state-change-strategy`: 0.4.0 to 0.4.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
@@ -34,13 +34,13 @@
 - `okhp3-process-intake-and-scope`: 0.5.2 to 0.5.3 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-process-measures-controls`: 0.4.0 to 0.4.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-process-narrative-authoring`: 0.6.0 to 0.6.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
-- `okhp3-process-validation-scoring`: 0.6.2 to 0.8.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-process-validation-scoring`: 0.6.2 to 0.8.2 (OKHP3/mermaid-diagram-bpmn `91dc557`)
 - `okhp3-publication-handoff-packaging`: 0.3.1 to 0.3.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-raci-governance-matrix`: 0.4.1 to 0.4.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-sipoc-generation`: 0.5.0 to 0.5.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-sop-work-instructions`: 0.7.2 to 0.8.1 (OKHP3/mermaid-diagram-bpmn `7add55c`)
 - `okhp3-stakeholder-and-role-mapping`: 0.5.1 to 0.5.2 (OKHP3/mermaid-diagram-bpmn `7add55c`)
-- `okhp3-visual-process-modeling`: 0.7.7 to 0.7.12 (OKHP3/mermaid-diagram-bpmn `7add55c`)
+- `okhp3-visual-process-modeling`: 0.7.7 to 0.7.13 (OKHP3/mermaid-diagram-bpmn `91dc557`)
 
 ## 2027-01-02 Mermaid publish skill draws without a browser
 
