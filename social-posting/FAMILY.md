@@ -17,6 +17,10 @@ that names each action. No other package in this family gains that authority
 from it, and a drafting package never routes text to it before the user
 approves the final wording.
 
+On January 2, 2027, `okhp3-linkedin-voice` and `okhp3-linkedin-post` were tried on
+11 new requests, with and without the skill. See the
+[release test](../docs/skill-release-tests/linkedin-2027-01-02/README.md).
+
 ## Portrait companions
 
 For profile images, use [Professional Headshot](../career-canon/okhp3-professional-headshot/SKILL.md).

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2027-01-02 Live results for the LinkedIn facts rule
+
+- Record a [release test](skill-release-tests/linkedin-2027-01-02/README.md) of
+  `okhp3-linkedin-voice` 2.4.0 and `okhp3-linkedin-post` 2.7.0. Graders found no hidden
+  invented detail in 20 posts written from thin notes with the skills, and found one in
+  3 of 20 without. A stricter reading found borderline lines on both sides. For
+  polishing, every reply passed every general quality check, with or without the skill.
+- No skill text changed.
+
 ## 2027-01-02 Theme builder skill 0.7.9
 
 - Update `okhp3-mermaid-theme-builder` from 0.7.8 to 0.7.9, copied from its

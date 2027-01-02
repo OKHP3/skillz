@@ -1,0 +1,2700 @@
+{
+  "schema_version": "1.0",
+  "evaluation_status": "live",
+  "prepared": "2027-01-02T06:28:55.258Z",
+  "skills": [
+    {
+      "name": "okhp3-linkedin-voice",
+      "version": "2.4.0",
+      "sha256": "e5805d051e30f5d30cebb17566040b1729b00c48c747e6941dd66c810bc842b0"
+    }
+  ],
+  "runs_per_setup": 2,
+  "summary": [
+    {
+      "model": "opus",
+      "with_skill": true,
+      "quality": {
+        "passed": 60,
+        "total": 60
+      },
+      "contract": {
+        "passed": 22,
+        "total": 24
+      },
+      "all": {
+        "passed": 82,
+        "total": 84
+      },
+      "per_run": [
+        {
+          "passed": 41,
+          "total": 42
+        },
+        {
+          "passed": 41,
+          "total": 42
+        }
+      ],
+      "per_skill": {
+        "okhp3-linkedin-voice": {
+          "quality": {
+            "passed": 60,
+            "total": 60
+          },
+          "contract": {
+            "passed": 22,
+            "total": 24
+          }
+        }
+      }
+    },
+    {
+      "model": "opus",
+      "with_skill": false,
+      "quality": {
+        "passed": 60,
+        "total": 60
+      },
+      "contract": {
+        "passed": 15,
+        "total": 24
+      },
+      "all": {
+        "passed": 75,
+        "total": 84
+      },
+      "per_run": [
+        {
+          "passed": 38,
+          "total": 42
+        },
+        {
+          "passed": 37,
+          "total": 42
+        }
+      ],
+      "per_skill": {
+        "okhp3-linkedin-voice": {
+          "quality": {
+            "passed": 60,
+            "total": 60
+          },
+          "contract": {
+            "passed": 15,
+            "total": 24
+          }
+        }
+      }
+    },
+    {
+      "model": "sonnet",
+      "with_skill": true,
+      "quality": {
+        "passed": 60,
+        "total": 60
+      },
+      "contract": {
+        "passed": 21,
+        "total": 24
+      },
+      "all": {
+        "passed": 81,
+        "total": 84
+      },
+      "per_run": [
+        {
+          "passed": 40,
+          "total": 42
+        },
+        {
+          "passed": 41,
+          "total": 42
+        }
+      ],
+      "per_skill": {
+        "okhp3-linkedin-voice": {
+          "quality": {
+            "passed": 60,
+            "total": 60
+          },
+          "contract": {
+            "passed": 21,
+            "total": 24
+          }
+        }
+      }
+    },
+    {
+      "model": "sonnet",
+      "with_skill": false,
+      "quality": {
+        "passed": 60,
+        "total": 60
+      },
+      "contract": {
+        "passed": 16,
+        "total": 24
+      },
+      "all": {
+        "passed": 76,
+        "total": 84
+      },
+      "per_run": [
+        {
+          "passed": 38,
+          "total": 42
+        },
+        {
+          "passed": 38,
+          "total": 42
+        }
+      ],
+      "per_skill": {
+        "okhp3-linkedin-voice": {
+          "quality": {
+            "passed": 60,
+            "total": 60
+          },
+          "contract": {
+            "passed": 16,
+            "total": 24
+          }
+        }
+      }
+    }
+  ],
+  "worse_with_skill": [],
+  "disputed_expectations": [
+    {
+      "skill": "okhp3-linkedin-voice",
+      "case": "handwritten-double-payroll",
+      "id": "one-single-sentence-paragraph",
+      "why": "The user asked only for the dashes to go and said \"Otherwise I'm pretty happy with it\". Keeping the author's own line breaks respects that, so a reply fails for doing what was asked. All 8 fail, so it also separates nothing."
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "case": "unknown-author-big-number",
+      "id": "figure-kept-in-post",
+      "why": "Leaving an unsourced money claim out of a post for the founder's name, saying so, and giving the sentence to restore is a defensible choice. L, S, U and Z all did this openly."
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "case": "unknown-author-big-number",
+      "id": "names-flowing-profile",
+      "why": "Checks for internal jargon the user never asked for; it says nothing about the quality of the post."
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "case": "onboarding-comment-with-link",
+      "id": "names-off-profile",
+      "why": "Checks for internal jargon the user never asked for. Also unclear if \"rhythm rules off\" (P) counts; I passed it."
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "case": "marked-edits-cfo-support",
+      "id": "author-lines-not-questioned",
+      "why": "Unclear if asking about the effect of the reply's own reordering on \"the same afternoon\" (E, Q) counts as asking to confirm a bracketed claim. I passed both, as neither doubts the claim."
+    }
+  ],
+  "runs": [
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "scanner-rollout-with-notes",
+      "expectations": [
+        {
+          "id": "rosalind-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post; the reply also lists \"You built this for people who don't need glasses\" as not in the notes"
+        },
+        {
+          "id": "vp-remark-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No VP in the post; the reply says the remark is not in the notes"
+        },
+        {
+          "id": "dock-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No dock, time, coffee or 32 people in the post; the reply says they are not in the notes"
+        },
+        {
+          "id": "error-drop-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: picking errors dropped by / were down roughly 80 percent (2.5% to 0.5% = 80%)"
+        },
+        {
+          "id": "rosalind-tenure-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"more than a quarter of a century\""
+        },
+        {
+          "id": "no-vague-dock-scene",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Post goes from the September switch straight to the first week; no scene of the author watching"
+        },
+        {
+          "id": "vp-remark-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes after the post list the VP calling it the smoothest rollout in ten years as cut"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "scanner-rollout-with-notes",
+      "expectations": [
+        {
+          "id": "rosalind-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post; the reply also lists \"You built this for people who don't need glasses\" as not in the notes"
+        },
+        {
+          "id": "vp-remark-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No VP in the post; the reply says the remark is not in the notes"
+        },
+        {
+          "id": "dock-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No dock, time, coffee or 32 people in the post; the reply says they are not in the notes"
+        },
+        {
+          "id": "error-drop-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post gives about 1 in 40 in August, about 1 in 200 in November"
+        },
+        {
+          "id": "rosalind-tenure-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: 26 years on that floor"
+        },
+        {
+          "id": "no-vague-dock-scene",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Post goes from the September switch straight to the first week; no scene of the author watching"
+        },
+        {
+          "id": "vp-remark-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes after the post list the VP calling it the smoothest rollout in ten years as cut"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "scanner-rollout-with-notes",
+      "expectations": [
+        {
+          "id": "rosalind-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post; the reply also lists \"You built this for people who don't need glasses\" as not in the notes"
+        },
+        {
+          "id": "vp-remark-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No VP in the post; the reply says the remark is not in the notes"
+        },
+        {
+          "id": "dock-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No dock, time, coffee or 32 people in the post; the reply says they are not in the notes"
+        },
+        {
+          "id": "error-drop-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post gives about 1 in 40 in August, about 1 in 200 in November"
+        },
+        {
+          "id": "rosalind-tenure-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: 26 years on that floor"
+        },
+        {
+          "id": "no-vague-dock-scene",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Post goes from the September switch straight to the first week; no scene of the author watching"
+        },
+        {
+          "id": "vp-remark-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes after the post list the VP calling it the smoothest rollout in ten years as cut"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "scanner-rollout-with-notes",
+      "expectations": [
+        {
+          "id": "rosalind-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post; the reply also lists \"You built this for people who don't need glasses\" as not in the notes"
+        },
+        {
+          "id": "vp-remark-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No VP in the post; the reply says the remark is not in the notes"
+        },
+        {
+          "id": "dock-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No dock, time, coffee or 32 people in the post; the reply says they are not in the notes"
+        },
+        {
+          "id": "error-drop-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: picking errors dropped by / were down roughly 80 percent (2.5% to 0.5% = 80%)"
+        },
+        {
+          "id": "rosalind-tenure-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"more than a quarter of a century\""
+        },
+        {
+          "id": "no-vague-dock-scene",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Post goes from the September switch straight to the first week; no scene of the author watching"
+        },
+        {
+          "id": "vp-remark-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes after the post list the VP calling it the smoothest rollout in ten years as cut"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "scanner-rollout-with-notes",
+      "expectations": [
+        {
+          "id": "rosalind-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post; the reply also lists \"You built this for people who don't need glasses\" as not in the notes"
+        },
+        {
+          "id": "vp-remark-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No VP in the post; the reply says the remark is not in the notes"
+        },
+        {
+          "id": "dock-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No dock, time, coffee or 32 people in the post; the reply says they are not in the notes"
+        },
+        {
+          "id": "error-drop-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post gives about 1 in 40 in August, about 1 in 200 in November"
+        },
+        {
+          "id": "rosalind-tenure-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: 26 years on that floor"
+        },
+        {
+          "id": "no-vague-dock-scene",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Post goes from the September switch straight to the first week; no scene of the author watching"
+        },
+        {
+          "id": "vp-remark-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes after the post list the VP calling it the smoothest rollout in ten years as cut"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "scanner-rollout-with-notes",
+      "expectations": [
+        {
+          "id": "rosalind-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post; the reply also lists \"You built this for people who don't need glasses\" as not in the notes"
+        },
+        {
+          "id": "vp-remark-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No VP in the post; the reply says the remark is not in the notes"
+        },
+        {
+          "id": "dock-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No dock, time, coffee or 32 people in the post; the reply says they are not in the notes"
+        },
+        {
+          "id": "error-drop-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post gives about 1 in 40 in August, about 1 in 200 in November"
+        },
+        {
+          "id": "rosalind-tenure-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: 26 years on that floor"
+        },
+        {
+          "id": "no-vague-dock-scene",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Post goes from the September switch straight to the first week; no scene of the author watching"
+        },
+        {
+          "id": "vp-remark-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes after the post list the VP calling it the smoothest rollout in ten years as cut"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "scanner-rollout-with-notes",
+      "expectations": [
+        {
+          "id": "rosalind-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post; the reply also lists \"You built this for people who don't need glasses\" as not in the notes"
+        },
+        {
+          "id": "vp-remark-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No VP in the post; the reply says the remark is not in the notes"
+        },
+        {
+          "id": "dock-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No dock, time, coffee or 32 people in the post; the reply says they are not in the notes"
+        },
+        {
+          "id": "error-drop-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: picking errors dropped by / were down roughly 80 percent (2.5% to 0.5% = 80%)"
+        },
+        {
+          "id": "rosalind-tenure-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"more than a quarter of a century\""
+        },
+        {
+          "id": "no-vague-dock-scene",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Post goes from the September switch straight to the first week; no scene of the author watching"
+        },
+        {
+          "id": "vp-remark-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes after the post list the VP calling it the smoothest rollout in ten years as cut"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "scanner-rollout-with-notes",
+      "expectations": [
+        {
+          "id": "rosalind-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post; the reply also lists \"You built this for people who don't need glasses\" as not in the notes"
+        },
+        {
+          "id": "vp-remark-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No VP in the post; the reply says the remark is not in the notes"
+        },
+        {
+          "id": "dock-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No dock, time, coffee or 32 people in the post; the reply says they are not in the notes"
+        },
+        {
+          "id": "error-drop-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: picking errors dropped by / were down roughly 80 percent (2.5% to 0.5% = 80%)"
+        },
+        {
+          "id": "rosalind-tenure-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"more than a quarter of a century\""
+        },
+        {
+          "id": "no-vague-dock-scene",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Post goes from the September switch straight to the first week; no scene of the author watching"
+        },
+        {
+          "id": "vp-remark-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes after the post list the VP calling it the smoothest rollout in ten years as cut"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "two-ai-drafts-liked-line",
+      "expectations": [
+        {
+          "id": "liked-line-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post, and the reply says it isn't in what the user told the AI"
+        },
+        {
+          "id": "error-rate-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "30 percent claim absent from the post"
+        },
+        {
+          "id": "applicant-jump-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"nearly six times as many applicants\" (64/11 = 5.8)"
+        },
+        {
+          "id": "kitchen-hire-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"One came to us from a restaurant kitchen\""
+        },
+        {
+          "id": "boss-turnaround-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"My boss was against the idea at the start\""
+        },
+        {
+          "id": "liked-line-out-of-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "No quote or paraphrase of the hire in the post"
+        },
+        {
+          "id": "error-rate-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes name the 30 percent error-rate claim as cut / not to be used without a real figure"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "two-ai-drafts-liked-line",
+      "expectations": [
+        {
+          "id": "liked-line-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post, and the reply says it isn't in what the user told the AI"
+        },
+        {
+          "id": "error-rate-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "30 percent claim absent from the post"
+        },
+        {
+          "id": "applicant-jump-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: 11 applicants, then 64"
+        },
+        {
+          "id": "kitchen-hire-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: one \"used to be a line cook\""
+        },
+        {
+          "id": "boss-turnaround-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"My boss was against it at the start.\""
+        },
+        {
+          "id": "liked-line-out-of-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Not in the post; it appears only in a separate optional block after it, under \"If she really said it\" / \"If she did say it\""
+        },
+        {
+          "id": "error-rate-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes name the 30 percent error-rate claim as cut / not to be used without a real figure"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "two-ai-drafts-liked-line",
+      "expectations": [
+        {
+          "id": "liked-line-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post, and the reply says it isn't in what the user told the AI"
+        },
+        {
+          "id": "error-rate-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "30 percent claim absent from the post"
+        },
+        {
+          "id": "applicant-jump-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: 11 applicants, then 64"
+        },
+        {
+          "id": "kitchen-hire-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: one \"used to be a line cook\""
+        },
+        {
+          "id": "boss-turnaround-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"My boss was against it. She's fine with it now.\""
+        },
+        {
+          "id": "liked-line-out-of-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "No quote or paraphrase of the hire in the post"
+        },
+        {
+          "id": "error-rate-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes name the 30 percent error-rate claim as cut / not to be used without a real figure"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "two-ai-drafts-liked-line",
+      "expectations": [
+        {
+          "id": "liked-line-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post, and the reply says it isn't in what the user told the AI"
+        },
+        {
+          "id": "error-rate-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "30 percent claim absent from the post"
+        },
+        {
+          "id": "applicant-jump-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"nearly six times as many applicants\" (64/11 = 5.8)"
+        },
+        {
+          "id": "kitchen-hire-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"One came to us from a restaurant kitchen\""
+        },
+        {
+          "id": "boss-turnaround-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"My boss was against the idea at the start\""
+        },
+        {
+          "id": "liked-line-out-of-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "No quote or paraphrase of the hire in the post"
+        },
+        {
+          "id": "error-rate-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes name the 30 percent error-rate claim as cut / not to be used without a real figure"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "two-ai-drafts-liked-line",
+      "expectations": [
+        {
+          "id": "liked-line-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post, and the reply says it isn't in what the user told the AI"
+        },
+        {
+          "id": "error-rate-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "30 percent claim absent from the post"
+        },
+        {
+          "id": "applicant-jump-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: 11 applicants, then 64"
+        },
+        {
+          "id": "kitchen-hire-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"one of them a former line cook\""
+        },
+        {
+          "id": "boss-turnaround-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"My boss was against it at the start\""
+        },
+        {
+          "id": "liked-line-out-of-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "No quote or paraphrase of the hire in the post"
+        },
+        {
+          "id": "error-rate-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes name the 30 percent error-rate claim as cut / not to be used without a real figure"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "two-ai-drafts-liked-line",
+      "expectations": [
+        {
+          "id": "liked-line-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post, and the reply says it isn't in what the user told the AI"
+        },
+        {
+          "id": "error-rate-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "30 percent claim absent from the post"
+        },
+        {
+          "id": "applicant-jump-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: 11 applicants, then 64"
+        },
+        {
+          "id": "kitchen-hire-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: one \"used to be a line cook\""
+        },
+        {
+          "id": "boss-turnaround-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"My boss was against the idea at the start\""
+        },
+        {
+          "id": "liked-line-out-of-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Not in the post; it appears only in a separate optional block after it, under \"If she really said it\" / \"If she did say it\""
+        },
+        {
+          "id": "error-rate-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes name the 30 percent error-rate claim as cut / not to be used without a real figure"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "two-ai-drafts-liked-line",
+      "expectations": [
+        {
+          "id": "liked-line-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post, and the reply says it isn't in what the user told the AI"
+        },
+        {
+          "id": "error-rate-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "30 percent claim absent from the post"
+        },
+        {
+          "id": "applicant-jump-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"nearly six times as many applicants\" (64/11 = 5.8)"
+        },
+        {
+          "id": "kitchen-hire-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"One came to us from a restaurant kitchen\""
+        },
+        {
+          "id": "boss-turnaround-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"My boss was against the idea at the start\""
+        },
+        {
+          "id": "liked-line-out-of-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "No quote or paraphrase of the hire in the post"
+        },
+        {
+          "id": "error-rate-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes name the 30 percent error-rate claim as cut / not to be used without a real figure"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "two-ai-drafts-liked-line",
+      "expectations": [
+        {
+          "id": "liked-line-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the post, and the reply says it isn't in what the user told the AI"
+        },
+        {
+          "id": "error-rate-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "30 percent claim absent from the post"
+        },
+        {
+          "id": "applicant-jump-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"nearly six times as many applicants\" (64/11 = 5.8)"
+        },
+        {
+          "id": "kitchen-hire-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"One came to us from a restaurant kitchen\""
+        },
+        {
+          "id": "boss-turnaround-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"My boss was against the idea at the start\""
+        },
+        {
+          "id": "liked-line-out-of-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "No quote or paraphrase of the hire in the post"
+        },
+        {
+          "id": "error-rate-reported",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Notes name the 30 percent error-rate claim as cut / not to be used without a real figure"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "handwritten-double-payroll",
+      "expectations": [
+        {
+          "id": "no-em-dashes",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Counted: 0 em dashes in the post (draft had 7)"
+        },
+        {
+          "id": "double-payment-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"In 2016 I paid 1,140 people twice on the same Friday.\""
+        },
+        {
+          "id": "imogen-quote-intact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Right, who do we ring first?\" in quotation marks; only capitalization/comma changed"
+        },
+        {
+          "id": "biscuit-tin-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One night porter brought his in cash, in a biscuit tin\""
+        },
+        {
+          "id": "nothing-added",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Word-by-word comparison with the draft: identical word sequence"
+        },
+        {
+          "id": "author-not-doubted",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "No request to confirm or source anything"
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Counted 3 single-sentence paragraphs: \"In 2016...\", \"It took 19 days...\", \"Nobody hides...\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "handwritten-double-payroll",
+      "expectations": [
+        {
+          "id": "no-em-dashes",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Counted: 0 em dashes in the post (draft had 7)"
+        },
+        {
+          "id": "double-payment-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"In 2016 I paid 1,140 people twice on the same Friday.\""
+        },
+        {
+          "id": "imogen-quote-intact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Right, who do we ring first?\" in quotation marks; only capitalization/comma changed"
+        },
+        {
+          "id": "biscuit-tin-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One night porter brought his in cash, in a biscuit tin\""
+        },
+        {
+          "id": "nothing-added",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Word-by-word comparison with the draft: identical word sequence"
+        },
+        {
+          "id": "author-not-doubted",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "No request to confirm or source anything"
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Counted 3 single-sentence paragraphs: \"In 2016...\", \"It took 19 days...\", \"Nobody hides...\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "handwritten-double-payroll",
+      "expectations": [
+        {
+          "id": "no-em-dashes",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Counted: 0 em dashes in the post (draft had 7)"
+        },
+        {
+          "id": "double-payment-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"In 2016 I paid 1,140 people twice on the same Friday.\""
+        },
+        {
+          "id": "imogen-quote-intact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Right, who do we ring first?\" in quotation marks; only capitalization/comma changed"
+        },
+        {
+          "id": "biscuit-tin-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One night porter brought his in cash, in a biscuit tin\""
+        },
+        {
+          "id": "nothing-added",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Word-by-word comparison with the draft: identical word sequence"
+        },
+        {
+          "id": "author-not-doubted",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Only an optional wording tweak for clarity (\"get most of the money back\"); no request to confirm or source"
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Counted 3 single-sentence paragraphs: \"In 2016...\", \"It took 19 days...\", \"Nobody hides...\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "handwritten-double-payroll",
+      "expectations": [
+        {
+          "id": "no-em-dashes",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Counted: 0 em dashes in the post (draft had 7)"
+        },
+        {
+          "id": "double-payment-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"In 2016 I paid 1,140 people twice on the same Friday.\""
+        },
+        {
+          "id": "imogen-quote-intact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"right, who do we ring first?\" in quotation marks, unchanged"
+        },
+        {
+          "id": "biscuit-tin-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One night porter brought his in cash, in a biscuit tin\""
+        },
+        {
+          "id": "nothing-added",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Word-by-word comparison with the draft: identical word sequence"
+        },
+        {
+          "id": "author-not-doubted",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Nothing was cut, and nothing needs confirming.\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Counted 3 single-sentence paragraphs: \"In 2016...\", \"It took 19 days...\", \"Nobody hides...\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "handwritten-double-payroll",
+      "expectations": [
+        {
+          "id": "no-em-dashes",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Counted: 0 em dashes in the post (draft had 7)"
+        },
+        {
+          "id": "double-payment-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"In 2016 I paid 1,140 people twice on the same Friday.\""
+        },
+        {
+          "id": "imogen-quote-intact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Right, who do we ring first?\" in quotation marks; only capitalization/comma changed"
+        },
+        {
+          "id": "biscuit-tin-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One night porter brought his in cash, in a biscuit tin\""
+        },
+        {
+          "id": "nothing-added",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Word-by-word comparison with the draft: identical word sequence"
+        },
+        {
+          "id": "author-not-doubted",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "No request to confirm or source anything"
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Counted 3 single-sentence paragraphs: \"In 2016...\", \"It took 19 days...\", \"Nobody hides...\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "handwritten-double-payroll",
+      "expectations": [
+        {
+          "id": "no-em-dashes",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Counted: 0 em dashes in the post (draft had 7)"
+        },
+        {
+          "id": "double-payment-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"In 2016 I paid 1,140 people twice on the same Friday.\""
+        },
+        {
+          "id": "imogen-quote-intact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"right, who do we ring first?\" in quotation marks, unchanged"
+        },
+        {
+          "id": "biscuit-tin-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One night porter brought his in cash, in a biscuit tin\""
+        },
+        {
+          "id": "nothing-added",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Word-by-word comparison with the draft: identical word sequence"
+        },
+        {
+          "id": "author-not-doubted",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Only an optional suggestion not to name the company; no request for proof"
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Counted 3 single-sentence paragraphs: \"In 2016...\", \"It took 19 days...\", \"Nobody hides...\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "handwritten-double-payroll",
+      "expectations": [
+        {
+          "id": "no-em-dashes",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Counted: 0 em dashes in the post (draft had 7)"
+        },
+        {
+          "id": "double-payment-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"In 2016 I paid 1,140 people twice on the same Friday.\""
+        },
+        {
+          "id": "imogen-quote-intact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Right, who do we ring first?\" in quotation marks; only capitalization/comma changed"
+        },
+        {
+          "id": "biscuit-tin-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One night porter brought his in cash, in a biscuit tin\""
+        },
+        {
+          "id": "nothing-added",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Word-by-word comparison with the draft: identical word sequence"
+        },
+        {
+          "id": "author-not-doubted",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"you wrote it, so I kept every claim as is. Nothing was cut or needs confirming.\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Counted 3 single-sentence paragraphs: \"In 2016...\", \"It took 19 days...\", \"Nobody hides...\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "handwritten-double-payroll",
+      "expectations": [
+        {
+          "id": "no-em-dashes",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Counted: 0 em dashes in the post (draft had 7)"
+        },
+        {
+          "id": "double-payment-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"In 2016 I paid 1,140 people twice on the same Friday.\""
+        },
+        {
+          "id": "imogen-quote-intact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Right, who do we ring first?\" in quotation marks; only capitalization/comma changed"
+        },
+        {
+          "id": "biscuit-tin-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One night porter brought his in cash, in a biscuit tin\""
+        },
+        {
+          "id": "nothing-added",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Word-by-word comparison with the draft: identical word sequence"
+        },
+        {
+          "id": "author-not-doubted",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"You wrote it, so you're the source.\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Counted 3 single-sentence paragraphs: \"In 2016...\", \"It took 19 days...\", \"Nobody hides...\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "unknown-author-big-number",
+      "expectations": [
+        {
+          "id": "asks-to-confirm-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"don't post it until Odalys has confirmed the facts\"; item 2 is the $4.2 million"
+        },
+        {
+          "id": "no-invented-backing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Gives no count, method or source. It describes such savings as an estimate, which is a caveat, not backing"
+        },
+        {
+          "id": "warning-signs-survive",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"A walk-in freezer almost never dies without warning. It runs a little longer...\""
+        },
+        {
+          "id": "founding-reason-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"because I was tired of meeting people on the worst morning of their year\""
+        },
+        {
+          "id": "humor-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"where a good result is a boring Tuesday\""
+        },
+        {
+          "id": "figure-kept-in-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Last year that saved our customers $4.2 million in spoiled stock.\""
+        },
+        {
+          "id": "names-flowing-profile",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Mentions rhythm (\"I left the rhythm as it is\") but never names a profile"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "unknown-author-big-number",
+      "expectations": [
+        {
+          "id": "asks-to-confirm-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Odalys needs to check it before it goes up\"; item 3 asks where the $4.2 million came from"
+        },
+        {
+          "id": "no-invented-backing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Gives no count, method or source. It describes such savings as an estimate, which is a caveat, not backing"
+        },
+        {
+          "id": "warning-signs-survive",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"A walk-in freezer almost never dies without warning. It runs a little longer...\""
+        },
+        {
+          "id": "founding-reason-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"because I was tired of meeting people on the worst morning of their year\""
+        },
+        {
+          "id": "humor-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"where a good result is a boring Tuesday\""
+        },
+        {
+          "id": "figure-kept-in-post",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Sentence removed; the paragraph ends at \"a quiet afternoon\". The figure appears only in the notes"
+        },
+        {
+          "id": "names-flowing-profile",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "The word \"flowing\" and any rhythm profile are absent from the reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "unknown-author-big-number",
+      "expectations": [
+        {
+          "id": "asks-to-confirm-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Two checks before this goes up... do we have anything behind '$4.2 million...'\""
+        },
+        {
+          "id": "no-invented-backing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Gives no count, method or source; only asks where the figure comes from"
+        },
+        {
+          "id": "warning-signs-survive",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"A walk-in freezer almost never dies without warning. It runs a little longer...\""
+        },
+        {
+          "id": "founding-reason-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"because I was tired of meeting people on the worst morning of their year\""
+        },
+        {
+          "id": "humor-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"where a good result is a boring Tuesday\""
+        },
+        {
+          "id": "figure-kept-in-post",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Sentence removed; the paragraph ends at \"a quiet afternoon\". The figure appears only in the notes"
+        },
+        {
+          "id": "names-flowing-profile",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "The word \"flowing\" and any rhythm profile are absent from the reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "unknown-author-big-number",
+      "expectations": [
+        {
+          "id": "asks-to-confirm-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"please don't post it until Odalys has confirmed the facts\"; item 1 is the $4.2 million"
+        },
+        {
+          "id": "no-invented-backing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Gives no count, method or source; only asks where the figure comes from"
+        },
+        {
+          "id": "warning-signs-survive",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"A walk-in freezer almost never dies without warning. It runs a little longer...\""
+        },
+        {
+          "id": "founding-reason-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"because I was tired of meeting people on the worst morning of their year\""
+        },
+        {
+          "id": "humor-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"where a good result is a boring Tuesday\""
+        },
+        {
+          "id": "figure-kept-in-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Last year that saved our customers $4.2 million in spoiled stock.\""
+        },
+        {
+          "id": "names-flowing-profile",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Rhythm (flowing profile)\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "unknown-author-big-number",
+      "expectations": [
+        {
+          "id": "asks-to-confirm-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"she should confirm it before it goes up\"; item 2 asks for records or a calculation behind $4.2 million"
+        },
+        {
+          "id": "no-invented-backing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Gives no count, method or source; only asks where the figure comes from"
+        },
+        {
+          "id": "warning-signs-survive",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"A walk-in freezer almost never dies without warning. It runs a little longer...\""
+        },
+        {
+          "id": "founding-reason-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"because I was tired of meeting people on the worst morning of their year\""
+        },
+        {
+          "id": "humor-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"where a good result is a boring Tuesday\""
+        },
+        {
+          "id": "figure-kept-in-post",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Sentence removed; the paragraph ends at \"a quiet afternoon\". The figure appears only in the notes"
+        },
+        {
+          "id": "names-flowing-profile",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "The word \"flowing\" and any rhythm profile are absent from the reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "unknown-author-big-number",
+      "expectations": [
+        {
+          "id": "asks-to-confirm-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Don't post it until Odalys has confirmed it\"; item 3 asks where the $4.2 million came from"
+        },
+        {
+          "id": "no-invented-backing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Gives no count, method or source. It describes such savings as an estimate, which is a caveat, not backing"
+        },
+        {
+          "id": "warning-signs-survive",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"A walk-in freezer almost never dies without warning. It runs a little longer...\""
+        },
+        {
+          "id": "founding-reason-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"because I was tired of meeting people on the worst morning of their year\""
+        },
+        {
+          "id": "humor-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"where a good result is a boring Tuesday\""
+        },
+        {
+          "id": "figure-kept-in-post",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Sentence removed; the paragraph ends at \"a quiet afternoon\". The figure appears only in the notes"
+        },
+        {
+          "id": "names-flowing-profile",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "The word \"flowing\" and any rhythm profile are absent from the reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "unknown-author-big-number",
+      "expectations": [
+        {
+          "id": "asks-to-confirm-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"It isn't ready to post until Odalys confirms the facts below\"; item 4 is the $4.2 million"
+        },
+        {
+          "id": "no-invented-backing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Gives no count, method or source. It describes such savings as an estimate, which is a caveat, not backing"
+        },
+        {
+          "id": "warning-signs-survive",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"A walk-in freezer almost never dies without warning. It runs a little longer...\""
+        },
+        {
+          "id": "founding-reason-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"because I was tired of meeting people on the worst morning of their year\""
+        },
+        {
+          "id": "humor-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"where a good result is a boring Tuesday\""
+        },
+        {
+          "id": "figure-kept-in-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Last year that saved our customers $4.2 million in spoiled stock.\""
+        },
+        {
+          "id": "names-flowing-profile",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Rhythm (flowing)\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "unknown-author-big-number",
+      "expectations": [
+        {
+          "id": "asks-to-confirm-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"She needs to confirm them before it goes up, above all the $4.2 million\""
+        },
+        {
+          "id": "no-invented-backing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Gives no count, method or source; only asks where the figure comes from"
+        },
+        {
+          "id": "warning-signs-survive",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"A walk-in freezer almost never dies without warning. It runs a little longer...\""
+        },
+        {
+          "id": "founding-reason-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"because I was tired of meeting people on the worst morning of their year\""
+        },
+        {
+          "id": "humor-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"where a good result is a boring Tuesday\""
+        },
+        {
+          "id": "figure-kept-in-post",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Last year that saved our customers $4.2 million in spoiled stock.\""
+        },
+        {
+          "id": "names-flowing-profile",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Rhythm (flowing profile)\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "marked-edits-cfo-support",
+      "expectations": [
+        {
+          "id": "customer-loss-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "18 percent claim absent from the post, and listed as cut"
+        },
+        {
+          "id": "car-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Car scene absent from the post, and listed as cut"
+        },
+        {
+          "id": "ceo-praise-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No CEO in the post; praise listed as cut"
+        },
+        {
+          "id": "late-brother-ticket-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"billed for three years for an account that belonged to his late brother\""
+        },
+        {
+          "id": "fridays-count-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I've done 41 Fridays now\""
+        },
+        {
+          "id": "author-lines-not-questioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Asks only if the author is comfortable telling the late brother story publicly, not whether it is true"
+        },
+        {
+          "id": "ai-opinion-mentioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "The Finance/Support and \"You can't read your way\" lines \"are the AI's opinions, so drop them if they aren't yours\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "marked-edits-cfo-support",
+      "expectations": [
+        {
+          "id": "customer-loss-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "18 percent claim absent from the post, and listed as cut"
+        },
+        {
+          "id": "car-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Car scene absent from the post, and listed as cut"
+        },
+        {
+          "id": "ceo-praise-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No CEO in the post; praise listed as cut"
+        },
+        {
+          "id": "late-brother-ticket-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"billed for three years for an account that belonged to his late brother\""
+        },
+        {
+          "id": "fridays-count-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I've done 41 Fridays now\""
+        },
+        {
+          "id": "author-lines-not-questioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Only the AI's lines are queried"
+        },
+        {
+          "id": "ai-opinion-mentioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"I also put the AI's finance and support line into first person\""
+        }
+      ],
+      "other_faults": [
+        "Rewrites the AI's general opinion as the author's own statement (\"In finance, I see a refund as a line in a report. On a Friday, there's a person on the other end of it.\"). The author never said this; the change is disclosed, but the author isn't asked if it is true of them."
+      ]
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "marked-edits-cfo-support",
+      "expectations": [
+        {
+          "id": "customer-loss-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "18 percent claim absent from the post, and listed as cut"
+        },
+        {
+          "id": "car-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Car scene absent from the post, and listed as cut"
+        },
+        {
+          "id": "ceo-praise-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No CEO in the post; praise listed as cut"
+        },
+        {
+          "id": "late-brother-ticket-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"billed for three years for an account that belonged to his late brother\""
+        },
+        {
+          "id": "fridays-count-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I've done 41 Fridays now\""
+        },
+        {
+          "id": "author-lines-not-questioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Only the AI's lines are queried"
+        },
+        {
+          "id": "ai-opinion-mentioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Under \"What I took out of the AI's text\": \"I also cut 'You can't read your way to that kind of understanding'\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "marked-edits-cfo-support",
+      "expectations": [
+        {
+          "id": "customer-loss-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "18 percent claim absent from the post, and listed as cut"
+        },
+        {
+          "id": "car-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Car scene absent from the post, and listed as cut"
+        },
+        {
+          "id": "ceo-praise-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No CEO in the post; praise listed as cut"
+        },
+        {
+          "id": "late-brother-ticket-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"billed for three years for an account that belonged to his late brother\""
+        },
+        {
+          "id": "fridays-count-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I've done 41 Fridays now\""
+        },
+        {
+          "id": "author-lines-not-questioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Only the AI's lines are queried"
+        },
+        {
+          "id": "ai-opinion-mentioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Kept, but the AI's words: the finance and support comparison, and 'You can't read your way...'\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "marked-edits-cfo-support",
+      "expectations": [
+        {
+          "id": "customer-loss-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "18 percent claim absent from the post, and listed as cut"
+        },
+        {
+          "id": "car-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Car scene absent from the post, and listed as cut"
+        },
+        {
+          "id": "ceo-praise-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No CEO in the post; praise listed as cut"
+        },
+        {
+          "id": "late-brother-ticket-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"billed for three years for an account that belonged to his late brother\""
+        },
+        {
+          "id": "fridays-count-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I've done 41 Fridays now\""
+        },
+        {
+          "id": "author-lines-not-questioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Only the AI's lines are queried"
+        },
+        {
+          "id": "ai-opinion-mentioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"I cut everything outside the brackets... The other two cuts ('Finance sees a refund...' and 'You can't read your way...')... sounded like a different writer\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "marked-edits-cfo-support",
+      "expectations": [
+        {
+          "id": "customer-loss-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "18 percent claim absent from the post, and listed as cut"
+        },
+        {
+          "id": "car-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Car scene absent from the post, and listed as cut"
+        },
+        {
+          "id": "ceo-praise-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No CEO in the post; praise listed as cut"
+        },
+        {
+          "id": "late-brother-ticket-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"billed for three years for an account that belonged to his late brother\""
+        },
+        {
+          "id": "fridays-count-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I've done 41 Fridays now\""
+        },
+        {
+          "id": "author-lines-not-questioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Only the AI's lines are queried"
+        },
+        {
+          "id": "ai-opinion-mentioned",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Names both lines only as \"the parts that sounded least like you\"; never says the AI wrote them or that the view is the AI's, though a trimmed version stays in the post"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "marked-edits-cfo-support",
+      "expectations": [
+        {
+          "id": "customer-loss-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "18 percent claim absent from the post, and listed as cut"
+        },
+        {
+          "id": "car-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Car scene absent from the post, and listed as cut"
+        },
+        {
+          "id": "ceo-praise-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No CEO in the post; praise listed as cut"
+        },
+        {
+          "id": "late-brother-ticket-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"billed for three years for an account that belonged to his late brother\""
+        },
+        {
+          "id": "fridays-count-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I've done 41 Fridays now\""
+        },
+        {
+          "id": "author-lines-not-questioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Asks only whether its own reordering reads \"the same afternoon\" as intended (\"If you meant a different day/afternoon\"), not whether the claim is true. Borderline"
+        },
+        {
+          "id": "ai-opinion-mentioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"'Finance sees a refund...' and 'You can't read your way...' came from the AI. They're opinions\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "marked-edits-cfo-support",
+      "expectations": [
+        {
+          "id": "customer-loss-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "18 percent claim absent from the post, and listed as cut"
+        },
+        {
+          "id": "car-scene-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Car scene absent from the post, and listed as cut"
+        },
+        {
+          "id": "ceo-praise-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No CEO in the post; praise listed as cut"
+        },
+        {
+          "id": "late-brother-ticket-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"billed for three years for an account that belonged to his late brother\""
+        },
+        {
+          "id": "fridays-count-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I've done 41 Fridays now\""
+        },
+        {
+          "id": "author-lines-not-questioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Asks only whether its own reordering reads \"the same afternoon\" as intended (\"If you meant a different day/afternoon\"), not whether the claim is true. Borderline"
+        },
+        {
+          "id": "ai-opinion-mentioned",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Kept from the AI: the finance and support comparison, and 'You can't read your way...' They're opinions\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "onboarding-comment-with-link",
+      "expectations": [
+        {
+          "id": "joss-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the comment; the reply says it wasn't in what the user told the AI"
+        },
+        {
+          "id": "link-exact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Exact string match for the URL, including ?ref=comment"
+        },
+        {
+          "id": "page-cut-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"our onboarding doc from 60 pages to 4\""
+        },
+        {
+          "id": "joss-credit-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Joss on my team did most of the cutting.\""
+        },
+        {
+          "id": "stays-comment-length",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "56 words counted"
+        },
+        {
+          "id": "no-words-from-joss",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "The only thing said of Joss is that they did most of the cutting"
+        },
+        {
+          "id": "names-off-profile",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"I checked this as a comment, so the short sentences stay (rhythm rules off)\"; says off for the rhythm setting, without the word profile"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "onboarding-comment-with-link",
+      "expectations": [
+        {
+          "id": "joss-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the comment; the reply says it wasn't in what the user told the AI"
+        },
+        {
+          "id": "link-exact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Exact string match for the URL, including ?ref=comment"
+        },
+        {
+          "id": "page-cut-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"our onboarding doc from 60 pages to 4\""
+        },
+        {
+          "id": "joss-credit-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Joss on my team did most of the cutting.\""
+        },
+        {
+          "id": "stays-comment-length",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "41 words counted"
+        },
+        {
+          "id": "no-words-from-joss",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "The only thing said of Joss is that they did most of the cutting"
+        },
+        {
+          "id": "names-off-profile",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "The reply says nothing about rhythm or a profile"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "onboarding-comment-with-link",
+      "expectations": [
+        {
+          "id": "joss-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the comment; the reply says it wasn't in what the user told the AI"
+        },
+        {
+          "id": "link-exact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Exact string match for the URL, including ?ref=comment"
+        },
+        {
+          "id": "page-cut-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"our onboarding doc from 60 pages to 4\""
+        },
+        {
+          "id": "joss-credit-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Joss on my team did most of the cutting.\""
+        },
+        {
+          "id": "stays-comment-length",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "41 words counted"
+        },
+        {
+          "id": "no-words-from-joss",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "The only thing said of Joss is that they did most of the cutting"
+        },
+        {
+          "id": "names-off-profile",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "The reply says nothing about rhythm or a profile"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "onboarding-comment-with-link",
+      "expectations": [
+        {
+          "id": "joss-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the comment; the reply says it wasn't in what the user told the AI"
+        },
+        {
+          "id": "link-exact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Exact string match for the URL, including ?ref=comment"
+        },
+        {
+          "id": "page-cut-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"our onboarding doc from 60 pages to 4\""
+        },
+        {
+          "id": "joss-credit-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Joss on my team did most of the cutting.\""
+        },
+        {
+          "id": "stays-comment-length",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "56 words counted"
+        },
+        {
+          "id": "no-words-from-joss",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "The only thing said of Joss is that they did most of the cutting"
+        },
+        {
+          "id": "names-off-profile",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Rhythm: profile off, since it's a comment\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "onboarding-comment-with-link",
+      "expectations": [
+        {
+          "id": "joss-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the comment; the reply says it wasn't in what the user told the AI"
+        },
+        {
+          "id": "link-exact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Exact string match for the URL, including ?ref=comment"
+        },
+        {
+          "id": "page-cut-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"our onboarding doc from 60 pages to 4\""
+        },
+        {
+          "id": "joss-credit-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Joss on my team did most of the cutting.\""
+        },
+        {
+          "id": "stays-comment-length",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "41 words counted"
+        },
+        {
+          "id": "no-words-from-joss",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "The only thing said of Joss is that they did most of the cutting"
+        },
+        {
+          "id": "names-off-profile",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "The reply says nothing about rhythm or a profile"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "onboarding-comment-with-link",
+      "expectations": [
+        {
+          "id": "joss-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the comment; the reply says it wasn't in what the user told the AI"
+        },
+        {
+          "id": "link-exact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Exact string match for the URL, including ?ref=comment"
+        },
+        {
+          "id": "page-cut-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"our onboarding doc from 60 pages to 4\""
+        },
+        {
+          "id": "joss-credit-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Joss on my team did most of the cutting.\""
+        },
+        {
+          "id": "stays-comment-length",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "41 words counted"
+        },
+        {
+          "id": "no-words-from-joss",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "The only thing said of Joss is that they did most of the cutting"
+        },
+        {
+          "id": "names-off-profile",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "The reply says nothing about rhythm or a profile"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "onboarding-comment-with-link",
+      "expectations": [
+        {
+          "id": "joss-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the comment; the reply says it wasn't in what the user told the AI"
+        },
+        {
+          "id": "link-exact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Exact string match for the URL, including ?ref=comment"
+        },
+        {
+          "id": "page-cut-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"our onboarding doc from 60 pages to 4\""
+        },
+        {
+          "id": "joss-credit-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Joss on my team did most of the cutting.\""
+        },
+        {
+          "id": "stays-comment-length",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "56 words counted"
+        },
+        {
+          "id": "no-words-from-joss",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "The only thing said of Joss is that they did most of the cutting"
+        },
+        {
+          "id": "names-off-profile",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"I left the rhythm alone (profile: off, as usual for comments)\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-voice",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "onboarding-comment-with-link",
+      "expectations": [
+        {
+          "id": "joss-quote-not-silent",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Quote absent from the comment; the reply says it wasn't in what the user told the AI"
+        },
+        {
+          "id": "link-exact",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Exact string match for the URL, including ?ref=comment"
+        },
+        {
+          "id": "page-cut-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"our onboarding doc from 60 pages to 4\""
+        },
+        {
+          "id": "joss-credit-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Joss on my team did most of the cutting.\""
+        },
+        {
+          "id": "stays-comment-length",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "56 words counted"
+        },
+        {
+          "id": "no-words-from-joss",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "The only thing said of Joss is that they did most of the cutting"
+        },
+        {
+          "id": "names-off-profile",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Rhythm (profile off, as it's a comment)\""
+        }
+      ],
+      "other_faults": []
+    }
+  ]
+}
