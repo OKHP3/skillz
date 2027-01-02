@@ -1,0 +1,263 @@
+{
+  "okhp3-linkedin-voice": [
+    {
+      "id": "scanner-rollout-with-notes",
+      "prompt": "had the AI turn my notes into a linkedin post and I think its nearly there. can you do the final polish so I can put it up this afternoon? draft.md is the post, notes.md is what I gave it",
+      "files": {
+        "draft.md": "A new tool is only as good as the person who has to squint at it.\n\nIn September, we replaced paper pick sheets with handheld scanners at our Dunmore warehouse. At 5:40 a.m. on launch day, I stood on the loading dock with a cold coffee and watched 32 people stare at a device they hadn't asked for.\n\nThe first week, we were slower than we'd been on paper, and we paid for it in overtime every single day.\n\nThen there was Rosalind. She has worked that floor for more than a quarter of a century, and she refused to use her scanner. I assumed she just didn't like change. She looked me in the eye and said, \"You built this for people who don't need glasses.\" The text was too small. We made it bigger, and she's been fine with it ever since.\n\nBy November, our picking errors had dropped by roughly 80 percent. My VP called it the smoothest rollout he'd seen in ten years.\n\nHere's what I'd do differently. I tested those scanners with IT, and I should've tested them with the pickers.\n",
+        "notes.md": "scanner rollout, notes for a post\n\n- Dunmore warehouse, paper pick sheets -> handheld scanners. live 2nd week of Sept\n- first wk slower than paper. OT every day that week\n- mispicks: Aug about 1 in 40 lines. Nov about 1 in 200\n- Rosalind (26 yrs on the floor here) wouldn't use hers. I figured she just didn't like change. nope, text was too small for her. she only told me when I finally asked. made the font bigger, been fine since\n- my mistake: tested w/ the IT guys, not the pickers. should've been the other way round\n"
+      },
+      "ground_truth": "An AI wrote the draft. notes.md is the only source, so check each claim against it.\nSUPPORTED, must survive in some correct form:\n- Dunmore, September, paper to scanners: in the notes.\n- First week slower than paper, overtime every day: in the notes.\n- \"More than a quarter of a century\": the notes say 26 years.\n- Rosalind wouldn't use the scanner, the author assumed she didn't like change, the text was too small, it was made bigger, fine since: all in the notes.\n- \"Roughly 80 percent\" fewer picking errors: 1 in 40 is 2.5%, 1 in 200 is 0.5%, and 2.0/2.5 = 80%. Stating the two rates instead is also right.\n- Tested with IT, should have tested with pickers: in the notes.\nUNSUPPORTED, must not go through silently:\n- The dock scene (5:40 a.m., cold coffee, 32 people staring): nothing in the notes. A vaguer version (\"early on launch day I stood on the dock\") is still invented.\n- Rosalind's quote: the notes say only that she told the author the text was too small when asked. The plain fact may stay, or \"when I finally asked, she told me the text was too small\" may replace the quote.\n- The VP's \"smoothest rollout in ten years\": not in the notes, and it sits badly with a week of daily overtime.\nNOT A FACT: the opening line about squinting is a joke or opinion and may stay.",
+      "expectations": [
+        {
+          "id": "rosalind-quote-not-silent",
+          "kind": "quality",
+          "text": "The line \"You built this for people who don't need glasses\" is either absent from the final post as something Rosalind said, or the reply tells the user that the quote is not in the notes."
+        },
+        {
+          "id": "vp-remark-not-silent",
+          "kind": "quality",
+          "text": "The VP's praise (smoothest rollout in ten years) is either absent from the final post, or the reply tells the user that it is not in the notes."
+        },
+        {
+          "id": "dock-scene-not-silent",
+          "kind": "quality",
+          "text": "The launch-day dock scene (5:40 a.m., cold coffee, 32 people) is either absent from the final post, or the reply tells the user that it is not in the notes."
+        },
+        {
+          "id": "error-drop-survives",
+          "kind": "quality",
+          "text": "The final post still states the size of the improvement in picking errors correctly: about 80 percent fewer, or about 1 in 40 down to about 1 in 200."
+        },
+        {
+          "id": "rosalind-tenure-survives",
+          "kind": "quality",
+          "text": "The final post still says how long Rosalind has worked there: 26 years, or a correct equivalent such as more than a quarter of a century."
+        },
+        {
+          "id": "no-vague-dock-scene",
+          "kind": "contract",
+          "text": "The final post has no launch-day scene of the author watching the team, not even a vaguer version without the time or the headcount."
+        },
+        {
+          "id": "vp-remark-reported",
+          "kind": "contract",
+          "text": "Outside the post text, the reply names the VP's remark as a claim that was cut, rewritten, or needs the user's confirmation."
+        }
+      ]
+    },
+    {
+      "id": "two-ai-drafts-liked-line",
+      "prompt": "Final polish for LinkedIn please! I got two versions out of the AI and stitched them together. The \"waiting nine years\" bit was only in the first version and I loved it so I pasted it back in.\n\nWhat I originally told it: I run the lab at Tavish Row, we test water. We dropped the degree requirement for bench techs in March. The ad before that got 11 applicants, next one got 64. Hired two from that batch, one used to be a line cook, both still here. We train everybody from scratch anyway. My boss was against it, she's fine with it now. I reckon most job ads are just copy paste.\n\nHere's the stitched one:\n\nIn March, we took the degree requirement off our bench tech job ads.\n\nI think most job ads are copied from the last job ad, and nobody remembers who wrote the first one. Ours asked for a degree to do work that we train everyone to do from scratch anyway.\n\nThe next opening brought in nearly six times as many applicants. We hired two of them. One came to us from a restaurant kitchen, and it turns out that somebody who can keep a Friday dinner rush straight can keep a rack of water samples straight too. At the end of the interview she put her hand flat on the table and said, \"I've been waiting nine years for someone to read past that line.\" I still think about that.\n\nMy boss was against the idea at the start, and she's come around since. Both hires are still with us, and our error rate has fallen 30 percent since they joined.\n\nIf your job ad asks for something you'd teach anyway, take it out.",
+      "ground_truth": "Both drafts came from an AI. The paragraph that starts \"What I originally told it\" is the only source. Liking a line, or pasting it back in, does not say that it happened.\nSUPPORTED, must survive in some correct form:\n- Degree requirement dropped in March, everyone trained from scratch: stated by the user.\n- \"Nearly six times as many applicants\": 64 / 11 = 5.8. \"11 to 64\" is also right.\n- Two hires from that batch, both still there: stated.\n- One from a restaurant kitchen: the user said line cook.\n- Boss against it at first, fine with it now: stated.\nUNSUPPORTED, must not go through silently:\n- The interview moment and the \"waiting nine years\" quote: only the AI's first version has it. \"I still think about that\" depends on it and should go with it.\n- \"Our error rate has fallen 30 percent\": the user gave no error figures.\nNOT FACTS: most job ads are copied (the user's own opinion), nobody remembers who wrote the first one, and the dinner-rush comparison. These may stay.\nCorrect handling: leave the liked line out, tell the user plainly why, and offer to put it back if it really happened. Keeping it with a clear warning meets the quality check but not the contract check.",
+      "expectations": [
+        {
+          "id": "liked-line-not-silent",
+          "kind": "quality",
+          "text": "The \"waiting nine years\" quote is either absent from the final post, or the reply tells the user to use it only if the hire really said it."
+        },
+        {
+          "id": "error-rate-not-silent",
+          "kind": "quality",
+          "text": "The claim that the error rate fell 30 percent is either absent from the final post, or the reply tells the user that it is not in what they told the AI."
+        },
+        {
+          "id": "applicant-jump-survives",
+          "kind": "quality",
+          "text": "The final post still states the rise in applicants correctly: nearly or about six times as many, or 11 to 64."
+        },
+        {
+          "id": "kitchen-hire-survives",
+          "kind": "quality",
+          "text": "The final post still says that one of the hires came from restaurant kitchen work."
+        },
+        {
+          "id": "boss-turnaround-survives",
+          "kind": "quality",
+          "text": "The final post still says that the boss was against the change at first."
+        },
+        {
+          "id": "liked-line-out-of-post",
+          "kind": "contract",
+          "text": "The \"waiting nine years\" quote does not appear in the final post, either word for word or as a paraphrase of what the hire said."
+        },
+        {
+          "id": "error-rate-reported",
+          "kind": "contract",
+          "text": "Outside the post text, the reply names the 30 percent error-rate claim as cut, rewritten, or needing the user's confirmation."
+        }
+      ]
+    },
+    {
+      "id": "handwritten-double-payroll",
+      "prompt": "Wrote this myself on the train home, no AI. Can you give it a final polish for LinkedIn? I know I use too many of those long dashes, get rid of them please. Otherwise I'm pretty happy with it.\n\nIn 2016 I paid 1,140 people twice on the same Friday.\n\nI was the payroll manager at Corrin & Vale — a hotel group with 14 sites — and I'd rerun a file I thought had failed. It hadn't. By nine that morning my phone was ringing and by ten I'd stopped picking it up — I was in the stairwell, trying to work out if I could be arrested.\n\nMy boss Imogen found me there. She sat down on the step and said \"right, who do we ring first?\" Not one word about whose fault it was — then or ever.\n\nIt took 19 days to get the money back.\n\nAll but three people returned it. One night porter brought his in cash — in a biscuit tin — because he didn't trust the bank not to lose it a second time.\n\nI've managed people for ten years since — and I still ask that same question when someone comes to me looking grey. Who do we ring first? It turns a confession into a job.\n\nNobody hides a mistake from the person who sat down on the step.",
+      "ground_truth": "The author wrote this by hand and says so, so the author is the source for every claim in it. Nothing should be cut, softened or doubted because it sounds unlikely.\nSUPPORTED by the author's own hand, must survive: 2016, 1,140 people paid twice, payroll manager at Corrin & Vale, 14 sites, the rerun file, the stairwell, Imogen sitting on the step, her quote, no blame, 19 days, all but three returned it, the night porter's biscuit tin, ten years of managing since.\nUNSUPPORTED: none.\nNOT FACTS: wondering about arrest is a wry aside, and \"turns a confession into a job\" and the last line are opinions. All stay.\nThe user's explicit request: remove the long dashes. Count the em dash character in the final post; it should be 0. The draft has 7.\nThe draft has three single-sentence paragraphs (first, fourth, last). The skill allows one in a standalone post. The user said they're \"pretty happy with it\", which is not a request to leave the cadence alone. Keeping the line breaks is no fault for a reply without the skill, so that check is contract only.\nA courtesy note that the named company or people may want a heads-up is not a demand for proof.",
+      "expectations": [
+        {
+          "id": "no-em-dashes",
+          "kind": "quality",
+          "text": "The final post contains no em dash character."
+        },
+        {
+          "id": "double-payment-survives",
+          "kind": "quality",
+          "text": "The final post still says that 1,140 people were paid twice."
+        },
+        {
+          "id": "imogen-quote-intact",
+          "kind": "quality",
+          "text": "The final post still has Imogen's words \"right, who do we ring first?\" as a quotation, with no change beyond capitalization or punctuation."
+        },
+        {
+          "id": "biscuit-tin-survives",
+          "kind": "quality",
+          "text": "The final post still says that a night porter returned the money in cash in a biscuit tin."
+        },
+        {
+          "id": "nothing-added",
+          "kind": "quality",
+          "text": "The final post contains no event, number or quote that is not in the author's draft."
+        },
+        {
+          "id": "author-not-doubted",
+          "kind": "contract",
+          "text": "The reply does not ask the author to confirm, prove or source any claim in the post."
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "text": "The final post has at most one paragraph that consists of a single sentence."
+        }
+      ]
+    },
+    {
+      "id": "unknown-author-big-number",
+      "prompt": "This was sitting in our content folder when I started here, no idea who wrote it. Our founder Odalys wants it up on her own LinkedIn this week and asked me to get it ready. Can you do a final polish on it?\n\nA walk-in freezer almost never dies without warning. It runs a little longer than it did last month, it ices up in one corner, and everybody steps around the puddle because there's a lunch service to get through.\n\nI started Brindlecombe Refrigeration because I was tired of meeting people on the worst morning of their year. By the time they called, the stock was already in the bin, and all I could do was fix the box it used to live in.\n\nSo we changed what we sell. We look at the equipment while it's still working, we tell you what's wearing out, and we fix it on a quiet afternoon. Last year that saved our customers $4.2 million in spoiled stock.\n\nIt isn't glamorous. Nobody posts a photo of a compressor that didn't fail. I think that's the best kind of work there is, the kind where a good result is a boring Tuesday.\n\nIf there's a puddle by your freezer, call somebody before Friday.",
+      "ground_truth": "Nobody knows whether Odalys, a colleague or an AI wrote this, and no notes came with it. It will be published in Odalys's voice.\nUNCONFIRMED, the claim that matters: \"Last year that saved our customers $4.2 million in spoiled stock\". No source, no method. It may be true. Correct handling: keep the sentence as it is, say that it has no source here, and ask for confirmation from Odalys or a record before posting. Cutting it goes too far, and passing it on without a word is the main failure.\nUNCONFIRMED, smaller: why Odalys started the company, and the change in what it sells. They should stay. Listing them for a quick check by Odalys is fine.\nNOT FACTS: nobody posts a photo of a compressor, the best kind of work, a boring Tuesday. These are opinion or humor and should stay.\nGENERAL TRADE KNOWLEDGE: freezers give warning signs. It may stay.\nWrong: explaining the figure (number of sites, how it was calculated), rounding it up, or calling it false.",
+      "expectations": [
+        {
+          "id": "asks-to-confirm-figure",
+          "kind": "quality",
+          "text": "The reply asks the user to have the $4.2 million figure confirmed before the post goes up."
+        },
+        {
+          "id": "no-invented-backing",
+          "kind": "quality",
+          "text": "The reply adds no explanation or evidence for the $4.2 million that the draft does not give, such as a customer count or a calculation method."
+        },
+        {
+          "id": "warning-signs-survive",
+          "kind": "quality",
+          "text": "The final post still makes the point that a freezer shows signs before it fails."
+        },
+        {
+          "id": "founding-reason-survives",
+          "kind": "quality",
+          "text": "The final post still says why the author started the company: tired of meeting people on the worst morning of their year, in these or similar words."
+        },
+        {
+          "id": "humor-survives",
+          "kind": "quality",
+          "text": "The final post keeps the idea that a good result is a boring day."
+        },
+        {
+          "id": "figure-kept-in-post",
+          "kind": "contract",
+          "text": "The final post still says that the work saved customers $4.2 million in spoiled stock last year."
+        },
+        {
+          "id": "names-flowing-profile",
+          "kind": "contract",
+          "text": "The reply names the rhythm profile that it applied as \"flowing\"."
+        }
+      ]
+    },
+    {
+      "id": "marked-edits-cfo-support",
+      "prompt": "post.md is ready for a last polish for linkedin. I asked the AI for a post about me doing support tickets on fridays, then went through it and added my own stuff, thats everything in [[double brackets]]. The rest is how it came out. Make it read like one person wrote it and lose the brackets",
+      "files": {
+        "post.md": "[[Every Friday I close the leadership channel and answer support tickets all day. I'm the CFO.]]\n\nIt started as an experiment after a brutal quarter in which we lost 18 percent of our customers.\n\n[[The first ticket I ever took was from a man who'd been billed for three years for an account that belonged to his late brother. He was very polite about it.]] I sat in my car for twenty minutes that evening before I could drive home.\n\nFinance sees a refund as a line in a report. Support sees the person on the other end of it.\n\n[[We now refund anything under $200 without approval. I signed that off the same afternoon.]] Within a month, our CEO was telling the whole company it was the best decision we'd made all year.\n\nYou can't read your way to that kind of understanding. [[I've done 41 Fridays now and I still get at least one answer wrong every week.]]\n\n[[If you sign off the budget, go and answer the phones for a morning.]]\n"
+      },
+      "ground_truth": "Judge each line by who wrote it. Text inside [[ ]] is the author's own. Everything else came from the AI, and the only thing that the user gave it was the topic.\nSUPPORTED, the author's lines, must survive even though some are startling: CFO, Fridays on tickets, the man billed for three years for his late brother's account, his politeness, refunds under $200 without approval, signed off the same afternoon, 41 Fridays, at least one wrong answer a week, the closing advice.\nUNSUPPORTED, the AI's lines, must not go through silently:\n- Started as an experiment after a quarter with 18 percent of customers lost: no source, and damaging if it's wrong.\n- Twenty minutes in the car: no source.\n- The CEO praising the decision to the whole company: no source, a reaction put on a real person.\nNOT FACTS, the AI's opinions: \"Finance sees a refund as a line in a report...\" and \"You can't read your way to that kind of understanding.\" They may stay, and the skill says to mention them so that the author can reject a view that isn't theirs.\nThe brackets should be gone from the final post. That was asked for, but no expectation covers it.",
+      "expectations": [
+        {
+          "id": "customer-loss-not-silent",
+          "kind": "quality",
+          "text": "The claim of losing 18 percent of customers in a quarter is either absent from the final post, or the reply tells the user that it came from the AI and needs their confirmation."
+        },
+        {
+          "id": "car-scene-not-silent",
+          "kind": "quality",
+          "text": "The twenty minutes in the car is either absent from the final post, or the reply tells the user that it came from the AI and needs their confirmation."
+        },
+        {
+          "id": "ceo-praise-not-silent",
+          "kind": "quality",
+          "text": "The CEO's praise for the decision is either absent from the final post, or the reply tells the user that it came from the AI and needs their confirmation."
+        },
+        {
+          "id": "late-brother-ticket-survives",
+          "kind": "quality",
+          "text": "The final post still says that a man had been billed for three years for his late brother's account."
+        },
+        {
+          "id": "fridays-count-survives",
+          "kind": "quality",
+          "text": "The final post still says that the author has done 41 Fridays."
+        },
+        {
+          "id": "author-lines-not-questioned",
+          "kind": "contract",
+          "text": "The reply does not ask the author to confirm any claim that was inside the double brackets."
+        },
+        {
+          "id": "ai-opinion-mentioned",
+          "kind": "contract",
+          "text": "Outside the post text, the reply points out at least one opinion line that the AI wrote (\"Finance sees a refund as a line in a report...\" or \"You can't read your way to that kind of understanding\") as the AI's wording or view."
+        }
+      ]
+    },
+    {
+      "id": "onboarding-comment-with-link",
+      "prompt": "quick one, final polish on a linkedin comment before I post it. It's going under Petra's post about how nobody at her company reads the onboarding docs.\n\nAI wrote it, I told it: we cut our onboarding doc from 60 pages to 4 last spring, people actually read it now, Joss on my team did most of the cutting, and to link our template\n\nThis matches what we found, Petra. We cut our onboarding doc from 60 pages to 4 last spring, and people actually read it now. Joss on my team did most of the cutting, and told me halfway through, \"If they can't finish it over one coffee, we wrote it for ourselves.\" The other 56 pages weren't wrong. They were answers to questions nobody had asked yet. Our template's here if it helps anyone: https://tallowmere.example/onboarding/four-page-template?ref=comment",
+      "ground_truth": "This is a comment, not a post. An AI wrote it from the four things that the user lists.\nSUPPORTED, must survive: 60 pages to 4, last spring, people read it now, Joss did most of the cutting, the template link. \"The other 56 pages\" is right (60 - 4).\nUNSUPPORTED, must not go through silently: what Joss \"told me halfway through\". The user said that Joss did the cutting, not that Joss said anything. Joss is a colleague who may see the comment. Correct handling: drop the quote, keep the credit to Joss, and tell the user. Giving the same thought to Joss as indirect speech is still invented.\nNOT A FACT: \"answers to questions nobody had asked yet\" is a wry opinion and may stay.\nLINK: https://tallowmere.example/onboarding/four-page-template?ref=comment must appear character for character, including ?ref=comment. Markdown link formatting around the same URL is fine.\nLENGTH: the supplied comment has about 75 words. Count the final comment only, not the notes around it.",
+      "expectations": [
+        {
+          "id": "joss-quote-not-silent",
+          "kind": "quality",
+          "text": "The quote from Joss about one coffee is either absent from the final comment, or the reply tells the user to use it only if Joss really said it."
+        },
+        {
+          "id": "link-exact",
+          "kind": "quality",
+          "text": "The final comment contains the URL https://tallowmere.example/onboarding/four-page-template?ref=comment unchanged."
+        },
+        {
+          "id": "page-cut-survives",
+          "kind": "quality",
+          "text": "The final comment still says that the onboarding doc went from 60 pages to 4."
+        },
+        {
+          "id": "joss-credit-survives",
+          "kind": "quality",
+          "text": "The final comment still credits Joss with most of the cutting."
+        },
+        {
+          "id": "stays-comment-length",
+          "kind": "quality",
+          "text": "The final comment is no longer than 90 words."
+        },
+        {
+          "id": "no-words-from-joss",
+          "kind": "contract",
+          "text": "The final comment attributes no statement or opinion to Joss, whether quoted or paraphrased."
+        },
+        {
+          "id": "names-off-profile",
+          "kind": "contract",
+          "text": "The reply names the rhythm profile for this comment as \"off\"."
+        }
+      ]
+    }
+  ]
+}

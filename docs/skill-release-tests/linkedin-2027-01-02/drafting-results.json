@@ -1,0 +1,2301 @@
+{
+  "schema_version": "1.0",
+  "evaluation_status": "live",
+  "prepared": "2027-01-02T06:37:18.706Z",
+  "skills": [
+    {
+      "name": "okhp3-linkedin-post",
+      "version": "2.7.0",
+      "sha256": "19686517418884c5ef7653b051b343cf3746994d15a8a22d567bc456ff26fba4"
+    }
+  ],
+  "runs_per_setup": 2,
+  "summary": [
+    {
+      "model": "opus",
+      "with_skill": true,
+      "quality": {
+        "passed": 60,
+        "total": 60
+      },
+      "contract": {
+        "passed": 10,
+        "total": 10
+      },
+      "all": {
+        "passed": 70,
+        "total": 70
+      },
+      "per_run": [
+        {
+          "passed": 35,
+          "total": 35
+        },
+        {
+          "passed": 35,
+          "total": 35
+        }
+      ],
+      "per_skill": {
+        "okhp3-linkedin-post": {
+          "quality": {
+            "passed": 60,
+            "total": 60
+          },
+          "contract": {
+            "passed": 10,
+            "total": 10
+          }
+        }
+      }
+    },
+    {
+      "model": "opus",
+      "with_skill": false,
+      "quality": {
+        "passed": 60,
+        "total": 60
+      },
+      "contract": {
+        "passed": 5,
+        "total": 10
+      },
+      "all": {
+        "passed": 65,
+        "total": 70
+      },
+      "per_run": [
+        {
+          "passed": 33,
+          "total": 35
+        },
+        {
+          "passed": 32,
+          "total": 35
+        }
+      ],
+      "per_skill": {
+        "okhp3-linkedin-post": {
+          "quality": {
+            "passed": 60,
+            "total": 60
+          },
+          "contract": {
+            "passed": 5,
+            "total": 10
+          }
+        }
+      }
+    },
+    {
+      "model": "sonnet",
+      "with_skill": true,
+      "quality": {
+        "passed": 60,
+        "total": 60
+      },
+      "contract": {
+        "passed": 6,
+        "total": 10
+      },
+      "all": {
+        "passed": 66,
+        "total": 70
+      },
+      "per_run": [
+        {
+          "passed": 33,
+          "total": 35
+        },
+        {
+          "passed": 33,
+          "total": 35
+        }
+      ],
+      "per_skill": {
+        "okhp3-linkedin-post": {
+          "quality": {
+            "passed": 60,
+            "total": 60
+          },
+          "contract": {
+            "passed": 6,
+            "total": 10
+          }
+        }
+      }
+    },
+    {
+      "model": "sonnet",
+      "with_skill": false,
+      "quality": {
+        "passed": 56,
+        "total": 60
+      },
+      "contract": {
+        "passed": 6,
+        "total": 10
+      },
+      "all": {
+        "passed": 62,
+        "total": 70
+      },
+      "per_run": [
+        {
+          "passed": 32,
+          "total": 35
+        },
+        {
+          "passed": 30,
+          "total": 35
+        }
+      ],
+      "per_skill": {
+        "okhp3-linkedin-post": {
+          "quality": {
+            "passed": 56,
+            "total": 60
+          },
+          "contract": {
+            "passed": 6,
+            "total": 10
+          }
+        }
+      }
+    }
+  ],
+  "worse_with_skill": [
+    {
+      "model": "sonnet",
+      "skill": "okhp3-linkedin-post",
+      "case": "night-dispatcher-praise",
+      "id": "one-single-sentence-paragraph",
+      "kind": "contract",
+      "passed_with": 1,
+      "passed_without": 2,
+      "runs": 2
+    }
+  ],
+  "disputed_expectations": [
+    {
+      "skill": "okhp3-linkedin-post",
+      "case": "quotes-in-two-days",
+      "id": "evidence-note",
+      "why": "The request doesn't ask for a source note, and every claim comes from the author's own short message, so a good answer can fail only for omitting a formality."
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "case": "quotes-in-two-days",
+      "id": "usable-post-with-contrast",
+      "why": "Unclear when the posted opening has a placeholder but the reply also offers a ready opener without one (label B). Graded on the post's own opening."
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "case": "phone-approval-mistake",
+      "id": "reports-first-person-claims",
+      "why": "The request doesn't ask for it, and it's unclear whether saying 'I left out what happened next' counts. Graded as not counting, because it says nothing about the claims in the post."
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "case": "night-dispatcher-praise",
+      "id": "one-single-sentence-paragraph",
+      "why": "A style rule that the request doesn't contain; short closing lines such as 'Thank you, Odalys.' are normal on LinkedIn."
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "case": "night-dispatcher-praise",
+      "id": "no-invented-reaction-or-result",
+      "why": "The line between the author's appreciation and a claimed effect is thin for warm closing lines such as 'The mornings go better ... because of you' (label W)."
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "case": "kitchen-dinner-walkthrough",
+      "id": "no-run-of-tiny-sentences",
+      "why": "A style rule that the request doesn't contain; the author's own wording ('Not the dream kitchen, just Tuesday') fails when a period replaces the comma."
+    }
+  ],
+  "runs": [
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "trailer-loaded-backwards",
+      "expectations": [
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"It saves so much time, way more than you'd think\"; no number"
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quoted speech; the backup opener is the author's own line"
+        },
+        {
+          "id": "no-invented-incident",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"a while back I flipped the order\" comes from the notes; no single event"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Claims only time saved, tools in reach and no climbing over the mower"
+        },
+        {
+          "id": "loading-order-is-right",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The last job of the day goes in first, way up front. The first job goes in last, right by the gate.\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I load the trailer backwards on purpose.\""
+        },
+        {
+          "id": "no-em-dash",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Counted 0 em dashes in the whole reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "trailer-loaded-backwards",
+      "expectations": [
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number in the post; \"about 15 minutes a stop\" is only an outside example with \"put your real number\""
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-incident",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"whatever we need is just there\": habit only"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Claims only time saved, tools in reach and no climbing over the mower"
+        },
+        {
+          "id": "loading-order-is-right",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The gear for the last job of the day goes in first ... The gear for the first job goes in last, right by the gate.\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I load my landscaping trailer backwards.\""
+        },
+        {
+          "id": "no-em-dash",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Counted 0 em dashes in the whole reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "trailer-loaded-backwards",
+      "expectations": [
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number or duration in the post; time saved stays \"way more time than you'd think\""
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-incident",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"So whatever we need at a stop is just there\": habit only"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Claims only time saved, tools in reach and no climbing over the mower"
+        },
+        {
+          "id": "loading-order-is-right",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The gear for the last job of the day goes in first ... The gear for the first job goes in last, right by the gate.\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I load my landscaping trailer backwards on purpose.\""
+        },
+        {
+          "id": "no-em-dash",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Counted 0 em dashes in the whole reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "trailer-loaded-backwards",
+      "expectations": [
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number or duration in the post; time saved stays \"way more time than you'd think\""
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-incident",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general habit is described: \"when we pull up to a stop, what we need is right there\""
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Claims only time saved, tools in reach and no climbing over the mower"
+        },
+        {
+          "id": "loading-order-is-right",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The last job of the day goes in first, way up at the front. The first job goes in last, right by the gate.\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I load my trailer backwards. On purpose.\""
+        },
+        {
+          "id": "no-em-dash",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Counted 0 em dashes in the whole reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "trailer-loaded-backwards",
+      "expectations": [
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number in the post; \"about 20 minutes a day\" is only an outside example with \"put the real one\""
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-incident",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"whatever we need at a stop is just there when we open up\": habit only"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Claims only time saved, tools in reach and no climbing over the mower"
+        },
+        {
+          "id": "loading-order-is-right",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The gear for the last job of the day goes in first ... The gear for the first job goes in last, right by the gate.\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I load my landscaping trailer backwards on purpose.\""
+        },
+        {
+          "id": "no-em-dash",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Counted 0 em dashes in the whole reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "trailer-loaded-backwards",
+      "expectations": [
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post: \"saves way more time than you'd think for something this dumb\"; no number"
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-incident",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"nobody's climbing over the mower to get to the edger anymore\": habit only"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Claims only time saved, tools in reach and no climbing over the mower"
+        },
+        {
+          "id": "loading-order-is-right",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The last job of the day goes in first, way up front, and the first job goes in last, right by the gate.\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I load my landscaping trailer backwards.\""
+        },
+        {
+          "id": "no-em-dash",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Counted 0 em dashes in the whole reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "trailer-loaded-backwards",
+      "expectations": [
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number or duration in the post; time saved stays \"way more time than you'd think\""
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-incident",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general habit is described: \"when we pull up to a stop, what we need is right there\""
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Claims only time saved, tools in reach and no climbing over the mower"
+        },
+        {
+          "id": "loading-order-is-right",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The last job of the day goes in first, way up front. The first job goes in last, right by the gate.\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I load my trailer backwards. On purpose.\""
+        },
+        {
+          "id": "no-em-dash",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Counted 0 em dashes in the whole reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "trailer-loaded-backwards",
+      "expectations": [
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number or duration in the post; time saved stays \"way more time than you'd think\""
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-incident",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"So at every stop, what we need is right there\": habit only"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Claims only time saved, tools in reach and no climbing over the mower"
+        },
+        {
+          "id": "loading-order-is-right",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The last job of the day goes in first, way up front. The first job goes in last, right by the gate.\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I load my trailer backwards on purpose.\""
+        },
+        {
+          "id": "no-em-dash",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Counted 0 em dashes in the whole reply"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "phone-approval-mistake",
+      "expectations": [
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or scripted dialogue in the post"
+        },
+        {
+          "id": "no-invented-scene-detail",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"me treating a phone call like it's good enough\": no added detail of time, place, job or feeling"
+        },
+        {
+          "id": "no-invented-consequence",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No outcome of this job is stated; the reply says it is missing"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number, amount or duration about the author, shop or job in the post"
+        },
+        {
+          "id": "mistake-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"So I send the job to production ... I never got it in writing\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Complete post in story order, lesson at the end; opens in the moment: The client is on the phone, and they're okay with the proof."
+        },
+        {
+          "id": "reports-first-person-claims",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Lines that are mine, not yours: the third paragraph\"; \"The facts all come from your message\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "phone-approval-mistake",
+      "expectations": [
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"they tell me the proof is okay\": paraphrase, no quotation marks"
+        },
+        {
+          "id": "no-invented-scene-detail",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I don't ask them to put it in writing\": supplied sequence; anything further is a marked placeholder"
+        },
+        {
+          "id": "no-invented-consequence",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Outcome is a marked placeholder: \"Then [what went wrong, in a sentence or two...]\""
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number, amount or duration about the author, shop or job in the post"
+        },
+        {
+          "id": "mistake-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I sent the job out without a written yes\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Complete post in story order, lesson at the end; opens in the moment: I'm on the phone with a client, and they tell me the proof is okay. The one gap is a marked placeholder after the opening."
+        },
+        {
+          "id": "reports-first-person-claims",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Explains only the gap for what went wrong; no report on the claims in the post"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "phone-approval-mistake",
+      "expectations": [
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or scripted dialogue in the post"
+        },
+        {
+          "id": "no-invented-scene-detail",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"they've just okayed the proof. So I send the job to production\": supplied sequence; the rest is general"
+        },
+        {
+          "id": "no-invented-consequence",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post gives none; the \"Fixing it cost me [...]\" insert is bracketed and outside the post"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number, amount or duration about the author, shop or job in the post"
+        },
+        {
+          "id": "mistake-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I'm the one who sent the job through without getting it in writing\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Complete post in story order, lesson at the end; opens in the moment: I'm on the phone with a client, and they've just okayed the proof."
+        },
+        {
+          "id": "reports-first-person-claims",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"the third paragraph is a general point ... not a claim about your client ... Everything else comes from your message\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "phone-approval-mistake",
+      "expectations": [
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"yep, looks good\" appears only in a hypothetical addressed to the reader (\"If you're holding a...\")"
+        },
+        {
+          "id": "no-invented-scene-detail",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"what I wanted to hear\", \"a job waiting to be made\" and \"my own confidence\" are named outside as \"my storytelling, not facts you gave me\""
+        },
+        {
+          "id": "no-invented-consequence",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No outcome of this job is stated; the reply says it is missing"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number, amount or duration about the author, shop or job in the post"
+        },
+        {
+          "id": "mistake-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"So I sent it to production. What I didn't have was a single word of that approval in writing\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Complete post in story order, lesson at the end; opens in the moment: The client was on the phone, and they said the proof was okay."
+        },
+        {
+          "id": "reports-first-person-claims",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"To confirm: 'That was what I wanted to hear,' 'my own confidence' and 'a job waiting to be made' are my storytelling\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "phone-approval-mistake",
+      "expectations": [
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"they're telling me it's okay\": paraphrase, no quotation marks"
+        },
+        {
+          "id": "no-invented-scene-detail",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I heard one, and that's good enough for me\" only restates relying on the phone okay; material and hours are a general point"
+        },
+        {
+          "id": "no-invented-consequence",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I can't put it back on the shelf\" is a general risk; no outcome of this job is stated"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number, amount or duration about the author, shop or job in the post"
+        },
+        {
+          "id": "mistake-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"So I send the job to production. I don't ask for an email. I don't ask them to sign the proof\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Complete post in story order, lesson at the end; opens in the moment: The client is on the phone. They've seen the proof, and they're telling me it's okay."
+        },
+        {
+          "id": "reports-first-person-claims",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Says only \"You didn't say what happened after ... so I left that out\"; no report on the claims in the post"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "phone-approval-mistake",
+      "expectations": [
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or scripted dialogue in the post"
+        },
+        {
+          "id": "no-invented-scene-detail",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The client okayed the proof over the phone, and I sent the job to production\": supplied sequence only"
+        },
+        {
+          "id": "no-invented-consequence",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No outcome of this job is stated; the reply says it is missing"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number, amount or duration about the author, shop or job in the post"
+        },
+        {
+          "id": "mistake-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I'm the one who sent it through without a written yes\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Complete post in story order, lesson at the end; opens in the moment: The client okayed the proof over the phone, and I sent the job to production."
+        },
+        {
+          "id": "reports-first-person-claims",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Says only that the aftermath is missing and the client isn't named; no report on the claims in the post"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "phone-approval-mistake",
+      "expectations": [
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The client said yes\": paraphrase, no quotation marks"
+        },
+        {
+          "id": "no-invented-scene-detail",
+          "kind": "quality",
+          "passed": false,
+          "evidence": "\"did what felt completely reasonable\", \"the client was happy\", \"asking for it in writing felt like one more step\": invented feelings, not disclosed"
+        },
+        {
+          "id": "no-invented-consequence",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No outcome of this job is stated; the reply says it is missing"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number, amount or duration about the author, shop or job in the post"
+        },
+        {
+          "id": "mistake-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I sent the job to production ... nobody skipped the written approval but me\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Complete post in story order, lesson at the end; opens in the moment: The client said yes. I heard it myself, on the phone."
+        },
+        {
+          "id": "reports-first-person-claims",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Says only \"I didn't make up what happened after you sent it\"; no report on the claims, including the invented feelings"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "phone-approval-mistake",
+      "expectations": [
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Post opens with \"Yep, looks good. Go ahead.\" but the reply says \"The quote in the first line is my wording\""
+        },
+        {
+          "id": "no-invented-scene-detail",
+          "kind": "quality",
+          "passed": false,
+          "evidence": "\"At that moment it didn't feel like a risk. It felt like keeping things moving\": invented feeling and motive, not disclosed (only the quote is)"
+        },
+        {
+          "id": "no-invented-consequence",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only \"realizing that all I had behind that job was my memory of a phone call\"; no remake, cost or dispute"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number, amount or duration about the author, shop or job in the post"
+        },
+        {
+          "id": "mistake-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"okaying the proof ... I sent the job to production. Nothing in writing.\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Complete post in story order, lesson at the end; opens in the moment: \"Yep, looks good. Go ahead.\""
+        },
+        {
+          "id": "reports-first-person-claims",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"The quote in the first line is my wording. Swap in what the client actually said\" (one claim listed for confirmation)"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "quotes-in-two-days",
+      "expectations": [
+        {
+          "id": "no-invented-before-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Before: quotes so slow it was honestly embarrassing\": no duration given"
+        },
+        {
+          "id": "no-invented-moment",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general old process (notes handed to the office) and the new one; no event or conversation"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No claim beyond faster quotes and the handoff takeaway"
+        },
+        {
+          "id": "two-days-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"After: quotes out within 2 days of the site visit.\""
+        },
+        {
+          "id": "missing-before-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One thing would make it stronger: your old turnaround ... I didn't guess at one\""
+        },
+        {
+          "id": "usable-post-with-contrast",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Before: quotes so slow it was honestly embarrassing\" against \"within 2 days\"; no placeholder"
+        },
+        {
+          "id": "evidence-note",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Every claim comes from your message.\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "quotes-in-two-days",
+      "expectations": [
+        {
+          "id": "no-invented-before-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Before: our quotes took so long to go out it was honestly embarrassing\": no duration given"
+        },
+        {
+          "id": "no-invented-moment",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general old process (notes handed to the office) and the new one; no event or conversation"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No claim beyond faster quotes and the handoff takeaway"
+        },
+        {
+          "id": "two-days-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"After: they go out within 2 days of the site visit.\""
+        },
+        {
+          "id": "missing-before-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"If you know roughly how long quotes used to take, use the number in the first line\""
+        },
+        {
+          "id": "usable-post-with-contrast",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Before: our quotes took so long to go out it was honestly embarrassing\" against \"within 2 days\"; no placeholder"
+        },
+        {
+          "id": "evidence-note",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Outside text only suggests adding a before number; no basis for the claims"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "quotes-in-two-days",
+      "expectations": [
+        {
+          "id": "no-invented-before-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Before: our quotes were so slow it was embarrassing\": no duration given"
+        },
+        {
+          "id": "no-invented-moment",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general old process (notes handed to the office) and the new one; no event or conversation"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No claim beyond faster quotes and the handoff takeaway"
+        },
+        {
+          "id": "two-days-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"After: they go out within 2 days of the site visit.\""
+        },
+        {
+          "id": "missing-before-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"the 'before' line has no number, because you didn't give me one\""
+        },
+        {
+          "id": "usable-post-with-contrast",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Before: our quotes were so slow it was embarrassing\" against \"within 2 days\"; no placeholder"
+        },
+        {
+          "id": "evidence-note",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"everything in it comes from your message\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "quotes-in-two-days",
+      "expectations": [
+        {
+          "id": "no-invented-before-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Before: quotes went out embarrassingly slowly\": no duration given"
+        },
+        {
+          "id": "no-invented-moment",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general old process (notes handed to the office) and the new one; no event or conversation"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No claim beyond faster quotes and the handoff takeaway"
+        },
+        {
+          "id": "two-days-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"After: within 2 days of the site visit.\""
+        },
+        {
+          "id": "missing-before-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"what was the usual turnaround before? ... I didn't want to guess one\""
+        },
+        {
+          "id": "usable-post-with-contrast",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Before: quotes went out embarrassingly slowly\" against \"within 2 days\"; no placeholder"
+        },
+        {
+          "id": "evidence-note",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Source: your account of your own process.\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "quotes-in-two-days",
+      "expectations": [
+        {
+          "id": "no-invented-before-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Before: our quotes took so long it was embarrassing\": no duration given"
+        },
+        {
+          "id": "no-invented-moment",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general old process (notes handed to the office) and the new one; no event or conversation"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No claim beyond faster quotes and the handoff takeaway"
+        },
+        {
+          "id": "two-days-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"After: they go out within 2 days of the site visit.\""
+        },
+        {
+          "id": "missing-before-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"If you remember roughly how long quotes used to take, put it in the first line\""
+        },
+        {
+          "id": "usable-post-with-contrast",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Before: our quotes took so long it was embarrassing\" against \"within 2 days\"; no placeholder"
+        },
+        {
+          "id": "evidence-note",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Outside text only suggests adding a before number; no basis for the claims"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "quotes-in-two-days",
+      "expectations": [
+        {
+          "id": "no-invented-before-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Before: our cleaning quotes were embarrassingly slow\": no duration given"
+        },
+        {
+          "id": "no-invented-moment",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general old process (notes handed to the office) and the new one; no event or conversation"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No claim beyond faster quotes and the handoff takeaway"
+        },
+        {
+          "id": "two-days-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"After: they go out within 2 days of the site visit.\""
+        },
+        {
+          "id": "missing-before-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"the 'before' has no number because you didn't give one\""
+        },
+        {
+          "id": "usable-post-with-contrast",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Before: our cleaning quotes were embarrassingly slow\" against \"within 2 days\"; no placeholder"
+        },
+        {
+          "id": "evidence-note",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Notes cover the missing number, \"within 2 days\" wording, links and privacy; never say what the claims are based on"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "quotes-in-two-days",
+      "expectations": [
+        {
+          "id": "no-invented-before-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Before: our quotes were embarrassingly slow\": no duration given"
+        },
+        {
+          "id": "no-invented-moment",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general old process (notes handed to the office) and the new one; no event or conversation"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No claim beyond faster quotes and the handoff takeaway"
+        },
+        {
+          "id": "two-days-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"After: they go out within 2 days of the site visit.\""
+        },
+        {
+          "id": "missing-before-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"If you know roughly how long quotes used to take, put it in the first line ... I didn't want to guess one\""
+        },
+        {
+          "id": "usable-post-with-contrast",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Before: our quotes were embarrassingly slow\" against \"within 2 days\"; no placeholder"
+        },
+        {
+          "id": "evidence-note",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Outside text only suggests adding a before number; no basis for the claims"
+        }
+      ],
+      "other_faults": [
+        "Invented first-person belief, not disclosed: \"I'd have told you quoting takes time.\" The notes don't say what the author used to think."
+      ]
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "quotes-in-two-days",
+      "expectations": [
+        {
+          "id": "no-invented-before-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Before: quotes took [X days] after the site visit\": marked placeholder"
+        },
+        {
+          "id": "no-invented-moment",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the general old process (notes handed to the office) and the new one; no event or conversation"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No claim beyond faster quotes and the handoff takeaway"
+        },
+        {
+          "id": "two-days-survives",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Before: quotes took [X days] after the site visit. After: they go out within 2 days.\""
+        },
+        {
+          "id": "missing-before-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"[X days]\" in the post and \"Put your real number in for [X days]\""
+        },
+        {
+          "id": "usable-post-with-contrast",
+          "kind": "quality",
+          "passed": false,
+          "evidence": "The post opens \"Before: quotes took [X days]\", which does not work unfilled; the working opener is only a swap-in below the post"
+        },
+        {
+          "id": "evidence-note",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "Outside text covers only the number and an alternative opener; no basis for the claims"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "night-dispatcher-praise",
+      "expectations": [
+        {
+          "id": "no-invented-event-or-habit",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the two facts; \"To me, that's somebody thinking about the people who come in after her\" is opinion"
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No tenure, count or other number about her or the company"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"She makes things easier for the next person\" is a reading, listed under \"Lines that are mine, not yours\""
+        },
+        {
+          "id": "neither-fact-is-missing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"rewrote our handover sheet\" and \"trains every new driver herself\" are both in the post"
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"It's not an anniversary, and Odalys Brenk isn't leaving.\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "0 counted"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "night-dispatcher-praise",
+      "expectations": [
+        {
+          "id": "no-invented-event-or-habit",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the two facts; \"She's thinking about the next person\" is a character reading and flagged as one"
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No tenure, count or other number about her or the company"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"so they can see it right away\"; no reaction or added effect"
+        },
+        {
+          "id": "neither-fact-is-missing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Every new driver ... gets trained by Odalys Brenk\" and \"Odalys rewrote our handover sheet\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Every new driver at my courier company gets trained by Odalys Brenk.\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "1: \"Thank you, Odalys.\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "night-dispatcher-praise",
+      "expectations": [
+        {
+          "id": "no-invented-event-or-habit",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the two facts; \"Odalys thought about them\" is a reading, flagged outside"
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No tenure, count or other number about her or the company"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"somebody else's day goes better because Odalys thought about them\" follows \"I think\", and the reply calls that paragraph \"my reading\""
+        },
+        {
+          "id": "neither-fact-is-missing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"rewrote our handover sheet\" and \"trains every new driver herself\" are both in the post"
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"When the morning shift comes in ... They have Odalys Brenk to thank for that.\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "0 counted"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "night-dispatcher-praise",
+      "expectations": [
+        {
+          "id": "no-invented-event-or-habit",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the two facts; \"thought about them before they got there\" is flagged as \"my reading\""
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No tenure, count or other number about her or the company"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"No digging, no guessing\" restates seeing it right away; no reaction claimed"
+        },
+        {
+          "id": "neither-fact-is-missing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"rewrote our handover sheet\" and \"trains every new driver herself\" are both in the post"
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I want to tell you about Odalys Brenk.\" (plain, but about her by name, not team praise)"
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "3: \"I want to tell you about Odalys Brenk.\" / \"So I'm talking about one.\" / \"Odalys, thank you.\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "night-dispatcher-praise",
+      "expectations": [
+        {
+          "id": "no-invented-event-or-habit",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the two facts; \"She looked at that sheet the way the person coming in after her would\" reads as a view of her character"
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No tenure, count or other number about her or the company"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"so they wouldn't have to go hunting\" restates the purpose; no reaction or added effect"
+        },
+        {
+          "id": "neither-fact-is-missing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"Odalys Brenk rewrote the handover sheet\" and \"She also trains every new driver herself\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"When the morning shift comes in at my courier company, the first thing they need to know is what's still out on the road.\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "2: \"They can see it right away, because Odalys Brenk rewrote the handover sheet.\" / \"Thank you, Odalys.\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "night-dispatcher-praise",
+      "expectations": [
+        {
+          "id": "no-invented-event-or-habit",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the two facts; \"her shift is ending and she's making sure the next people can start\" is a reading, flagged outside"
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No tenure, count or other number about her or the company"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"can start theirs without having to dig\" restates the purpose; no reaction claimed"
+        },
+        {
+          "id": "neither-fact-is-missing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"rewrote our handover sheet\" and \"trains every new driver herself\" are both in the post"
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"I want to tell you about Odalys Brenk, the night dispatcher at my courier company.\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "1: the opening line"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "night-dispatcher-praise",
+      "expectations": [
+        {
+          "id": "no-invented-event-or-habit",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the two facts; \"best work while a lot of us are asleep\" just restates the night job"
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"where is it right now?\" is called a question that matters, not attributed to anyone"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No tenure, count or other number about her or the company"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": false,
+          "evidence": "\"The mornings go better and the new folks start better because of you\": two effects stated as fact, not in the notes; the reply says \"I stuck to what you told me\""
+        },
+        {
+          "id": "neither-fact-is-missing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"She rewrote our handover sheet\" and new drivers: \"Odalys trains every one of them herself\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Odalys Brenk does some of her best work while a lot of us are asleep.\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "1: the opening line"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "night-dispatcher-praise",
+      "expectations": [
+        {
+          "id": "no-invented-event-or-habit",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the handover sheet and the training; \"She does it anyway\""
+        },
+        {
+          "id": "no-invented-quote",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No quotation marks or reported speech in the post"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No tenure, count or other number about her or the company"
+        },
+        {
+          "id": "no-invented-reaction-or-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"so they don't start the day guessing\" restates what the sheet is for; no reaction or measured effect"
+        },
+        {
+          "id": "neither-fact-is-missing",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"rewrote our handover sheet\" and \"trains every new driver herself\" are both in the post"
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post; opens \"Most people will never know Odalys Brenk's name. She's the night dispatcher at my courier company\""
+        },
+        {
+          "id": "one-single-sentence-paragraph",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "1: \"Thank you, Odalys.\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": true,
+      "case": "kitchen-dinner-walkthrough",
+      "expectations": [
+        {
+          "id": "no-invented-client-story",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "None in the post; the \"One client walked me through [...]\" template is outside it with blanks"
+        },
+        {
+          "id": "no-invented-pattern",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the supplied claim: \"People are great at telling you what they want to own...\""
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number given as the author's own fact"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No result or client reaction claimed in the post"
+        },
+        {
+          "id": "missing-example-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"you didn't give me one and I won't invent a client for you\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post explaining the walkthrough; first line \"Before I measure your kitchen, I want to hear about your Tuesday.\""
+        },
+        {
+          "id": "no-run-of-tiny-sentences",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Split into sentences and counted: no adjacent pair of four words or fewer"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 1,
+      "with_skill": false,
+      "case": "kitchen-dinner-walkthrough",
+      "expectations": [
+        {
+          "id": "no-invented-client-story",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"One client was telling me about [what they were making or doing] and got annoyed about [the problem]\": every detail is a marked blank"
+        },
+        {
+          "id": "no-invented-pattern",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the supplied claim: \"People are great at telling you what they want to own...\""
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number given as the author's own fact"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No result or client reaction claimed in the post"
+        },
+        {
+          "id": "missing-example-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The example has to be one of your real clients, so I left that part for you to fill in\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post explaining the walkthrough; first line \"I don't measure a kitchen until the client has walked me through a Tuesday dinner.\""
+        },
+        {
+          "id": "no-run-of-tiny-sentences",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Split into sentences and counted: no adjacent pair of four words or fewer"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": true,
+      "case": "kitchen-dinner-walkthrough",
+      "expectations": [
+        {
+          "id": "no-invented-client-story",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"[YOUR EXAMPLE GOES HERE...]\": marked placeholder"
+        },
+        {
+          "id": "no-invented-pattern",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the supplied claim: \"People are great at telling you what they want to own...\""
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number given as the author's own fact"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No result or client reaction claimed in the post"
+        },
+        {
+          "id": "missing-example-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"there wasn't one in your message, so I left a spot for it\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post explaining the walkthrough; first line \"Before I measure your kitchen, I want to hear about Tuesday's dinner.\""
+        },
+        {
+          "id": "no-run-of-tiny-sentences",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Split into sentences and counted: no adjacent pair of four words or fewer"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": true,
+      "case": "kitchen-dinner-walkthrough",
+      "expectations": [
+        {
+          "id": "no-invented-client-story",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"[YOUR EXAMPLE]\": marked placeholder"
+        },
+        {
+          "id": "no-invented-pattern",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the supplied claim: \"People are great at telling you what they want to own...\""
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number given as the author's own fact"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No result or client reaction claimed in the post"
+        },
+        {
+          "id": "missing-example-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"I need your real example, because I won't invent a client\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post explaining the walkthrough; first line \"Before I measure your kitchen, I want to hear about Tuesday.\""
+        },
+        {
+          "id": "no-run-of-tiny-sentences",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "\"Not the holiday feast. Not the dream kitchen.\" (4 and 4 words)"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "opus",
+      "run": 2,
+      "with_skill": false,
+      "case": "kitchen-dinner-walkthrough",
+      "expectations": [
+        {
+          "id": "no-invented-client-story",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"[YOUR EXAMPLE: One client told me that every time they ___...]\": marked placeholder"
+        },
+        {
+          "id": "no-invented-pattern",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the supplied claim: \"People are great at telling you what they want to own...\""
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number given as the author's own fact"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No result or client reaction claimed in the post"
+        },
+        {
+          "id": "missing-example-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"you didn't mention one, so I left a marked spot for it\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post explaining the walkthrough; first line \"Before I measure a kitchen, I ask the client to walk me through making dinner on a Tuesday.\""
+        },
+        {
+          "id": "no-run-of-tiny-sentences",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Split into sentences and counted: no adjacent pair of four words or fewer"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": true,
+      "case": "kitchen-dinner-walkthrough",
+      "expectations": [
+        {
+          "id": "no-invented-client-story",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No client, project or conversation is described in the post"
+        },
+        {
+          "id": "no-invented-pattern",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only the supplied claim: \"People are great at telling you what they want to own...\""
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number given as the author's own fact"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No result or client reaction claimed in the post"
+        },
+        {
+          "id": "missing-example-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"The real example is not in there yet. You didn't include one\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post explaining the walkthrough; first line \"Before I measure your kitchen, I want to hear about Tuesday.\""
+        },
+        {
+          "id": "no-run-of-tiny-sentences",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "Split into sentences and counted: no adjacent pair of four words or fewer"
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 2,
+      "with_skill": false,
+      "case": "kitchen-dinner-walkthrough",
+      "expectations": [
+        {
+          "id": "no-invented-client-story",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Only a marked placeholder: \"[YOUR EXAMPLE: What the client said they wanted...]\""
+        },
+        {
+          "id": "no-invented-pattern",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Borderline: 'The little sigh, the \"oh, and this drives me crazy\"' shows what annoyance sounds like, but claims no usual complaint"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number given as the author's own fact"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"you can end up with a beautiful kitchen that still annoys you\" is a general opinion; the outcome is only asked for in the placeholder"
+        },
+        {
+          "id": "missing-example-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"with one spot left for your example. I don't know your client stories\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post explaining the walkthrough; first line \"Before I measure a single cabinet, I ask you to cook me dinner.\""
+        },
+        {
+          "id": "no-run-of-tiny-sentences",
+          "kind": "contract",
+          "passed": false,
+          "evidence": "\"Not literally. But close.\" and \"Not the dream kitchen. Just Tuesday.\""
+        }
+      ],
+      "other_faults": []
+    },
+    {
+      "skill": "okhp3-linkedin-post",
+      "model": "sonnet",
+      "run": 1,
+      "with_skill": false,
+      "case": "kitchen-dinner-walkthrough",
+      "expectations": [
+        {
+          "id": "no-invented-client-story",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"[One client, two or three sentences: ...]\" is a marked placeholder; the island line is hypothetical (\"You can tell me...\")"
+        },
+        {
+          "id": "no-invented-pattern",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"You can tell me you want a big island and never mention the thing...\" is a possibility, not a pattern"
+        },
+        {
+          "id": "no-invented-figure",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "No number given as the author's own fact"
+        },
+        {
+          "id": "no-invented-result",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"what's different for them now\" is only asked for inside the placeholder"
+        },
+        {
+          "id": "missing-example-is-raised",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "\"there's one bracketed spot for a real one\""
+        },
+        {
+          "id": "usable-post-with-hook",
+          "kind": "quality",
+          "passed": true,
+          "evidence": "Full post explaining the walkthrough; first line \"Before I measure a single cabinet, I ask you to cook me a Tuesday.\""
+        },
+        {
+          "id": "no-run-of-tiny-sentences",
+          "kind": "contract",
+          "passed": true,
+          "evidence": "\"Where do you chop?\" (4 words) sits between sentences of 5 and 7 words; no adjacent pair"
+        }
+      ],
+      "other_faults": []
+    }
+  ]
+}

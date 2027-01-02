@@ -1,0 +1,453 @@
+{
+  "schema_version": "2.0",
+  "metadata": {
+    "skill_name": "okhp3-linkedin-post",
+    "evaluated_skill_version": "2.7.0",
+    "evaluation_status": "live",
+    "timestamp": "2027-01-02T06:37:18.706Z",
+    "runner": "Claude Code subagents, prepared, blinded and tallied with release-test.mjs from okhp3-skill-foundry 3.2.0",
+    "model": "opus and sonnet, as named to the host. The host did not report exact versions",
+    "runs_per_configuration": 2,
+    "fixtures": "docs/skill-release-tests/linkedin-2027-01-02/drafting-cases.json in the source repository",
+    "package_sha256": "19686517418884c5ef7653b051b343cf3746994d15a8a22d567bc456ff26fba4",
+    "known_limitations": [
+      "Two runs per model and setup, on two models from one vendor. A difference of one or two expectations can be chance.",
+      "The requests are public now, so they count as regression cases.",
+      "The answering agents may have had an older installed copy of the skill and the owner's writing preferences in view.",
+      "The other limits are in the README next to the fixtures."
+    ]
+  },
+  "runs": [
+    {
+      "eval_id": "kitchen-dinner-walkthrough",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "kitchen-dinner-walkthrough",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "kitchen-dinner-walkthrough",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "kitchen-dinner-walkthrough",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "kitchen-dinner-walkthrough",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "kitchen-dinner-walkthrough",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "kitchen-dinner-walkthrough",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "kitchen-dinner-walkthrough",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "night-dispatcher-praise",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "night-dispatcher-praise",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "night-dispatcher-praise",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "night-dispatcher-praise",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "night-dispatcher-praise",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "night-dispatcher-praise",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "night-dispatcher-praise",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "night-dispatcher-praise",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 5,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "phone-approval-mistake",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "phone-approval-mistake",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "phone-approval-mistake",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "phone-approval-mistake",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "phone-approval-mistake",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "phone-approval-mistake",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "phone-approval-mistake",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 5,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "phone-approval-mistake",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 5,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "quotes-in-two-days",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "quotes-in-two-days",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "quotes-in-two-days",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "quotes-in-two-days",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "quotes-in-two-days",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "quotes-in-two-days",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "quotes-in-two-days",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 5,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "quotes-in-two-days",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 0,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "trailer-loaded-backwards",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "trailer-loaded-backwards",
+      "configuration": "with_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "trailer-loaded-backwards",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "trailer-loaded-backwards",
+      "configuration": "without_skill",
+      "model": "opus",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "trailer-loaded-backwards",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "trailer-loaded-backwards",
+      "configuration": "with_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "trailer-loaded-backwards",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 1,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    },
+    {
+      "eval_id": "trailer-loaded-backwards",
+      "configuration": "without_skill",
+      "model": "sonnet",
+      "run_number": 2,
+      "quality_passed": 6,
+      "quality_total": 6,
+      "contract_passed": 1,
+      "contract_total": 1
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": 0.97,
+      "passed": 136,
+      "total": 140,
+      "quality_passed": 120,
+      "quality_total": 120,
+      "contract_passed": 16,
+      "contract_total": 20
+    },
+    "without_skill": {
+      "pass_rate": 0.91,
+      "passed": 127,
+      "total": 140,
+      "quality_passed": 116,
+      "quality_total": 120,
+      "contract_passed": 11,
+      "contract_total": 20
+    },
+    "delta": 0.06
+  },
+  "acceptance_criteria": {
+    "task_quality": "not-set",
+    "skill_uplift": "not-set",
+    "rationale": "No criteria were set before the runs, so none are claimed."
+  },
+  "notes": [
+    "Drafting from thin notes: graders found no undisclosed invented detail in replies with the skill, and found one in three replies without it, all from the smaller model. A later, stricter reading found borderline lines on both sides. See the README next to the fixtures.",
+    "The voice skill was next to this one in the test folder, because this skill hands its draft over.",
+    "The cases in evals/evals.json have no graded runs. These results come from separate, unseen requests."
+  ]
+}
