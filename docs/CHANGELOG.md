@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-02 Fixes from the automatic reviews
+
+- `okhp3-equilibrium-review` 1.0.2: a reviewer command that runs out of time no longer holds
+  up the review when a program that it started keeps running.
+- `okhp3-repository-organizer` 1.2.2: its tests also pass on Python 3.13 and older. The
+  script is unchanged.
+
 ## 2027-01-02 Repository janitor passes Git only the settings it needs
 
 - `okhp3-repository-janitor` 0.5.1. `audit_mirrors.py` and `repo_sweep.py` handed Git the
